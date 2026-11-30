@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxDrawerHandle;)V
     .locals 0
 
-    .line 40
+    .line 51
     iput-object p1, p0, Lcom/termux/app/ux/UxDrawerHandle$1;->this$0:Lcom/termux/app/ux/UxDrawerHandle;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 3
 
-    .line 43
+    .line 54
     iget-object v0, p0, Lcom/termux/app/ux/UxDrawerHandle$1;->this$0:Lcom/termux/app/ux/UxDrawerHandle;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxDrawerHandle;->animate()Landroid/view/ViewPropertyAnimator;
@@ -59,6 +59,6 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 44
+    .line 55
     return-void
 .end method

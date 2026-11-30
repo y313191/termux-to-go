@@ -115,15 +115,41 @@ grep -q 'usr/lib/os-release' "$DST/UxLinuxActivity.smali" \
   || { echo "!! 校验失败: rootfs 完整性判定未收紧"; exit 1; }
 grep -q 'usr/lib/os-release' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
   || { echo "!! 校验失败: 安装脚本完整性判定未收紧"; exit 1; }
-check "断链删除" isSymlink "$DST/UxLinuxActivity.smali"
-grep -q 'usr/lib/os-release' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: rootfs 完整性判定未收紧"; exit 1; }
-grep -q 'usr/lib/os-release' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
-  || { echo "!! 校验失败: 安装脚本完整性判定未收紧"; exit 1; }
 grep -q 'PROOT_TMP_DIR' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
   || { echo "!! 校验失败: 启动脚本模板未指向内置 proot"; exit 1; }
 grep -q -- '--link2symlink' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
   && { echo "!! 校验失败: 静态 proot 不支持 --link2symlink"; exit 1; }
+
+# 拉手可上下拖动：位置按比例持久化，否则换个屏幕/旋转就飘走
+grep -q 'KEY_FRAC' "$DST/UxDrawerHandle.smali" \
+  || { echo "!! 校验失败: 拉手缺少位置持久化"; exit 1; }
+grep -q 'onTouchEvent' "$DST/UxDrawerHandle.smali" \
+  || { echo "!! 校验失败: 拉手没有拖动逻辑"; exit 1; }
+
+# 远程桌面：Termux 原生（不进 proot）。Android 不让应用建硬链接、proot 又挡住 dbus
+# 凭据传递，桌面只能跑在 Termux 侧，容器保持命令行用途。
+[ -f "$L/apk-i18n/assets/ux-desktop.sh" ] \
+  || { echo "!! 校验失败: 桌面安装脚本资产缺失"; exit 1; }
+grep -q 'x11-repo' "$L/apk-i18n/assets/ux-desktop.sh" \
+  || { echo "!! 校验失败: 桌面脚本未添加 x11 仓库"; exit 1; }
+grep -q 'pkg install -y xfce4' "$L/apk-i18n/assets/ux-desktop.sh" \
+  || { echo "!! 校验失败: 桌面脚本未安装 xfce4"; exit 1; }
+grep -q 'bin/Xvnc' "$L/apk-i18n/assets/ux-desktop.sh" \
+  || { echo "!! 校验失败: 桌面脚本未直接起 Xvnc"; exit 1; }
+grep -q 'SecurityTypes None' "$L/apk-i18n/assets/ux-desktop.sh" \
+  || { echo "!! 校验失败: 桌面脚本缺少无密码 VNC 参数"; exit 1; }
+grep -q 'rfbport' "$L/apk-i18n/assets/ux-desktop.sh" \
+  || { echo "!! 校验失败: 桌面脚本缺少监听端口"; exit 1; }
+grep -q 'dbus-launch' "$L/apk-i18n/assets/ux-desktop.sh" \
+  || { echo "!! 校验失败: 桌面脚本缺少 dbus 会话"; exit 1; }
+grep -q -- '--link2symlink' "$L/apk-i18n/assets/ux-desktop.sh" \
+  && { echo "!! 校验失败: 桌面脚本不应再用 proot"; exit 1; }
+grep -q 'ux-desktop.sh' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: Java 未调用桌面脚本"; exit 1; }
+grep -q 'desktop-serve.sh' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: Java 未把桌面挂到 Termux 会话"; exit 1; }
+grep -q 'XFCE4' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: 桌面卡片 UI 缺失"; exit 1; }
 true
 
 echo "[6/7] apktool 构建 + apksigner 签名..."

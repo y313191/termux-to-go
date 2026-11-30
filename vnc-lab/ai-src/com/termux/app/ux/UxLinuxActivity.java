@@ -2,6 +2,8 @@ package com.termux.app.ux;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -39,7 +41,12 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.Charset;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.InterfaceAddress;
+import java.net.NetworkInterface;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -64,6 +71,11 @@ public class UxLinuxActivity extends Activity {
 
     private static final String PREFS = "ux_linux";
     private static final String KEY_SEL = "selected";
+
+    /** VNC listen port; 5901 is display :1, which is what `vncviewer host:5901` expects. */
+    private static final int VNC_PORT = 5901;
+    /** Desktop size offered to VNC clients: wide enough for a laptop, light enough for proot. */
+    private static final String VNC_GEOMETRY = "1280x720";
 
     private int pageBg;
     private int cardBg;
@@ -104,6 +116,20 @@ public class UxLinuxActivity extends Activity {
     private boolean busy;
     private volatile boolean cancelRequested;
 
+    // ---- remote desktop (XFCE4 + TigerVNC; Termux-native, see assets/ux-desktop.sh)
+    private LinearLayout desktopCard;
+    private TextView desktopPill;
+    private TextView desktopSub;
+    private TextView desktopPrimary;
+    private TextView desktopCopy;
+    private volatile boolean desktopInstalled;
+    private volatile boolean desktopRunning;
+    /** Install / start / stop of the desktop runs on its own thread so it never blocks the
+     *  container buttons above it. */
+    private boolean desktopBusy;
+    private Process desktopProc;
+    private String desktopAddr = "";
+
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final StringBuilder logBuf = new StringBuilder();
     private int logLines;
@@ -121,11 +147,12 @@ public class UxLinuxActivity extends Activity {
         build();
         setContentView(scroll);
         refreshEnvAsync();
+        refreshDesktopAsync();
     }
 
     @Override
     public void onBackPressed() {
-        if (busy) {
+        if (busy || desktopBusy) {
             new AlertDialog.Builder(this)
                     .setTitle("安装还在进行")
                     .setMessage("现在离开会中断安装，已下载的部分会保留，下次可以继续。")
@@ -133,7 +160,12 @@ public class UxLinuxActivity extends Activity {
                     .setNeutralButton("停止并退出", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface d, int w) {
-                            stopInstall(true);
+                            if (busy) {
+                                stopInstall(true);
+                            }
+                            if (desktopBusy) {
+                                stopDesktopWork();
+                            }
                             finish();
                         }
                     })
@@ -239,9 +271,13 @@ public class UxLinuxActivity extends Activity {
                     if (logText != null) {
                         logText.setText("");
                     }
+                    desktopInstalled = false;
+                    desktopRunning = false;
+                    desktopAddr = "";
                     refreshChips();
                     refreshState();
                     refreshEnvAsync();
+                    refreshDesktopAsync();
                 }
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
@@ -330,6 +366,71 @@ public class UxLinuxActivity extends Activity {
         secondaryRow.addView(deleteBtn, new LinearLayout.LayoutParams(0, -2, 1f));
 
         content.addView(card);
+
+        // ---- remote desktop card (XFCE4 + TigerVNC, Termux packages)
+        content.addView(section("远程桌面"));
+        desktopCard = new LinearLayout(this);
+        desktopCard.setOrientation(LinearLayout.VERTICAL);
+        desktopCard.setBackground(round(cardBg, 16, stroke));
+        desktopCard.setPadding(dp(14), dp(14), dp(14), dp(14));
+        desktopCard.setTag("ux_linux_desktop_card");
+        desktopCard.setVisibility(View.GONE);
+
+        LinearLayout deskHead = new LinearLayout(this);
+        deskHead.setOrientation(LinearLayout.HORIZONTAL);
+        deskHead.setGravity(Gravity.CENTER_VERTICAL);
+        desktopCard.addView(deskHead);
+
+        TextView deskTitle = new TextView(this);
+        deskTitle.setText("XFCE4 + VNC");
+        deskTitle.setTextSize(15.5f);
+        deskTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        deskTitle.setTextColor(textMain);
+        deskTitle.setSingleLine(true);
+        deskHead.addView(deskTitle, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        desktopPill = new TextView(this);
+        desktopPill.setTextSize(11f);
+        desktopPill.setGravity(Gravity.CENTER);
+        desktopPill.setPadding(dp(9), dp(4), dp(9), dp(4));
+        deskHead.addView(desktopPill);
+
+        desktopSub = new TextView(this);
+        desktopSub.setTextSize(12f);
+        desktopSub.setTextColor(textDim);
+        desktopSub.setLineSpacing(0, 1.15f);
+        LinearLayout.LayoutParams deskSubLp = new LinearLayout.LayoutParams(-1, -2);
+        deskSubLp.topMargin = dp(6);
+        desktopCard.addView(desktopSub, deskSubLp);
+
+        desktopPrimary = new TextView(this);
+        desktopPrimary.setTextSize(14f);
+        desktopPrimary.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        desktopPrimary.setGravity(Gravity.CENTER);
+        desktopPrimary.setPadding(0, dp(12), 0, dp(12));
+        desktopPrimary.setTag("ux_linux_desktop_primary");
+        desktopPrimary.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onDesktopPrimary();
+            }
+        });
+        LinearLayout.LayoutParams deskPrimLp = new LinearLayout.LayoutParams(-1, -2);
+        deskPrimLp.topMargin = dp(12);
+        desktopCard.addView(desktopPrimary, deskPrimLp);
+
+        desktopCopy = ghostButton("复制连接地址");
+        desktopCopy.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                copyDesktopAddr();
+            }
+        });
+        LinearLayout.LayoutParams deskCopyLp = new LinearLayout.LayoutParams(-1, -2);
+        deskCopyLp.topMargin = dp(8);
+        desktopCard.addView(desktopCopy, deskCopyLp);
+
+        content.addView(desktopCard);
 
         // ---- log card
         logCard = new LinearLayout(this);
@@ -523,6 +624,7 @@ public class UxLinuxActivity extends Activity {
         if (progress != null) {
             progress.setVisibility(busy ? View.VISIBLE : View.GONE);
         }
+        refreshDesktopUi();
     }
 
     // ------------------------------------------------------------------ actions
@@ -587,6 +689,9 @@ public class UxLinuxActivity extends Activity {
                     public void run() {
                         installed = false;
                         installedSize = "";
+                        desktopInstalled = false;
+                        desktopRunning = false;
+                        desktopAddr = "";
                         logLines = 0;
                         logBuf.setLength(0);
                         if (logText != null) {
@@ -605,6 +710,9 @@ public class UxLinuxActivity extends Activity {
         final String d = distro();
         final String s = suite();
         installed = false;
+        desktopInstalled = false;
+        desktopRunning = false;
+        desktopAddr = "";
         logLines = 0;
         logBuf.setLength(0);
         if (logText != null) {
@@ -693,7 +801,7 @@ public class UxLinuxActivity extends Activity {
         cancelRequested = true;
         Process p = proc;
         if (p != null) {
-            killTree(p);
+            killTree(p, "install.pid");
         }
         if (!silent) {
             appendLog("已请求取消，等待进程退出…");
@@ -708,9 +816,9 @@ public class UxLinuxActivity extends Activity {
      * {@link Process} from here is not enough — it only covers the setsid wrapper, and the
      * grandchildren get reparented to init and keep downloading.
      */
-    private void killTree(Process p) {
+    private void killTree(Process p, String pidFileName) {
         try {
-            int pid = readPidFile();
+            int pid = pidFileName == null ? 0 : readPidFile(pidFileName);
             if (pid <= 0) {
                 java.lang.reflect.Method pidMethod = Process.class.getMethod("pid");
                 Object pidObj = pidMethod.invoke(p);
@@ -755,9 +863,9 @@ public class UxLinuxActivity extends Activity {
     }
 
     /** Pid written by the install script; 0 when it is not running or the file is gone. */
-    private int readPidFile() {
+    private int readPidFile(String name) {
         try {
-            File f = new File(home() + "/.suroot/install.pid");
+            File f = new File(home() + "/.suroot/" + name);
             if (!f.isFile()) {
                 return 0;
             }
@@ -795,6 +903,7 @@ public class UxLinuxActivity extends Activity {
             installed = true;
             refreshEnvAsync();
             refreshState();
+            refreshDesktopAsync();
             return;
         }
         if (stageText != null) {
@@ -805,15 +914,448 @@ public class UxLinuxActivity extends Activity {
         refreshEnvAsync();
     }
 
+    // ------------------------------------------------------------------ remote desktop
+
+    /**
+     * Paints the XFCE4/VNC card from the current flags. Kept separate from
+     * {@link #refreshDesktopAsync()} so ordinary state refreshes never spawn a process.
+     */
+    private void refreshDesktopUi() {
+        if (desktopCard == null) {
+            return;
+        }
+        desktopCard.setVisibility(busy ? View.GONE : View.VISIBLE);
+        if (desktopAddr.isEmpty()) {
+            desktopAddr = localIp() + ":" + VNC_PORT;
+        }
+        if (desktopPill != null) {
+            if (desktopBusy && !desktopInstalled) {
+                desktopPill.setText("安装中");
+                desktopPill.setTextColor(accent);
+                desktopPill.setBackground(round(withAlpha(accent, 0x1A), 9, 0));
+            } else if (desktopRunning) {
+                desktopPill.setText("运行中");
+                desktopPill.setTextColor(0xFF2FA84F);
+                desktopPill.setBackground(round(withAlpha(0xFF2FA84F, 0x1A), 9, 0));
+            } else if (desktopInstalled) {
+                desktopPill.setText("已安装");
+                desktopPill.setTextColor(textDim);
+                desktopPill.setBackground(round(withAlpha(textDim, 0x14), 9, 0));
+            } else {
+                desktopPill.setText("未安装");
+                desktopPill.setTextColor(textDim);
+                desktopPill.setBackground(round(withAlpha(textDim, 0x14), 9, 0));
+            }
+        }
+        if (desktopSub != null) {
+            if (desktopBusy && !desktopInstalled) {
+                desktopSub.setText("正在通过 Termux 包管理器安装，进度见下方日志。\n"
+                        + "首次安装会下载约 250 MB，建议接 Wi-Fi。");
+            } else if (!desktopInstalled) {
+                desktopSub.setText("装 XFCE4 桌面 + TigerVNC 服务，之后用电脑/手机的 VNC 客户端连进来。\n"
+                        + "桌面跑在 Termux 侧：Android 禁止应用建硬链接、也挡住了容器里的 dbus，"
+                        + "所以在 proot 里 apt/apk 装不了 XFCE。");
+            } else if (desktopRunning) {
+                desktopSub.setText("VNC 客户端里输入 " + desktopAddr + " 连接\n"
+                        + "分辨率 " + VNC_GEOMETRY + " · 无密码，仅限同一局域网");
+            } else {
+                desktopSub.setText("已安装 · 端口 " + VNC_PORT + " · 分辨率 " + VNC_GEOMETRY + "\n"
+                        + "启动后即可用 VNC 客户端连接 " + desktopAddr);
+            }
+        }
+        if (desktopPrimary != null) {
+            if (desktopBusy) {
+                desktopPrimary.setText(desktopInstalled ? "处理中…" : "取消安装");
+                desktopPrimary.setBackground(round(withAlpha(0xFFE5484D, 0x14), 12,
+                        withAlpha(0xFFE5484D, 0x4D)));
+                desktopPrimary.setTextColor(0xFFE5484D);
+            } else if (!desktopInstalled) {
+                desktopPrimary.setText("安装 XFCE4 + VNC");
+                desktopPrimary.setBackground(round(accent, 12, 0));
+                desktopPrimary.setTextColor(Color.WHITE);
+            } else if (desktopRunning) {
+                desktopPrimary.setText("停止 VNC 服务");
+                desktopPrimary.setBackground(round(withAlpha(0xFFE5484D, 0x14), 12,
+                        withAlpha(0xFFE5484D, 0x4D)));
+                desktopPrimary.setTextColor(0xFFE5484D);
+            } else {
+                desktopPrimary.setText("启动 VNC 服务");
+                desktopPrimary.setBackground(round(accent, 12, 0));
+                desktopPrimary.setTextColor(Color.WHITE);
+            }
+        }
+        if (desktopCopy != null) {
+            desktopCopy.setVisibility(desktopInstalled && desktopRunning ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    /** Xvnc + startxfce4 are Termux packages, so the check is on the prefix, not a rootfs. */
+    private boolean desktopPackagesReady() {
+        final File bin = new File(prefix(), "bin");
+        return new File(bin, "Xvnc").exists() && new File(bin, "startxfce4").exists();
+    }
+
+    /** Asks the script whether the service is up (and lets it regenerate the serve wrapper). */
+    private void refreshDesktopAsync() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final boolean pkgs = desktopPackagesReady();
+                boolean running = false;
+                try {
+                    running = runDesktopQuiet();
+                } catch (Throwable ignored) {
+                }
+                final boolean run = running;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        desktopInstalled = pkgs;
+                        desktopRunning = run;
+                        desktopAddr = localIp() + ":" + VNC_PORT;
+                        refreshDesktopUi();
+                    }
+                });
+            }
+        }, "ux-desktop-probe").start();
+    }
+
+    /** Runs {@code --action status}; output is swallowed so probes never spam the log card. */
+    private boolean runDesktopQuiet() throws Exception {
+        Process p = buildDesktopProcess("status");
+        BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()), 2048);
+        boolean running = false;
+        String line;
+        while ((line = br.readLine()) != null) {
+            if (line.contains("running=1")) {
+                running = true;
+            }
+        }
+        p.waitFor();
+        return running;
+    }
+
+    private Process buildDesktopProcess(String action) throws Exception {
+        File script = unpackAsset("ux-desktop.sh", ".ux-desktop.sh");
+        List<String> cmd = new ArrayList<String>();
+        // setsid: install spawns apt/dpkg; giving it a private process group lets a cancel take
+        // the whole tree down instead of leaving dpkg running in the background.
+        cmd.add("/system/bin/setsid");
+        cmd.add(prefix() + "/bin/bash");
+        cmd.add(script.getAbsolutePath());
+        cmd.add("--action");
+        cmd.add(action);
+        cmd.add("--port");
+        cmd.add(String.valueOf(VNC_PORT));
+        cmd.add("--geometry");
+        cmd.add(VNC_GEOMETRY);
+        ProcessBuilder pb = new ProcessBuilder(cmd);
+        pb.directory(new File(home()));
+        pb.redirectErrorStream(true);
+        return pb.start();
+    }
+
+    private int runDesktop(String action) throws Exception {
+        Process p = buildDesktopProcess(action);
+        desktopProc = p;
+        try {
+            BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()), 4096);
+            String line;
+            while ((line = br.readLine()) != null) {
+                handleDesktopLine(line);
+            }
+            return p.waitFor();
+        } finally {
+            desktopProc = null;
+        }
+    }
+
+    private void handleDesktopLine(String line) {
+        if (line.startsWith("@@INFO:")) {
+            final String kv = line.substring(7).trim();
+            if (kv.equals("running=1")) {
+                desktopRunning = true;
+            } else if (kv.equals("running=0")) {
+                desktopRunning = false;
+            } else if (kv.equals("xvnc=1")) {
+                desktopInstalled = true;
+            } else if (kv.equals("xvnc=0")) {
+                desktopInstalled = false;
+            }
+            return;
+        }
+        handleLine(line);
+    }
+
+    private void onDesktopPrimary() {
+        if (desktopBusy) {
+            stopDesktopWork();
+            return;
+        }
+        if (!desktopInstalled) {
+            startDesktopInstall();
+            return;
+        }
+        if (desktopRunning) {
+            runDesktopToggle("stop");
+        } else {
+            startDesktopServe();
+        }
+    }
+
+    private void startDesktopInstall() {
+        desktopBusy = true;
+        logLines = 0;
+        logBuf.setLength(0);
+        if (logText != null) {
+            logText.setText("");
+        }
+        if (logCard != null) {
+            logCard.setVisibility(View.VISIBLE);
+        }
+        if (stageText != null) {
+            stageText.setText("准备安装桌面…");
+            stageText.setTextColor(accent);
+        }
+        if (progress != null) {
+            progress.setVisibility(View.VISIBLE);
+        }
+        refreshDesktopUi();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                int code = -1;
+                try {
+                    code = runDesktop("install");
+                } catch (final Throwable t) {
+                    appendLog("! " + t.getClass().getSimpleName() + ": " + t.getMessage());
+                }
+                final int c = code;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        desktopBusy = false;
+                        if (progress != null) {
+                            progress.setVisibility(View.GONE);
+                        }
+                        if (c == 0) {
+                            desktopInstalled = true;
+                            if (stageText != null) {
+                                stageText.setText("完成");
+                                stageText.setTextColor(0xFF2FA84F);
+                            }
+                            appendLog("✔ 远程桌面已就绪，点「启动 VNC 服务」即可连接。");
+                        } else {
+                            if (stageText != null) {
+                                stageText.setText("失败");
+                                stageText.setTextColor(0xFFE5484D);
+                            }
+                            appendLog("✘ 桌面安装结束（退出码 " + c + "），查看上面的日志。");
+                        }
+                        refreshDesktopUi();
+                        refreshDesktopAsync();
+                    }
+                });
+            }
+        }, "ux-desktop-install").start();
+    }
+
+    /**
+     * Starts Xvnc + XFCE as a Termux session when possible.
+     *
+     * <p>Why a session and not a bare child process: {@link TermuxService} holds a foreground
+     * notification while sessions exist, so the desktop is not frozen/killed once the app goes to
+     * the background — which is exactly the state it must survive in while the user works from
+     * another machine.
+     */
+    private void startDesktopServe() {
+        desktopBusy = true;
+        if (logCard != null) {
+            logCard.setVisibility(View.VISIBLE);
+        }
+        if (stageText != null) {
+            stageText.setText("启动桌面…");
+            stageText.setTextColor(accent);
+        }
+        if (progress != null) {
+            progress.setVisibility(View.VISIBLE);
+        }
+        refreshDesktopUi();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                boolean ok = false;
+                try {
+                    // The script rewrites desktop-serve.sh on every status call, so this also
+                    // covers an install that happened in an older app version.
+                    runDesktopQuiet();
+                    File serve = new File(home(), ".suroot/desktop-serve.sh");
+                    TermuxService svc = TermuxService.getInstance();
+                    if (svc != null) {
+                        svc.createTermuxSession(prefix() + "/bin/bash",
+                                new String[]{serve.getAbsolutePath()}, null, home(), false,
+                                "XFCE 桌面");
+                    } else {
+                        ProcessBuilder pb = new ProcessBuilder("/system/bin/setsid",
+                                prefix() + "/bin/bash", serve.getAbsolutePath());
+                        pb.directory(new File(home()));
+                        pb.redirectErrorStream(true);
+                        pb.start();
+                    }
+                    for (int i = 0; i < 30; i++) {
+                        Thread.sleep(500L);
+                        try {
+                            if (runDesktopQuiet()) {
+                                ok = true;
+                                break;
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                } catch (final Throwable t) {
+                    appendLog("! " + t.getClass().getSimpleName() + ": " + t.getMessage());
+                }
+                final boolean started = ok;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        desktopBusy = false;
+                        if (progress != null) {
+                            progress.setVisibility(View.GONE);
+                        }
+                        desktopRunning = started;
+                        if (stageText != null) {
+                            stageText.setText(started ? "桌面已启动" : "启动超时");
+                            stageText.setTextColor(started ? 0xFF2FA84F : 0xFFE5484D);
+                        }
+                        if (started) {
+                            appendLog("✔ 桌面已启动，VNC 地址 " + desktopAddr
+                                    + "（可从底部「XFCE 桌面」标签看日志）");
+                        } else {
+                            appendLog("✘ 15 秒内没等到 VNC 就绪，看看 ~/.suroot/desktop.log");
+                        }
+                        refreshDesktopUi();
+                        refreshDesktopAsync();
+                        if (!started) {
+                            toast("桌面启动失败，查看日志");
+                        }
+                    }
+                });
+            }
+        }, "ux-desktop-start").start();
+    }
+
+    private void runDesktopToggle(final String action) {
+        if (desktopBusy) {
+            return;
+        }
+        desktopBusy = true;
+        if (logCard != null) {
+            logCard.setVisibility(View.VISIBLE);
+        }
+        if (stageText != null) {
+            stageText.setText(action.equals("start") ? "启动 VNC…" : "停止 VNC…");
+            stageText.setTextColor(accent);
+        }
+        if (progress != null) {
+            progress.setVisibility(View.VISIBLE);
+        }
+        refreshDesktopUi();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                int code = -1;
+                try {
+                    code = runDesktop(action);
+                } catch (final Throwable t) {
+                    appendLog("! " + t.getClass().getSimpleName() + ": " + t.getMessage());
+                }
+                final int c = code;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        desktopBusy = false;
+                        if (progress != null) {
+                            progress.setVisibility(View.GONE);
+                        }
+                        if (stageText != null) {
+                            stageText.setText(c == 0 ? "完成" : "失败");
+                            stageText.setTextColor(c == 0 ? 0xFF2FA84F : 0xFFE5484D);
+                        }
+                        if (c == 0 && "stop".equals(action)) {
+                            desktopRunning = false;
+                        }
+                        refreshDesktopUi();
+                        refreshDesktopAsync();
+                        if (c != 0) {
+                            toast("操作失败，查看日志");
+                        }
+                    }
+                });
+            }
+        }, "ux-desktop-" + action).start();
+    }
+
+    private void stopDesktopWork() {
+        final Process p = desktopProc;
+        if (p == null) {
+            return;
+        }
+        appendLog("已请求取消…");
+        killTree(p, null);
+    }
+
+    private void copyDesktopAddr() {
+        if (desktopAddr.isEmpty()) {
+            desktopAddr = localIp() + ":" + VNC_PORT;
+        }
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                cm.setPrimaryClip(ClipData.newPlainText("vnc", desktopAddr));
+                toast("已复制 " + desktopAddr);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** First non-loopback IPv4 of a real interface; empty when there is no LAN (e.g. airplane). */
+    static String localIp() {
+        try {
+            for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!ni.isUp() || ni.isLoopback()) {
+                    continue;
+                }
+                final String n = ni.getName();
+                if (n == null || n.startsWith("rmnet") || n.startsWith("dummy")
+                        || n.startsWith("tun") || n.startsWith("p2p")) {
+                    continue;
+                }
+                for (InterfaceAddress ia : ni.getInterfaceAddresses()) {
+                    InetAddress a = ia.getAddress();
+                    if (a instanceof Inet4Address && !a.isLoopbackAddress()) {
+                        return a.getHostAddress();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return "";
+    }
+
     // ------------------------------------------------------------------ installer plumbing
 
     private File unpackInstaller() throws Exception {
+        return unpackAsset("ux-rootfs-install.sh", ".ux-install.sh");
+    }
+
+    private File unpackAsset(String asset, String name) throws Exception {
         File dir = new File(home(), ".suroot");
         if (!dir.exists() && !dir.mkdirs()) {
             throw new IllegalStateException("无法创建 " + dir.getAbsolutePath());
         }
-        File out = new File(dir, ".ux-install.sh");
-        InputStream in = getAssets().open("ux-rootfs-install.sh");
+        File out = new File(dir, name);
+        InputStream in = getAssets().open(asset);
         OutputStream os = new FileOutputStream(out);
         byte[] buf = new byte[8192];
         try {

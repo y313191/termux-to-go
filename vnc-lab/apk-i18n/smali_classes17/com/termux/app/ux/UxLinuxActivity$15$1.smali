@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity$15;)V
     .locals 0
 
-    .line 882
+    .line 854
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$15$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$15;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,19 +38,22 @@
 .method public run()V
     .locals 2
 
-    .line 885
+    .line 857
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$15$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$15;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$15;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$3900(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/ScrollView;
+    const-string v1, ""
 
-    move-result-object v0
+    invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$3102(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)Ljava/lang/String;
 
-    const/16 v1, 0x82
+    .line 858
+    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$15$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$15;
 
-    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
+    iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$15;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    .line 886
+    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$1300(Lcom/termux/app/ux/UxLinuxActivity;)V
+
+    .line 859
     return-void
 .end method

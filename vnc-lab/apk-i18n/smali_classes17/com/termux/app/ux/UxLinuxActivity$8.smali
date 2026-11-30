@@ -3,12 +3,12 @@
 .source "UxLinuxActivity.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxLinuxActivity;->confirmRebuild()V
+    value = Lcom/termux/app/ux/UxLinuxActivity;->build()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;)V
     .locals 0
 
-    .line 554
+    .line 423
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$8;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,18 +35,14 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 557
+    .line 426
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$8;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    const/4 p2, 0x1
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2000(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    const/4 v0, 0x0
-
-    invoke-static {p1, p2, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$2400(Lcom/termux/app/ux/UxLinuxActivity;ZZ)V
-
-    .line 558
+    .line 427
     return-void
 .end method

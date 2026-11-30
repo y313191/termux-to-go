@@ -290,6 +290,13 @@ cat > "$START_SH" <<EOF
 # 清除 termux-exec 的 LD_PRELOAD，避免 /usr/bin/env 路径被改写
 unset LD_PRELOAD
 
+# 从 App 进程（而不是终端会话）调用时 HOME 可能为空 / 为 "/"：SUROOT 会退化成 /.suroot，
+# proot 接着去读只读的 / 建临时目录，报 "can't create glue rootfs"。这里钉死一次。
+if [ -z "\$HOME" ] || [ ! -d "\$HOME" ]; then
+    HOME=/data/data/com.termux/files/home
+    export HOME
+fi
+
 # 自带的 proot-me 5.3.0 静态版。Termux 的 proot 5.1.107.102 在某些内核上 fork 会
 # 死循环（clone 反复返回 -513），容器里执行任何外部命令都会永久挂起，所以不走它。
 SUROOT="\$HOME/.suroot"

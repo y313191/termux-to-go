@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 223
+    .line 255
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iput p2, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->val$index:I
@@ -47,23 +47,23 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 226
+    .line 258
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$100(Lcom/termux/app/ux/UxLinuxActivity;)Ljava/lang/Process;
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$400(Lcom/termux/app/ux/UxLinuxActivity;)Ljava/lang/Process;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    .line 227
+    .line 259
     return-void
 
-    .line 229
+    .line 261
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$200(Lcom/termux/app/ux/UxLinuxActivity;)I
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$500(Lcom/termux/app/ux/UxLinuxActivity;)I
 
     move-result p1
 
@@ -71,18 +71,18 @@
 
     if-ne p1, v0, :cond_1
 
-    .line 230
+    .line 262
     return-void
 
-    .line 232
+    .line 264
     :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iget v0, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->val$index:I
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$202(Lcom/termux/app/ux/UxLinuxActivity;I)I
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$502(Lcom/termux/app/ux/UxLinuxActivity;I)I
 
-    .line 233
+    .line 265
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     const-string v0, "ux_linux"
@@ -99,7 +99,7 @@
 
     iget v0, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->val$index:I
 
-    .line 234
+    .line 266
     const-string v2, "selected"
 
     invoke-interface {p1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
@@ -108,56 +108,76 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 237
+    .line 269
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$302(Lcom/termux/app/ux/UxLinuxActivity;I)I
+    invoke-static {p1, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$602(Lcom/termux/app/ux/UxLinuxActivity;I)I
 
-    .line 238
+    .line 270
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$400(Lcom/termux/app/ux/UxLinuxActivity;)Ljava/lang/StringBuilder;
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$700(Lcom/termux/app/ux/UxLinuxActivity;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    .line 239
+    .line 271
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$500(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_2
-
-    .line 240
-    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$500(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$800(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
 
     move-result-object p1
 
     const-string v0, ""
 
+    if-eqz p1, :cond_2
+
+    .line 272
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$800(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
+
+    move-result-object p1
+
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 242
+    .line 274
     :cond_2
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$600(Lcom/termux/app/ux/UxLinuxActivity;)V
+    invoke-static {p1, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$902(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 243
+    .line 275
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$700(Lcom/termux/app/ux/UxLinuxActivity;)V
+    invoke-static {p1, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1002(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 244
+    .line 276
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$800(Lcom/termux/app/ux/UxLinuxActivity;)V
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$1102(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 245
+    .line 277
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1200(Lcom/termux/app/ux/UxLinuxActivity;)V
+
+    .line 278
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1300(Lcom/termux/app/ux/UxLinuxActivity;)V
+
+    .line 279
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1400(Lcom/termux/app/ux/UxLinuxActivity;)V
+
+    .line 280
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$3;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1500(Lcom/termux/app/ux/UxLinuxActivity;)V
+
+    .line 281
     return-void
 .end method

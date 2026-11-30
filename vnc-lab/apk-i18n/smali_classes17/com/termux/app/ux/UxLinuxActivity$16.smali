@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxLinuxActivity;->enterContainer(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+    value = Lcom/termux/app/ux/UxLinuxActivity;->refreshDesktopAsync()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,24 +18,15 @@
 
 
 # instance fields
-.field final synthetic val$live:Lcom/termux/app/TermuxActivity;
-
-.field final synthetic val$target:Lcom/termux/terminal/TerminalSession;
+.field final synthetic this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/TermuxActivity;Lcom/termux/terminal/TerminalSession;)V
+.method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 948
-    iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$target:Lcom/termux/terminal/TerminalSession;
+    .line 1000
+    iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,62 +36,54 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 4
 
-    .line 952
+    .line 1003
+    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4600(Lcom/termux/app/ux/UxLinuxActivity;)Z
+
+    move-result v0
+
+    .line 1004
+    nop
+
+    .line 1006
     :try_start_0
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
+    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-virtual {v0}, Lcom/termux/app/TermuxActivity;->getTermuxTerminalSessionClient()Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;
+    invoke-static {v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$4700(Lcom/termux/app/ux/UxLinuxActivity;)Z
 
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$target:Lcom/termux/terminal/TerminalSession;
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;->setCurrentSession(Lcom/termux/terminal/TerminalSession;)V
-
-    .line 953
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
-
-    invoke-virtual {v0}, Lcom/termux/app/TermuxActivity;->getTermuxTerminalSessionClient()Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$target:Lcom/termux/terminal/TerminalSession;
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;->checkAndScrollToSession(Lcom/termux/terminal/TerminalSession;)V
-
-    .line 954
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4000(Ljava/lang/Object;)V
+    move-result v1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 957
+    .line 1008
     goto :goto_0
 
-    .line 955
+    .line 1007
     :catchall_0
-    move-exception v0
+    move-exception v1
 
-    .line 956
-    const-string v1, "UxLinux"
+    const/4 v1, 0x0
 
-    const-string v2, "switch failed"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 958
+    .line 1009
     :goto_0
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
+    nop
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$target:Lcom/termux/terminal/TerminalSession;
+    .line 1010
+    iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    const-string v2, "switch"
+    invoke-static {v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$3200(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
 
-    invoke-static {v0, v1, v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$4100(Lcom/termux/app/TermuxActivity;Lcom/termux/terminal/TerminalSession;Ljava/lang/String;)V
+    move-result-object v2
 
-    .line 959
+    new-instance v3, Lcom/termux/app/ux/UxLinuxActivity$16$1;
+
+    invoke-direct {v3, p0, v0, v1}, Lcom/termux/app/ux/UxLinuxActivity$16$1;-><init>(Lcom/termux/app/ux/UxLinuxActivity$16;ZZ)V
+
+    invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1019
     return-void
 .end method

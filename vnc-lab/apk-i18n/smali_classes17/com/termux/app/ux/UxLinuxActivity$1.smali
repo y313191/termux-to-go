@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;)V
     .locals 0
 
-    .line 133
+    .line 160
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$1;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,18 +38,43 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 136
+    .line 163
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$1;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$000(Lcom/termux/app/ux/UxLinuxActivity;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    .line 164
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$1;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     const/4 p2, 0x1
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxLinuxActivity;->access$000(Lcom/termux/app/ux/UxLinuxActivity;Z)V
+    invoke-static {p1, p2}, Lcom/termux/app/ux/UxLinuxActivity;->access$100(Lcom/termux/app/ux/UxLinuxActivity;Z)V
 
-    .line 137
+    .line 166
+    :cond_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$1;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$200(Lcom/termux/app/ux/UxLinuxActivity;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    .line 167
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$1;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->access$300(Lcom/termux/app/ux/UxLinuxActivity;)V
+
+    .line 169
+    :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$1;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxLinuxActivity;->finish()V
 
-    .line 138
+    .line 170
     return-void
 .end method

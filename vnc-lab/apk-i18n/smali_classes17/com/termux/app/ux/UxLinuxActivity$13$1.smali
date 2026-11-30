@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
 
+.field final synthetic val$code:I
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity$13;)V
+.method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity$13;I)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 746
+    .line 777
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
+
+    iput p2, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->val$code:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,22 +47,15 @@
 .method public run()V
     .locals 2
 
-    .line 749
+    .line 780
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$13;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    const-string v1, ""
+    iget v1, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->val$code:I
 
-    invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2202(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$4200(Lcom/termux/app/ux/UxLinuxActivity;I)V
 
-    .line 750
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$13;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$700(Lcom/termux/app/ux/UxLinuxActivity;)V
-
-    .line 751
+    .line 781
     return-void
 .end method

@@ -268,6 +268,11 @@ Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明
   `@id/left_drawer`。**不要**给拉手加 `layout_gravity="start"` 当作 DrawerLayout 的直接子 View，
   否则 DrawerLayout 会把它当抽屉面板；布局里用一层 `FrameLayout` 包住 TerminalView + 拉手，
   抽屉展开时 DrawerLayout 会把它盖住（自动隐藏，不需要监听开关状态）。
+- **拉手可上下拖动（v20 起）**：`onTouchEvent` 里超过 `touchSlop` 的纵向位移进入拖拽态，
+  位置存成 0..1 的 `y_frac`（`SharedPreferences` `ux_drawer_handle`），`onLayout`/`onConfigurationChanged`
+  时按「父高 − 拉手高」的行程 `applyFraction()`，所以旋转、改分辨率都不漂移。拖动时用
+  `startTrans + dy` 并 clamp 到 `[-base, +base]`；tap（未拖动）仍走 `performClick()` 开抽屉。
+  拉手上画了上下两个小圆点提示可拖。
 - 调试时点 `(25, 675)`（1080×2340 竖屏）即可拉开抽屉，不必再和系统手势打架。
 - 注意 `input keyevent 111` 收起键盘后**第一次点击常被吃掉**，脚本里连点两次更稳。
 
@@ -305,3 +310,17 @@ Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明
 - 相关 stub：`ai-stubs/com/termux/app/TermuxActivity.java`（注意方法名是
   `getTermuxTerminalSessionClient`，不是 `...ActivityClient`）、
   `ai-stubs/com/termux/app/terminal/TermuxTerminalSessionActivityClient.java`。
+
+**远程桌面（XFCE4 + TigerVNC，v20 起）**：`assets/ux-desktop.sh`，跑在 **Termux 原生侧、不进 proot**。
+容器页顶部「远程桌面」卡片提供安装 / 启动 / 停止。关键结论（为什么不在容器里装）：
+- Android SELinux 禁止 `untrusted_app` 建**硬链接**，proot 里 apk/dpkg 会报
+  `unable to make backup link ... Permission denied`；`Xvnc` 起不来也因 `-nolock` 之外还试建锁文件。
+- proot 还挡住 **dbus 的 `SCM_CREDENTIALS`**（EPERM），XFCE 的 `xfconf` 设置服务强依赖 dbus。
+- 所以桌面跑 Termux 侧（同一内核、无 ptrace、dbus 正常）：`pkg install -y x11-repo` →
+  `pkg install -y xfce4 xfce4-terminal tigervnc`，脚本生成 `~/.suroot/desktop-serve.sh` 起
+  `Xvnc :1 -nolock -SecurityTypes None -AlwaysShared` + `dbus-launch` + `startxfce4`，端口 5901。
+- 两个坑：① `[ -x ]` 在 Termux 的 app 私有目录上被 SELinux 判 EACCES（能 execve 却 access 失败），
+  判「是否装好」只能用 `[ -f ]`；② 应用读不到 `/proc/net/tcp`（EACCES），VNC 就绪判定以 Xvnc 日志里
+  `Created VNC server` 为准，别用 `port_listening`。
+- 中文字体复用系统 `/system/fonts/NotoSansCJK*.ttc` 拷进 `~/.fonts`，省几十 MB 下载。
+- 别的设备用任意 VNC 客户端连 `设备局域网IP:5901` 即可（无密码，已实测 192.168.10.13 成功连接）。

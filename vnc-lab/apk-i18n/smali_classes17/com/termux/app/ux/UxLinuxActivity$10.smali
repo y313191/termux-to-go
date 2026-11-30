@@ -3,12 +3,12 @@
 .source "UxLinuxActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxLinuxActivity;->deleteRootfs()V
+    value = Lcom/termux/app/ux/UxLinuxActivity;->confirmRebuild()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-.field final synthetic val$dir:Ljava/io/File;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;Ljava/io/File;)V
+.method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 581
+    .line 656
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->val$dir:Ljava/io/File;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,29 +35,18 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 2
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .locals 1
 
-    .line 584
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+    .line 659
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->val$dir:Ljava/io/File;
+    const/4 p2, 0x1
 
-    invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2600(Lcom/termux/app/ux/UxLinuxActivity;Ljava/io/File;)V
+    const/4 v0, 0x0
 
-    .line 585
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+    invoke-static {p1, p2, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$3300(Lcom/termux/app/ux/UxLinuxActivity;ZZ)V
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$2300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
-
-    move-result-object v0
-
-    new-instance v1, Lcom/termux/app/ux/UxLinuxActivity$10$1;
-
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxLinuxActivity$10$1;-><init>(Lcom/termux/app/ux/UxLinuxActivity$10;)V
-
-    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 599
+    .line 660
     return-void
 .end method
