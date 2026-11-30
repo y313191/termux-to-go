@@ -423,3 +423,51 @@ v7 左下角位置约束 + v8 后台窗口劫持，三项全部修复。**
 - **保留 `termux-app/`**：提供签名密钥 `testkey_untrusted.jks`，换机若无此文件无法重签名。
 - **删除但可重建**：所有截图、构建日志、uiautomator XML dump、80 个 `build-XXXXXX` 临时目录、旧版 APK、QEMU 实验残留、SDK/Gradle 下载缓存。
 - **保留参考源码**：`oss/`、`avnc-src/`、`yb-js/`、`yuanbao-*` 属于软件源码范畴，未删除。
+
+---
+
+## 2026-11-30 终端侧边栏改造 + getrootfs.sh 图形化 + 抽屉拉手
+
+**用户诉求（原文）**
+1. 「先给当前版本代码打上 git 更新标记，避免后面我要退回代码」（已打 tag `v17`）
+2. 「在终端会话里，左边的侧边栏修改一下，现在是 termux 默认的隐藏侧边栏内容（会话管理），
+   但是我们软件外面其实已经有会话管理切换的功能了，我想在这里加一些自动化脚本或者页面，
+   把这个 `getrootfs.sh` 改成软件的图形界面」
+3. 「帮我把会话内的抽屉打开方式改一下，现在这样滑动出来很可能会变成返回，
+   帮我设计一个按钮 `>` 拉出，你调试也方便」
+
+**改动**
+- git：新建 `.gitignore`（排除 jdk/ android-sdk/ tmpbuild/ termux-app/ *.apk 等），
+  首次提交 12992 文件 + tag `v17`。
+- 抽屉：`left_drawer` 里的会话列表被 `UxAutomationDrawer` 取代（「Linux 容器」入口 + 已安装容器
+  列表 + 长按菜单），会话列表 ListView 保留但隐藏（TermuxActivity 仍会 setAdapter）。
+- `UxLinuxActivity`（新）：Debian 12/13、Alpine 三选一，状态卡 + 实时日志卡 + 取消/重新安装/删除，
+  装完一键进入容器。
+- `assets/ux-rootfs-install.sh`（由 `getrootfs.sh` 非交互化）：`@@` 标记回传、多镜像降级、
+  宿主 tar 解压、依赖按需 pkg install、写 resolv.conf/镜像源、生成 `start-<distro>.sh`。
+- `UxDrawerHandle`（新，第三轮需求）：左边缘「>」拉手，反射 `openDrawer`，空闲 2.5s 淡出。
+  布局用 FrameLayout 包住 TerminalView 以免被 DrawerLayout 当成抽屉面板。
+
+**根因与修法（按踩坑顺序）**
+1. 抽屉不显示 → 只改了 `res/layout/`，实际加载 `res/layout-v22/`；两份同改 + 校验遍历两份。
+2. app 进程无 HOME/PREFIX → 路径改由 `getFilesDir()` 推导。
+3. 解压 7 分钟不出文件（proot ptrace）→ 改宿主 `xz -dc | tar xf -`，几十秒完成。
+4. 取消杀不掉子进程 → 先 `setsid` 起进程组，仍失败（setsid 的 pid != bash 的 pid）→
+   脚本写 `~/.suroot/install.pid`（`$$`），Java 读该 pid 做 `kill -TERM/-KILL -pid`，实测干净。
+5. Alpine 健康 rootfs 被误判「缺少 bin/sh」→ `/bin/sh -> /bin/busybox` 是根内绝对路径，
+   宿主视角断链；`-e`/`-L` 双判（Java 侧 `existsNoFollow`/`hasRootfs`）。
+6. 抽屉条目把 `du` 的 `cannot read directory` 告警当成大小显示 → 只取首个数字开头的行。
+7. 半成品（rootfs 在、缺 start 脚本）→ 徽标「待修复」、按钮「修复安装」，
+   以 `--config-only` 复用已有目录、不重新下载；取消后自动清理不完整目录。
+8. 进入容器后仍是宿主 `~ $` → `createTermuxSession(null,...)` 得到的会话没有 pty 进程（pid=0），
+   改为传 `bash + {start.sh}`；`TermuxActivity` 无 `onNewIntent`，需先 `startActivity` 再延迟
+   450ms `setCurrentSession`（提前切会被 resume 覆盖），并反射 `closeDrawers()`。
+9. 边缘侧滑被系统返回手势抢走 → 改「>」拉手按钮（本次需求）。
+
+**验证（Redmi Note 8，1080×2340）**
+- 终端页左边缘拉手可见，单点即可拉开抽屉（坐标 25,675），「已安装 · 1 Alpine」正常。
+- Alpine 8.9M / arm64，点「进入」落到 `localhost:~#`（容器内）。
+- 删掉 `start-alpine.sh` 模拟半成品 → 抽屉显示「待修复 · 8.9M · arm64 / 修复」→ 页面「修复安装」
+  → 日志「复用已有 rootfs，跳过下载与解压 … ✅ 启动脚本 … ✔ 安装完成」，秒级完成。
+- 选 Debian 13 开始安装后点「取消安装」→ `ps` 无残留 wget/proot，pid 文件被 trap 清掉。
+- 调试结束后已把系统 `navigation_mode` 还原为 2（手势导航）。

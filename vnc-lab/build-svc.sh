@@ -84,6 +84,25 @@ check "服务事件接入" reloadAdSkip "$DST/UxClickService.smali"
 grep -q 'canRetrieveWindowContent="true"' "$L/apk-i18n/res/xml/ux_click_service.xml" \
   || { echo "!! 校验失败: 无障碍窗口内容读取未开启"; exit 1; }
 
+# Linux 容器（自动化侧边栏）
+check "容器安装脚本" unpackInstaller "$DST/UxLinuxActivity.smali"
+check "容器会话入口" createTermuxSession "$DST/UxLinuxActivity.smali"
+grep -rq 'config-only' "$DST" \
+  || { echo "!! 校验失败: 修复安装(--config-only) 未进 dex"; exit 1; }
+check "自动化抽屉" UxAutomationDrawer "$DST/UxAutomationDrawer.smali"
+for lay in "$L/apk-i18n/res/layout/activity_termux.xml" \
+           "$L/apk-i18n/res/layout-v22/activity_termux.xml"; do
+  grep -q 'UxAutomationDrawer' "$lay" \
+    || { echo "!! 校验失败: 抽屉未替换为自动化面板 ($lay)"; exit 1; }
+  grep -q 'UxDrawerHandle' "$lay" \
+    || { echo "!! 校验失败: 缺少拉手按钮 ($lay)"; exit 1; }
+done
+check "抽屉拉手" UxDrawerHandle "$DST/UxDrawerHandle.smali"
+grep -q 'UxLinuxActivity' "$L/apk-i18n/AndroidManifest.xml" \
+  || { echo "!! 校验失败: UxLinuxActivity 未注册"; exit 1; }
+[ -f "$L/apk-i18n/assets/ux-rootfs-install.sh" ] \
+  || { echo "!! 校验失败: 安装脚本资产缺失"; exit 1; }
+
 echo "[6/7] apktool 构建 + apksigner 签名..."
 $JDK/java -jar "$L/apktool.jar" b "$L/apk-i18n" -o "$BUILD/unsigned.apk" -f -p "$L/apktool-framework" 2>&1 | tail -20 | tee "$TMP_ROOT/logs/apktool-build.log"
 [ -f "$BUILD/unsigned.apk" ] || { echo "!! apktool build 失败"; exit 1; }

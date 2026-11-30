@@ -254,3 +254,44 @@ adb connect 192.168.10.11:<当前调试端口>      # 实测为 39003
 Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明端口不是 adb 或转发断了，
 需用户在设备端确认无线调试开关。截图存 `tmp/screenshots/`，坐标以 `uiautomator dump`
 的 bounds 为准（物理 1080×2340）。
+
+## 8. 终端侧边栏（自动化抽屉）与 Linux 容器
+
+**抽屉换内容**：`res/layout*/activity_termux.xml` 里 `left_drawer` 的会话列表
+`@id/terminal_sessions_list` 被 `com.termux.app.ux.UxAutomationDrawer` 取代（ListView 保留但
+`visibility=gone` —— `TermuxActivity` 仍会 `findViewById` 并 `setAdapter`，不能删）。
+**两个变体 `res/layout/` 与 `res/layout-v22/` 必须同时改**，机器实际加载的是 v22 那份。
+
+**打开方式（v18 起）**：左边缘竖条拉手 `UxDrawerHandle`（18×92dp，空闲 2.5s 后淡到 0.5 透明度）。
+之前只靠边缘侧滑，在手势导航下会被系统「返回」抢走，所以改成显式按钮：
+- 拉手是自包含 View：`performClick` 里向上找 `DrawerLayout` 祖先，反射 `openDrawer(View)` 打开
+  `@id/left_drawer`。**不要**给拉手加 `layout_gravity="start"` 当作 DrawerLayout 的直接子 View，
+  否则 DrawerLayout 会把它当抽屉面板；布局里用一层 `FrameLayout` 包住 TerminalView + 拉手，
+  抽屉展开时 DrawerLayout 会把它盖住（自动隐藏，不需要监听开关状态）。
+- 调试时点 `(25, 675)`（1080×2340 竖屏）即可拉开抽屉，不必再和系统手势打架。
+- 注意 `input keyevent 111` 收起键盘后**第一次点击常被吃掉**，脚本里连点两次更稳。
+
+**Linux 容器页 `UxLinuxActivity`**（`getrootfs.sh` 的图形化版）：选发行版 → 安装（实时日志）
+→ 进入容器 / 重新安装 / 删除。要点：
+- 安装脚本是 `assets/ux-rootfs-install.sh`，运行时解包到 `~/.suroot/`，靠 `@@STAGE:` /
+  `@@INFO:` / `@@ERROR:` / `@@DONE` 标记回传状态。
+- 解压必须用**宿主 tar**（`xz -dc | tar xf -`），proot 的 ptrace 让同样的解压慢到不可用。
+- **rootfs 完整性判定要 `-e` / `-L` 双判**（Java 侧 `existsNoFollow`/`hasRootfs`）：Alpine 的
+  `/bin/sh -> /bin/busybox` 是根内绝对路径，从宿主看是断链，只判 `exists()` 会把健康 rootfs
+  误报成「缺少 bin/sh」。
+- **`du -sh` 会把 `cannot read directory mnt/` 之类告警混进 stdout**，解析大小只能取「首个以数字
+  开头的行」（`UxLinuxActivity.duSize` / `UxAutomationDrawer.duSize` 都已按此处理）。
+- 半成品（rootfs 在、`start-<distro>.sh` 缺）显示「待修复」，主按钮变「修复安装」→ 以
+  `--config-only` 重跑脚本，复用已解压目录、不重新下载。
+- **取消安装**必须杀进程组：脚本启动时把 `$$` 写进 `~/.suroot/install.pid`，Java 侧
+  `kill -TERM/-KILL -<pid>`。只 `destroy()` 那个 `setsid` 包装进程不够，wget/tar 会被 1 号收养继续跑。
+  取消后若 rootfs 不完整，顺手删掉残留目录。
+- **进入容器**：`TermuxService.createTermuxSession(prefix + "/bin/bash", {start-<distro>.sh}, ...)`
+  让会话直接 exec 进 proot；**传 `null` 可执行文件只会得到一个没有 pty 进程的会话**（pid 恒为 0）。
+  `TermuxActivity` 没有 `onNewIntent`，所以「已存在实例」时 intent extra 无效：要先
+  `ctx.startActivity(intent)`，再延迟 ~450ms 用
+  `getTermuxTerminalSessionClient().setCurrentSession(ts)` 切标签（提前切会被 resume 流程覆盖），
+  顺便反射 `getDrawer().closeDrawers()` 收起抽屉。
+- 相关 stub：`ai-stubs/com/termux/app/TermuxActivity.java`（注意方法名是
+  `getTermuxTerminalSessionClient`，不是 `...ActivityClient`）、
+  `ai-stubs/com/termux/app/terminal/TermuxTerminalSessionActivityClient.java`。
