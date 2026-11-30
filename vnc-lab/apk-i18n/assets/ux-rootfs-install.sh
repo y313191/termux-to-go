@@ -302,7 +302,7 @@ fi
 SUROOT="\$HOME/.suroot"
 PROOT="\$SUROOT/bin/proot"
 [ -x "\$PROOT" ] || PROOT="proot"
-export PROOT_TMP_DIR="\$SUROOT/tmp"
+export PROOT_TMP_DIR="\$SUROOT/tmp/$DISTRO-$SUITE-$ARCH_T"
 mkdir -p "\$PROOT_TMP_DIR"
 
 if command -v pulseaudio >/dev/null 2>&1; then

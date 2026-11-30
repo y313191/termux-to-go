@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxLinuxActivity;->enterContainer(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+    value = Lcom/termux/app/ux/UxLinuxActivity;->handleLine(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$command:Ljava/lang/String;
+.field final synthetic this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-.field final synthetic val$session:Lcom/termux/terminal/TerminalSession;
+.field final synthetic val$stage:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/terminal/TerminalSession;Ljava/lang/String;)V
+.method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +32,10 @@
         }
     .end annotation
 
-    .line 1516
-    iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$session:Lcom/termux/terminal/TerminalSession;
+    .line 1645
+    iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$command:Ljava/lang/String;
+    iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$stage:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,27 +45,44 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 2
 
-    .line 1519
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$session:Lcom/termux/terminal/TerminalSession;
+    .line 1648
+    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-virtual {v0}, Lcom/termux/terminal/TerminalSession;->getPid()I
+    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$5700(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
 
-    move-result v0
+    move-result-object v0
 
-    if-gtz v0, :cond_0
+    if-eqz v0, :cond_0
 
-    .line 1520
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$session:Lcom/termux/terminal/TerminalSession;
+    .line 1649
+    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$command:Ljava/lang/String;
+    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$5700(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
 
-    const/4 v2, 0x0
+    move-result-object v0
 
-    invoke-static {v0, v1, v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$5600(Lcom/termux/terminal/TerminalSession;Ljava/lang/String;I)V
+    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->val$stage:Ljava/lang/String;
 
-    .line 1522
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1650
+    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$5700(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$24;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+
+    invoke-static {v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$5800(Lcom/termux/app/ux/UxLinuxActivity;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1652
     :cond_0
     return-void
 .end method

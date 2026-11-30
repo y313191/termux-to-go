@@ -152,6 +152,18 @@ grep -rq 'desktop-serve.sh' "$DST/" \
   || { echo "!! 校验失败: Java 未把桌面挂到 Termux 会话"; exit 1; }
 grep -q 'XFCE4' "$DST/UxLinuxActivity.smali" \
   || { echo "!! 校验失败: 桌面卡片 UI 缺失"; exit 1; }
+
+# 容器生命周期：只有点「进入容器」才起 proot；exit 之后清理容器残留并自动关掉标签页，
+# 不能让用户以为容器还在后台跑，也不能残留 sshd/cron 之类的进程。
+grep -q 'enter-' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: 容器入口包装脚本未生成"; exit 1; }
+grep -q 'readlink' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: 容器退出后没有清理残留进程"; exit 1; }
+# 会话看护跑在匿名类里（UxLinuxActivity$N$1.smali），所以这几个标记按整个 ux 目录 grep。
+grep -rq 'removeFinishedSession' "$DST/" \
+  || { echo "!! 校验失败: 容器会话结束不会自动关闭标签页"; exit 1; }
+grep -rq 'pidsInRootfs' "$DST/" \
+  || { echo "!! 校验失败: 缺少容器运行状态探测"; exit 1; }
 true
 
 echo "[6/7] apktool 构建 + apksigner 签名..."

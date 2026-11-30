@@ -10,4 +10,8 @@ public class TermuxTerminalSessionActivityClient {
 
     public void checkAndScrollToSession(TerminalSession session) {
     }
+
+    /** Drops a session whose process already exited and switches to a surviving tab. */
+    public void removeFinishedSession(TerminalSession session) {
+    }
 }

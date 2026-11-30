@@ -116,6 +116,12 @@ public class UxLinuxActivity extends Activity {
     private boolean busy;
     private volatile boolean cancelRequested;
 
+    /** True while a proot shell for the selected distro is alive. Only ever set by an explicit
+     *  "进入容器" tap: nothing on this page or in the app start-up path launches proot. */
+    private volatile boolean containerRunning;
+    private boolean containerProbeBusy;
+    private TextView stopContainerBtn;
+
     // ---- remote desktop (XFCE4 + TigerVNC; Termux-native, see assets/ux-desktop.sh)
     private LinearLayout desktopCard;
     private TextView desktopPill;
@@ -148,6 +154,15 @@ public class UxLinuxActivity extends Activity {
         setContentView(scroll);
         refreshEnvAsync();
         refreshDesktopAsync();
+        refreshRunningAsync();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Coming back from the terminal (or from another app): the container may have been
+        // exited with `exit`, so the "运行中" state has to be re-read, never assumed.
+        refreshRunningAsync();
     }
 
     @Override
@@ -274,10 +289,12 @@ public class UxLinuxActivity extends Activity {
                     desktopInstalled = false;
                     desktopRunning = false;
                     desktopAddr = "";
+                    containerRunning = false;
                     refreshChips();
                     refreshState();
                     refreshEnvAsync();
                     refreshDesktopAsync();
+                    refreshRunningAsync();
                 }
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
@@ -338,6 +355,19 @@ public class UxLinuxActivity extends Activity {
         LinearLayout.LayoutParams primaryLp = new LinearLayout.LayoutParams(-1, -2);
         primaryLp.topMargin = dp(12);
         card.addView(primaryBtn, primaryLp);
+
+        stopContainerBtn = ghostButton("停止容器");
+        stopContainerBtn.setTextColor(0xFFE5484D);
+        stopContainerBtn.setTag("ux_linux_stop_container");
+        stopContainerBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stopContainer();
+            }
+        });
+        LinearLayout.LayoutParams stopLp = new LinearLayout.LayoutParams(-1, -2);
+        stopLp.topMargin = dp(8);
+        card.addView(stopContainerBtn, stopLp);
 
         secondaryRow = new LinearLayout(this);
         secondaryRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -575,17 +605,37 @@ public class UxLinuxActivity extends Activity {
         // report it honestly instead of offering an "enter" that would just fail.
         final boolean ready = installed && startScript().exists();
         if (statePill != null) {
-            statePill.setText(busy ? "安装中" : (ready ? "已安装" : (installed ? "待修复" : "未安装")));
-            statePill.setTextColor(busy || !ready ? 0xFF8A94A6 : 0xFF2FA84F);
-            statePill.setBackground(round(withAlpha(
-                    busy ? accent : (ready ? 0xFF2FA84F : textDim), 0x1A), 9, 0));
+            final String pill;
+            final int pillColor;
+            if (busy) {
+                pill = "安装中";
+                pillColor = accent;
+            } else if (containerRunning) {
+                pill = "运行中";
+                pillColor = 0xFF2FA84F;
+            } else if (ready) {
+                pill = "已安装";
+                pillColor = 0xFF8A94A6;
+            } else if (installed) {
+                pill = "待修复";
+                pillColor = 0xFF8A94A6;
+            } else {
+                pill = "未安装";
+                pillColor = 0xFF8A94A6;
+            }
+            statePill.setText(pill);
+            statePill.setTextColor(busy ? 0xFF8A94A6 : (containerRunning ? 0xFF2FA84F
+                    : (ready ? 0xFF2FA84F : 0xFF8A94A6)));
+            statePill.setBackground(round(withAlpha(pillColor, 0x1A), 9, 0));
         }
         if (stateSub != null) {
             if (busy) {
                 stateSub.setText("正在安装 " + label() + "，完成后可直接进入容器。");
+            } else if (containerRunning) {
+                stateSub.setText("容器正在运行 · 在终端输入 exit 退出，或点下面的「停止容器」");
             } else if (ready) {
                 stateSub.setText("占用 " + (installedSize.isEmpty() ? "—" : installedSize)
-                        + " · 启动脚本 start-" + distro() + ".sh");
+                        + " · 未运行\n只有点「进入容器」才会启动 proot，不会随 App 自动启动");
             } else if (installed) {
                 stateSub.setText("占用 " + (installedSize.isEmpty() ? "—" : installedSize)
                         + " · 上次安装没走完，缺少启动脚本\n点「修复安装」补完配置（不重新下载）");
@@ -618,6 +668,9 @@ public class UxLinuxActivity extends Activity {
         if (secondaryRow != null) {
             secondaryRow.setVisibility(installed && !busy ? View.VISIBLE : View.GONE);
         }
+        if (stopContainerBtn != null) {
+            stopContainerBtn.setVisibility(containerRunning && !busy ? View.VISIBLE : View.GONE);
+        }
         if (logCard != null) {
             logCard.setVisibility(busy || logLines > 0 ? View.VISIBLE : View.GONE);
         }
@@ -625,6 +678,206 @@ public class UxLinuxActivity extends Activity {
             progress.setVisibility(busy ? View.VISIBLE : View.GONE);
         }
         refreshDesktopUi();
+    }
+
+    // ------------------------------------------------------------------ container runtime state
+
+    /** Re-reads whether a proot for the selected distro is alive; cheap enough for onResume. */
+    private void refreshRunningAsync() {
+        if (containerProbeBusy || busy) {
+            return;
+        }
+        containerProbeBusy = true;
+        final String rootfs = rootfsPath();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final boolean running = hasRootfs(new File(rootfs)) && !pidsInRootfs(rootfs).isEmpty();
+                android.util.Log.i("UxLinux", "container running=" + running + " rootfs=" + rootfs);
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        containerProbeBusy = false;
+                        if (running != containerRunning) {
+                            containerRunning = running;
+                            refreshState();
+                        }
+                    }
+                });
+            }
+        }, "ux-linux-running").start();
+    }
+
+    /**
+     * PIDs that belong to {@code rootfs}. proot does not chroot, so a guest process keeps the
+     * real host path in /proc/&lt;pid&gt;/exe; proot itself is matched through its command line,
+     * which names the rootfs it serves. Nothing else on the device lives under that directory.
+     */
+    static java.util.ArrayList<Integer> pidsInRootfs(String rootfs) {
+        final java.util.ArrayList<Integer> out = new java.util.ArrayList<>();
+        // The app process sees $HOME as /data/user/0/... while the shell inside a Termux session
+        // is handed /data/data/... for the same directory; /data/user/0 is a bind mount, so even
+        // getCanonicalPath() keeps the spelling it was given. Match both spellings.
+        final java.util.ArrayList<String> bases = new java.util.ArrayList<>(3);
+        final String base = rootfs.endsWith("/") ? rootfs.substring(0, rootfs.length() - 1) : rootfs;
+        addIfAbsent(bases, base);
+        try {
+            addIfAbsent(bases, new File(base).getCanonicalPath());
+        } catch (Throwable ignored) {
+        }
+        if (base.startsWith("/data/user/0/")) {
+            addIfAbsent(bases, "/data/data/" + base.substring("/data/user/0/".length()));
+        } else if (base.startsWith("/data/data/")) {
+            addIfAbsent(bases, "/data/user/0/" + base.substring("/data/data/".length()));
+        }
+        // proot execs a copy of the guest binary from its temp dir, so those processes are only
+        // recognisable by the per-container temp directory (see writeEnterWrapper/isolateProotTmp).
+        final int slash = base.lastIndexOf('/');
+        final String name = slash > 0 ? base.substring(slash + 1) : base;
+        final java.util.ArrayList<String> tmpBases = new java.util.ArrayList<>(2);
+        for (String b : bases) {
+            final int at = b.lastIndexOf('/');
+            if (at > 0) {
+                addIfAbsent(tmpBases, b.substring(0, at) + "/tmp/" + name);
+            }
+        }
+
+        final int self = android.os.Process.myPid();
+        final String[] names = new File("/proc").list();
+        if (names == null) {
+            return out;
+        }
+        for (String n : names) {
+            if (n.isEmpty() || !Character.isDigit(n.charAt(0))) {
+                continue;
+            }
+            int pid;
+            try {
+                pid = Integer.parseInt(n);
+            } catch (Throwable t) {
+                continue;
+            }
+            if (pid == self) {
+                continue;
+            }
+            try {
+                String exe = new File("/proc/" + n + "/exe").getCanonicalPath();
+                if (startsWithAny(exe, bases) || startsWithAny(exe, tmpBases)) {
+                    out.add(pid);
+                    continue;
+                }
+            } catch (Throwable ignored) {
+            }
+            try {
+                String cmd = readProcCmdline(pid);
+                for (String b : bases) {
+                    if (cmd.contains(b)) {
+                        out.add(pid);
+                        break;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return out;
+    }
+
+    private static void addIfAbsent(java.util.ArrayList<String> list, String value) {
+        if (value != null && !value.isEmpty() && !list.contains(value)) {
+            list.add(value);
+        }
+    }
+
+    private static boolean startsWithAny(String path, java.util.ArrayList<String> bases) {
+        for (String b : bases) {
+            if (path.startsWith(b + "/")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String readProcCmdline(int pid) {
+        final StringBuilder sb = new StringBuilder(128);
+        InputStream in = null;
+        try {
+            in = new FileInputStream("/proc/" + pid + "/cmdline");
+            byte[] buf = new byte[512];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                for (int i = 0; i < n; i++) {
+                    sb.append(buf[i] == 0 ? ' ' : (char) buf[i]);
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return sb.toString();
+    }
+
+    /** Ends the container from the page: the same sweep the `exit` path runs, without the shell. */
+    private void stopContainer() {
+        if (!containerRunning) {
+            toast("容器没有在运行");
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("停止 " + label() + "？")
+                .setMessage("容器里没保存的工作会丢失，rootfs 和已装软件都保留。")
+                .setPositiveButton("停止", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int w) {
+                        doStopContainer();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void doStopContainer() {
+        final String rootfs = rootfsPath();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                java.util.ArrayList<Integer> pids = pidsInRootfs(rootfs);
+                for (int round = 0; round < 12 && !pids.isEmpty(); round++) {
+                    for (Integer pid : pids) {
+                        signalProcess("-TERM", pid);
+                    }
+                    try {
+                        Thread.sleep(300);
+                    } catch (InterruptedException ignored) {
+                        break;
+                    }
+                    pids = pidsInRootfs(rootfs);
+                }
+                for (Integer pid : pidsInRootfs(rootfs)) {
+                    signalProcess("-KILL", pid);
+                }
+                final boolean left = !pidsInRootfs(rootfs).isEmpty();
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        containerRunning = left;
+                        toast(left ? "还有进程没退出，请再点一次「停止容器」" : "容器已停止");
+                        refreshState();
+                    }
+                });
+            }
+        }, "ux-linux-stop").start();
+    }
+
+    private static void signalProcess(String sig, int pid) {
+        try {
+            new ProcessBuilder("/system/bin/kill", sig, String.valueOf(pid)).start().waitFor();
+        } catch (Throwable ignored) {
+        }
     }
 
     // ------------------------------------------------------------------ actions
@@ -639,6 +892,12 @@ public class UxLinuxActivity extends Activity {
                 // Half-finished install: the rootfs is there but start-<distro>.sh was never
                 // written. Re-run the script in config-only mode instead of re-downloading.
                 startInstall(false, true);
+                return;
+            }
+            if (containerRunning) {
+                // One proot per distro keeps `exit` / 「停止容器」 unambiguous: a second entry
+                // would silently start a second container the user then cannot see.
+                toast(label() + " 已经在运行：在终端输入 exit，或点「停止容器」");
                 return;
             }
             if (!enterContainer(this, distro(), suite(), arch)) {
@@ -683,6 +942,11 @@ public class UxLinuxActivity extends Activity {
         new Thread(new Runnable() {
             @Override
             public void run() {
+                // Deleting a rootfs out from under a running proot wedges both sides; end the
+                // container first, exactly like the stop button does.
+                for (Integer pid : pidsInRootfs(dir.getAbsolutePath())) {
+                    signalProcess("-KILL", pid);
+                }
                 deleteTree(dir);
                 ui.post(new Runnable() {
                     @Override
@@ -692,6 +956,7 @@ public class UxLinuxActivity extends Activity {
                         desktopInstalled = false;
                         desktopRunning = false;
                         desktopAddr = "";
+                        containerRunning = false;
                         logLines = 0;
                         logBuf.setLength(0);
                         if (logText != null) {
@@ -1431,17 +1696,27 @@ public class UxLinuxActivity extends Activity {
     // ------------------------------------------------------------------ container entry
 
     /**
-     * Opens {@code start-<distro>.sh} in a fresh Termux session. Shared by this page and the
-     * drawer, so both entry points behave identically.
+     * Opens the container in a fresh Termux session. Shared by this page and the drawer, so both
+     * entry points behave identically.
+     *
+     * <p>The session runs a generated wrapper rather than {@code start-<distro>.sh} directly, so
+     * quitting the container (`exit`, Ctrl-D, or killing the shell) also sweeps whatever the
+     * guest left running and lets the tab close itself. Nothing calls this on app start-up: a
+     * container exists only after an explicit tap.
      */
     public static boolean enterContainer(Context ctx, String distro, String suite, String arch) {
         ensureProot(ctx);
         String home = homePath(ctx);
-        File start = new File(home + "/.suroot/" + distro + "-" + suite + "-" + arch,
-                "start-" + distro + ".sh");
+        String rootfs = home + "/.suroot/" + distro + "-" + suite + "-" + arch;
+        File start = new File(rootfs, "start-" + distro + ".sh");
         if (!start.isFile()) {
             Toast.makeText(ctx, "找不到启动脚本，先安装一次", Toast.LENGTH_SHORT).show();
             return false;
+        }
+        if (!pidsInRootfs(rootfs).isEmpty()) {
+            Toast.makeText(ctx, "容器已经在运行：在终端输入 exit，或点「停止容器」",
+                    Toast.LENGTH_SHORT).show();
+            return true;
         }
         TermuxService svc = TermuxService.getInstance();
         if (svc == null) {
@@ -1451,13 +1726,14 @@ public class UxLinuxActivity extends Activity {
 
         TerminalSession ts = null;
         String handle = null;
+        File wrap = null;
         try {
-            // Run the start script directly as the session's command: bash start-<distro>.sh
-            // execs into proot, so the tab *is* the container shell. Passing a null executable
-            // ("just give me a login shell") produces a session whose pty never gets a pid, so
-            // there is nothing to type into afterwards.
-            TermuxSession session = svc.createTermuxSession(prefixPath(ctx) + "/bin/bash",
-                    new String[]{start.getAbsolutePath()}, null, home, false,
+            // The wrapper execs into proot (as its child), so the tab *is* the container shell,
+            // and the lines after that call are the cleanup that runs once proot is gone.
+            // Passing a null executable ("just give me a login shell") produces a session whose
+            // pty never gets a pid, so there would be nothing to type into afterwards.
+            wrap = writeEnterWrapper(ctx, home, distro, suite, arch, start);            TermuxSession session = svc.createTermuxSession(prefixPath(ctx) + "/bin/bash",
+                    new String[]{wrap.getAbsolutePath()}, null, home, false,
                     distro.equals("alpine") ? "Alpine" : "Debian");
             if (session != null) {
                 ts = session.getTerminalSession();
@@ -1466,6 +1742,9 @@ public class UxLinuxActivity extends Activity {
                 }
             }
         } catch (Throwable ignored) {
+        }
+        if (ts != null) {
+            watchContainerSession(ctx, svc, ts);
         }
 
         Intent intent = new Intent();
@@ -1510,9 +1789,10 @@ public class UxLinuxActivity extends Activity {
         if (ts != null && ts.getPid() <= 0) {
             // Fallback for firmware where the started-command session still has no pty process:
             // type the command into the login shell instead. Only when the direct launch did not
-            // work, otherwise we would run start-<distro>.sh twice.
+            // work, otherwise we would run the wrapper twice.
             final TerminalSession session = ts;
-            final String command = "bash '" + start.getAbsolutePath() + "'\n";
+            final File entry = wrap != null ? wrap : start;
+            final String command = "bash '" + entry.getAbsolutePath() + "'\n";
             new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                 @Override
                 public void run() {
@@ -1525,9 +1805,191 @@ public class UxLinuxActivity extends Activity {
         return true;
     }
 
-    /** Temporary probe while the container tab is being wired up; harmless but noisy, drop later. */
-    private static void logCurrent(TermuxActivity live, TerminalSession target, String tag) {
+    /**
+     * Writes {@code ~/.suroot/enter-<distro>-<suite>-<arch>.sh}, the shell the container tab
+     * runs. It enters proot, and when proot returns it sweeps every process still executing out
+     * of the rootfs (sshd, cron, package daemons) before letting the session end — otherwise
+     * {@code exit} leaves the container running invisibly in the background.
+     *
+     * <p>The file is rewritten on every entry so it always matches the current rootfs path and
+     * never depends on installer state.
+     */
+    static File writeEnterWrapper(Context ctx, String home, String distro, String suite,
+                                  String arch, File start) throws Exception {
+        File dir = new File(home, ".suroot");
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IllegalStateException("无法创建 " + dir.getAbsolutePath());
+        }
+        File rootfs = new File(dir, distro + "-" + suite + "-" + arch);
+        File out = new File(dir, "enter-" + distro + "-" + suite + "-" + arch + ".sh");
+
+        StringBuilder sb = new StringBuilder(1800);
+        sb.append("#!").append(prefixPath(ctx)).append("/bin/bash\n");
+        sb.append("# 由 App 的「Linux 容器」页生成（每次进入都会重写），不要手改。\n");
+        sb.append("# 作用：进入 proot，退出后清理容器残留进程，让 exit 真的把容器关掉。\n");
+        sb.append("RT=\"").append(escapeSh(rootfs.getAbsolutePath())).append("\"\n");
+        sb.append("# App 进程看到的是 /data/user/0/...，会话里的 $HOME 是 /data/data/...（同一目录的\n");
+        sb.append("# 两种写法，bind mount 不会互相解析）。两种都要匹配，否则 sweep 找不到容器进程。\n");
+        sb.append("case \"$RT\" in\n");
+        sb.append("    /data/user/0/*) RT_ALT=\"/data/data/${RT#/data/user/0/}\" ;;\n");
+        sb.append("    /data/data/*) RT_ALT=\"/data/user/0/${RT#/data/data/}\" ;;\n");
+        sb.append("    *) RT_ALT=\"$RT\" ;;\n");
+        sb.append("esac\n");
+        sb.append("# proot 把容器里的二进制复制到自己的临时目录再执行（prooted-<pid>-xxxx），\n");
+        sb.append("# 所以这些进程的 /proc/<pid>/exe 指向临时目录而不是 rootfs，必须一起匹配。\n");
+        sb.append("RT_NAME=\"${RT##*/}\"\n");
+        sb.append("TMP_RT=\"${RT%/*}/tmp/$RT_NAME\"\n");
+        sb.append("TMP_ALT=\"${RT_ALT%/*}/tmp/$RT_NAME\"\n");
+        sb.append("START=\"").append(escapeSh(start.getAbsolutePath())).append("\"\n");
+        sb.append("cd \"$HOME\" 2>/dev/null || cd /\n");
+        sb.append("\n");
+        sb.append("# proot 放进后台，脚本自己盯着容器里的登录 shell：只有它退出才算「退出容器」。\n");
+        sb.append("# 不能只等 proot 自己返回 —— 容器里还有后台进程时，proot 会一直等它们，\n");
+        sb.append("# 于是 exit 之后容器留在后台跑，正是要避免的情况。\n");
+        sb.append("# 后台作业在非交互 shell 里默认把 stdin 接到 /dev/null（容器 shell 会立刻 EOF 退出），\n");
+        sb.append("# 所以先把会话的 tty 存一份再显式接回去。\n");
+        sb.append("exec 9<&0\n");
+        sb.append("BEGAN=$(date +%s)\n");
+        sb.append("bash \"$START\" 0<&9 &\n");
+        sb.append("PROOT_PID=$!\n");
+        sb.append("exec 9<&-\n");
+        sb.append("GUEST_PID=\"\"\n");
+        sb.append("for i in 1 2 3 4 5 6 7 8 9 10; do\n");
+        sb.append("    for p in /proc/[0-9]*; do\n");
+        sb.append("        st=$(cat \"$p/stat\" 2>/dev/null) || continue\n");
+        sb.append("        rest=${st##*) }\n");
+        sb.append("        set -- $rest\n");
+        sb.append("        if [ \"$2\" = \"$PROOT_PID\" ]; then GUEST_PID=${p#/proc/}; break; fi\n");
+        sb.append("    done\n");
+        sb.append("    [ -n \"$GUEST_PID\" ] && break\n");
+        sb.append("    kill -0 \"$PROOT_PID\" 2>/dev/null || break\n");
+        sb.append("    sleep 0.3\n");
+        sb.append("done\n");
+        sb.append("if [ -n \"$GUEST_PID\" ]; then\n");
+        sb.append("    while kill -0 \"$GUEST_PID\" 2>/dev/null; do sleep 0.7; done\n");
+        sb.append("fi\n");
+        sb.append("rc=0\n");
+        sb.append("# 秒退：不是用户 exit，而是容器根本没跑起来。留个说明，别让它静默消失。\n");
+        sb.append("if [ $(( $(date +%s) - BEGAN )) -lt 3 ]; then\n");
+        sb.append("    echo\n");
+        sb.append("    echo \"容器没有启动起来（3 秒内就退出了）。\"\n");
+        sb.append("    echo \"可以换一个发行版试，或点「重新安装」重建容器。\"\n");
+        sb.append("fi\n");
+        sb.append("\n");
+        sb.append("# proot 不做 chroot，容器里的进程在宿主机上仍是普通进程，只是 exe 指向 rootfs 或\n");
+        sb.append("# proot 的临时目录。先 TERM 给它们收尾的机会，10 轮还没走就 KILL。\n");
+        sb.append("sweep() {\n");
+        sb.append("    local i p pid left exe\n");
+        sb.append("    for i in 1 2 3 4 5 6 7 8 9 10; do\n");
+        sb.append("        left=0\n");
+        sb.append("        for p in /proc/[0-9]*; do\n");
+        sb.append("            pid=${p#/proc/}\n");
+        sb.append("            [ \"$pid\" = \"$$\" ] && continue\n");
+        sb.append("            [ \"$pid\" = \"$PROOT_PID\" ] && continue\n");
+        sb.append("            exe=$(readlink \"$p/exe\" 2>/dev/null) || continue\n");
+        sb.append("            case \"$exe\" in \"$RT\"/*|\"$RT_ALT\"/*|\"$TMP_RT\"/*|\"$TMP_ALT\"/*) ;; *) continue ;; esac\n");
+        sb.append("            left=1\n");
+        sb.append("            kill -TERM \"$pid\" 2>/dev/null\n");
+        sb.append("        done\n");
+        sb.append("        [ \"$left\" -eq 0 ] && return 0\n");
+        sb.append("        sleep 0.3\n");
+        sb.append("    done\n");
+        sb.append("    for p in /proc/[0-9]*; do\n");
+        sb.append("        pid=${p#/proc/}\n");
+        sb.append("        [ \"$pid\" = \"$$\" ] && continue\n");
+        sb.append("        [ \"$pid\" = \"$PROOT_PID\" ] && continue\n");
+        sb.append("        exe=$(readlink \"$p/exe\" 2>/dev/null) || continue\n");
+        sb.append("        case \"$exe\" in \"$RT\"/*|\"$RT_ALT\"/*|\"$TMP_RT\"/*|\"$TMP_ALT\"/*) kill -KILL \"$pid\" 2>/dev/null ;; esac\n");
+        sb.append("    done\n");
+        sb.append("}\n");
+        sb.append("sweep\n");
+        sb.append("# 容器 shell 已经走了，proot 若还赖着（ptrace 卡住）就把它收掉。\n");
+        sb.append("if kill -0 \"$PROOT_PID\" 2>/dev/null; then\n");
+        sb.append("    kill -TERM \"$PROOT_PID\" 2>/dev/null\n");
+        sb.append("    for i in 1 2 3 4 5 6 7 8 9 10; do\n");
+        sb.append("        kill -0 \"$PROOT_PID\" 2>/dev/null || break\n");
+        sb.append("        sleep 0.2\n");
+        sb.append("    done\n");
+        sb.append("    kill -KILL \"$PROOT_PID\" 2>/dev/null\n");
+        sb.append("fi\n");
+        sb.append("wait \"$PROOT_PID\" 2>/dev/null\n");
+        sb.append("exit $rc\n");
+
+        OutputStream os = new FileOutputStream(out);
         try {
+            os.write(sb.toString().getBytes("UTF-8"));
+        } finally {
+            try {
+                os.close();
+            } catch (Throwable ignored) {
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        out.setExecutable(true, false);
+        return out;
+    }
+
+    private static String escapeSh(String s) {
+        return s.replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$").replace("`", "\\`");
+    }
+
+    /**
+     * Closes the container tab once its shell is gone. Termux normally parks a finished session
+     * at "[Process completed — press Enter]" and keeps the tab; for a container that reads as
+     * "still open", so the tab is removed the same way the session list's close button does it.
+     */
+    private static void watchContainerSession(final Context ctx, final TermuxService svc,
+                                              final TerminalSession ts) {
+        final Handler h = new Handler(Looper.getMainLooper());
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final long began = android.os.SystemClock.elapsedRealtime();
+                try {
+                    // A session that never got a pid (or died instantly) is still "finished".
+                    for (int i = 0; i < 20 && !ts.isRunning(); i++) {
+                        Thread.sleep(150);
+                    }
+                    while (ts.isRunning()) {
+                        Thread.sleep(800);
+                    }
+                    // Let the wrapper finish its sweep before the tab disappears.
+                    Thread.sleep(1500);
+                } catch (InterruptedException ignored) {
+                    return;
+                }
+                // A container that dies right away is a failure, not an exit: the tab would be an
+                // empty "Process completed" page nobody can reach (the session list is replaced
+                // by our drawer), so drop it and say what happened.
+                final boolean failedFast = android.os.SystemClock.elapsedRealtime() - began < 3000;
+                h.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            TermuxActivity live = TermuxActivity.getLastInstance();
+                            if (live != null) {
+                                live.getTermuxTerminalSessionClient().removeFinishedSession(ts);
+                                if (failedFast) {
+                                    Toast.makeText(ctx.getApplicationContext(),
+                                            "容器没能启动（几秒内就退出了），换一个发行版试试",
+                                            Toast.LENGTH_LONG).show();
+                                }
+                            } else {
+                                svc.removeTermuxSession(ts);
+                            }
+                        } catch (Throwable e) {
+                            android.util.Log.w("UxLinux", "close container tab failed", e);
+                        }
+                    }
+                });
+            }
+        }, "ux-container-watch");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** Temporary probe while the container tab is being wired up; harmless but noisy, drop later. */
+    private static void logCurrent(TermuxActivity live, TerminalSession target, String tag) {        try {
             TerminalSession now = live.getCurrentSession();
             android.util.Log.i("UxLinux", "cur[" + tag + "]="
                     + (now == null ? "null" : now.mHandle)
@@ -1771,9 +2233,20 @@ public class UxLinuxActivity extends Activity {
         upgradeStartScripts(suroot);
     }
 
+    /**
+     * Gives a start script its own {@code PROOT_TMP_DIR} ({@code ~/.suroot/tmp/<name>}).
+     * Returns null when the script is already isolated or does not set the variable.
+     */
+    private static String isolateProotTmp(String text, String name) {
+        final String plain = "export PROOT_TMP_DIR=\"$SUROOT/tmp\"";
+        if (text == null || !text.contains(plain)) {
+            return null;
+        }
+        return text.replace(plain, "export PROOT_TMP_DIR=\"$SUROOT/tmp/" + name + "\"");
+    }
+
     /** Rewrites start-*.sh that still point at the system proot with --link2symlink. */
-    private static void upgradeStartScripts(File suroot) {
-        File[] dirs = suroot.listFiles();
+    private static void upgradeStartScripts(File suroot) {        File[] dirs = suroot.listFiles();
         if (dirs == null) {
             return;
         }
@@ -1795,11 +2268,21 @@ public class UxLinuxActivity extends Activity {
                     if (text == null) {
                         continue;
                     }
+                    String orig = text;
                     String fixed = repairStartScript(text, suroot.getAbsolutePath());
-                    if (fixed == null || fixed.equals(text)) {
+                    if (fixed != null) {
+                        text = fixed;
+                    }
+                    // proot copies every guest binary into PROOT_TMP_DIR ("prooted-<pid>-xxx")
+                    // and execs that copy, so /proc/<pid>/exe never points into the rootfs. A
+                    // per-container temp dir gives the exit sweep a path prefix it can match.
+                    String isolated = isolateProotTmp(text, d.getName());
+                    if (isolated != null) {
+                        text = isolated;
+                    }
+                    if (text.equals(orig)) {
                         continue;
                     }
-                    text = fixed;
                     OutputStream out = new FileOutputStream(f);
                     try {
                         out.write(text.getBytes("UTF-8"));

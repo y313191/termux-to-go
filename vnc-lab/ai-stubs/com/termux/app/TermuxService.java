@@ -1,6 +1,7 @@
 package com.termux.app;
 
 import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
+import com.termux.terminal.TerminalSession;
 
 /** COMPILE-TIME STUB ONLY - the real TermuxService lives inside the APK, never ship this. */
 public class TermuxService {
@@ -13,5 +14,9 @@ public class TermuxService {
                                              String stdin, String workingDirectory,
                                              boolean isFailSafe, String sessionName) {
         return null;
+    }
+
+    public int removeTermuxSession(TerminalSession session) {
+        return -1;
     }
 }

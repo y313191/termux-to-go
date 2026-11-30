@@ -335,3 +335,26 @@ Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明
   再 `pkill -TERM` 后 `pkill -KILL` 一遍。**注意 pkill -f 是正则匹配整条 cmdline，pattern 要能覆盖实际参数**
   （如 `dbus-daemon --syslog --fork ... --session`，写 `dbus-daemon` 即可，别写 `dbus-daemon --session`）。
 - 实测闭环：启动 → 按钮变「停止 VNC 服务」+「运行中」；停止 → 按钮变「启动」+ 进程全清 + 端口 CLOSED。
+
+**容器生命周期（v22：只在点「进入容器」时启动，exit 就关干净）**：
+- **App 启动不会起 proot**。冷启动实测：`am force-stop` → 打开 → 终端是普通 `$`，`ps` 里没有 proot。
+  抽屉里容器行的绿点是「已装好、可进入」，不是「正在运行」；容器页状态卡现在显示「运行中 / 未运行」。
+- 进入容器的会话命令不再是 `start-<distro>.sh`，而是 Java 每次生成的
+  `~/.suroot/enter-<distro>-<suite>-<arch>.sh`（`UxLinuxActivity.writeEnterWrapper`）：
+  它在**后台**起 proot（先把会话 tty 存成 fd 9 再 `0<&9` 接回去 —— 非交互 shell 的后台作业默认把
+  stdin 接到 `/dev/null`，容器 shell 会立刻 EOF 退出，这是个很隐蔽的坑），然后**盯容器里的登录 shell**
+  （proot 的直接子进程），只有它退出才算「退出容器」。不能只等 proot 返回：容器里还有后台进程时
+  proot 会一直等它们，`exit` 之后容器就留在后台跑了。
+- 收尾两件事：① 扫 `/proc/*/exe` 杀残留（proot **不 chroot**，guest 进程在宿主机上是普通进程）；
+  ② 仍然活着的 proot 先 TERM 再 KILL。`UxLinuxActivity.watchContainerSession` 再把这个已结束的
+  会话从列表里摘掉（`removeFinishedSession`），否则 Termux 会停在 `[Process completed — press Enter]`。
+- **匹配容器进程要同时认三种路径**：`/data/user/0/...`、`/data/data/...`（同一目录的两种写法，
+  bind mount 不会互相解析），以及 **`~/.suroot/tmp/<容器名>/prooted-*`** —— proot 会把 guest 二进制
+  **复制到自己的临时目录再 exec**，所以 `/proc/<pid>/exe` 根本不指向 rootfs。为此 start 脚本的
+  `PROOT_TMP_DIR` 改成按容器分目录（`upgradeStartScripts` 会把老脚本自动改掉）。
+- 页面交互：运行中时「进入容器」只弹提示（一个发行版只跑一个 proot），另给「停止容器」（TERM→KILL，
+  先确认）；删除 rootfs 前会先杀掉容器进程。启动即秒退（<3 秒）视为失败：摘掉标签并 Toast 提示。
+- **已知问题（Android 17 / SDK 37 ROM）**：Debian bookworm 的 glibc 二进制在内置静态 proot 下会被系统
+  seccomp 用 SIGSYS 打死（`proot info: vpid 1: terminated with signal 31`），Alpine 的 musl 正常；
+  Termux 自带 proot 则能跑 glibc，但在这台机器上 `fork` 会卡死（v19 的老问题）。所以在当前 ROM 上
+  **Debian 容器进不去，Alpine 可用**；要修只能换/重编 proot，别再用 `--link2symlink` 那套。

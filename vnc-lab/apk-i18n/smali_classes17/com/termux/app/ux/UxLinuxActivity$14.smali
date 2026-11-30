@@ -3,12 +3,12 @@
 .source "UxLinuxActivity.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxLinuxActivity;->startInstall(ZZ)V
+    value = Lcom/termux/app/ux/UxLinuxActivity;->confirmRebuild()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;)V
     .locals 0
 
-    .line 791
+    .line 915
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$14;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,44 +35,18 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 4
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .locals 1
 
-    .line 794
-    iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$14;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+    .line 918
+    iget-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$14;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4500(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/ScrollView;
+    const/4 p2, 0x1
 
-    move-result-object v0
+    const/4 v0, 0x0
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$14;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
+    invoke-static {p1, p2, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4000(Lcom/termux/app/ux/UxLinuxActivity;ZZ)V
 
-    invoke-static {v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$4300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/LinearLayout;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getTop()I
-
-    move-result v1
-
-    iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity$14;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
-
-    const/high16 v3, 0x41000000    # 8.0f
-
-    invoke-static {v2, v3}, Lcom/termux/app/ux/UxLinuxActivity;->access$4400(Lcom/termux/app/ux/UxLinuxActivity;F)I
-
-    move-result v2
-
-    sub-int/2addr v1, v2
-
-    const/4 v2, 0x0
-
-    invoke-static {v2, v1}, Ljava/lang/Math;->max(II)I
-
-    move-result v1
-
-    invoke-virtual {v0, v2, v1}, Landroid/widget/ScrollView;->smoothScrollTo(II)V
-
-    .line 795
+    .line 919
     return-void
 .end method

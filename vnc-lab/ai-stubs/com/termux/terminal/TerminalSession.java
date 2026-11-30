@@ -10,6 +10,11 @@ public class TerminalSession {
         return 0;
     }
 
+    /** True while the shell process behind this session is alive. */
+    public boolean isRunning() {
+        return false;
+    }
+
     public void write(byte[] data, int offset, int count) {
     }
 }
