@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/ux_root" android:background="?uxBg" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/ux_page_container" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    <View android:background="?uxDivider" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/ux_bottom_bar" android:background="?uxSurface" android:layout_width="fill_parent" android:layout_height="58.0dip" android:baselineAligned="false">
+        <LinearLayout android:id="@id/ux_tab_home" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_home_icon" android:src="@drawable/ux_ic_home" android:contentDescription="@string/ux_tab_home" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_home_label" android:text="@string/ux_tab_home" style="@style/UxBottomTabLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/ux_tab_files" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_files_icon" android:src="@drawable/ux_ic_folder" android:contentDescription="@string/ux_tab_files" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_files_label" android:text="@string/ux_tab_files" style="@style/UxBottomTabLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/ux_tab_vnc" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_vnc_icon" android:src="@drawable/ux_ic_vnc" android:contentDescription="@string/ux_tab_vnc" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_vnc_label" android:text="@string/ux_tab_vnc" style="@style/UxBottomTabLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/ux_tab_services" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_services_icon" android:src="@drawable/ux_ic_services" android:contentDescription="@string/ux_tab_services" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_services_label" android:text="@string/ux_tab_services" style="@style/UxBottomTabLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/ux_tab_tools" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_tools_icon" android:src="@drawable/ux_ic_tools" android:contentDescription="@string/ux_tab_tools" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_tools_label" android:text="@string/ux_tab_tools" style="@style/UxBottomTabLabel" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/ux_tab_settings" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_settings_icon" android:src="@drawable/ux_ic_settings" android:contentDescription="@string/ux_tab_settings" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_settings_label" android:text="@string/ux_tab_settings" style="@style/UxBottomTabLabel" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+        <LinearLayout android:orientation="vertical" android:paddingTop="22.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="4.0dip">
+            <TextView android:text="@string/ux_settings_title" style="@style/UxPageTitle" />
+            <TextView android:text="@string/ux_settings_subtitle" style="@style/UxPageSubtitle" />
+        </LinearLayout>
+        <TextView android:layout_marginTop="16.0dip" android:layout_marginBottom="8.0dip" android:text="@string/ux_settings_appearance" android:layout_marginStart="4.0dip" style="@style/UxSectionLabel" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/ux_card_bg" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:text="@string/ux_settings_follow_system" style="@style/UxCardTitle" />
+                    <TextView android:text="@string/ux_settings_follow_system_desc" style="@style/UxCardBody" />
+                </LinearLayout>
+                <Switch android:id="@id/ux_settings_dark_mode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_marginTop="22.0dip" android:layout_marginBottom="8.0dip" android:text="@string/ux_settings_terminal" android:layout_marginStart="4.0dip" style="@style/UxSectionLabel" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/ux_card_bg" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:text="@string/ux_settings_extra_keys" style="@style/UxCardTitle" />
+                    <TextView android:text="@string/ux_settings_extra_keys_desc" style="@style/UxCardBody" />
+                </LinearLayout>
+                <Switch android:id="@id/ux_settings_extra_keys" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View android:background="?uxDivider" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="6.0dip" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:text="@string/ux_settings_keep_screen_on" style="@style/UxCardTitle" />
+                    <TextView android:text="@string/ux_settings_keep_screen_on_desc" style="@style/UxCardBody" />
+                </LinearLayout>
+                <Switch android:id="@id/ux_settings_keep_screen_on" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_marginTop="22.0dip" android:layout_marginBottom="8.0dip" android:text="@string/ux_settings_advanced" android:layout_marginStart="4.0dip" style="@style/UxSectionLabel" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ux_settings_advanced" android:background="@drawable/ux_card_bg" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:text="@string/ux_settings_open_advanced" style="@style/UxCardTitle" />
+                <TextView android:text="@string/ux_settings_open_advanced_desc" style="@style/UxCardBody" />
+            </LinearLayout>
+            <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ux_ic_forward" android:tint="?uxTextSecondary" android:contentDescription="@null" />
+        </LinearLayout>
+        <TextView android:textSize="11.0sp" android:textColor="?uxTextSecondary" android:gravity="center" android:id="@id/ux_settings_version" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" />
+    </LinearLayout>
+</ScrollView>

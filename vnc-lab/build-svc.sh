@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Termux To Go 定制版 — 唯一构建入口
+# 用法: bash build-svc.sh [--no-install]
+set -e
+set -o pipefail
+
+ROOT=/home/yi/WorkBuddy/2026-11-26-15-36-06
+L=$ROOT/vnc-lab
+JDK=$ROOT/jdk/bin
+AJ=$ROOT/android-sdk/platforms/android-36/android.jar
+BT=$ROOT/android-sdk/build-tools/36.0.0
+ADB=$ROOT/android-sdk/platform-tools/adb
+KS=$ROOT/termux-app/app/testkey_untrusted.jks
+KSPASS=xrj45yWGLbsO7W0v
+DEVICE=192.168.10.11:39003
+OUT=$L/termux-uxsvc-signed.apk
+PY=/home/yi/.workbuddy/binaries/python/versions/3.13.12/bin/python3
+
+# 所有构建/调试垃圾统一放进 vnc-lab/tmp/, 不散落在工作区根目录。
+TMP_ROOT=$L/tmp
+mkdir -p "$TMP_ROOT/build" "$TMP_ROOT/jvm" "$TMP_ROOT/screenshots" "$TMP_ROOT/logs" "$TMP_ROOT/diag"
+
+# apksigner 脚本内部调用 `java`，必须让 JDK 进入 PATH
+export PATH="$JDK:$PATH"
+export TMPDIR=$TMP_ROOT/jvm
+
+BUILD=$(mktemp -d "$TMP_ROOT/build/build-XXXXXX")
+cleanup() {
+  if [ -n "$BUILD" ] && [ -d "$BUILD" ]; then
+    "$PY" -c "import shutil,sys; shutil.rmtree(sys.argv[1], ignore_errors=True)" "$BUILD" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT
+
+echo "[1/7] 编译 stub..."
+mkdir -p "$BUILD/stubs"
+$JDK/javac -nowarn -encoding UTF-8 -source 8 -target 8 -cp "$AJ" -d "$BUILD/stubs" \
+  $(find "$L/ai-stubs" -name '*.java')
+
+echo "[2/7] 编译业务源码..."
+mkdir -p "$BUILD/classes"
+$JDK/javac -nowarn -encoding UTF-8 -source 8 -target 8 -cp "$AJ:$BUILD/stubs" -d "$BUILD/classes" \
+  $(find "$L/ai-src" -name '*.java')
+
+echo "[3/7] d8 转 dex (stub 不进 dex)..."
+mkdir -p "$BUILD/dex"
+$JDK/java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 \
+  --lib "$AJ" --min-api 21 --output "$BUILD/dex" \
+  $(find "$BUILD/classes" -name '*.class') >/dev/null 2>&1
+[ -f "$BUILD/dex/classes.dex" ] || { echo "!! dex 生成失败"; exit 1; }
+
+echo "[4/7] apktool 解码 dex 为 smali..."
+(cd "$BUILD/dex" && zip -q "$BUILD/classes.apk" classes.dex)
+$JDK/java -jar "$L/apktool.jar" d "$BUILD/classes.apk" -o "$BUILD/smali" -f -p "$L/apktool-framework" >/dev/null 2>&1
+[ -d "$BUILD/smali/smali/com/termux/app/ux" ] || { echo "!! smali 解码失败"; exit 1; }
+
+echo "[5/7] 注入 smali + 校验..."
+DST=$L/apk-i18n/smali_classes17/com/termux/app/ux
+mkdir -p "$DST"
+cp -f "$BUILD/smali/smali/com/termux/app/ux/"*.smali "$DST/"
+
+check() {
+  grep -q "$2" "$3" || { echo "!! 校验失败: $1 ($3)"; exit 1; }
+}
+check "横屏坐标适配" adaptMarkerToScreen "$DST/UxClickOverlay.smali"
+check "注入事件过滤" isInjectedEvent "$DST/UxClickService.smali"
+check "单点循环配置" singleLoopForever "$DST/UxClickService.smali"
+check "单点循环入口" applySingleLoop "$DST/UxClickService.smali"
+check "菜单位置持久化" menuX "$DST/UxClickStore.smali"
+check "菜单移动回调" onMenuMoved "$DST/UxClickService\$1.smali"
+check "菜单图标宫格" GridIconView "$DST/UxClickOverlay.smali"
+check "圆圈开关" setMarkerVisible "$DST/UxClickOverlay.smali"
+check "圆圈开关持久化" showMarker "$DST/UxClickStore.smali"
+check "权限项无障碍" accessOk "$DST/UxPermissionGuide.smali"
+[ -f "$DST/UxTouchGuard.smali" ] || { echo "!! UxTouchGuard.smali 缺失"; exit 1; }
+
+# 跳开屏广告功能
+check "跳广告引擎" UxAdSkipEngine "$DST/UxAdSkipEngine.smali"
+check "跳广告面板" UxAdSkipPanel "$DST/UxAdSkipPanel.smali"
+check "跳广告存储" UxAdSkipStore "$DST/UxAdSkipStore.smali"
+check "工具页入口" ux_tool_adskip "$DST/UxToolPage.smali"
+check "服务事件接入" reloadAdSkip "$DST/UxClickService.smali"
+
+grep -q 'canRetrieveWindowContent="true"' "$L/apk-i18n/res/xml/ux_click_service.xml" \
+  || { echo "!! 校验失败: 无障碍窗口内容读取未开启"; exit 1; }
+
+echo "[6/7] apktool 构建 + apksigner 签名..."
+$JDK/java -jar "$L/apktool.jar" b "$L/apk-i18n" -o "$BUILD/unsigned.apk" -f -p "$L/apktool-framework" 2>&1 | tail -20 | tee "$TMP_ROOT/logs/apktool-build.log"
+[ -f "$BUILD/unsigned.apk" ] || { echo "!! apktool build 失败"; exit 1; }
+$JDK/java -jar "$BT/lib/apksigner.jar" sign --ks "$KS" --ks-key-alias alias \
+  --ks-pass pass:$KSPASS --key-pass pass:$KSPASS --out "$OUT" "$BUILD/unsigned.apk" 2>&1 | tail -20
+[ -f "$OUT" ] || { echo "!! 签名失败"; exit 1; }
+# apksigner 会在产物旁留下 .idsig，统一收进 tmp，根目录只保留最终 APK
+if [ -f "$OUT.idsig" ]; then
+  mv -f "$OUT.idsig" "$TMP_ROOT/build/termux-uxsvc-signed.apk.idsig"
+fi
+echo "产物: $OUT ($(du -h "$OUT" | cut -f1))"
+
+if [ "$1" != "--no-install" ]; then
+  echo "[7/7] 安装到 $DEVICE..."
+  $ADB -s "$DEVICE" install --no-incremental -r "$OUT"
+else
+  echo "[7/7] 跳过安装 (--no-install)"
+fi
+echo "完成"

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <EditText android:textSize="14.0sp" android:id="@id/ux_ftp_host" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="@string/ux_ftp_hint_host" android:maxLines="1" android:inputType="textUri" android:importantForAutofill="no" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <EditText android:textSize="14.0sp" android:id="@id/ux_ftp_port" android:layout_width="90.0dip" android:layout_height="wrap_content" android:hint="@string/ux_ftp_hint_port" android:maxLines="1" android:inputType="number" android:importantForAutofill="no" />
+        <EditText android:textSize="14.0sp" android:id="@id/ux_ftp_user" android:layout_width="0.0dip" android:layout_height="wrap_content" android:hint="@string/ux_ftp_hint_user" android:maxLines="1" android:layout_weight="1.0" android:inputType="text" android:layout_marginStart="8.0dip" android:importantForAutofill="no" />
+    </LinearLayout>
+    <EditText android:textSize="14.0sp" android:id="@id/ux_ftp_password" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="@string/ux_ftp_hint_password" android:maxLines="1" android:inputType="textPassword" android:importantForAutofill="no" />
+    <CheckBox android:textSize="12.0sp" android:id="@id/ux_ftp_secure" android:layout_width="fill_parent" android:layout_height="wrap_content" android:checked="true" android:text="@string/ux_ftp_secure" />
+    <CheckBox android:textSize="12.0sp" android:id="@id/ux_ftp_trust" android:layout_width="fill_parent" android:layout_height="wrap_content" android:checked="true" android:text="@string/ux_ftp_trust_all" />
+    <TextView android:textSize="12.0sp" android:textColor="@color/ux_accent" android:id="@id/ux_ftp_saved" android:paddingTop="6.0dip" android:paddingBottom="2.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/ux_ftp_saved_servers" />
+</LinearLayout>

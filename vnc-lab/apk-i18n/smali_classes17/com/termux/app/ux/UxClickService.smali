@@ -1,0 +1,4010 @@
+.class public Lcom/termux/app/ux/UxClickService;
+.super Landroid/accessibilityservice/AccessibilityService;
+.source "UxClickService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/termux/app/ux/UxClickService$Ui;,
+        Lcom/termux/app/ux/UxClickService$CaptureView;
+    }
+.end annotation
+
+
+# static fields
+.field private static final COUNTDOWN_STEPS:I = 0x3
+
+.field private static final FLAG_ACCESSIBILITY_EVENT:I = 0x800
+
+.field private static final MAX_GAP:I = 0x4e20
+
+.field private static final MIN_GAP:I = 0x28
+
+.field public static final TAP_MS:I = 0x3c
+
+.field private static volatile instance:Lcom/termux/app/ux/UxClickService;
+
+.field private static volatile lastInjectUptime:J
+
+.field private static volatile lastInjectX:I
+
+.field private static volatile lastInjectY:I
+
+.field private static volatile ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+
+# instance fields
+.field private activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+.field private adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+.field private capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+.field private captureAligned:Z
+
+.field private countdownPill:Landroid/view/View;
+
+.field private current:Lcom/termux/app/ux/UxClickStore$Script;
+
+.field private final handler:Landroid/os/Handler;
+
+.field private lastOverlayError:Ljava/lang/String;
+
+.field private lastTapAt:J
+
+.field private loopDone:I
+
+.field private loopsLeft:I
+
+.field private menuVisibleBeforeRecording:Z
+
+.field private overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+.field private paused:Z
+
+.field private playing:Z
+
+.field private pointIndex:I
+
+.field private recordBar:Landroid/widget/LinearLayout;
+
+.field private final recorded:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/termux/app/ux/UxClickStore$Point;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private recording:Z
+
+.field private settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+.field private singleMode:Z
+
+.field private singleRuns:I
+
+.field private final singleStep:Ljava/lang/Runnable;
+
+.field private final step:Ljava/lang/Runnable;
+
+.field private uiCtx:Landroid/content/Context;
+
+.field private wm:Landroid/view/WindowManager;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    .line 63
+    const-wide/16 v0, 0x0
+
+    sput-wide v0, Lcom/termux/app/ux/UxClickService;->lastInjectUptime:J
+
+    .line 65
+    const/4 v0, -0x1
+
+    sput v0, Lcom/termux/app/ux/UxClickService;->lastInjectX:I
+
+    .line 66
+    sput v0, Lcom/termux/app/ux/UxClickService;->lastInjectY:I
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 2
+
+    .line 48
+    invoke-direct {p0}, Landroid/accessibilityservice/AccessibilityService;-><init>()V
+
+    .line 80
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    .line 97
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    .line 492
+    new-instance v0, Lcom/termux/app/ux/UxClickService$2;
+
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxClickService$2;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->singleStep:Ljava/lang/Runnable;
+
+    .line 1076
+    new-instance v0, Lcom/termux/app/ux/UxClickService$10;
+
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxClickService$10;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->step:Ljava/lang/Runnable;
+
+    return-void
+.end method
+
+.method static synthetic access$000(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickStore$Settings;
+    .locals 0
+
+    .line 48
+    iget-object p0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    return-object p0
+.end method
+
+.method static synthetic access$100(Lcom/termux/app/ux/UxClickService;II)Z
+    .locals 0
+
+    .line 48
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxClickService;->tap(II)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$1000(Lcom/termux/app/ux/UxClickService;)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->alignCaptureToScreen()V
+
+    return-void
+.end method
+
+.method static synthetic access$1100(Lcom/termux/app/ux/UxClickService;)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->togglePause()V
+
+    return-void
+.end method
+
+.method static synthetic access$1200(Lcom/termux/app/ux/UxClickService;)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->afterScriptsChanged()V
+
+    return-void
+.end method
+
+.method static synthetic access$1300(Lcom/termux/app/ux/UxClickService;)Landroid/content/Context;
+    .locals 0
+
+    .line 48
+    iget-object p0, p0, Lcom/termux/app/ux/UxClickService;->uiCtx:Landroid/content/Context;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1400(Lcom/termux/app/ux/UxClickService;F)I
+    .locals 0
+
+    .line 48
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$1500(Lcom/termux/app/ux/UxClickService;)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->onCaptureSized()V
+
+    return-void
+.end method
+
+.method static synthetic access$1600(Lcom/termux/app/ux/UxClickService;FF)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxClickService;->onCapturedTap(FF)V
+
+    return-void
+.end method
+
+.method static synthetic access$1700(Lcom/termux/app/ux/UxClickService;)Z
+    .locals 0
+
+    .line 48
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    return p0
+.end method
+
+.method static synthetic access$1800(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickStore$Script;
+    .locals 0
+
+    .line 48
+    iget-object p0, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1900(Lcom/termux/app/ux/UxClickService;)I
+    .locals 0
+
+    .line 48
+    iget p0, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    return p0
+.end method
+
+.method static synthetic access$1902(Lcom/termux/app/ux/UxClickService;I)I
+    .locals 0
+
+    .line 48
+    iput p1, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    return p1
+.end method
+
+.method static synthetic access$1908(Lcom/termux/app/ux/UxClickService;)I
+    .locals 2
+
+    .line 48
+    iget v0, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    iput v1, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    return v0
+.end method
+
+.method static synthetic access$2000(Lcom/termux/app/ux/UxClickService;)I
+    .locals 0
+
+    .line 48
+    iget p0, p0, Lcom/termux/app/ux/UxClickService;->loopDone:I
+
+    return p0
+.end method
+
+.method static synthetic access$2008(Lcom/termux/app/ux/UxClickService;)I
+    .locals 2
+
+    .line 48
+    iget v0, p0, Lcom/termux/app/ux/UxClickService;->loopDone:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    iput v1, p0, Lcom/termux/app/ux/UxClickService;->loopDone:I
+
+    return v0
+.end method
+
+.method static synthetic access$202(Lcom/termux/app/ux/UxClickService;Lcom/termux/app/ux/UxClickStore$Script;)Lcom/termux/app/ux/UxClickStore$Script;
+    .locals 0
+
+    .line 48
+    iput-object p1, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    return-object p1
+.end method
+
+.method static synthetic access$2100(Lcom/termux/app/ux/UxClickService;)I
+    .locals 0
+
+    .line 48
+    iget p0, p0, Lcom/termux/app/ux/UxClickService;->loopsLeft:I
+
+    return p0
+.end method
+
+.method static synthetic access$2200(Lcom/termux/app/ux/UxClickService;)I
+    .locals 0
+
+    .line 48
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->nextGap()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
+    .locals 0
+
+    .line 48
+    iget-object p0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    return-object p0
+.end method
+
+.method static synthetic access$400(Lcom/termux/app/ux/UxClickService;)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->toggleRun()V
+
+    return-void
+.end method
+
+.method static synthetic access$500(Lcom/termux/app/ux/UxClickService;)Z
+    .locals 0
+
+    .line 48
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    return p0
+.end method
+
+.method static synthetic access$600(Lcom/termux/app/ux/UxClickService;)I
+    .locals 0
+
+    .line 48
+    iget p0, p0, Lcom/termux/app/ux/UxClickService;->singleRuns:I
+
+    return p0
+.end method
+
+.method static synthetic access$608(Lcom/termux/app/ux/UxClickService;)I
+    .locals 2
+
+    .line 48
+    iget v0, p0, Lcom/termux/app/ux/UxClickService;->singleRuns:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    iput v1, p0, Lcom/termux/app/ux/UxClickService;->singleRuns:I
+
+    return v0
+.end method
+
+.method static synthetic access$700(Lcom/termux/app/ux/UxClickService;Ljava/lang/String;)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$800(Lcom/termux/app/ux/UxClickService;)Landroid/os/Handler;
+    .locals 0
+
+    .line 48
+    iget-object p0, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    return-object p0
+.end method
+
+.method static synthetic access$900(Lcom/termux/app/ux/UxClickService;I)V
+    .locals 0
+
+    .line 48
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->countdown(I)V
+
+    return-void
+.end method
+
+.method private addWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
+    .locals 1
+
+    .line 1234
+    :try_start_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    if-nez v0, :cond_0
+
+    .line 1235
+    const-string v0, "window"
+
+    invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxClickService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/WindowManager;
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    .line 1237
+    :cond_0
+    invoke-virtual {p1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 1238
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    invoke-interface {v0, p1, p2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1241
+    goto :goto_0
+
+    .line 1239
+    :catchall_0
+    move-exception p1
+
+    .line 1240
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "\u60ac\u6d6e\u5c42\u65e0\u6cd5\u663e\u793a\uff1a"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 1242
+    :goto_0
+    return-void
+.end method
+
+.method private afterScriptsChanged()V
+    .locals 2
+
+    .line 958
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_0
+
+    .line 959
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->load(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->setScripts(Ljava/util/List;)V
+
+    .line 960
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 962
+    :cond_0
+    sget-object v0, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 963
+    if-eqz v0, :cond_1
+
+    .line 964
+    invoke-interface {v0}, Lcom/termux/app/ux/UxClickService$Ui;->onScriptsChanged()V
+
+    .line 966
+    :cond_1
+    return-void
+.end method
+
+.method private alignCaptureToScreen()V
+    .locals 5
+
+    .line 692
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    if-eqz v0, :cond_4
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    if-eqz v0, :cond_4
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->captureAligned:Z
+
+    if-eqz v0, :cond_0
+
+    goto :goto_3
+
+    .line 696
+    :cond_0
+    const/4 v0, 0x2
+
+    :try_start_0
+    new-array v0, v0, [I
+
+    .line 697
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxClickService$CaptureView;->getLocationOnScreen([I)V
+
+    .line 698
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    .line 699
+    invoke-virtual {v1}, Lcom/termux/app/ux/UxClickService$CaptureView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/view/WindowManager$LayoutParams;
+
+    .line 700
+    if-nez v1, :cond_1
+
+    .line 701
+    return-void
+
+    .line 703
+    :cond_1
+    const/4 v2, 0x0
+
+    aget v3, v0, v2
+
+    const/4 v4, 0x1
+
+    if-nez v3, :cond_3
+
+    aget v3, v0, v4
+
+    if-eqz v3, :cond_2
+
+    goto :goto_0
+
+    .line 710
+    :cond_2
+    iput-boolean v4, p0, Lcom/termux/app/ux/UxClickService;->captureAligned:Z
+
+    goto :goto_1
+
+    .line 706
+    :cond_3
+    :goto_0
+    iget v3, v1, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    aget v2, v0, v2
+
+    sub-int/2addr v3, v2
+
+    iput v3, v1, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    .line 707
+    iget v2, v1, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    aget v0, v0, v4
+
+    sub-int/2addr v2, v0
+
+    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    .line 708
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-interface {v0, v2, v1}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 713
+    :goto_1
+    goto :goto_2
+
+    .line 712
+    :catchall_0
+    move-exception v0
+
+    .line 714
+    :goto_2
+    return-void
+
+    .line 693
+    :cond_4
+    :goto_3
+    return-void
+.end method
+
+.method private armCapture()V
+    .locals 4
+
+    .line 722
+    new-instance v0, Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxClickService$CaptureView;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    .line 723
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->captureAligned:Z
+
+    .line 734
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickOverlay;->realScreenSize(Landroid/content/Context;)[I
+
+    move-result-object v1
+
+    .line 735
+    aget v2, v1, v0
+
+    const/4 v3, 0x1
+
+    aget v1, v1, v3
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxClickService;->baseLp(II)Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v1
+
+    .line 736
+    const v2, 0x800033
+
+    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->gravity:I
+
+    .line 737
+    iput v0, v1, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    .line 738
+    iput v0, v1, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    .line 739
+    iget v2, v1, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    or-int/lit16 v2, v2, 0x200
+
+    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    .line 742
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1e
+
+    if-lt v2, v3, :cond_0
+
+    .line 744
+    :try_start_0
+    invoke-virtual {v1, v0}, Landroid/view/WindowManager$LayoutParams;->setFitInsetsTypes(I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 746
+    goto :goto_0
+
+    .line 745
+    :catchall_0
+    move-exception v0
+
+    .line 748
+    :cond_0
+    :goto_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    const/high16 v2, 0x14000000
+
+    invoke-virtual {v0, v2}, Lcom/termux/app/ux/UxClickService$CaptureView;->setBackgroundColor(I)V
+
+    .line 749
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxClickService;->addWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
+
+    .line 752
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    new-instance v1, Lcom/termux/app/ux/UxClickService$4;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxClickService$4;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxClickService$CaptureView;->post(Ljava/lang/Runnable;)Z
+
+    .line 758
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    new-instance v1, Lcom/termux/app/ux/UxClickService$5;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxClickService$5;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    const-wide/16 v2, 0x12c
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 765
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->buildRecordBar()Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    .line 766
+    const/4 v0, -0x2
+
+    invoke-direct {p0, v0, v0}, Lcom/termux/app/ux/UxClickService;->baseLp(II)Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v0
+
+    .line 768
+    const/16 v1, 0x31
+
+    iput v1, v0, Landroid/view/WindowManager$LayoutParams;->gravity:I
+
+    .line 769
+    const/high16 v1, 0x428c0000    # 70.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    .line 770
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxClickService;->addWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
+
+    .line 772
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/termux/app/ux/UxClickService;->lastTapAt:J
+
+    .line 773
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->updateBarText()V
+
+    .line 774
+    return-void
+.end method
+
+.method private barButton(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    .locals 4
+
+    .line 814
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->uiCtx:Landroid/content/Context;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 815
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 816
+    const/high16 p1, 0x41480000    # 12.5f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 817
+    const-string p1, "sans-serif-medium"
+
+    const/4 v1, 0x0
+
+    invoke-static {p1, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 818
+    const/4 p1, -0x1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 819
+    new-instance p1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 820
+    const v1, 0x1fffffff
+
+    invoke-virtual {p1, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 821
+    const/high16 v1, 0x41800000    # 16.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {p1, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 822
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 823
+    const/high16 p1, 0x41400000    # 12.0f
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    const/high16 v2, 0x40c00000    # 6.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result p1
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v3, p1, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 824
+    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x2
+
+    invoke-direct {p1, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 825
+    const/high16 v1, 0x41000000    # 8.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    iput v1, p1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 826
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 827
+    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 828
+    return-object v0
+.end method
+
+.method private baseLp(II)Landroid/view/WindowManager$LayoutParams;
+    .locals 6
+
+    .line 1224
+    new-instance v0, Landroid/view/WindowManager$LayoutParams;
+
+    const/16 v4, 0x108
+
+    const/4 v5, -0x3
+
+    const/16 v3, 0x7f0
+
+    move v1, p1
+
+    move v2, p2
+
+    invoke-direct/range {v0 .. v5}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
+
+    .line 1229
+    return-object v0
+.end method
+
+.method public static bindUi(Lcom/termux/app/ux/UxClickService$Ui;)V
+    .locals 0
+
+    .line 127
+    sput-object p0, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 128
+    return-void
+.end method
+
+.method private buildRecordBar()Landroid/widget/LinearLayout;
+    .locals 5
+
+    .line 776
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->uiCtx:Landroid/content/Context;
+
+    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 777
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 778
+    const/16 v1, 0x10
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 779
+    new-instance v1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 780
+    const v2, -0xdefece8
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 781
+    const/high16 v2, 0x41b00000    # 22.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 782
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 783
+    const/high16 v1, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    const/high16 v2, 0x41000000    # 8.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v4
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v3, v4, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 785
+    new-instance v1, Landroid/widget/TextView;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->uiCtx:Landroid/content/Context;
+
+    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 786
+    const-string v2, "uxclick_count"
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
+
+    .line 787
+    const/high16 v2, 0x41480000    # 12.5f
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 788
+    const v2, -0x1a1815
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 789
+    const-string v2, "0 \u70b9"
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 790
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 792
+    new-instance v1, Lcom/termux/app/ux/UxClickService$6;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxClickService$6;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    const-string v2, "\u6682\u505c"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxClickService;->barButton(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 798
+    new-instance v1, Lcom/termux/app/ux/UxClickService$7;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxClickService$7;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    const-string v2, "\u5b8c\u6210"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxClickService;->barButton(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 804
+    new-instance v1, Lcom/termux/app/ux/UxClickService$8;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxClickService$8;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    const-string v2, "\u53d6\u6d88"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxClickService;->barButton(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 810
+    return-object v0
+.end method
+
+.method private countdown(I)V
+    .locals 4
+
+    .line 629
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    if-nez v0, :cond_0
+
+    .line 630
+    return-void
+
+    .line 632
+    :cond_0
+    if-gtz p1, :cond_1
+
+    .line 633
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->removeCountdown()V
+
+    .line 634
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->armCapture()V
+
+    .line 635
+    return-void
+
+    .line 637
+    :cond_1
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->showCountdown(I)V
+
+    .line 638
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    new-instance v1, Lcom/termux/app/ux/UxClickService$3;
+
+    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxClickService$3;-><init>(Lcom/termux/app/ux/UxClickService;I)V
+
+    const-wide/16 v2, 0x3e8
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 644
+    return-void
+.end method
+
+.method private dp(F)I
+    .locals 1
+
+    .line 1261
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+
+    mul-float p1, p1, v0
+
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    add-float/2addr p1, v0
+
+    float-to-int p1, p1
+
+    return p1
+.end method
+
+.method public static get()Lcom/termux/app/ux/UxClickService;
+    .locals 1
+
+    .line 123
+    sget-object v0, Lcom/termux/app/ux/UxClickService;->instance:Lcom/termux/app/ux/UxClickService;
+
+    return-object v0
+.end method
+
+.method public static isEnabled(Landroid/content/Context;)Z
+    .locals 3
+
+    .line 131
+    sget-object v0, Lcom/termux/app/ux/UxClickService;->instance:Lcom/termux/app/ux/UxClickService;
+
+    if-eqz v0, :cond_0
+
+    .line 132
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 135
+    :cond_0
+    const/4 v0, 0x0
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v1
+
+    const-string v2, "enabled_accessibility_services"
+
+    invoke-static {v1, v2}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 137
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    .line 138
+    return v0
+
+    .line 140
+    :cond_1
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v2, "/com.termux.app.ux.UxClickService"
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 141
+    invoke-virtual {v1, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p0
+
+    .line 142
+    :catchall_0
+    move-exception p0
+
+    .line 143
+    return v0
+.end method
+
+.method public static isInjectedEvent(Landroid/view/MotionEvent;)Z
+    .locals 7
+
+    .line 1133
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    .line 1134
+    return v0
+
+    .line 1138
+    :cond_0
+    sget-object v1, Lcom/termux/app/ux/UxClickService;->instance:Lcom/termux/app/ux/UxClickService;
+
+    .line 1139
+    if-eqz v1, :cond_8
+
+    iget-boolean v2, v1, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    if-nez v2, :cond_1
+
+    iget-boolean v1, v1, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    if-nez v1, :cond_1
+
+    goto :goto_2
+
+    .line 1142
+    :cond_1
+    sget-wide v1, Lcom/termux/app/ux/UxClickService;->lastInjectUptime:J
+
+    .line 1143
+    const-wide/16 v3, 0x0
+
+    cmp-long v5, v1, v3
+
+    if-gtz v5, :cond_2
+
+    .line 1144
+    return v0
+
+    .line 1146
+    :cond_2
+    invoke-virtual {p0}, Landroid/view/MotionEvent;->getEventTime()J
+
+    move-result-wide v3
+
+    sub-long/2addr v3, v1
+
+    .line 1147
+    invoke-virtual {p0}, Landroid/view/MotionEvent;->getFlags()I
+
+    move-result v1
+
+    and-int/lit16 v1, v1, 0x800
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_3
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v1, 0x0
+
+    .line 1148
+    :goto_0
+    if-eqz v1, :cond_5
+
+    .line 1152
+    const-wide/16 v5, -0x1f4
+
+    cmp-long p0, v3, v5
+
+    if-lez p0, :cond_4
+
+    const-wide/16 v5, 0x1388
+
+    cmp-long p0, v3, v5
+
+    if-gez p0, :cond_4
+
+    const/4 v0, 0x1
+
+    :cond_4
+    return v0
+
+    .line 1156
+    :cond_5
+    invoke-virtual {p0}, Landroid/view/MotionEvent;->getRawX()F
+
+    move-result v1
+
+    sget v5, Lcom/termux/app/ux/UxClickService;->lastInjectX:I
+
+    int-to-float v5, v5
+
+    sub-float/2addr v1, v5
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    const/high16 v5, 0x41c00000    # 24.0f
+
+    cmpg-float v1, v1, v5
+
+    if-gtz v1, :cond_6
+
+    .line 1157
+    invoke-virtual {p0}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result p0
+
+    sget v1, Lcom/termux/app/ux/UxClickService;->lastInjectY:I
+
+    int-to-float v1, v1
+
+    sub-float/2addr p0, v1
+
+    invoke-static {p0}, Ljava/lang/Math;->abs(F)F
+
+    move-result p0
+
+    cmpg-float p0, p0, v5
+
+    if-gtz p0, :cond_6
+
+    const/4 p0, 0x1
+
+    goto :goto_1
+
+    :cond_6
+    const/4 p0, 0x0
+
+    .line 1158
+    :goto_1
+    if-eqz p0, :cond_7
+
+    const-wide/16 v5, -0xc8
+
+    cmp-long p0, v3, v5
+
+    if-lez p0, :cond_7
+
+    const-wide/16 v5, 0x258
+
+    cmp-long p0, v3, v5
+
+    if-gez p0, :cond_7
+
+    const/4 v0, 0x1
+
+    :cond_7
+    return v0
+
+    .line 1140
+    :cond_8
+    :goto_2
+    return v0
+.end method
+
+.method private nextGap()I
+    .locals 3
+
+    .line 1110
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v0, v0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    .line 1113
+    :cond_0
+    iget v0, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v1, v1, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    const/16 v2, 0x28
+
+    if-ge v0, v1, :cond_1
+
+    .line 1114
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v0, v0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    iget v1, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/termux/app/ux/UxClickStore$Point;
+
+    iget v0, v0, Lcom/termux/app/ux/UxClickStore$Point;->d:I
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    return v0
+
+    .line 1116
+    :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v0, v0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    const/4 v1, 0x0
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/termux/app/ux/UxClickStore$Point;
+
+    iget v0, v0, Lcom/termux/app/ux/UxClickStore$Point;->d:I
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    return v0
+
+    .line 1111
+    :cond_2
+    :goto_0
+    const/16 v0, 0x190
+
+    return v0
+.end method
+
+.method private onCaptureSized()V
+    .locals 0
+
+    .line 718
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->alignCaptureToScreen()V
+
+    .line 719
+    return-void
+.end method
+
+.method private onCapturedTap(FF)V
+    .locals 6
+
+    .line 865
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    .line 866
+    iget-wide v2, p0, Lcom/termux/app/ux/UxClickService;->lastTapAt:J
+
+    sub-long v2, v0, v2
+
+    const-wide/16 v4, 0x4e20
+
+    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v2
+
+    const-wide/16 v4, 0x28
+
+    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v2
+
+    long-to-int v3, v2
+
+    .line 867
+    iput-wide v0, p0, Lcom/termux/app/ux/UxClickService;->lastTapAt:J
+
+    .line 868
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    new-instance v1, Lcom/termux/app/ux/UxClickStore$Point;
+
+    invoke-static {p1}, Ljava/lang/Math;->round(F)I
+
+    move-result p1
+
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    invoke-direct {v1, p1, p2, v3}, Lcom/termux/app/ux/UxClickStore$Point;-><init>(III)V
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 869
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->updateBarText()V
+
+    .line 870
+    return-void
+.end method
+
+.method public static openSettings(Landroid/content/Context;)V
+    .locals 3
+
+    .line 149
+    const/high16 v0, 0x10000000
+
+    :try_start_0
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.settings.ACCESSIBILITY_SETTINGS"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    .line 150
+    invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    .line 151
+    invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 159
+    goto :goto_0
+
+    .line 152
+    :catchall_0
+    move-exception v1
+
+    .line 154
+    :try_start_1
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.settings.SETTINGS"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    .line 155
+    invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    .line 156
+    invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 158
+    goto :goto_0
+
+    .line 157
+    :catchall_1
+    move-exception p0
+
+    .line 160
+    :goto_0
+    return-void
+.end method
+
+.method private pushSettingsToOverlay()V
+    .locals 10
+
+    .line 379
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_0
+
+    goto :goto_1
+
+    .line 384
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->mode:I
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_1
+
+    .line 385
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-boolean v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->loopForever:Z
+
+    .line 386
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->loopCount:I
+
+    move v6, v0
+
+    move v7, v1
+
+    goto :goto_0
+
+    .line 388
+    :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-boolean v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->singleLoopForever:Z
+
+    .line 389
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->singleLoopCount:I
+
+    move v6, v0
+
+    move v7, v1
+
+    .line 391
+    :goto_0
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-wide v3, v0, Lcom/termux/app/ux/UxClickStore$Settings;->intervalMs:J
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-boolean v5, v0, Lcom/termux/app/ux/UxClickStore$Settings;->unitIsMs:Z
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-wide v8, v0, Lcom/termux/app/ux/UxClickStore$Settings;->selectedConfigId:J
+
+    invoke-virtual/range {v2 .. v9}, Lcom/termux/app/ux/UxClickOverlay;->applySettings(JZZIJ)V
+
+    .line 393
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-boolean v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->showMarker:Z
+
+    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->setMarkerVisible(Z)V
+
+    .line 394
+    return-void
+
+    .line 380
+    :cond_2
+    :goto_1
+    return-void
+.end method
+
+.method private removeCountdown()V
+    .locals 1
+
+    .line 671
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->countdownPill:Landroid/view/View;
+
+    if-eqz v0, :cond_0
+
+    .line 672
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->countdownPill:Landroid/view/View;
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->removeWindow(Landroid/view/View;)V
+
+    .line 673
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->countdownPill:Landroid/view/View;
+
+    .line 675
+    :cond_0
+    return-void
+.end method
+
+.method private removeWindow(Landroid/view/View;)V
+    .locals 1
+
+    .line 1246
+    :try_start_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    if-eqz v0, :cond_0
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    .line 1247
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    invoke-interface {v0, p1}, Landroid/view/WindowManager;->removeViewImmediate(Landroid/view/View;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1250
+    :cond_0
+    goto :goto_0
+
+    .line 1249
+    :catchall_0
+    move-exception p1
+
+    .line 1251
+    :goto_0
+    return-void
+.end method
+
+.method private showCountdown(I)V
+    .locals 4
+
+    .line 647
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->removeCountdown()V
+
+    .line 648
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->uiCtx:Landroid/content/Context;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 649
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, " \u79d2\u540e\u5f00\u59cb\u5f55\u5236\n\u5148\u5207\u5230\u8981\u70b9\u51fb\u7684\u9875\u9762"
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 650
+    const/high16 p1, 0x41500000    # 13.0f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 651
+    const/4 p1, -0x1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 652
+    const/16 p1, 0x11
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 653
+    const/high16 p1, 0x40000000    # 2.0f
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result p1
+
+    int-to-float p1, p1
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, p1, v1}, Landroid/widget/TextView;->setLineSpacing(FF)V
+
+    .line 654
+    new-instance p1, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 655
+    const v1, -0x19efece8
+
+    invoke-virtual {p1, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 656
+    const/high16 v1, 0x41800000    # 16.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {p1, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 657
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 658
+    const/high16 p1, 0x41900000    # 18.0f
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result p1
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v3, p1, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 660
+    const/4 p1, -0x2
+
+    invoke-direct {p0, p1, p1}, Lcom/termux/app/ux/UxClickService;->baseLp(II)Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object p1
+
+    .line 662
+    const/16 v1, 0x31
+
+    iput v1, p1, Landroid/view/WindowManager$LayoutParams;->gravity:I
+
+    .line 663
+    const/high16 v1, 0x42dc0000    # 110.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->dp(F)I
+
+    move-result v1
+
+    iput v1, p1, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    .line 665
+    iget v1, p1, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    or-int/lit8 v1, v1, 0x10
+
+    iput v1, p1, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    .line 666
+    invoke-direct {p0, v0, p1}, Lcom/termux/app/ux/UxClickService;->addWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
+
+    .line 667
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->countdownPill:Landroid/view/View;
+
+    .line 668
+    return-void
+.end method
+
+.method private startSingle()V
+    .locals 6
+
+    .line 457
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_0
+
+    .line 458
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 460
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->markerX:I
+
+    .line 461
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->markerY:I
+
+    .line 462
+    if-ltz v0, :cond_1
+
+    if-gez v1, :cond_2
+
+    .line 463
+    :cond_1
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v2, :cond_2
+
+    .line 464
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->getMarkerX()I
+
+    move-result v0
+
+    .line 465
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v1}, Lcom/termux/app/ux/UxClickOverlay;->getMarkerY()I
+
+    move-result v1
+
+    .line 468
+    :cond_2
+    if-ltz v0, :cond_8
+
+    if-gez v1, :cond_3
+
+    goto :goto_0
+
+    .line 475
+    :cond_3
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v2, v2, Lcom/termux/app/ux/UxClickStore$Settings;->markerX:I
+
+    if-ne v2, v0, :cond_4
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v2, v2, Lcom/termux/app/ux/UxClickStore$Settings;->markerY:I
+
+    if-eq v2, v1, :cond_5
+
+    .line 476
+    :cond_4
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput v0, v2, Lcom/termux/app/ux/UxClickStore$Settings;->markerX:I
+
+    .line 477
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput v1, v0, Lcom/termux/app/ux/UxClickStore$Settings;->markerY:I
+
+    .line 478
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    invoke-static {p0, v0}, Lcom/termux/app/ux/UxClickStore;->saveSettings(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Settings;)V
+
+    .line 480
+    :cond_5
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    .line 481
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/termux/app/ux/UxClickService;->singleRuns:I
+
+    .line 482
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v1, :cond_6
+
+    .line 483
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxClickOverlay;->setRunning(Z)V
+
+    .line 485
+    :cond_6
+    sget-object v1, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 486
+    if-eqz v1, :cond_7
+
+    .line 487
+    invoke-interface {v1, v0}, Lcom/termux/app/ux/UxClickService$Ui;->onPlayStateChanged(Z)V
+
+    .line 489
+    :cond_7
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->singleStep:Ljava/lang/Runnable;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-wide v2, v2, Lcom/termux/app/ux/UxClickStore$Settings;->intervalMs:J
+
+    const-wide/16 v4, 0x32
+
+    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v2
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 490
+    return-void
+
+    .line 469
+    :cond_8
+    :goto_0
+    const-string v0, "\u8fd8\u6ca1\u6709\u8bbe\u7f6e\u70b9\u51fb\u4f4d\u7f6e"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 470
+    return-void
+.end method
+
+.method private tap(II)Z
+    .locals 9
+
+    .line 1172
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_0
+
+    .line 1173
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->setMarkerTouchThrough(Z)V
+
+    .line 1176
+    :cond_0
+    const-wide/16 v1, 0x78
+
+    :try_start_0
+    new-instance v4, Landroid/graphics/Path;
+
+    invoke-direct {v4}, Landroid/graphics/Path;-><init>()V
+
+    .line 1177
+    int-to-float v0, p1
+
+    int-to-float v3, p2
+
+    invoke-virtual {v4, v0, v3}, Landroid/graphics/Path;->moveTo(FF)V
+
+    .line 1178
+    new-instance v3, Landroid/accessibilityservice/GestureDescription$StrokeDescription;
+
+    const-wide/16 v5, 0x0
+
+    const-wide/16 v7, 0x3c
+
+    invoke-direct/range {v3 .. v8}, Landroid/accessibilityservice/GestureDescription$StrokeDescription;-><init>(Landroid/graphics/Path;JJ)V
+
+    .line 1180
+    new-instance v0, Landroid/accessibilityservice/GestureDescription$Builder;
+
+    invoke-direct {v0}, Landroid/accessibilityservice/GestureDescription$Builder;-><init>()V
+
+    invoke-virtual {v0, v3}, Landroid/accessibilityservice/GestureDescription$Builder;->addStroke(Landroid/accessibilityservice/GestureDescription$StrokeDescription;)Landroid/accessibilityservice/GestureDescription$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/accessibilityservice/GestureDescription$Builder;->build()Landroid/accessibilityservice/GestureDescription;
+
+    move-result-object v0
+
+    .line 1183
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v3
+
+    sput-wide v3, Lcom/termux/app/ux/UxClickService;->lastInjectUptime:J
+
+    .line 1184
+    sput p1, Lcom/termux/app/ux/UxClickService;->lastInjectX:I
+
+    .line 1185
+    sput p2, Lcom/termux/app/ux/UxClickService;->lastInjectY:I
+
+    .line 1186
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, v0, p1, p1}, Lcom/termux/app/ux/UxClickService;->dispatchGesture(Landroid/accessibilityservice/GestureDescription;Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;Landroid/os/Handler;)Z
+
+    move-result p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1190
+    iget-object p2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz p2, :cond_1
+
+    .line 1191
+    iget-object p2, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    new-instance v0, Lcom/termux/app/ux/UxClickService$11;
+
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxClickService$11;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    invoke-virtual {p2, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 1186
+    :cond_1
+    return p1
+
+    .line 1187
+    :catchall_0
+    move-exception v0
+
+    .line 1188
+    nop
+
+    .line 1190
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz p1, :cond_2
+
+    .line 1191
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    new-instance p2, Lcom/termux/app/ux/UxClickService$11;
+
+    invoke-direct {p2, p0}, Lcom/termux/app/ux/UxClickService$11;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    invoke-virtual {p1, p2, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 1188
+    :cond_2
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method private toast(Ljava/lang/String;)V
+    .locals 2
+
+    .line 1255
+    :try_start_0
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1257
+    goto :goto_0
+
+    .line 1256
+    :catchall_0
+    move-exception p1
+
+    .line 1258
+    :goto_0
+    return-void
+.end method
+
+.method private togglePause()V
+    .locals 4
+
+    .line 832
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    if-nez v0, :cond_0
+
+    .line 833
+    return-void
+
+    .line 835
+    :cond_0
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    const/4 v1, 0x1
+
+    xor-int/2addr v0, v1
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    .line 836
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickService$CaptureView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/WindowManager$LayoutParams;
+
+    .line 837
+    iget-boolean v2, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    if-eqz v2, :cond_1
+
+    .line 838
+    iget v2, v0, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    or-int/lit8 v2, v2, 0x10
+
+    iput v2, v0, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    goto :goto_0
+
+    .line 840
+    :cond_1
+    iget v2, v0, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    and-int/lit8 v2, v2, -0x11
+
+    iput v2, v0, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    .line 841
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v2
+
+    iput-wide v2, p0, Lcom/termux/app/ux/UxClickService;->lastTapAt:J
+
+    .line 844
+    :goto_0
+    :try_start_0
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-interface {v2, v3, v0}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 846
+    goto :goto_1
+
+    .line 845
+    :catchall_0
+    move-exception v0
+
+    .line 847
+    :goto_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_3
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v0
+
+    if-le v0, v1, :cond_3
+
+    .line 848
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    iget-boolean v1, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    if-eqz v1, :cond_2
+
+    const-string v1, "\u7ee7\u7eed"
+
+    goto :goto_2
+
+    :cond_2
+    const-string v1, "\u6682\u505c"
+
+    :goto_2
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 850
+    :cond_3
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->updateBarText()V
+
+    .line 851
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    if-eqz v0, :cond_4
+
+    const-string v0, "\u5df2\u6682\u505c\uff0c\u53ef\u81ea\u7531\u5207\u6362\u9875\u9762"
+
+    goto :goto_3
+
+    :cond_4
+    const-string v0, "\u7ee7\u7eed\u5f55\u5236"
+
+    :goto_3
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 852
+    return-void
+.end method
+
+.method private toggleRun()V
+    .locals 2
+
+    .line 440
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    if-nez v0, :cond_5
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    if-eqz v0, :cond_0
+
+    goto :goto_2
+
+    .line 444
+    :cond_0
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->getMode()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_4
+
+    .line 445
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    if-eqz v0, :cond_3
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v0, v0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    goto :goto_1
+
+    .line 449
+    :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-boolean v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->loopForever:Z
+
+    if-eqz v1, :cond_2
+
+    const/4 v1, 0x0
+
+    goto :goto_0
+
+    :cond_2
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->loopCount:I
+
+    :goto_0
+    invoke-virtual {p0, v0, v1}, Lcom/termux/app/ux/UxClickService;->play(Lcom/termux/app/ux/UxClickStore$Script;I)V
+
+    .line 450
+    return-void
+
+    .line 446
+    :cond_3
+    :goto_1
+    const-string v0, "\u8bf7\u5148\u9009\u4e00\u4e2a\u914d\u7f6e\uff0c\u6216\u5f55\u5236\u4e00\u4e2a\u65b0\u7684"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 447
+    return-void
+
+    .line 452
+    :cond_4
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->startSingle()V
+
+    .line 453
+    return-void
+
+    .line 441
+    :cond_5
+    :goto_2
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
+
+    .line 442
+    return-void
+.end method
+
+.method private updateBarText()V
+    .locals 3
+
+    .line 855
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    if-nez v0, :cond_0
+
+    .line 856
+    return-void
+
+    .line 858
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    const-string v1, "uxclick_count"
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    .line 859
+    if-eqz v0, :cond_2
+
+    .line 860
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " \u70b9"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-boolean v2, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    if-eqz v2, :cond_1
+
+    const-string v2, " \u00b7 \u5df2\u6682\u505c"
+
+    goto :goto_0
+
+    :cond_1
+    const-string v2, ""
+
+    :goto_0
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 862
+    :cond_2
+    return-void
+.end method
+
+
+# virtual methods
+.method public applyInterval(JZ)V
+    .locals 1
+
+    .line 340
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_0
+
+    .line 341
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 343
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput-wide p1, v0, Lcom/termux/app/ux/UxClickStore$Settings;->intervalMs:J
+
+    .line 344
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput-boolean p3, p1, Lcom/termux/app/ux/UxClickStore$Settings;->unitIsMs:Z
+
+    .line 345
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxClickStore;->saveSettings(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Settings;)V
+
+    .line 346
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 347
+    return-void
+.end method
+
+.method public applyLoop(ZI)V
+    .locals 1
+
+    .line 351
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_0
+
+    .line 352
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 354
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput-boolean p1, v0, Lcom/termux/app/ux/UxClickStore$Settings;->loopForever:Z
+
+    .line 355
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput p2, p1, Lcom/termux/app/ux/UxClickStore$Settings;->loopCount:I
+
+    .line 356
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxClickStore;->saveSettings(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Settings;)V
+
+    .line 357
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 358
+    return-void
+.end method
+
+.method public applySingleLoop(ZI)V
+    .locals 1
+
+    .line 362
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_0
+
+    .line 363
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 365
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput-boolean p1, v0, Lcom/termux/app/ux/UxClickStore$Settings;->singleLoopForever:Z
+
+    .line 366
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput p2, p1, Lcom/termux/app/ux/UxClickStore$Settings;->singleLoopCount:I
+
+    .line 367
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxClickStore;->saveSettings(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Settings;)V
+
+    .line 368
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 369
+    return-void
+.end method
+
+.method public getMode()I
+    .locals 1
+
+    .line 427
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_0
+
+    .line 428
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 430
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->mode:I
+
+    return v0
+.end method
+
+.method public getOverlayError()Ljava/lang/String;
+    .locals 1
+
+    .line 317
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->lastOverlayError:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public hideOverlay()V
+    .locals 1
+
+    .line 328
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
+
+    .line 329
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_0
+
+    .line 330
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->hide()V
+
+    .line 332
+    :cond_0
+    return-void
+.end method
+
+.method public isOverlayVisible()Z
+    .locals 1
+
+    .line 335
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
+.end method
+
+.method public isPlaying()Z
+    .locals 1
+
+    .line 596
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    return v0
+.end method
+
+.method public isRecording()Z
+    .locals 1
+
+    .line 592
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    return v0
+.end method
+
+.method public isRunning()Z
+    .locals 1
+
+    .line 607
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    if-nez v0, :cond_1
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/4 v0, 0x1
+
+    :goto_1
+    return v0
+.end method
+
+.method public onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+    .locals 1
+
+    .line 554
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    if-eqz v0, :cond_0
+
+    .line 555
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxAdSkipEngine;->onEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+
+    .line 557
+    :cond_0
+    return-void
+.end method
+
+.method public onInterrupt()V
+    .locals 1
+
+    .line 568
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
+
+    .line 569
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    if-eqz v0, :cond_0
+
+    .line 570
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxClickService;->stopRecording(Z)V
+
+    .line 572
+    :cond_0
+    return-void
+.end method
+
+.method protected onServiceConnected()V
+    .locals 2
+
+    .line 166
+    invoke-super {p0}, Landroid/accessibilityservice/AccessibilityService;->onServiceConnected()V
+
+    .line 167
+    sput-object p0, Lcom/termux/app/ux/UxClickService;->instance:Lcom/termux/app/ux/UxClickService;
+
+    .line 168
+    const-string v0, "window"
+
+    invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxClickService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/WindowManager;
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->wm:Landroid/view/WindowManager;
+
+    .line 169
+    iput-object p0, p0, Lcom/termux/app/ux/UxClickService;->uiCtx:Landroid/content/Context;
+
+    .line 170
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 173
+    invoke-static {p0}, Lcom/termux/app/ux/UxAdSkipEngine;->applyServiceInfo(Landroid/accessibilityservice/AccessibilityService;)V
+
+    .line 174
+    new-instance v0, Lcom/termux/app/ux/UxAdSkipEngine;
+
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxAdSkipEngine;-><init>(Landroid/accessibilityservice/AccessibilityService;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    .line 175
+    new-instance v0, Lcom/termux/app/ux/UxClickOverlay;
+
+    new-instance v1, Lcom/termux/app/ux/UxClickService$1;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxClickService$1;-><init>(Lcom/termux/app/ux/UxClickService;)V
+
+    invoke-direct {v0, p0, v1}, Lcom/termux/app/ux/UxClickOverlay;-><init>(Landroid/content/Context;Lcom/termux/app/ux/UxClickOverlay$Host;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    .line 248
+    return-void
+.end method
+
+.method public onUnbind(Landroid/content/Intent;)Z
+    .locals 2
+
+    .line 576
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/termux/app/ux/UxClickService;->instance:Lcom/termux/app/ux/UxClickService;
+
+    .line 577
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    if-eqz v1, :cond_0
+
+    .line 578
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    invoke-virtual {v1}, Lcom/termux/app/ux/UxAdSkipEngine;->shutdown()V
+
+    .line 579
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    .line 581
+    :cond_0
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
+
+    .line 582
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->hideOverlay()V
+
+    .line 583
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    if-eqz v0, :cond_1
+
+    .line 584
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxClickService;->stopRecording(Z)V
+
+    .line 586
+    :cond_1
+    invoke-super {p0, p1}, Landroid/accessibilityservice/AccessibilityService;->onUnbind(Landroid/content/Intent;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public play(Lcom/termux/app/ux/UxClickStore$Script;I)V
+    .locals 3
+
+    .line 1040
+    if-eqz p1, :cond_6
+
+    iget-object v0, p1, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    .line 1044
+    :cond_0
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    if-eqz v0, :cond_1
+
+    .line 1045
+    const-string p1, "\u8bf7\u5148\u7ed3\u675f\u5f55\u5236"
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 1046
+    return-void
+
+    .line 1050
+    :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_5
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    goto :goto_0
+
+    .line 1056
+    :cond_2
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    .line 1057
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->singleStep:Ljava/lang/Runnable;
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    .line 1058
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopPlay()V
+
+    .line 1059
+    invoke-static {p1}, Lcom/termux/app/ux/UxClickStore;->copyOf(Lcom/termux/app/ux/UxClickStore$Script;)Lcom/termux/app/ux/UxClickStore$Script;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    .line 1060
+    iput p2, p0, Lcom/termux/app/ux/UxClickService;->loopsLeft:I
+
+    .line 1061
+    iput v0, p0, Lcom/termux/app/ux/UxClickService;->loopDone:I
+
+    .line 1062
+    iput v0, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    .line 1063
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    .line 1064
+    iget-object p2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz p2, :cond_3
+
+    .line 1067
+    iget-object p2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {p2, p1}, Lcom/termux/app/ux/UxClickOverlay;->setRunning(Z)V
+
+    .line 1069
+    :cond_3
+    sget-object p2, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 1070
+    if-eqz p2, :cond_4
+
+    .line 1071
+    invoke-interface {p2, p1}, Lcom/termux/app/ux/UxClickService$Ui;->onPlayStateChanged(Z)V
+
+    .line 1073
+    :cond_4
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    iget-object p2, p0, Lcom/termux/app/ux/UxClickService;->step:Ljava/lang/Runnable;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v1, v1, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/termux/app/ux/UxClickStore$Point;
+
+    iget v0, v0, Lcom/termux/app/ux/UxClickStore$Point;->d:I
+
+    const/16 v1, 0xc8
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    int-to-long v0, v0
+
+    invoke-virtual {p1, p2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 1074
+    return-void
+
+    .line 1051
+    :cond_5
+    :goto_0
+    const-string p1, "\u8bf7\u5148\u542f\u52a8\u60ac\u6d6e\u63a7\u5236\u5668"
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 1052
+    return-void
+
+    .line 1041
+    :cond_6
+    :goto_1
+    const-string p1, "\u811a\u672c\u662f\u7a7a\u7684"
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 1042
+    return-void
+.end method
+
+.method public reloadAdSkip()V
+    .locals 1
+
+    .line 561
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    if-eqz v0, :cond_0
+
+    .line 562
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->adSkip:Lcom/termux/app/ux/UxAdSkipEngine;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxAdSkipEngine;->reload()V
+
+    .line 564
+    :cond_0
+    return-void
+.end method
+
+.method public showOverlay()Z
+    .locals 4
+
+    .line 255
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    .line 256
+    const-string v0, "\u65e0\u969c\u788d\u670d\u52a1\u8fd8\u6ca1\u8fde\u4e0a"
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->lastOverlayError:Ljava/lang/String;
+
+    .line 257
+    return v1
+
+    .line 259
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez v0, :cond_1
+
+    .line 260
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 262
+    :cond_1
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->lastOverlayError:Ljava/lang/String;
+
+    .line 264
+    :try_start_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v2, v2, Lcom/termux/app/ux/UxClickStore$Settings;->markerX:I
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v3, v3, Lcom/termux/app/ux/UxClickStore$Settings;->markerY:I
+
+    invoke-virtual {v0, v2, v3}, Lcom/termux/app/ux/UxClickOverlay;->show(II)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 268
+    nop
+
+    .line 269
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    .line 270
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->getLastError()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 271
+    if-nez v0, :cond_2
+
+    const-string v0, "\u7a97\u53e3\u6ca1\u6709\u771f\u6b63\u6dfb\u52a0\u5230\u5c4f\u5e55\u4e0a"
+
+    :cond_2
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->lastOverlayError:Ljava/lang/String;
+
+    .line 272
+    return v1
+
+    .line 274
+    :cond_3
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 275
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v2, v2, Lcom/termux/app/ux/UxClickStore$Settings;->mode:I
+
+    invoke-virtual {v0, v2}, Lcom/termux/app/ux/UxClickOverlay;->setMode(I)V
+
+    .line 276
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->load(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Lcom/termux/app/ux/UxClickOverlay;->setScripts(Ljava/util/List;)V
+
+    .line 277
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->setRunning(Z)V
+
+    .line 278
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-wide v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->selectedConfigId:J
+
+    invoke-static {p0, v0, v1}, Lcom/termux/app/ux/UxClickStore;->find(Landroid/content/Context;J)Lcom/termux/app/ux/UxClickStore$Script;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    .line 279
+    const/4 v0, 0x1
+
+    return v0
+
+    .line 265
+    :catchall_0
+    move-exception v0
+
+    .line 266
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u5185\u90e8\u9519\u8bef\uff1a"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxClickService;->lastOverlayError:Ljava/lang/String;
+
+    .line 267
+    return v1
+.end method
+
+.method public startMultiMode()Z
+    .locals 4
+
+    .line 300
+    nop
+
+    .line 301
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 302
+    :cond_0
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->showOverlay()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 303
+    return v1
+
+    .line 306
+    :cond_1
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxClickService;->switchMode(I)V
+
+    .line 307
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    if-eqz v2, :cond_4
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v2, v2, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    goto :goto_1
+
+    .line 311
+    :cond_2
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->activeScript:Lcom/termux/app/ux/UxClickStore$Script;
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget-boolean v3, v3, Lcom/termux/app/ux/UxClickStore$Settings;->loopForever:Z
+
+    if-eqz v3, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->loopCount:I
+
+    :goto_0
+    invoke-virtual {p0, v2, v1}, Lcom/termux/app/ux/UxClickService;->play(Lcom/termux/app/ux/UxClickStore$Script;I)V
+
+    .line 312
+    return v0
+
+    .line 308
+    :cond_4
+    :goto_1
+    const-string v0, "\u8bf7\u5148\u9009\u4e00\u4e2a\u914d\u7f6e\uff0c\u6216\u5f55\u5236\u4e00\u4e2a\u65b0\u7684"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 309
+    return v1
+.end method
+
+.method public startRecording()V
+    .locals 3
+
+    .line 612
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    if-nez v0, :cond_3
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->isRunning()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_1
+
+    .line 616
+    :cond_0
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    .line 617
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    .line 618
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->clear()V
+
+    .line 621
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v2, :cond_1
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v2}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    :goto_0
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->menuVisibleBeforeRecording:Z
+
+    .line 622
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v0, :cond_2
+
+    .line 623
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->hide()V
+
+    .line 625
+    :cond_2
+    const/4 v0, 0x3
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->countdown(I)V
+
+    .line 626
+    return-void
+
+    .line 613
+    :cond_3
+    :goto_1
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->isRunning()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const-string v0, "\u6b63\u5728\u81ea\u52a8\u70b9\u51fb\uff0c\u5148\u505c\u6b62\u518d\u5f55\u5236"
+
+    goto :goto_2
+
+    :cond_4
+    const-string v0, "\u5df2\u7ecf\u5728\u5f55\u5236\u4e2d"
+
+    :goto_2
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 614
+    return-void
+.end method
+
+.method public startSingleMode()Z
+    .locals 2
+
+    .line 287
+    nop
+
+    .line 288
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 289
+    :cond_0
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->showOverlay()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 290
+    return v1
+
+    .line 293
+    :cond_1
+    invoke-virtual {p0, v1}, Lcom/termux/app/ux/UxClickService;->switchMode(I)V
+
+    .line 294
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->startSingle()V
+
+    .line 295
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public stopPlay()V
+    .locals 4
+
+    .line 1208
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    .line 1209
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    .line 1210
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->step:Ljava/lang/Runnable;
+
+    invoke-virtual {v2, v3}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    .line 1211
+    const/4 v2, 0x0
+
+    iput-object v2, p0, Lcom/termux/app/ux/UxClickService;->current:Lcom/termux/app/ux/UxClickStore$Script;
+
+    .line 1212
+    iput v1, p0, Lcom/termux/app/ux/UxClickService;->pointIndex:I
+
+    .line 1213
+    if-eqz v0, :cond_0
+
+    .line 1214
+    sget-object v0, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 1215
+    if-eqz v0, :cond_0
+
+    .line 1216
+    invoke-interface {v0, v1}, Lcom/termux/app/ux/UxClickService$Ui;->onPlayStateChanged(Z)V
+
+    .line 1219
+    :cond_0
+    return-void
+.end method
+
+.method public stopRecording(Z)V
+    .locals 9
+
+    .line 873
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    if-nez v0, :cond_0
+
+    .line 874
+    return-void
+
+    .line 876
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->recording:Z
+
+    .line 877
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->removeCountdown()V
+
+    .line 878
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_1
+
+    .line 879
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->removeWindow(Landroid/view/View;)V
+
+    .line 880
+    iput-object v2, p0, Lcom/termux/app/ux/UxClickService;->capture:Lcom/termux/app/ux/UxClickService$CaptureView;
+
+    .line 882
+    :cond_1
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    if-eqz v1, :cond_2
+
+    .line 883
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->removeWindow(Landroid/view/View;)V
+
+    .line 884
+    iput-object v2, p0, Lcom/termux/app/ux/UxClickService;->recordBar:Landroid/widget/LinearLayout;
+
+    .line 887
+    :cond_2
+    iget-boolean v1, p0, Lcom/termux/app/ux/UxClickService;->menuVisibleBeforeRecording:Z
+
+    if-eqz v1, :cond_6
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v1, :cond_6
+
+    .line 888
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->menuVisibleBeforeRecording:Z
+
+    .line 889
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    const/4 v3, -0x1
+
+    if-eqz v2, :cond_3
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v2, v2, Lcom/termux/app/ux/UxClickStore$Settings;->markerX:I
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v2, -0x1
+
+    .line 890
+    :goto_0
+    iget-object v4, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-eqz v4, :cond_4
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget v3, v3, Lcom/termux/app/ux/UxClickStore$Settings;->markerY:I
+
+    .line 889
+    :cond_4
+    invoke-virtual {v1, v2, v3}, Lcom/termux/app/ux/UxClickOverlay;->show(II)Z
+
+    .line 891
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v1}, Lcom/termux/app/ux/UxClickOverlay;->isVisible()Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    .line 892
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u60ac\u6d6e\u5c42\u6ca1\u80fd\u6062\u590d\uff1a"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v2}, Lcom/termux/app/ux/UxClickOverlay;->getLastError()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 895
+    :cond_5
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxClickOverlay;->setTouchThrough(Z)V
+
+    .line 896
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 897
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->load(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxClickOverlay;->setScripts(Ljava/util/List;)V
+
+    .line 899
+    :cond_6
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    .line 900
+    if-eqz p1, :cond_8
+
+    if-lez v1, :cond_8
+
+    .line 902
+    new-instance p1, Ljava/util/ArrayList;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    invoke-direct {p1, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    .line 903
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickOverlay;->realScreenSize(Landroid/content/Context;)[I
+
+    move-result-object v2
+
+    .line 904
+    aget v3, v2, v0
+
+    .line 905
+    const/4 v4, 0x1
+
+    aget v2, v2, v4
+
+    .line 906
+    iget-object v5, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    const-string v6, "\u914d\u7f6e "
+
+    if-eqz v5, :cond_7
+
+    .line 907
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->load(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object v6
+
+    invoke-interface {v6}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    add-int/2addr v6, v4
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Lcom/termux/app/ux/UxClickService$9;
+
+    invoke-direct {v5, p0, v3, v2, p1}, Lcom/termux/app/ux/UxClickService$9;-><init>(Lcom/termux/app/ux/UxClickService;IILjava/util/List;)V
+
+    invoke-virtual {v1, v4, v5}, Lcom/termux/app/ux/UxClickOverlay;->showNamePrompt(Ljava/lang/String;Lcom/termux/app/ux/UxClickOverlay$NameListener;)V
+
+    goto :goto_1
+
+    .line 938
+    :cond_7
+    new-instance p1, Lcom/termux/app/ux/UxClickStore$Script;
+
+    invoke-direct {p1}, Lcom/termux/app/ux/UxClickStore$Script;-><init>()V
+
+    .line 939
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v7
+
+    iput-wide v7, p1, Lcom/termux/app/ux/UxClickStore$Script;->id:J
+
+    .line 940
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->load(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object v6
+
+    invoke-interface {v6}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    add-int/2addr v6, v4
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    iput-object v4, p1, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
+
+    .line 941
+    iput v3, p1, Lcom/termux/app/ux/UxClickStore$Script;->w:I
+
+    .line 942
+    iput v2, p1, Lcom/termux/app/ux/UxClickStore$Script;->h:I
+
+    .line 943
+    iget-object v2, p1, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    invoke-interface {v2, v3}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    .line 944
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxClickStore;->add(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Script;)V
+
+    .line 945
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u5df2\u4fdd\u5b58\uff1a"
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, " \u4e2a\u70b9"
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    .line 946
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->afterScriptsChanged()V
+
+    goto :goto_1
+
+    .line 948
+    :cond_8
+    if-eqz p1, :cond_9
+
+    .line 949
+    const-string p1, "\u6ca1\u6709\u5f55\u5236\u5230\u70b9\u51fb"
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickService;->toast(Ljava/lang/String;)V
+
+    goto :goto_2
+
+    .line 948
+    :cond_9
+    :goto_1
+    nop
+
+    .line 951
+    :goto_2
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->recorded:Ljava/util/List;
+
+    invoke-interface {p1}, Ljava/util/List;->clear()V
+
+    .line 952
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->paused:Z
+
+    .line 953
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->afterScriptsChanged()V
+
+    .line 954
+    return-void
+.end method
+
+.method public stopRun()V
+    .locals 4
+
+    .line 534
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->playing:Z
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_1
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/4 v0, 0x1
+
+    .line 535
+    :goto_1
+    iput-boolean v1, p0, Lcom/termux/app/ux/UxClickService;->singleMode:Z
+
+    .line 536
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->handler:Landroid/os/Handler;
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxClickService;->singleStep:Ljava/lang/Runnable;
+
+    invoke-virtual {v2, v3}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    .line 537
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopPlay()V
+
+    .line 538
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz v2, :cond_2
+
+    .line 539
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v2, v1}, Lcom/termux/app/ux/UxClickOverlay;->setRunning(Z)V
+
+    .line 542
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {v2, v1}, Lcom/termux/app/ux/UxClickOverlay;->setMenuTouchThrough(Z)V
+
+    .line 544
+    :cond_2
+    if-eqz v0, :cond_3
+
+    .line 545
+    sget-object v0, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 546
+    if-eqz v0, :cond_3
+
+    .line 547
+    invoke-interface {v0, v1}, Lcom/termux/app/ux/UxClickService$Ui;->onPlayStateChanged(Z)V
+
+    .line 550
+    :cond_3
+    return-void
+.end method
+
+.method public switchMode(I)V
+    .locals 2
+
+    .line 403
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    if-ne p1, v1, :cond_0
+
+    goto :goto_0
+
+    .line 404
+    :cond_0
+    const/4 v1, 0x0
+
+    .line 405
+    :goto_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    if-nez p1, :cond_1
+
+    .line 406
+    invoke-static {p0}, Lcom/termux/app/ux/UxClickStore;->loadSettings(Landroid/content/Context;)Lcom/termux/app/ux/UxClickStore$Settings;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    .line 408
+    :cond_1
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iget p1, p1, Lcom/termux/app/ux/UxClickStore$Settings;->mode:I
+
+    if-ne p1, v1, :cond_2
+
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz p1, :cond_2
+
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {p1}, Lcom/termux/app/ux/UxClickOverlay;->getMode()I
+
+    move-result p1
+
+    if-ne p1, v1, :cond_2
+
+    .line 409
+    return-void
+
+    .line 411
+    :cond_2
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
+
+    .line 412
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    iput v1, p1, Lcom/termux/app/ux/UxClickStore$Settings;->mode:I
+
+    .line 413
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->settings:Lcom/termux/app/ux/UxClickStore$Settings;
+
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxClickStore;->saveSettings(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Settings;)V
+
+    .line 414
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    if-eqz p1, :cond_3
+
+    .line 415
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService;->overlay:Lcom/termux/app/ux/UxClickOverlay;
+
+    invoke-virtual {p1, v1}, Lcom/termux/app/ux/UxClickOverlay;->setMode(I)V
+
+    .line 417
+    invoke-direct {p0}, Lcom/termux/app/ux/UxClickService;->pushSettingsToOverlay()V
+
+    .line 419
+    :cond_3
+    sget-object p1, Lcom/termux/app/ux/UxClickService;->ui:Lcom/termux/app/ux/UxClickService$Ui;
+
+    .line 420
+    if-eqz p1, :cond_4
+
+    .line 421
+    invoke-interface {p1, v0}, Lcom/termux/app/ux/UxClickService$Ui;->onPlayStateChanged(Z)V
+
+    .line 423
+    :cond_4
+    return-void
+.end method
+
+.method public tapAt(II)Z
+    .locals 0
+
+    .line 1163
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxClickService;->tap(II)Z
+
+    move-result p1
+
+    return p1
+.end method

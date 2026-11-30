@@ -1,0 +1,256 @@
+# Termux To Go 定制版 — 工作目录规范
+
+> 这份文档给接手本目录的 AI / agent 阅读。项目是一个基于 Termux 二次打包的定制 APK，
+> 通过 smali 注入方式叠加了服务页、文件页、远程页、工具页和自动点击器。
+> 配套的逐日工作日志见 `.workbuddy/memory/2026-11-28.md`，聊天记录见 `CONVERSATION-HISTORY.md`。
+
+---
+
+## 1. 目录结构
+
+```
+./
+├── AGENTS.md                 本规范文档
+├── CONVERSATION-HISTORY.md   完整聊天记录摘要（给其他 AI 理解上下文）
+├── cleanup_workspace.py      一次性清理脚本（dry-run / --apply）
+├── jdk/                      JDK（编译链依赖）
+├── android-sdk/              Android SDK：platform-tools/adb、platforms/android-36、
+│                             build-tools/36.0.0（d8.jar、apksigner.jar）
+├── termux-app/               原版 Termux 工程，提供签名密钥
+│                             app/testkey_untrusted.jks
+├── tmpbuild/                 构建期原生二进制
+│                             frp/frp_0.72.0_android_arm64/frpc
+│                             bore/arm64/bore
+└── vnc-lab/                  主工作区
+    ├── build-svc.sh          ★ 唯一构建入口（7 步链，最后一步为 adb 安装）
+    ├── ai-src/com/termux/app/ux/   ★ Java 源码（28 个业务类：3 个跳广告）
+    ├── ai-stubs/             javac 编译期 stub（不进 dex）
+    ├── apk-i18n/             ★ 反编译后的 APK 工程（smali + 资源 + Manifest）
+    ├── apktool.jar / apktool-framework/   apktool 及框架
+    ├── tmp/                  ★ 所有调试/构建垃圾的统一归置目录（见第 6 节）
+    │   ├── build/            构建中间目录、unsigned.apk、javac 验证目录
+    │   ├── jvm/              JVM scratch（TMPDIR）
+    │   ├── screenshots/      真机截图
+    │   ├── logs/             构建日志
+    │   └── diag/             UI 审计 / VNC 诊断产物
+    ├── termux-defaults/      内置 termux.properties / colors / font
+    ├── webui/index.html      文件浏览器单页
+    ├── pngtool.py            纯 Python PNG 重编码（绕过 Read 图片哈希缓存）
+    ├── regrant-a11y.sh       无障碍服务重新授权辅助脚本
+    ├── termux-uxsvc-signed.apk    ★ 最终产物
+    ├── oss/ avnc-src/ yb-js/ yuanbao-*.js/html   参考源码 / 内置前端
+    └── fetch_deps.sh         依赖下载脚本
+```
+
+## 2. 构建
+
+```bash
+cd vnc-lab
+bash build-svc.sh              # 构建 + 签名 + adb 安装到 192.168.10.11:39003
+bash build-svc.sh --no-install # 只构建，不安装
+```
+
+7 步链：`javac → d8 → baksmali → 拷贝原生二进制/资源 → 注入 smali + 数十项校验 → apktool build + apksigner → adb 安装`。
+`--no-install` 只跑前 6 步。所有中间产物落在 `vnc-lab/tmp/`（见第 6 节），不在工作区根目录留垃圾。
+
+**构建脚本里写死了绝对路径**（`ROOT=/home/yi/WorkBuddy/2026-11-26-15-36-06`）、设备地址
+（`192.168.10.11:39003`，无线调试端口会变，见第 7 节）、签名口令（`xrj45yWGLbsO7W0v`），
+换机器/设备要改开头几行。
+
+**adb 调试**：每条 adb 命令之间 adb server 会被环境回收，手工调试时把「connect + 实际操作」
+写在同一条命令里；`vnc-lab/tmp/adbx.sh` 是现成包装器（`start-server → connect → 轮询 devices → exec`），
+用法 `bash tmp/adbx.sh shell input tap X Y`，连不上会以 `ADB_UNAVAILABLE` 退出。
+无线调试端口失效需重新配对：`adb pair IP:配对端口 配对码`，再 `adb connect IP:连接端口`。
+产物：`vnc-lab/termux-uxsvc-signed.apk`（约 44M）。
+
+重建脚本时注意三个坑：
+- `apksigner` 包装脚本会重置 PATH 导致找不到 `java`，必须直接
+  `java -jar android-sdk/build-tools/36.0.0/lib/apksigner.jar sign ...`；
+- apktool 构建必须 `-p vnc-lab/apktool-framework`，否则报
+  `Could not create framework directory: /root/.local/share/apktool/framework`；
+- dex→smali 走 `apktool d` 自带的 baksmali，不要用 cmdline-tools 里的 baksmali
+  （JCommander 版本冲突会抛 `NoSuchMethodError`）。
+
+## 3. 注意事项（踩过的坑）
+
+1. **/tmp 只有 10MB tmpfs**：JVM scratch 必须留在项目内，构建脚本已设 `TMPDIR=$L/tmp/jvm`。
+2. **安全删除钩子**：一次 `rm` 目标超过 50 个会被拦截，且 `set -e` 下会静默中断。
+   构建脚本用 `mktemp -d build-XXXXXX`，清理时按「一个目录算一个目标」删除。
+   不要用 `rm -rf` 清 `ai-smali3`，apktool 的 `-f` 会自行重建。
+3. **`ls | head` 会触发 SIGPIPE**，配合 `set -o pipefail` 会让构建静默 exit 141。
+   脚本里改用 `sed -n '1,40p'`。
+4. **编译期 stub 绝不能进 dex**：`UxBasePage` 等 7 个 stub 由白名单排除。
+5. **重签名密钥**：`termux-app/app/testkey_untrusted.jks`，口令在 build-svc.sh 第 239 行。
+6. **MIUI 无障碍服务**：重装 APK / force-stop 后系统会解绑服务，
+   `settings get secure enabled_accessibility_services` 变 `null`，必须走系统 UI 重新打开。
+7. **MIUI 右边缘手势**会吞掉从物理边缘起手的拖动，悬浮菜单默认内缩 48dp、`minX=20dp`。
+8. **截图坐标**：真机物理分辨率 **1080×2340**，Read 工具展示的是缩放图，
+   `adb shell input tap/swipe` 用物理像素，必须换算；优先用 `uiautomator dump` 的真实 bounds。
+9. **Read 图片去重**：按内容哈希缓存，同图换路径不会重新展示 —— 用 `pngtool.py` 重编码绕过。
+10. **页面标题规范**：所有一级页头统一 `24sp/f + BOLD + 主题主文字色`；XML 页面由
+    `styles.xml` 的 `UxPageTitle`（24sp）控制，Java 注入页面写死 24f；副标题统一 12.5sp/f。
+    VNC 内部「桌面」是二级标题，布局里单独覆盖为 18sp，远程页一级标题为「远程」。
+11. **悬浮菜单规范**：只保留「收起」，无「关闭」、无「已就绪」、无模式切换器；
+    菜单宽度常量 132dp（smali 里 float `0x43040000`）。
+    **v13 起悬浮按钮由长条改为正方形四宫格图标**：`UxClickOverlay` 内部类 `GridIconView`
+    自绘 2×2 圆角方块（左上黄 `#FFBB12`/右上蓝 `#2E77ED`/左下灰 `#7A7A7A`/右下蓝 `#2E77ED`），
+    按钮尺寸 48×48dp（`menuLp` 与 `clampMenu` 默认尺寸都改，别再写回 44×72 的「≡」长条）。
+    单点模式蓝色圆圈标记可在菜单「点击标记」开关里收起来：`UxClickStore.Settings.showMarker`
+    （默认 true）持久化，overlay `setMarkerVisible()` + Host 回调 `onMarkerVisibilityChanged`，
+    服务在 `pushSettingsToOverlay()` 里同步。
+
+## 4. 自动点击器关键实现
+
+- `UxTouchGuard.java` 吞掉无障碍服务自注入事件，解决「单点只点一次就停止」。
+- 单点/多点循环配置分离：`singleLoopForever/singleLoopCount` vs `loopForever/loopCount`。
+- 悬浮菜单位置持久化 `menuX/menuY`；`Gravity.TOP|END` 下 x 是从右边缘向左的内缩量。
+- 蓝色标记圆圈只在单点模式显示，多点模式移除，切回单点恢复。
+- **横竖屏坐标适配**（`UxClickOverlay.adaptMarkerToScreen`）：坐标存绝对像素，
+  竖屏 (1080×2340) 拖到 y≈1587 后再进横屏游戏 (2340×1080)，圆圈会越出屏幕底部
+  且注入点击被丢弃，表现为「圆圈消失 + 点击无反应」。修法：坐标一旦超出当前屏幕，
+  按宽高互换比例回拉（`nx=x*w/h, ny=y*h/w`），并同步刷新窗口与持久化；
+  只在越界时动作，所以反复切换不会漂移。注册 `DisplayManager.DisplayListener`
+  保证单点未运行时也能响应旋转。
+- 首次权限引导 `UxPermissionGuide` 共 5 项，第 5 项「自动点击 · 可选」走无障碍服务。
+
+> **已移除：条件动作规则（原 v10，后于 v12 删除）。** 曾为自动点击器页「条件动作 → 设置」
+> 子页面（`UxRuleStore`/`UxRuleEngine`/`UxRulePanel`，识别文字/控件后点击/滑动/长按）。
+> 用户最终决定不要该功能，v12 已彻底移除三个类及其在 `UxClickService`（`reloadRules`/
+> `swipeAt`/`longPressAt`）、`UxAutoClickerPanel`、`UxToolPage` 和 `build-svc.sh` 中的全部接入。
+
+## 5. 跳开屏广告（工具页第四张卡片）
+
+新增于 2026-11-29，沿用自动点击器同一个无障碍服务，不新增授权项。三个类：
+
+- `UxAdSkipStore.java` — 独立 `shared_prefs/ux_adskip.xml`（JSON 单键），配置 `enabled/scanWindowMs/scanIntervalMs/blacklist` 与统计 `skippedCount/lastSkipPkg/lastSkipAt`。默认关闭、窗口 8000ms、间隔 400ms。与点击器配置完全隔离。
+- `UxAdSkipEngine.java` — 识别+注入引擎，由 `UxClickService.onAccessibilityEvent` 喂事件。
+- `UxAdSkipPanel.java` — 工具页详情面板，卡片入口在 `UxToolPage`。
+
+**面板 UI 约定（v5，2026-11-29）**：统计卡片中「已跳过次数」为 30sp 大数字；
+「最近跳过」独占整卡宽度，分三行显示应用名（`getApplicationLabel`，缓存按包名）、
+完整包名（单行 MIDDLE 省略 + 长按 Toast）和时间胶囊。**不要把标签与长值放在同一行**
+（`label weight=1 + value wrap_content` 会被长包名挤压换行）。所有可能过长的值
+（如排除名单）统一用 `singleLine + ellipsize + maxWidth`，不要用 `substring` 手截。
+「识别设置」卡里的三行必须留 8dp 间距（`addSettingRow`），不要紧贴。
+页面底部**不放说明/介绍卡**（用户明确要求，v5 曾加过 ⓘ 信息卡后已移除）；
+需要解释时只放在「开关」卡的描述文案里。
+
+无障碍配置：`ux_click_service.xml` 打开 `canRetrieveWindowContent=true` + `TYPE_WINDOW_CONTENT_CHANGED`，
+`applyServiceInfo()` 在运行时再设一次（APK 热更新时系统不重读 xml）。`capabilities` 应为 33
+（窗口读取 32 + 手势 1），用 `dumpsys accessibility | grep -A12 UxClickService` 核对。
+
+**检测策略的核心约束（改动前务必读懂，否则会重新引入误触）：**
+
+1. **只认明确的跳过词**：`SKIP_WORDS` 仅含 `跳过/skip/btn_skip/splash_skip` 等。
+   **严禁加入 `close`/`关闭`/`×`/`dismiss`/`取消`/`cancel`** —— 应用内对话框的取消按钮会被误点，
+   且 view 的 `resource-id`（如 `btn_close`、`dialog_dismiss`）也拼进匹配文本，加了就出事。
+2. **只在跨包进入时激活一次**：`onEvent` 里窗口重启条件**只允许 `!pkg.equals(windowPkg)`**。
+   曾因写入 `|| now >= scanUntil` 导致 App 内随便弹个对话框都重启完整扫描窗口，
+   这是「点掉软件里面取消按钮」的直接元凶。同包内的 Activity/对话框切换一律忽略。
+3. **轮询必须无条件续期**：`scanRunnable` 结尾直接 `arm(interval, true)`，不能走带节流的
+   `arm()` 分支。早期版本节流看到刚写入的 `lastScanAt` 直接 return，`postDelayed` 永不执行，
+   扫描只跑一次就死，延迟渲染的跳过按钮永远漏掉。
+4. **位置约束**：目标须在顶部 45% 或右侧 38% 区域，且宽 < 35% 屏宽、高 < 18% 屏高；
+   v7 追加**左下/右下角的极小控件**（cy>70%屏高、cx<25%或>75%屏宽、宽<18%屏宽、
+   高<10%屏高）——酷安 Pangle 跳过按钮实测在左下 `[36,1769][102,1819]`（1080×2340）。
+   底部中央的对话框按钮仍然被排除。
+5. 窗口期 550ms 首扫（避开 MIUI 启动快照），内容变化事件 80ms 加速扫描，每窗最多点一次。
+6. 自动点击器 `isRunning()` 时引擎完全让路，两者互斥共用手势通道。
+7. **用户交互熔断**（v3 新增、v4 收敛、v9 精简事件）：只认 `TYPE_VIEW_CLICKED`；
+   `SCROLLED/LONG_CLICKED` 已从 xml 与 `applyServiceInfo()` 移除（v9），避免全系统滚动
+   都唤醒服务。用户在目标包内点击 → `stopWindow()` 永久结束本窗扫描。
+   `press()` 里先设 `selfClickUntil = now + 1200ms`，避免自己注入的
+   `dispatchGesture` 产生的 VIEW_CLICKED 误触熔断。
+8. **同包 Activity 切换不动作**（v4 修正）：v3 曾写成 `stopWindow()`，会误杀
+   SplashActivity→AdActivity 同包开屏；现为忽略，靠交互熔断防误触。
+9. **负向词表 `BLOCK_WORDS`**（v3 新增）：含 `取消/关闭/cancel/close/dismiss/返回` 等词的节点
+   一律跳过，即使同时命中 skip 词。注意 smali 里出现这些词是**排除表**，不是触发词，勿误删。
+10. **可见性与长度**：只点 `isVisibleToUser()==true` 的节点；text 长度 > 20 字符不点。
+11. **Activity 名软过滤**（v3 新增）：`looksLikeInAppActivity()` 对明确含
+    setting/file/remote/manager/detail 等词的 Activity 不开扫描窗口；含 splash/launch/welcome
+    等词则始终视为开屏。混淆短名仍扫描，靠交互熔断兜底。
+
+**为什么不用 GKD 式按 App 规则库**：检索确认 GKD 靠 13000+ 条「包名+Activity+选择器」订阅规则
+做到低误触（https://devpress.csdn.net/v1/article/detail/161093687）。
+本项目无规则库，只能用「跨包进入 + 交互熔断 + 负向词 + 位置 + 可见性」多重通用约束逼近，
+代价是混淆的包名/自绘控件可能漏跳。**漏跳可接受，误点应用内按钮不可接受。**
+
+**v4 修复「跳广告完全失效」的 5 个致命 bug（2026-11-29，务必勿回退）**：
+1. **`looksLikeInAppActivity()` 条件写反**：v3 写成 `if (!looksLikeInAppActivity()) { scanUntil=0 }`，
+   把开屏页窗口关掉、却给应用内页开窗——等于禁用跳广告。已改为 `if (looksLikeInAppActivity())`。
+2. **`getRootInActiveWindow()` 在 MIUI 开屏期返回 null**：已加 `getWindows()` 多窗口遍历兜底，
+   只扫描 packageName == windowPkg 的窗口 root（跳过输入法窗口）。
+3. **同包 Activity 切换即 `stopWindow()`**：很多 App 开屏是 SplashActivity → AdActivity 同包切换，
+   一刀切会杀死广告。已移除，改为对同包切换不动作（交互熔断负责防误触）。
+4. **交互熔断包含 `VIEW_SCROLLED`**：开屏页 RecyclerView 自动滚动会产生 SCROLLED 事件，
+   直接关掉扫描窗口，按钮还没扫描到就没了。已改为**只认 `TYPE_VIEW_CLICKED`**。
+5. **`BLOCK_WORDS` 含裸 `close`**：误杀 id 为 `btn_close_ad` / `ad_skip_close` 的合法跳过按钮。
+   已改为**负向词只匹配可见文本，不匹配 resource-id**。
+
+**Coolapk / 穿山甲（Pangle）适配（v6，2026-11-29）**：酷安开屏广告的跳过控件来自
+`com.byted.pangle.m:id/tt_splash_skip_btn`，常位于**副窗口**，
+`getRootInActiveWindow()` 仍指向主页面树，旧版只在 active root 为 null 时才遍历
+`getWindows()`，所以 QQ 音乐（广告在主窗口）能跳、酷安漏跳。现改为每次扫描都遍历
+`windowPkg` 拥有的全部交互窗口（酷安额外允许 Pangle 宿主窗口），active root 仅作兜底；
+`SKIP_WORDS` 显式加入 `tt_splash_skip_btn`。
+**v8 窗口劫持守卫**：Google 搜索栏（`com.google.android.googlequicksearchbox`）会在别的 App
+开窗时发 `WINDOW_STATE_CHANGED`，2 秒内把 `windowPkg` 从酷安抢走，导致后续扫描全打在
+搜索栏/桌面上。已把该包加入 `IGNORED`，并加 `canStealWindow()`：前台另有非系统 App 时
+拒绝后台包抢窗；active root 为 null（MIUI 开屏常见）时仍放行，避免漏掉酷安自己的 OPEN。
+
+**后台资源开销（v9 实测，2026-11-29）**：跳广告开启、服务常驻时，空闲 20 秒 Termux 进程
+CPU 时间仅 +0.01s（约 0.05% 单核），PSS ≈ 67MB / RSS ≈ 180MB（含 Termux 主页面，不是跳广告
+单独占用）。轮询只在跨包开窗后的 `scanWindowMs`（当前 10000ms）内以 400ms 间隔运行，
+窗口结束即 `removeCallbacks`，空闲时**没有任何定时任务**。面板 1.5s 刷新只在页面可见时注册，
+`onHide()` 即移除。v9 把事件类型从 5 种精简为 3 种（去掉 SCROLLED / LONG_CLICKED），
+进一步减少全系统滚动时的服务唤醒。`notificationTimeout=100` 做事件合批。
+
+**运行时诊断日志**：保留 `OPEN / SEE / MATCH / HIT / PRESS / TAP / CUT / SCAN / scan error` 九个 tag（`UxAdSkip`），
+`SCAN target=... active=... wins=N` 每 2.5s 最多一条，用来确认实际扫的是哪棵树。
+低频且清晰。跳广告失效时用 `adb logcat -s UxAdSkip:D` 看链路：正常开屏应为
+`OPEN → SEE(text=跳过) → MATCH(zone=true) → HIT`。哪一步断掉就查对应防线。
+
+**真机验证（14:08）**：QQ 音乐开屏广告（跳过按钮在启动后 ~3 秒才出现，右上角
+bounds=[901,108][1039,177]）完整命中并点击，`skippedCount` 正确增长、`lastSkipPkg` 更新。
+设备连接：配对后实际端口 `192.168.10.11:39003`（旧 38133 失效），connect 与 install
+必须写在同一条命令（adb daemon 跨命令重启会掉线）。
+
+**验证边界**：真机无带开屏广告的 App，正向跳广告依赖用户实测。已验证项：构建/安装、
+卡片与面板 UI、开关持久化、`capabilities=33`、普通界面误触计数保持 0、扫描每 400ms 持续运行
+（logcat 打点验证过，打点已移除）。复测方法见 `CONVERSATION-HISTORY.md` 时间线末段。
+
+## 6. 调试产物与文档维护规范
+
+**所有调试垃圾统一放 `vnc-lab/tmp/`**，禁止在 `vnc-lab/` 根目录新建临时文件/目录：
+
+| 类型 | 路径 | 例子 |
+|---|---|---|
+| 构建中间目录 / unsigned APK | `tmp/build/` | `build-XXXXXX/`、`termux-uxsvc-unsigned.apk`、`termux-uxsvc-signed.apk.idsig`（apksigner 生成，`build-svc.sh` 自动归位） |
+| javac 静态验证 | `tmp/build/verify-XXXXXX/` | 编译产物、javac.log |
+| JVM scratch | `tmp/jvm/` | `TMPDIR` 指向这里 |
+| 真机截图 | `tmp/screenshots/` | `adskip-panel.png`、`tool-list-adskip.png` |
+| 构建/运行日志 | `tmp/logs/` | `build-adskip-final.log` |
+| UI 审计 / VNC 诊断 | `tmp/diag/` | `ui-audit/`、`vnc-diag-*/` |
+
+`build-svc.sh` 已按此改造（`mktemp -d "$L/tmp/build/build-XXXXXX"`）。手工调试产生的文件也要
+主动归位，**移交前根目录不应出现散落的 `build-??????/`、`*.png`、`vnc-diag-*`、`tmpjvm/`**。
+
+**每个项目阶段结束后必须写文档**，供下一个 AI 无缝接手，三处缺一不可：
+
+1. `AGENTS.md` — 更新规范/约定/踩坑（本文件）。
+2. `CONVERSATION-HISTORY.md` — 追加时间线：日期 → 用户诉求 → 根因 → 改动 → 验证 → 遗留问题。
+3. `.workbuddy/memory/YYYY-MM-DD.md` — 追加当日工作日志（append-only，不覆盖）。
+
+## 7. 真机调试
+
+**2026-11-29 更新：无线调试端口会变，旧地址 `192.168.10.11:38133` 可能失效。**
+连接前先向用户确认当前端口；配对流程：
+```
+adb pair 192.168.10.11:<配对端口> <配对码>   # 配对成功一次即可
+adb connect 192.168.10.11:<当前调试端口>      # 实测为 39003
+```
+**坑**：adb daemon 在每条 Bash 命令间会重启导致跨命令掉线 —— 把 `connect` 和后续操作
+（`shell` / `install`）写在**同一条命令**里，否则报 `device not found`。
+Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明端口不是 adb 或转发断了，
+需用户在设备端确认无线调试开关。截图存 `tmp/screenshots/`，坐标以 `uiautomator dump`
+的 bounds 为准（物理 1080×2340）。

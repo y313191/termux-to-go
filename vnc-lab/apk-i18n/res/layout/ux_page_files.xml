@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="18.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="20.0dip" android:paddingEnd="12.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:id="@id/ux_files_title" android:text="@string/ux_files_title" style="@style/UxPageTitle" />
+            <TextView android:ellipsize="middle" android:id="@id/ux_files_subtitle" android:maxLines="1" style="@style/UxPageSubtitle" />
+        </LinearLayout>
+        <ImageButton android:id="@id/ux_files_storage" android:background="?selectableItemBackgroundBorderless" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ux_ic_storage" android:tint="?uxTextSecondary" android:contentDescription="@string/ux_storage_title" />
+        <ImageButton android:id="@id/ux_files_ftp" android:background="?selectableItemBackgroundBorderless" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ux_ic_ftp" android:tint="?uxTextSecondary" android:contentDescription="@string/ux_ftp_title" />
+        <ImageButton android:id="@id/ux_files_refresh" android:background="?selectableItemBackgroundBorderless" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ux_ic_refresh" android:tint="?uxTextSecondary" android:contentDescription="@string/ux_file_open_with_terminal" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ux_files_path_bar" android:background="@drawable/ux_path_bar_bg" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:paddingStart="6.0dip" android:paddingEnd="12.0dip" android:layout_marginStart="16.0dip" android:layout_marginEnd="16.0dip">
+        <ImageButton android:id="@id/ux_files_up" android:background="?selectableItemBackgroundBorderless" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ux_ic_up" android:tint="@color/ux_accent" android:contentDescription="@string/ux_file_up" />
+        <TextView android:textSize="12.0sp" android:textColor="?uxText" android:ellipsize="start" android:id="@id/ux_files_path" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="~" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="4.0dip" />
+    </LinearLayout>
+    <TextView android:textSize="11.0sp" android:textColor="?uxTextSecondary" android:id="@id/ux_files_count" android:paddingTop="12.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="22.0dip" android:paddingEnd="22.0dip" />
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <ListView android:id="@id/ux_files_list" android:paddingBottom="8.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:divider="@null" android:dividerHeight="0.0dip" android:paddingStart="8.0dip" android:paddingEnd="8.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="?uxTextSecondary" android:gravity="center" android:layout_gravity="center" android:id="@id/ux_files_empty" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/ux_file_empty" />
+    </FrameLayout>
+</LinearLayout>

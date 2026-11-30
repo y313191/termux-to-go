@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TermuxShell" parent="@style/Theme.BaseActivity.DayNight.NoActionBar">
+        <item name="android:textColorPrimary">@color/ux_text_dark</item>
+        <item name="android:textColorSecondary">@color/ux_text_secondary_dark</item>
+        <item name="android:windowBackground">@color/ux_bg_dark</item>
+        <item name="android:textColorHint">@color/ux_text_secondary_dark</item>
+        <item name="android:textColorTertiary">@color/ux_text_secondary_dark</item>
+        <item name="android:statusBarColor">@color/ux_bg_dark</item>
+        <item name="android:navigationBarColor">@color/ux_surface_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/ux_accent</item>
+        <item name="colorPrimaryVariant">@color/ux_accent</item>
+        <item name="uxBg">@color/ux_bg_dark</item>
+        <item name="uxDivider">@color/ux_divider_dark</item>
+        <item name="uxInputBg">@color/ux_input_dark</item>
+        <item name="uxSurface">@color/ux_surface_dark</item>
+        <item name="uxText">@color/ux_text_dark</item>
+        <item name="uxTextSecondary">@color/ux_text_secondary_dark</item>
+    </style>
+</resources>

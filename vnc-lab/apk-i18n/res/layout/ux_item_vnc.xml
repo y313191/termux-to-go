@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/ux_card_bg" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:paddingStart="14.0dip" android:paddingEnd="6.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:background="@drawable/ux_icon_circle_bg" android:layout_width="34.0dip" android:layout_height="34.0dip">
+        <ImageView android:layout_gravity="center" android:layout_width="17.0dip" android:layout_height="17.0dip" android:src="@drawable/ux_ic_vnc" android:tint="@color/ux_accent" android:contentDescription="@null" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?uxText" android:ellipsize="end" android:id="@id/ux_item_vnc_name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <TextView android:textSize="11.0sp" android:textColor="?uxTextSecondary" android:ellipsize="middle" android:id="@id/ux_item_vnc_address" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:maxLines="1" />
+    </LinearLayout>
+    <ImageButton android:id="@id/ux_item_vnc_connect" android:background="?selectableItemBackgroundBorderless" android:layout_width="34.0dip" android:layout_height="34.0dip" android:src="@drawable/ux_ic_play" android:tint="@color/ux_accent" android:contentDescription="@string/ux_vnc_connect" />
+    <ImageButton android:id="@id/ux_item_vnc_delete" android:background="?selectableItemBackgroundBorderless" android:layout_width="34.0dip" android:layout_height="34.0dip" android:src="@drawable/ux_ic_delete" android:tint="?uxTextSecondary" android:contentDescription="@string/ux_vnc_delete" />
+</LinearLayout>

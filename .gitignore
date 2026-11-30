@@ -1,0 +1,25 @@
+# 构建依赖与工具链（体积大、可重新下载，不入库）
+jdk/
+android-sdk/
+tmpbuild/
+termux-app/
+vnc-lab/apktool.jar
+vnc-lab/apktool-framework/
+
+# 构建中间产物
+vnc-lab/tmp/*
+!vnc-lab/tmp/adbx.sh
+vnc-lab/apk-i18n/build/
+vnc-lab/ai-smali*/
+*.apk
+*.idsig
+
+# 参考源码（第三方副本，需要时另行拉取）
+vnc-lab/oss/
+vnc-lab/avnc-src/
+vnc-lab/yb-js/
+
+# 杂项
+.Trash-0/
+*.log
+.DS_Store

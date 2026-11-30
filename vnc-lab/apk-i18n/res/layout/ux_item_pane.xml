@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:paddingTop="7.0dip" android:paddingBottom="7.0dip" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="6.0dip" android:paddingEnd="4.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ux_pane_icon" android:focusable="false" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ux_ic_file" android:contentDescription="@null" />
+    <LinearLayout android:orientation="vertical" android:focusable="false" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="7.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="?uxText" android:ellipsize="middle" android:id="@id/ux_pane_name" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <TextView android:textSize="9.0sp" android:textColor="?uxTextSecondary" android:ellipsize="end" android:id="@id/ux_pane_meta" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="1.0dip" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

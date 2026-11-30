@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:paddingTop="11.0dip" android:paddingBottom="11.0dip" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="8.0dip" android:paddingEnd="8.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:focusable="false" android:layout_width="34.0dip" android:layout_height="34.0dip">
+        <ImageView android:layout_gravity="center" android:id="@id/ux_item_file_icon" android:focusable="false" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@drawable/ux_ic_file" android:contentDescription="@null" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:focusable="false" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="?uxText" android:ellipsize="middle" android:id="@id/ux_item_file_name" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <TextView android:textSize="11.0sp" android:textColor="?uxTextSecondary" android:ellipsize="end" android:id="@id/ux_item_file_meta" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:maxLines="1" />
+    </LinearLayout>
+    <ImageButton android:id="@id/ux_item_file_more" android:background="?selectableItemBackgroundBorderless" android:focusable="false" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/ux_ic_more" android:tint="?uxTextSecondary" android:contentDescription="@string/ux_file_more" />
+</LinearLayout>
