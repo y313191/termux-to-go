@@ -102,6 +102,29 @@ grep -q 'UxLinuxActivity' "$L/apk-i18n/AndroidManifest.xml" \
   || { echo "!! 校验失败: UxLinuxActivity 未注册"; exit 1; }
 [ -f "$L/apk-i18n/assets/ux-rootfs-install.sh" ] \
   || { echo "!! 校验失败: 安装脚本资产缺失"; exit 1; }
+[ -f "$L/apk-i18n/assets/proot-aarch64" ] \
+  || { echo "!! 校验失败: 内置 proot 缺失"; exit 1; }
+[ "$(stat -c%s "$L/apk-i18n/assets/proot-aarch64")" -gt 1000000 ] \
+  || { echo "!! 校验失败: 内置 proot 体积异常"; exit 1; }
+grep -q 'proot-aarch64' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: 未引用内置 proot"; exit 1; }
+grep -q 'PROOT_TMP_DIR' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: 旧启动脚本升级逻辑缺失"; exit 1; }
+check "断链删除" isSymlink "$DST/UxLinuxActivity.smali"
+grep -q 'usr/lib/os-release' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: rootfs 完整性判定未收紧"; exit 1; }
+grep -q 'usr/lib/os-release' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
+  || { echo "!! 校验失败: 安装脚本完整性判定未收紧"; exit 1; }
+check "断链删除" isSymlink "$DST/UxLinuxActivity.smali"
+grep -q 'usr/lib/os-release' "$DST/UxLinuxActivity.smali" \
+  || { echo "!! 校验失败: rootfs 完整性判定未收紧"; exit 1; }
+grep -q 'usr/lib/os-release' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
+  || { echo "!! 校验失败: 安装脚本完整性判定未收紧"; exit 1; }
+grep -q 'PROOT_TMP_DIR' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
+  || { echo "!! 校验失败: 启动脚本模板未指向内置 proot"; exit 1; }
+grep -q -- '--link2symlink' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
+  && { echo "!! 校验失败: 静态 proot 不支持 --link2symlink"; exit 1; }
+true
 
 echo "[6/7] apktool 构建 + apksigner 签名..."
 $JDK/java -jar "$L/apktool.jar" b "$L/apk-i18n" -o "$BUILD/unsigned.apk" -f -p "$L/apktool-framework" 2>&1 | tail -20 | tee "$TMP_ROOT/logs/apktool-build.log"

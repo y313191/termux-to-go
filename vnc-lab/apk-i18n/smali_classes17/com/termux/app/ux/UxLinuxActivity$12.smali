@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity;)V
     .locals 0
 
-    .line 681
+    .line 683
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$12;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 4
 
-    .line 684
+    .line 686
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$12;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$3600(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/ScrollView;
@@ -73,6 +73,6 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/ScrollView;->smoothScrollTo(II)V
 
-    .line 685
+    .line 687
     return-void
 .end method

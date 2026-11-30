@@ -100,13 +100,15 @@ fi
 root_ok() {
     [ -e "$ROOTFS_DIR/bin/sh" ] || [ -L "$ROOTFS_DIR/bin/sh" ] || return 1
     [ -e "$ROOTFS_DIR/usr" ] || [ -L "$ROOTFS_DIR/usr" ] || return 1
-    [ -e "$ROOTFS_DIR/etc" ] || [ -L "$ROOTFS_DIR/etc" ] || return 1
-    if [ ! -e "$ROOTFS_DIR/etc/os-release" ] && [ ! -L "$ROOTFS_DIR/etc/os-release" ] \
-       && [ ! -e "$ROOTFS_DIR/etc/alpine-release" ] && [ ! -L "$ROOTFS_DIR/etc/alpine-release" ] \
-       && [ ! -e "$ROOTFS_DIR/etc/debian_version" ] && [ ! -L "$ROOTFS_DIR/etc/debian_version" ]; then
-        return 1
-    fi
-    return 0
+    # 必须有一个"真实文件"作为系统标识。-f 会跟随链接，所以骨架里那堆
+    # 指向 /bin/busybox 的断链不算数；否则"只剩空 bin/usr/etc"的残骸会被
+    # 当成装好的 rootfs，安装器跳过下载，容器永远停在"待修复"。
+    [ -f "$ROOTFS_DIR/usr/lib/os-release" ] && return 0
+    [ -f "$ROOTFS_DIR/etc/os-release" ] && return 0
+    [ -f "$ROOTFS_DIR/etc/apk/world" ] && return 0
+    [ -f "$ROOTFS_DIR/etc/debian_version" ] && return 0
+    [ -f "$ROOTFS_DIR/etc/alpine-release" ] && return 0
+    return 1
 }
 
 # ---- 完整安装：清理 → 下载 → 解压 → 校验 ----
@@ -217,7 +219,7 @@ if [ "$MODE_FULL" -eq 0 ]; then
     fi
     echo "复用已有 rootfs，跳过下载与解压"
     rm -f "$ROOTFS_DIR/rootfs.tar.xz" "$ROOTFS_DIR/rootfs.tar.gz"
-elif root_ok && [ "$FORCE" -eq 0 ]; then
+elif root_ok && [ "$FORCE" -eq 0 ] && [ -f "$ROOTFS_DIR/start-${DISTRO}.sh" ]; then
     echo "@@STAGE:已存在"
     echo "检测到已有的 $LABEL，跳过下载"
     echo "@@INFO:start=$ROOTFS_DIR/start-${DISTRO}.sh"
@@ -288,6 +290,14 @@ cat > "$START_SH" <<EOF
 # 清除 termux-exec 的 LD_PRELOAD，避免 /usr/bin/env 路径被改写
 unset LD_PRELOAD
 
+# 自带的 proot-me 5.3.0 静态版。Termux 的 proot 5.1.107.102 在某些内核上 fork 会
+# 死循环（clone 反复返回 -513），容器里执行任何外部命令都会永久挂起，所以不走它。
+SUROOT="\$HOME/.suroot"
+PROOT="\$SUROOT/bin/proot"
+[ -x "\$PROOT" ] || PROOT="proot"
+export PROOT_TMP_DIR="\$SUROOT/tmp"
+mkdir -p "\$PROOT_TMP_DIR"
+
 if command -v pulseaudio >/dev/null 2>&1; then
     pulseaudio --kill  2>/dev/null
     pulseaudio --start 2>/dev/null
@@ -296,15 +306,17 @@ fi
 ROOTFS_DIR="$ROOTFS_DIR"
 TERMUX_PREFIX="\${PREFIX:-/data/data/com.termux/files/usr}"
 
-COMMAND="proot"
-COMMAND+=" --link2symlink"
+COMMAND="\$PROOT"
 COMMAND+=" -0"
 COMMAND+=" -r \$ROOTFS_DIR"
 COMMAND+=" -b /dev"
 COMMAND+=" -b /proc"
 COMMAND+=" -b /sys"
 COMMAND+=" -b \$ROOTFS_DIR/root:/dev/shm"
-COMMAND+=" -b /sdcard/:/mnt/sdcard/"
+# 应用没有存储权限时绑定会失败（proot 打印 warning 后继续），先探测再绑
+if [ -r /sdcard ]; then
+    COMMAND+=" -b /sdcard/:/mnt/sdcard/"
+fi
 COMMAND+=" -b \$TERMUX_PREFIX:/mnt/termux/"
 COMMAND+=" -b /data/data/com.termux/files/home"
 COMMAND+=" -w /root"

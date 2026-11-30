@@ -32,6 +32,7 @@ import com.termux.terminal.TerminalSession;
 
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -600,6 +601,7 @@ public class UxLinuxActivity extends Activity {
     }
 
     private void startInstall(final boolean force, final boolean configOnly) {
+        ensureProot(this);
         final String d = distro();
         final String s = suite();
         installed = false;
@@ -895,6 +897,7 @@ public class UxLinuxActivity extends Activity {
      * drawer, so both entry points behave identically.
      */
     public static boolean enterContainer(Context ctx, String distro, String suite, String arch) {
+        ensureProot(ctx);
         String home = homePath(ctx);
         File start = new File(home + "/.suroot/" + distro + "-" + suite + "-" + arch,
                 "start-" + distro + ".sh");
@@ -1109,7 +1112,14 @@ public class UxLinuxActivity extends Activity {
     }
 
     private void deleteTree(File f) {
-        if (f == null || !f.exists()) {
+        if (f == null) {
+            return;
+        }
+        // Never recurse through a link: listFiles() would follow it and delete the target
+        // (Alpine has lib -> usr/lib; a stray link into /sdcard would be much worse).
+        if (isSymlink(f)) {
+            //noinspection ResultOfMethodCallIgnored
+            f.delete();
             return;
         }
         File[] kids = f.listFiles();
@@ -1118,8 +1128,19 @@ public class UxLinuxActivity extends Activity {
                 deleteTree(k);
             }
         }
+        // Deleting a dangling symlink is fine and returns true; a missing file just returns false.
         //noinspection ResultOfMethodCallIgnored
         f.delete();
+    }
+
+    /** lstat-based check: {@link File#exists()} follows links and reports dangling ones as absent. */
+    static boolean isSymlink(File f) {
+        try {
+            android.system.StructStat st = android.system.Os.lstat(f.getAbsolutePath());
+            return android.system.OsConstants.S_ISLNK(st.st_mode);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /**
@@ -1145,9 +1166,14 @@ public class UxLinuxActivity extends Activity {
 
     /** A directory counts as a usable container when it carries a distro marker file. */
     static boolean hasRootfs(File dir) {
-        return existsNoFollow(new File(dir, "etc/os-release"))
-                || existsNoFollow(new File(dir, "etc/alpine-release"))
-                || existsNoFollow(new File(dir, "etc/debian_version"));
+        // A half-deleted rootfs keeps dangling symlinks (bin/sh -> /bin/busybox) but loses the
+        // real files, so the marker must be a regular file. isFile() follows links, which is
+        // exactly what we want here: the links in a skeleton point at nothing.
+        return new File(dir, "usr/lib/os-release").isFile()
+                || new File(dir, "etc/os-release").isFile()
+                || new File(dir, "etc/apk/world").isFile()
+                || new File(dir, "etc/debian_version").isFile()
+                || new File(dir, "etc/alpine-release").isFile();
     }
 
     /**
@@ -1155,6 +1181,187 @@ public class UxLinuxActivity extends Activity {
      * here (the app process does not inherit the shell's HOME/PREFIX), so derive it from the
      * context instead of getenv().
      */
+    /**
+     * Lays down the bundled proot and upgrades start scripts written by older installers.
+     *
+     * <p>Termux's proot 5.1.107.102 loops forever on {@code clone()} on some kernels (it keeps
+     * returning -513), so any external command inside the container hangs. The bundled
+     * proot-me 5.3.0 static build has no ptrace/seccomp accelerators and does not hit it.
+     */
+    static void ensureProot(Context ctx) {
+        File suroot = new File(homePath(ctx), ".suroot");
+        File bin = new File(suroot, "bin/proot");
+        File tmp = new File(suroot, "tmp");
+        if (!tmp.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            tmp.mkdirs();
+        }
+        if (!(bin.isFile() && bin.length() > 1024 * 1024)) {
+            File parent = bin.getParentFile();
+            if (parent != null && (parent.exists() || parent.mkdirs())) {
+                InputStream in = null;
+                OutputStream out = null;
+                try {
+                    in = ctx.getAssets().open("proot-aarch64");
+                    out = new FileOutputStream(bin);
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                    }
+                    out.flush();
+                } catch (Throwable ignored) {
+                    // Assets are arm64 only; on other ABIs we fall back to the system proot.
+                } finally {
+                    if (out != null) {
+                        try {
+                            out.close();
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    if (in != null) {
+                        try {
+                            in.close();
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                }
+                //noinspection ResultOfMethodCallIgnored
+                bin.setExecutable(true, false);
+            }
+        }
+        upgradeStartScripts(suroot);
+    }
+
+    /** Rewrites start-*.sh that still point at the system proot with --link2symlink. */
+    private static void upgradeStartScripts(File suroot) {
+        File[] dirs = suroot.listFiles();
+        if (dirs == null) {
+            return;
+        }
+        for (File d : dirs) {
+            if (!d.isDirectory()) {
+                continue;
+            }
+            File[] files = d.listFiles();
+            if (files == null) {
+                continue;
+            }
+            for (File f : files) {
+                String name = f.getName();
+                if (!name.startsWith("start-") || !name.endsWith(".sh")) {
+                    continue;
+                }
+                try {
+                    String text = readText(f);
+                    if (text == null) {
+                        continue;
+                    }
+                    String fixed = repairStartScript(text, suroot.getAbsolutePath());
+                    if (fixed == null || fixed.equals(text)) {
+                        continue;
+                    }
+                    text = fixed;
+                    OutputStream out = new FileOutputStream(f);
+                    try {
+                        out.write(text.getBytes("UTF-8"));
+                    } finally {
+                        out.close();
+                    }
+                    //noinspection ResultOfMethodCallIgnored
+                    f.setExecutable(true, false);
+                } catch (Throwable ignored) {
+                    // A broken script is repaired on the next install; never block entering.
+                }
+            }
+        }
+    }
+
+    /**
+     * Repairs a start-*.sh whose proot path got lost. Returns null when nothing needs doing.
+     *
+     * <p>Two historic breakages, both of which send the container back to Termux's proot
+     * (5.1.107.102), whose fork() retries clone() forever and returns -513 on some kernels —
+     * inside the container every external command then hangs with no output:
+     * <ul>
+     *   <li>{@code COMMAND="proot"} — the original script plus {@code --link2symlink};</li>
+     *   <li>{@code PROOT="/bin/proot"} + {@code [ -x "" ]} + {@code COMMAND=""} — the installer
+     *       heredoc expanded its own (empty) shell variables while writing the file.</li>
+     * </ul>
+     */
+    private static String repairStartScript(String text, String surootPath) {
+        String out = text;
+        boolean dirty = false;
+
+        if (out.contains("COMMAND=\"proot\"")) {
+            out = out.replace("COMMAND=\"proot\"",
+                    "SUROOT=\"" + surootPath + "\"\n"
+                            + "PROOT=\"$SUROOT/bin/proot\"\n"
+                            + "[ -x \"$PROOT\" ] || PROOT=proot\n"
+                            + "export PROOT_TMP_DIR=\"$SUROOT/tmp\"\n"
+                            + "mkdir -p \"$PROOT_TMP_DIR\"\n"
+                            + "COMMAND=\"$PROOT\"");
+            out = out.replace("COMMAND+=\" --link2symlink\"\n", "");
+            dirty = true;
+        }
+
+        // 生成脚本时 heredoc 未转义，$SUROOT/$PROOT 在写盘时就被展开成了空值。
+        if (out.contains("PROOT=\"/bin/proot\"") || out.contains("[ -x \"\" ]")
+                || out.contains("PROOT_TMP_DIR=\"/tmp\"") || out.contains("mkdir -p \"\"\n")) {
+            if (!out.contains("SUROOT=\"")) {
+                out = out.replaceFirst("unset LD_PRELOAD\\n",
+                        "unset LD_PRELOAD\nSUROOT=\"" + surootPath + "\"\n");
+            }
+            out = out.replace("PROOT=\"/bin/proot\"", "PROOT=\"$SUROOT/bin/proot\"");
+            out = out.replace("[ -x \"\" ] || PROOT=\"proot\"", "[ -x \"$PROOT\" ] || PROOT=proot");
+            out = out.replace("[ -x \"\" ] || PROOT=proot", "[ -x \"$PROOT\" ] || PROOT=proot");
+            out = out.replace("export PROOT_TMP_DIR=\"/tmp\"", "export PROOT_TMP_DIR=\"$SUROOT/tmp\"");
+            out = out.replace("mkdir -p \"\"\n", "mkdir -p \"$PROOT_TMP_DIR\"\n");
+            out = out.replace("COMMAND=\"\"\n", "COMMAND=\"$PROOT\"\n");
+            dirty = true;
+        }
+
+        // 兜底：脚本里根本没有指向内置静态 proot 的赋值，补一段前置声明。
+        if (!out.contains("$SUROOT/bin/proot") && !out.contains(surootPath + "/bin/proot")) {
+            int idx = out.indexOf("\nCOMMAND=");
+            if (idx >= 0) {
+                out = out.substring(0, idx + 1)
+                        + "SUROOT=\"" + surootPath + "\"\n"
+                        + "PROOT=\"$SUROOT/bin/proot\"\n"
+                        + "[ -x \"$PROOT\" ] || PROOT=proot\n"
+                        + "export PROOT_TMP_DIR=\"$SUROOT/tmp\"\n"
+                        + "mkdir -p \"$PROOT_TMP_DIR\"\n"
+                        + out.substring(idx + 1);
+                dirty = true;
+            }
+        }
+
+        return dirty ? out : null;
+    }
+
+    private static String readText(File f) {
+        InputStream in = null;
+        try {
+            in = new FileInputStream(f);
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                bos.write(buf, 0, n);
+            }
+            return new String(bos.toByteArray(), "UTF-8");
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+    }
+
     static String homePath(Context ctx) {
         String env = System.getenv("HOME");
         if (env != null && env.contains("/files/home")) {

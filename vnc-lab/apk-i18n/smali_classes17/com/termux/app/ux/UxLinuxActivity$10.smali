@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 580
+    .line 581
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->val$dir:Ljava/io/File;
@@ -47,14 +47,14 @@
 .method public run()V
     .locals 2
 
-    .line 583
+    .line 584
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->val$dir:Ljava/io/File;
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2600(Lcom/termux/app/ux/UxLinuxActivity;Ljava/io/File;)V
 
-    .line 584
+    .line 585
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$2300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
@@ -67,6 +67,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 598
+    .line 599
     return-void
 .end method

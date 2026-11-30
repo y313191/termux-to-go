@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 622
+    .line 624
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->val$d:Ljava/lang/String;
@@ -63,10 +63,10 @@
 .method public run()V
     .locals 5
 
-    .line 625
+    .line 627
     nop
 
-    .line 627
+    .line 629
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
@@ -74,7 +74,7 @@
 
     move-result-object v0
 
-    .line 628
+    .line 630
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -99,77 +99,77 @@
 
     move-result-object v1
 
-    .line 629
+    .line 631
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 633
+    .line 635
     const-string v3, "/system/bin/setsid"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 634
+    .line 636
     invoke-interface {v2, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 635
+    .line 637
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 636
+    .line 638
     const-string v0, "--distro"
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 637
+    .line 639
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->val$d:Ljava/lang/String;
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 638
+    .line 640
     const-string v0, "--suite"
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 639
+    .line 641
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->val$s:Ljava/lang/String;
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 640
+    .line 642
     iget-boolean v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->val$configOnly:Z
 
     if-eqz v0, :cond_0
 
-    .line 642
+    .line 644
     const-string v0, "--config-only"
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_0
 
-    .line 643
+    .line 645
     :cond_0
     iget-boolean v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->val$force:Z
 
     if-eqz v0, :cond_1
 
-    .line 644
+    .line 646
     const-string v0, "--force"
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 646
+    .line 648
     :cond_1
     :goto_0
     new-instance v0, Ljava/lang/ProcessBuilder;
 
     invoke-direct {v0, v2}, Ljava/lang/ProcessBuilder;-><init>(Ljava/util/List;)V
 
-    .line 647
+    .line 649
     new-instance v1, Ljava/io/File;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -182,24 +182,24 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/ProcessBuilder;->directory(Ljava/io/File;)Ljava/lang/ProcessBuilder;
 
-    .line 648
+    .line 650
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;
 
-    .line 649
+    .line 651
     invoke-virtual {v0}, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;
 
     move-result-object v0
 
-    .line 650
+    .line 652
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->val$lock:Ljava/lang/Object;
 
     monitor-enter v1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 651
+    .line 653
     :try_start_1
     iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
@@ -209,27 +209,27 @@
 
     if-eqz v2, :cond_2
 
-    .line 652
+    .line 654
     invoke-virtual {v0}, Ljava/lang/Process;->destroy()V
 
-    .line 654
+    .line 656
     :cond_2
     iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v2, v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$102(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/Process;)Ljava/lang/Process;
 
-    .line 655
+    .line 657
     monitor-exit v1
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 656
+    .line 658
     :try_start_2
     new-instance v1, Ljava/io/BufferedReader;
 
     new-instance v2, Ljava/io/InputStreamReader;
 
-    .line 657
+    .line 659
     invoke-virtual {v0}, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v3
@@ -240,7 +240,7 @@
 
     invoke-direct {v1, v2, v3}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
 
-    .line 659
+    .line 661
     :goto_1
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -248,14 +248,14 @@
 
     if-eqz v2, :cond_3
 
-    .line 660
+    .line 662
     iget-object v3, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v3, v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$3100(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)V
 
     goto :goto_1
 
-    .line 662
+    .line 664
     :cond_3
     invoke-virtual {v0}, Ljava/lang/Process;->waitFor()I
 
@@ -263,10 +263,10 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 666
+    .line 668
     nop
 
-    .line 667
+    .line 669
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
@@ -281,7 +281,7 @@
 
     goto :goto_2
 
-    .line 655
+    .line 657
     :catchall_0
     move-exception v0
 
@@ -295,11 +295,11 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_1
 
-    .line 663
+    .line 665
     :catchall_1
     move-exception v0
 
-    .line 664
+    .line 666
     const/4 v1, -0x1
 
     :try_start_5
@@ -349,10 +349,10 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
 
-    .line 666
+    .line 668
     nop
 
-    .line 667
+    .line 669
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$2300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
@@ -365,18 +365,18 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 673
+    .line 675
     :goto_2
     nop
 
-    .line 674
+    .line 676
     return-void
 
-    .line 666
+    .line 668
     :catchall_2
     move-exception v0
 
-    .line 667
+    .line 669
     iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$2300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
@@ -389,6 +389,6 @@
 
     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 673
+    .line 675
     throw v0
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 975
+    .line 978
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$18;->val$session:Lcom/termux/terminal/TerminalSession;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$18;->val$command:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 978
+    .line 981
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18;->val$session:Lcom/termux/terminal/TerminalSession;
 
     invoke-virtual {v0}, Lcom/termux/terminal/TerminalSession;->getPid()I
@@ -56,7 +56,7 @@
 
     if-gtz v0, :cond_0
 
-    .line 979
+    .line 982
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18;->val$session:Lcom/termux/terminal/TerminalSession;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$18;->val$command:Ljava/lang/String;
@@ -65,7 +65,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$4200(Lcom/termux/terminal/TerminalSession;Ljava/lang/String;I)V
 
-    .line 981
+    .line 984
     :cond_0
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity$13;)V
     .locals 0
 
-    .line 744
+    .line 746
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 2
 
-    .line 747
+    .line 749
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$13;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -47,13 +47,13 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2202(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 748
+    .line 750
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$13$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$13;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$13;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$700(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    .line 749
+    .line 751
     return-void
 .end method

@@ -286,6 +286,16 @@ Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明
 - **取消安装**必须杀进程组：脚本启动时把 `$$` 写进 `~/.suroot/install.pid`，Java 侧
   `kill -TERM/-KILL -<pid>`。只 `destroy()` 那个 `setsid` 包装进程不够，wget/tar 会被 1 号收养继续跑。
   取消后若 rootfs 不完整，顺手删掉残留目录。
+- **容器里任何命令卡死 = fork 死锁（v19 修复）**：Termux 仓库里的 proot 5.1.107.102 在本机内核上
+  `clone()` 反复返回 `-513`，进入 shell 后敲任何外部命令都不返回（`-v 4` 日志可见 6 秒重试 6000+ 次）。
+  与 `-0`、`--link2symlink`、`PROOT_NO_SECCOMP`、job control 都无关。解法：随 APK 内置
+  **proot-me 5.3.0 静态版** `assets/proot-aarch64`（~1.4MB），由 `UxLinuxActivity.ensureProot()`
+  铺到 `~/.suroot/bin/proot`（>1MB 就复用），启动脚本改成显式调用它。
+  **该二进制不能进 gitignore，也不要用 `pkg install proot` 的版本替代。**
+- **生成 `start-*.sh` 的 heredoc 必须转义运行时变量**（`\$HOME` / `\$SUROOT` / `\$PROOT`）：
+  `assets/ux-rootfs-install.sh` 里那段是不带引号的 `<<EOF`，写盘时就展开了自己的空变量，曾生成过
+  `PROOT="/bin/proot"` + `[ -x "" ]` + `COMMAND=""` 的残废脚本 —— 容器于是回退到系统 proot，
+  再次卡死。`UxLinuxActivity.repairStartScript()` 会在「进入容器 / 安装」时按行修好这类老脚本。
 - **进入容器**：`TermuxService.createTermuxSession(prefix + "/bin/bash", {start-<distro>.sh}, ...)`
   让会话直接 exec 进 proot；**传 `null` 可执行文件只会得到一个没有 pty 进程的会话**（pid 恒为 0）。
   `TermuxActivity` 没有 `onNewIntent`，所以「已存在实例」时 intent extra 无效：要先

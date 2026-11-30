@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 667
+    .line 669
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$11$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$11;
 
     iput p2, p0, Lcom/termux/app/ux/UxLinuxActivity$11$1;->val$code:I
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 670
+    .line 672
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$11$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$11;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$11;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -56,6 +56,6 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$3300(Lcom/termux/app/ux/UxLinuxActivity;I)V
 
-    .line 671
+    .line 673
     return-void
 .end method

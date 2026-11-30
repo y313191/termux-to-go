@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 432
+    .line 433
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->val$path:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 10
 
-    .line 435
+    .line 436
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     const-string v1, "uname -m"
@@ -60,12 +60,12 @@
 
     move-result-object v3
 
-    .line 436
+    .line 437
     invoke-static {v3}, Lcom/termux/app/ux/UxLinuxActivity;->access$1300(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 437
+    .line 438
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -98,32 +98,32 @@
 
     move-result v5
 
-    .line 438
+    .line 439
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$1500(Lcom/termux/app/ux/UxLinuxActivity;)J
 
     move-result-wide v6
 
-    .line 439
+    .line 440
     new-instance v0, Ljava/io/File;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->val$path:Ljava/lang/String;
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 440
+    .line 441
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->hasRootfs(Ljava/io/File;)Z
 
     move-result v8
 
-    .line 441
+    .line 442
     nop
 
-    .line 442
+    .line 443
     if-eqz v8, :cond_0
 
-    .line 443
+    .line 444
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->val$path:Ljava/lang/String;
@@ -136,17 +136,17 @@
 
     goto :goto_0
 
-    .line 442
+    .line 443
     :cond_0
     const-string v0, ""
 
     move-object v9, v0
 
-    .line 445
+    .line 446
     :goto_0
     nop
 
-    .line 446
+    .line 447
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$7;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$2300(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
@@ -161,6 +161,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 458
+    .line 459
     return-void
 .end method

@@ -471,3 +471,33 @@ v7 左下角位置约束 + v8 后台窗口劫持，三项全部修复。**
   → 日志「复用已有 rootfs，跳过下载与解压 … ✅ 启动脚本 … ✔ 安装完成」，秒级完成。
 - 选 Debian 13 开始安装后点「取消安装」→ `ps` 无残留 wget/proot，pid 文件被 trap 清掉。
 - 调试结束后已把系统 `navigation_mode` 还原为 2（手势导航）。
+
+## 2026-11-30（续）容器内命令卡死：proot fork 死锁
+
+**用户诉求（原文）**
+「我测试了，在 alpine 的终端会话输入 ls 任何命令都会卡住，没有回复下文，你帮我测试查看一下什么问题」
+
+**现象**：进入 `localhost:~#` 后任何外部命令（`ls`、`apk`…）都不返回；`ps` 里 `proot` 处于 D 状态，
+容器内 `sh` 是 `t`（stopped）。`proot -v 4` 日志显示 `clone()` 6 秒内重试 6040 次，全部返回 `-513`。
+
+**排查结论**：Termux 仓库的 proot 5.1.107.102 在该内核上 fork 必死。`-0` / `--link2symlink` /
+`PROOT_NO_SECCOMP` / `PROOT_NO_PROCESS_VM` / job control 全部无效。换成 proot-me **5.3.0 静态版**
+后同一 rootfs 里 `ls`、管道、`apk add curl` 全部正常（`failed to write database` 只是 fake-root 告警）。
+
+**修法**
+1. `assets/proot-aarch64`（proot-me 5.3.0 静态，1.4MB）随 APK 内置；
+   `UxLinuxActivity.ensureProot()` 铺到 `~/.suroot/bin/proot`，`PROOT_TMP_DIR=~/.suroot/tmp`。
+2. 启动脚本 `COMMAND` 由 `proot -0 …` 改成 `$SUROOT/bin/proot -0 …`，去掉 `--link2symlink`。
+3. **生成脚本的 heredoc 未转义**（真正的元凶）：`<<EOF` 在写盘时就展开了空变量，产出
+   `PROOT="/bin/proot"`、`[ -x "" ]`、`PROOT_TMP_DIR="/tmp"`、`COMMAND=""` 的残废脚本，
+   运行时一路回退到系统 proot → 又卡死。已改为 `\$HOME` / `\$SUROOT` / `\$PROOT` 转义。
+4. `UxLinuxActivity.repairStartScript()`：进入/安装时按行修掉存量坏脚本（老 `COMMAND="proot"`
+   与上面这种空变量变体都覆盖），修完 `chmod +x`。
+5. 删容器残留的断链骨架：`deleteTree` 用 `Os.lstat` 判链接直接删，`root_ok`/`hasRootfs` 要求真实
+   marker 文件（`usr/lib/os-release` 等），避免骨架被当成已安装。
+
+**验证（Redmi Note 8）**
+- 重装 APK 后点「进入」→ `localhost:~#`；输入 `ls /` 立即返回 bin/data/dev/…/var 共 17 项。
+- 设备端脚本自测：`start-alpine.sh ls /` 秒回；`echo hi | tr a-z A-Z` → `HI`；
+  `apk --version` → apk-tools 3.0.9-r0；`cat /etc/alpine-release` → 3.24.4。
+- 主机侧用同一 heredoc 模拟生成，产物 `bash -n` 通过，`PROOT="$SUROOT/bin/proot"`、`COMMAND="$PROOT"` 正确。

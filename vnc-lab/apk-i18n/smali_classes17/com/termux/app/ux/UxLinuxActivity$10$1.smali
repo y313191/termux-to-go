@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxLinuxActivity$10;)V
     .locals 0
 
-    .line 584
+    .line 585
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 3
 
-    .line 587
+    .line 588
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -47,7 +47,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2102(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 588
+    .line 589
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -56,14 +56,14 @@
 
     invoke-static {v0, v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$2202(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 589
+    .line 590
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$302(Lcom/termux/app/ux/UxLinuxActivity;I)I
 
-    .line 590
+    .line 591
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -74,7 +74,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    .line 591
+    .line 592
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -85,7 +85,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 592
+    .line 593
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -96,7 +96,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 594
+    .line 595
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
@@ -104,7 +104,7 @@
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$700(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    .line 595
+    .line 596
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$10$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$10;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$10;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -113,6 +113,6 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$2700(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)V
 
-    .line 596
+    .line 597
     return-void
 .end method

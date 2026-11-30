@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 945
+    .line 948
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$target:Lcom/termux/terminal/TerminalSession;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 949
+    .line 952
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
 
@@ -59,7 +59,7 @@
 
     invoke-virtual {v0, v1}, Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;->setCurrentSession(Lcom/termux/terminal/TerminalSession;)V
 
-    .line 950
+    .line 953
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/TermuxActivity;->getTermuxTerminalSessionClient()Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;
@@ -70,28 +70,28 @@
 
     invoke-virtual {v0, v1}, Lcom/termux/app/terminal/TermuxTerminalSessionActivityClient;->checkAndScrollToSession(Lcom/termux/terminal/TerminalSession;)V
 
-    .line 951
+    .line 954
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4000(Ljava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 954
+    .line 957
     goto :goto_0
 
-    .line 952
+    .line 955
     :catchall_0
     move-exception v0
 
-    .line 953
+    .line 956
     const-string v1, "UxLinux"
 
     const-string v2, "switch failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 955
+    .line 958
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$16;->val$live:Lcom/termux/app/TermuxActivity;
 
@@ -101,6 +101,6 @@
 
     invoke-static {v0, v1, v2}, Lcom/termux/app/ux/UxLinuxActivity;->access$4100(Lcom/termux/app/TermuxActivity;Lcom/termux/terminal/TerminalSession;Ljava/lang/String;)V
 
-    .line 956
+    .line 959
     return-void
 .end method
