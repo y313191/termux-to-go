@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1274
+    .line 1270
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iput p2, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->val$c:I
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 1277
+    .line 1273
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -56,7 +56,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$202(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 1278
+    .line 1274
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -67,7 +67,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1279
+    .line 1275
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 1281
+    .line 1277
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
@@ -92,7 +92,7 @@
 
     if-eqz v0, :cond_3
 
-    .line 1282
+    .line 1278
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -115,7 +115,7 @@
     :goto_0
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1283
+    .line 1279
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -138,7 +138,7 @@
     :goto_1
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1285
+    .line 1281
     :cond_3
     iget v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->val$c:I
 
@@ -156,14 +156,14 @@
 
     if-eqz v0, :cond_4
 
-    .line 1286
+    .line 1282
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1002(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 1288
+    .line 1284
     :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
@@ -171,19 +171,19 @@
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4800(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    .line 1289
+    .line 1285
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$1500(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    .line 1290
+    .line 1286
     iget v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->val$c:I
 
     if-eqz v0, :cond_5
 
-    .line 1291
+    .line 1287
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -192,7 +192,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$3600(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)V
 
-    .line 1293
+    .line 1289
     :cond_5
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1264
+    .line 1260
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$19;->val$action:Ljava/lang/String;
@@ -47,10 +47,10 @@
 .method public run()V
     .locals 4
 
-    .line 1267
+    .line 1263
     nop
 
-    .line 1269
+    .line 1265
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
@@ -62,14 +62,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1272
+    .line 1268
     goto :goto_0
 
-    .line 1270
+    .line 1266
     :catchall_0
     move-exception v0
 
-    .line 1271
+    .line 1267
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -116,11 +116,11 @@
 
     const/4 v0, -0x1
 
-    .line 1273
+    .line 1269
     :goto_0
     nop
 
-    .line 1274
+    .line 1270
     iget-object v1, p0, Lcom/termux/app/ux/UxLinuxActivity$19;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$3200(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/os/Handler;
@@ -133,6 +133,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1295
+    .line 1291
     return-void
 .end method

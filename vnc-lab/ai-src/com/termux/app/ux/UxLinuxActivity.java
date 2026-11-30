@@ -1190,18 +1190,14 @@ public class UxLinuxActivity extends Activity {
                     // covers an install that happened in an older app version.
                     runDesktopQuiet();
                     File serve = new File(home(), ".suroot/desktop-serve.sh");
-                    TermuxService svc = TermuxService.getInstance();
-                    if (svc != null) {
-                        svc.createTermuxSession(prefix() + "/bin/bash",
-                                new String[]{serve.getAbsolutePath()}, null, home(), false,
-                                "XFCE 桌面");
-                    } else {
-                        ProcessBuilder pb = new ProcessBuilder("/system/bin/setsid",
-                                prefix() + "/bin/bash", serve.getAbsolutePath());
-                        pb.directory(new File(home()));
-                        pb.redirectErrorStream(true);
-                        pb.start();
-                    }
+                    // 桌面必须长期后台运行，不能绑在 Termux 终端会话上（会话会被切走/回收，
+                    // 连带的进程组也会被杀）。用 setsid 起独立进程，pid 由 serve 脚本自己落盘，
+                    // 之后由 --action stop 按 pid 文件 + pkill 兜底清理。
+                    ProcessBuilder pb = new ProcessBuilder("/system/bin/setsid",
+                            prefix() + "/bin/bash", serve.getAbsolutePath());
+                    pb.directory(new File(home()));
+                    pb.redirectErrorStream(true);
+                    pb.start();
                     for (int i = 0; i < 30; i++) {
                         Thread.sleep(500L);
                         try {

@@ -146,7 +146,9 @@ grep -q -- '--link2symlink' "$L/apk-i18n/assets/ux-desktop.sh" \
   && { echo "!! 校验失败: 桌面脚本不应再用 proot"; exit 1; }
 grep -q 'ux-desktop.sh' "$DST/UxLinuxActivity.smali" \
   || { echo "!! 校验失败: Java 未调用桌面脚本"; exit 1; }
-grep -q 'desktop-serve.sh' "$DST/UxLinuxActivity.smali" \
+# desktop-serve.sh 字符串在匿名类 UxLinuxActivity$18.smali 里（startDesktopServe 的线程体），
+# 主文件 UxLinuxActivity.smali 里只有 "/.suroot/" 片段，所以这里 grep 整个 ux 目录。
+grep -rq 'desktop-serve.sh' "$DST/" \
   || { echo "!! 校验失败: Java 未把桌面挂到 Termux 会话"; exit 1; }
 grep -q 'XFCE4' "$DST/UxLinuxActivity.smali" \
   || { echo "!! 校验失败: 桌面卡片 UI 缺失"; exit 1; }

@@ -106,6 +106,9 @@ SESS=\$!
 echo "\$SESS" > "$SESS_PID_FILE"
 wait \$SESS
 kill \$XVNC 2>/dev/null
+# 会话结束时把可能残留的 dbus/Xvnc 一并带走（dbus-daemon fork 后 ppid=1，单杀 pid 不够）。
+pkill -TERM -f "dbus-daemon" 2>/dev/null
+pkill -TERM -f "Xvnc :1" 2>/dev/null
 rm -f "$PID_FILE" "$XVNC_PID_FILE" "$SESS_PID_FILE" "$DBUS_PID_FILE"
 EOS
     chmod 0755 "$SERVE_SH"
@@ -156,6 +159,15 @@ case "$ACTION" in
             [ -n "$p" ] || continue
             kill -KILL "-$p" 2>/dev/null || kill -KILL "$p" 2>/dev/null
         done
+        # 兜底：dbus-launch --fork 会把 dbus-daemon 脱离进程组、ppid 变 1，
+        # 杀进程组/pid 都够不到它；Xvnc/xfce 若曾以 setsid 另起也同理。按进程名再清一遍。
+        for pat in "Xvnc :1" "xfce4-" "xfdesktop" "xfwm4" "dbus-daemon --session"; do
+            pkill -TERM -f "$pat" 2>/dev/null
+        done
+        sleep 1
+        for pat in "Xvnc :1" "xfce4-" "xfdesktop" "xfwm4" "dbus-daemon --session"; do
+            pkill -KILL -f "$pat" 2>/dev/null
+        done
         rm -f "$PID_FILE" "$XVNC_PID_FILE" "$SESS_PID_FILE" "$DBUS_PID_FILE"
         echo "已停止"
         echo "@@INFO:running=0"
@@ -164,6 +176,11 @@ case "$ACTION" in
         ;;
 
     status)
+        # 每次 status 都重写 serve 脚本：它随 APK 版本变化，也能自愈被误删/旧版残留的情况。
+        # Java 的 startDesktopServe() 依赖这一步（先 runDesktopQuiet 再 exec desktop-serve.sh）。
+        if has_desktop; then
+            write_serve_script
+        fi
         if running_pid >/dev/null; then
             echo "@@INFO:running=1"
         else

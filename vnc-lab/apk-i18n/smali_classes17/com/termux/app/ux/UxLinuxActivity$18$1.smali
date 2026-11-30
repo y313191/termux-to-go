@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1219
+    .line 1215
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iput-boolean p2, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->val$started:Z
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 1222
+    .line 1218
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -56,7 +56,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$202(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 1223
+    .line 1219
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -67,7 +67,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1224
+    .line 1220
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 1226
+    .line 1222
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
@@ -90,7 +90,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$1002(Lcom/termux/app/ux/UxLinuxActivity;Z)Z
 
-    .line 1227
+    .line 1223
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -101,7 +101,7 @@
 
     if-eqz v0, :cond_3
 
-    .line 1228
+    .line 1224
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -124,7 +124,7 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1229
+    .line 1225
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -147,13 +147,13 @@
     :goto_1
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1231
+    .line 1227
     :cond_3
     iget-boolean v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->val$started:Z
 
     if-eqz v0, :cond_4
 
-    .line 1232
+    .line 1228
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -194,7 +194,7 @@
 
     goto :goto_2
 
-    .line 1235
+    .line 1231
     :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
@@ -204,7 +204,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$4100(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)V
 
-    .line 1237
+    .line 1233
     :goto_2
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
@@ -212,19 +212,19 @@
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$4800(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    .line 1238
+    .line 1234
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$1500(Lcom/termux/app/ux/UxLinuxActivity;)V
 
-    .line 1239
+    .line 1235
     iget-boolean v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->val$started:Z
 
     if-nez v0, :cond_5
 
-    .line 1240
+    .line 1236
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$18$1;->this$1:Lcom/termux/app/ux/UxLinuxActivity$18;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxLinuxActivity$18;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
@@ -233,7 +233,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->access$3600(Lcom/termux/app/ux/UxLinuxActivity;Ljava/lang/String;)V
 
-    .line 1242
+    .line 1238
     :cond_5
     return-void
 .end method

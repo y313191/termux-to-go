@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1384
+    .line 1380
     iput-object p1, p0, Lcom/termux/app/ux/UxLinuxActivity$20;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxLinuxActivity$20;->val$stage:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 1387
+    .line 1383
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$20;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$5100(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
@@ -56,7 +56,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1388
+    .line 1384
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$20;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$5100(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
@@ -67,7 +67,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1389
+    .line 1385
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity$20;->this$0:Lcom/termux/app/ux/UxLinuxActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->access$5100(Lcom/termux/app/ux/UxLinuxActivity;)Landroid/widget/TextView;
@@ -82,7 +82,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1391
+    .line 1387
     :cond_0
     return-void
 .end method

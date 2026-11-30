@@ -324,3 +324,14 @@ Redmi Note 8 (ginkgo)。若 TCP 端口可达但 adb `failed to connect`，说明
   `Created VNC server` 为准，别用 `port_listening`。
 - 中文字体复用系统 `/system/fonts/NotoSansCJK*.ttc` 拷进 `~/.fonts`，省几十 MB 下载。
 - 别的设备用任意 VNC 客户端连 `设备局域网IP:5901` 即可（无密码，已实测 192.168.10.13 成功连接）。
+
+**启停（v21 修复，之前点「启动」起不来 / 关不掉）**：
+- **启动不能用 `createTermuxSession`**：桌面要长期后台跑，绑在终端会话上会被切走/回收连带杀进程组。
+  改用 `ProcessBuilder("/system/bin/setsid", bash, desktop-serve.sh)` 起独立进程（serve 自己写 `desktop.pid`）。
+- **`status` 动作要顺带 `write_serve_script`**：serve 脚本随版本变、也可能被误删，Java 的
+  `startDesktopServe()` 是先 `runDesktopQuiet()`（status）再 exec serve，status 若不生成它，启动就落空。
+- **`stop` 必须 pkill 兜底**：`dbus-launch --fork` 让 dbus-daemon ppid=1 脱离进程组，Xvnc/xfce 若 setsid 另起
+  同理，单靠 pid 文件 `kill -KILL -$pid` 杀不干净。stop 里按 `Xvnc :1`/`xfce4-`/`dbus-daemon` 等 pattern
+  再 `pkill -TERM` 后 `pkill -KILL` 一遍。**注意 pkill -f 是正则匹配整条 cmdline，pattern 要能覆盖实际参数**
+  （如 `dbus-daemon --syslog --fork ... --session`，写 `dbus-daemon` 即可，别写 `dbus-daemon --session`）。
+- 实测闭环：启动 → 按钮变「停止 VNC 服务」+「运行中」；停止 → 按钮变「启动」+ 进程全清 + 端口 CLOSED。

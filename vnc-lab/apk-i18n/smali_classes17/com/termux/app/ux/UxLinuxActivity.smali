@@ -821,7 +821,7 @@
 .method private appendLog(Ljava/lang/String;)V
     .locals 2
 
-    .line 1409
+    .line 1405
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->ui:Landroid/os/Handler;
 
     new-instance v1, Lcom/termux/app/ux/UxLinuxActivity$21;
@@ -830,7 +830,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1433
+    .line 1429
     return-void
 .end method
 
@@ -2573,7 +2573,7 @@
 .method private static closeDrawer(Ljava/lang/Object;)V
     .locals 4
 
-    .line 1547
+    .line 1543
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2595,10 +2595,10 @@
 
     move-result-object p0
 
-    .line 1548
+    .line 1544
     if-eqz p0, :cond_0
 
-    .line 1549
+    .line 1545
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -2617,15 +2617,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1552
+    .line 1548
     :cond_0
     goto :goto_0
 
-    .line 1551
+    .line 1547
     :catchall_0
     move-exception p0
 
-    .line 1553
+    .line 1549
     :goto_0
     return-void
 .end method
@@ -2819,7 +2819,7 @@
 .method private copyDesktopAddr()V
     .locals 3
 
-    .line 1309
+    .line 1305
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->desktopAddr:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -2828,7 +2828,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1310
+    .line 1306
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2859,7 +2859,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->desktopAddr:Ljava/lang/String;
 
-    .line 1313
+    .line 1309
     :cond_0
     :try_start_0
     const-string v0, "clipboard"
@@ -2870,10 +2870,10 @@
 
     check-cast v0, Landroid/content/ClipboardManager;
 
-    .line 1314
+    .line 1310
     if-eqz v0, :cond_1
 
-    .line 1315
+    .line 1311
     const-string v1, "vnc"
 
     iget-object v2, p0, Lcom/termux/app/ux/UxLinuxActivity;->desktopAddr:Ljava/lang/String;
@@ -2884,7 +2884,7 @@
 
     invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 1316
+    .line 1312
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2909,15 +2909,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1319
+    .line 1315
     :cond_1
     goto :goto_0
 
-    .line 1318
+    .line 1314
     :catchall_0
     move-exception v0
 
-    .line 1320
+    .line 1316
     :goto_0
     return-void
 .end method
@@ -2951,13 +2951,13 @@
 .method private deleteTree(Ljava/io/File;)V
     .locals 4
 
-    .line 1657
+    .line 1653
     if-nez p1, :cond_0
 
-    .line 1658
+    .line 1654
     return-void
 
-    .line 1662
+    .line 1658
     :cond_0
     invoke-static {p1}, Lcom/termux/app/ux/UxLinuxActivity;->isSymlink(Ljava/io/File;)Z
 
@@ -2965,22 +2965,22 @@
 
     if-eqz v0, :cond_1
 
-    .line 1664
+    .line 1660
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
-    .line 1665
+    .line 1661
     return-void
 
-    .line 1667
+    .line 1663
     :cond_1
     invoke-virtual {p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 1668
+    .line 1664
     if-eqz v0, :cond_2
 
-    .line 1669
+    .line 1665
     array-length v1, v0
 
     const/4 v2, 0x0
@@ -2990,19 +2990,19 @@
 
     aget-object v3, v0, v2
 
-    .line 1670
+    .line 1666
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxLinuxActivity;->deleteTree(Ljava/io/File;)V
 
-    .line 1669
+    .line 1665
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 1675
+    .line 1671
     :cond_2
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
-    .line 1676
+    .line 1672
     return-void
 .end method
 
@@ -3076,7 +3076,7 @@
 .method private dp(F)I
     .locals 1
 
-    .line 2004
+    .line 2000
     invoke-virtual {p0}, Lcom/termux/app/ux/UxLinuxActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -3138,7 +3138,7 @@
 .method private duSize(Ljava/lang/String;)Ljava/lang/String;
     .locals 5
 
-    .line 1593
+    .line 1589
     const-string v0, ""
 
     :try_start_0
@@ -3174,17 +3174,17 @@
 
     invoke-direct {v1, p1}, Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V
 
-    .line 1596
+    .line 1592
     const/4 p1, 0x1
 
     invoke-virtual {v1, p1}, Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;
 
-    .line 1597
+    .line 1593
     invoke-virtual {v1}, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;
 
     move-result-object p1
 
-    .line 1598
+    .line 1594
     new-instance v1, Ljava/io/BufferedReader;
 
     new-instance v2, Ljava/io/InputStreamReader;
@@ -3197,10 +3197,10 @@
 
     invoke-direct {v1, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 1599
+    .line 1595
     nop
 
-    .line 1601
+    .line 1597
     :cond_0
     :goto_0
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -3209,12 +3209,12 @@
 
     if-eqz v2, :cond_3
 
-    .line 1602
+    .line 1598
     invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1603
+    .line 1599
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -3233,10 +3233,10 @@
 
     if-nez v4, :cond_1
 
-    .line 1604
+    .line 1600
     goto :goto_0
 
-    .line 1606
+    .line 1602
     :cond_1
     const/16 v1, 0x9
 
@@ -3244,7 +3244,7 @@
 
     move-result v1
 
-    .line 1607
+    .line 1603
     if-lez v1, :cond_2
 
     invoke-virtual {v2, v3, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -3262,35 +3262,35 @@
 
     aget-object v1, v1, v3
 
-    .line 1608
+    .line 1604
     :goto_1
     goto :goto_2
 
-    .line 1601
+    .line 1597
     :cond_3
     move-object v1, v0
 
-    .line 1610
+    .line 1606
     :goto_2
     invoke-virtual {p1}, Ljava/lang/Process;->waitFor()I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1611
+    .line 1607
     return-object v1
 
-    .line 1612
+    .line 1608
     :catchall_0
     move-exception p1
 
-    .line 1613
+    .line 1609
     return-object v0
 .end method
 
 .method static ensureProot(Landroid/content/Context;)V
     .locals 7
 
-    .line 1734
+    .line 1730
     new-instance v0, Ljava/io/File;
 
     invoke-static {p0}, Lcom/termux/app/ux/UxLinuxActivity;->homePath(Landroid/content/Context;)Ljava/lang/String;
@@ -3301,31 +3301,31 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1735
+    .line 1731
     new-instance v1, Ljava/io/File;
 
     const-string v2, "bin/proot"
 
     invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1736
+    .line 1732
     new-instance v2, Ljava/io/File;
 
     const-string v3, "tmp"
 
     invoke-direct {v2, v0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1737
+    .line 1733
     invoke-virtual {v2}, Ljava/io/File;->exists()Z
 
     move-result v3
 
     if-nez v3, :cond_0
 
-    .line 1739
+    .line 1735
     invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
 
-    .line 1741
+    .line 1737
     :cond_0
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
@@ -3343,13 +3343,13 @@
 
     if-gtz v6, :cond_6
 
-    .line 1742
+    .line 1738
     :cond_1
     invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v2
 
-    .line 1743
+    .line 1739
     if-eqz v2, :cond_6
 
     invoke-virtual {v2}, Ljava/io/File;->exists()Z
@@ -3364,14 +3364,14 @@
 
     if-eqz v2, :cond_6
 
-    .line 1744
+    .line 1740
     :cond_2
     nop
 
-    .line 1745
+    .line 1741
     nop
 
-    .line 1747
+    .line 1743
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -3389,7 +3389,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
-    .line 1748
+    .line 1744
     :try_start_1
     new-instance v4, Ljava/io/FileOutputStream;
 
@@ -3397,13 +3397,13 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_2
 
-    .line 1749
+    .line 1745
     const/16 v3, 0x4000
 
     :try_start_2
     new-array v3, v3, [B
 
-    .line 1751
+    .line 1747
     :goto_0
     invoke-virtual {p0, v3}, Ljava/io/InputStream;->read([B)I
 
@@ -3411,38 +3411,38 @@
 
     if-lez v5, :cond_3
 
-    .line 1752
+    .line 1748
     invoke-virtual {v4, v3, v2, v5}, Ljava/io/OutputStream;->write([BII)V
 
     goto :goto_0
 
-    .line 1754
+    .line 1750
     :cond_3
     invoke-virtual {v4}, Ljava/io/OutputStream;->flush()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 1758
+    .line 1754
     nop
 
-    .line 1760
+    .line 1756
     :try_start_3
     invoke-virtual {v4}, Ljava/io/OutputStream;->close()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 1762
+    .line 1758
     goto :goto_1
 
-    .line 1761
+    .line 1757
     :catchall_0
     move-exception v3
 
-    .line 1764
+    .line 1760
     :goto_1
     if-eqz p0, :cond_5
 
-    .line 1766
+    .line 1762
     :try_start_4
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_4
@@ -3450,7 +3450,7 @@
 
     goto :goto_4
 
-    .line 1755
+    .line 1751
     :catchall_1
     move-exception v3
 
@@ -3468,71 +3468,71 @@
 
     move-object p0, v3
 
-    .line 1758
+    .line 1754
     :goto_2
     if-eqz v3, :cond_4
 
-    .line 1760
+    .line 1756
     :try_start_5
     invoke-virtual {v3}, Ljava/io/OutputStream;->close()V
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_4
 
-    .line 1762
+    .line 1758
     goto :goto_3
 
-    .line 1761
+    .line 1757
     :catchall_4
     move-exception v3
 
-    .line 1764
+    .line 1760
     :cond_4
     :goto_3
     if-eqz p0, :cond_5
 
-    .line 1766
+    .line 1762
     :try_start_6
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_5
 
-    .line 1768
+    .line 1764
     :goto_4
     goto :goto_5
 
-    .line 1767
+    .line 1763
     :catchall_5
     move-exception p0
 
     goto :goto_4
 
-    .line 1772
+    .line 1768
     :cond_5
     :goto_5
     const/4 p0, 0x1
 
     invoke-virtual {v1, p0, v2}, Ljava/io/File;->setExecutable(ZZ)Z
 
-    .line 1775
+    .line 1771
     :cond_6
     invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->upgradeStartScripts(Ljava/io/File;)V
 
-    .line 1776
+    .line 1772
     return-void
 .end method
 
 .method public static enterContainer(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
     .locals 9
 
-    .line 1442
+    .line 1438
     invoke-static {p0}, Lcom/termux/app/ux/UxLinuxActivity;->ensureProot(Landroid/content/Context;)V
 
-    .line 1443
+    .line 1439
     invoke-static {p0}, Lcom/termux/app/ux/UxLinuxActivity;->homePath(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 1444
+    .line 1440
     new-instance v7, Ljava/io/File;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3601,7 +3601,7 @@
 
     invoke-direct {v7, p2, p3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1446
+    .line 1442
     invoke-virtual {v7}, Ljava/io/File;->isFile()Z
 
     move-result p2
@@ -3610,7 +3610,7 @@
 
     if-nez p2, :cond_0
 
-    .line 1447
+    .line 1443
     const-string p1, "\u627e\u4e0d\u5230\u542f\u52a8\u811a\u672c\uff0c\u5148\u5b89\u88c5\u4e00\u6b21"
 
     invoke-static {p0, p1, p3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -3619,21 +3619,21 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 1448
+    .line 1444
     return p3
 
-    .line 1450
+    .line 1446
     :cond_0
     invoke-static {}, Lcom/termux/app/TermuxService;->getInstance()Lcom/termux/app/TermuxService;
 
     move-result-object v0
 
-    .line 1451
+    .line 1447
     const/4 p2, 0x1
 
     if-nez v0, :cond_1
 
-    .line 1452
+    .line 1448
     const-string p1, "\u5148\u5728\u7ec8\u7aef\u9875\u65b0\u5efa\u4e00\u4e2a\u4f1a\u8bdd\uff0c\u518d\u8fdb\u5165\u5bb9\u5668"
 
     invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -3642,17 +3642,17 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 1453
+    .line 1449
     return p3
 
-    .line 1456
+    .line 1452
     :cond_1
     nop
 
-    .line 1457
+    .line 1453
     nop
 
-    .line 1463
+    .line 1459
     const/4 p3, 0x0
 
     :try_start_0
@@ -3678,7 +3678,7 @@
 
     move-result-object v1
 
-    .line 1464
+    .line 1460
     invoke-virtual {v7}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v2
@@ -3687,7 +3687,7 @@
 
     move-result-object v2
 
-    .line 1465
+    .line 1461
     const-string v3, "alpine"
 
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3706,7 +3706,7 @@
     :goto_0
     move-object v6, p1
 
-    .line 1463
+    .line 1459
     const/4 v3, 0x0
 
     const/4 v5, 0x0
@@ -3715,20 +3715,20 @@
 
     move-result-object p1
 
-    .line 1466
+    .line 1462
     if-eqz p1, :cond_4
 
-    .line 1467
+    .line 1463
     invoke-virtual {p1}, Lcom/termux/shared/termux/shell/command/runner/terminal/TermuxSession;->getTerminalSession()Lcom/termux/terminal/TerminalSession;
 
     move-result-object p1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 1468
+    .line 1464
     if-eqz p1, :cond_3
 
-    .line 1469
+    .line 1465
     :try_start_1
     iget-object p3, p1, Lcom/termux/terminal/TerminalSession;->mHandle:Ljava/lang/String;
     :try_end_1
@@ -3742,13 +3742,13 @@
 
     goto :goto_1
 
-    .line 1472
+    .line 1468
     :catchall_0
     move-exception v0
 
     goto :goto_2
 
-    .line 1468
+    .line 1464
     :cond_3
     move-object v8, p3
 
@@ -3758,11 +3758,11 @@
 
     goto :goto_1
 
-    .line 1466
+    .line 1462
     :cond_4
     move-object p1, p3
 
-    .line 1473
+    .line 1469
     :goto_1
     move-object v8, p3
 
@@ -3772,59 +3772,59 @@
 
     goto :goto_2
 
-    .line 1472
+    .line 1468
     :catchall_1
     move-exception v0
 
     move-object p1, p3
 
-    .line 1475
+    .line 1471
     :goto_2
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
-    .line 1476
+    .line 1472
     const-string v1, "com.termux.app.TermuxActivity"
 
     invoke-virtual {v0, p0, v1}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 1477
+    .line 1473
     const-string v1, "android.intent.action.MAIN"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 1478
+    .line 1474
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 1479
+    .line 1475
     if-eqz p3, :cond_5
 
-    .line 1480
+    .line 1476
     const-string v1, "com.termux.app.session_handle"
 
     invoke-virtual {v0, v1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 1485
+    .line 1481
     :cond_5
     invoke-static {}, Lcom/termux/app/TermuxActivity;->getLastInstance()Lcom/termux/app/TermuxActivity;
 
     move-result-object v1
 
-    .line 1486
+    .line 1482
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 1487
+    .line 1483
     if-eqz v1, :cond_6
 
     if-eqz p1, :cond_6
 
-    .line 1488
+    .line 1484
     nop
 
-    .line 1489
+    .line 1485
     new-instance p0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -3833,17 +3833,17 @@
 
     invoke-direct {p0, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 1490
+    .line 1486
     new-instance v0, Lcom/termux/app/ux/UxLinuxActivity$22;
 
     invoke-direct {v0, v1, p1}, Lcom/termux/app/ux/UxLinuxActivity$22;-><init>(Lcom/termux/app/TermuxActivity;Lcom/termux/terminal/TerminalSession;)V
 
-    .line 1503
+    .line 1499
     const-wide/16 v2, 0x1c2
 
     invoke-virtual {p0, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1504
+    .line 1500
     new-instance v0, Lcom/termux/app/ux/UxLinuxActivity$23;
 
     invoke-direct {v0, v1, p1}, Lcom/termux/app/ux/UxLinuxActivity$23;-><init>(Lcom/termux/app/TermuxActivity;Lcom/termux/terminal/TerminalSession;)V
@@ -3852,7 +3852,7 @@
 
     invoke-virtual {p0, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1512
+    .line 1508
     :cond_6
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -3884,7 +3884,7 @@
 
     move-result-object p0
 
-    .line 1513
+    .line 1509
     if-nez p1, :cond_7
 
     const/4 v0, -0x1
@@ -3915,12 +3915,12 @@
 
     move-result-object p0
 
-    .line 1512
+    .line 1508
     const-string p3, "UxLinux"
 
     invoke-static {p3, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1514
+    .line 1510
     if-eqz p1, :cond_8
 
     invoke-virtual {p1}, Lcom/termux/terminal/TerminalSession;->getPid()I
@@ -3929,10 +3929,10 @@
 
     if-gtz p0, :cond_8
 
-    .line 1518
+    .line 1514
     nop
 
-    .line 1519
+    .line 1515
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3961,7 +3961,7 @@
 
     move-result-object p0
 
-    .line 1520
+    .line 1516
     new-instance p3, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -3978,7 +3978,7 @@
 
     invoke-virtual {p3, v0, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1529
+    .line 1525
     :cond_8
     return p2
 .end method
@@ -3986,7 +3986,7 @@
 .method private execForOutput(Ljava/lang/String;)Ljava/lang/String;
     .locals 4
 
-    .line 1579
+    .line 1575
     const-string v0, ""
 
     :try_start_0
@@ -4022,17 +4022,17 @@
 
     invoke-direct {v1, p1}, Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V
 
-    .line 1580
+    .line 1576
     const/4 p1, 0x1
 
     invoke-virtual {v1, p1}, Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;
 
-    .line 1581
+    .line 1577
     invoke-virtual {v1}, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;
 
     move-result-object p1
 
-    .line 1582
+    .line 1578
     new-instance v1, Ljava/io/BufferedReader;
 
     new-instance v2, Ljava/io/InputStreamReader;
@@ -4045,17 +4045,17 @@
 
     invoke-direct {v1, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 1583
+    .line 1579
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1584
+    .line 1580
     invoke-virtual {p1}, Ljava/lang/Process;->waitFor()I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1585
+    .line 1581
     if-nez v1, :cond_0
 
     goto :goto_0
@@ -4066,18 +4066,18 @@
     :goto_0
     return-object v0
 
-    .line 1586
+    .line 1582
     :catchall_0
     move-exception p1
 
-    .line 1587
+    .line 1583
     return-object v0
 .end method
 
 .method static existsNoFollow(Ljava/io/File;)Z
     .locals 7
 
-    .line 1694
+    .line 1690
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -4086,16 +4086,16 @@
 
     if-eqz v0, :cond_0
 
-    .line 1695
+    .line 1691
     return v1
 
-    .line 1697
+    .line 1693
     :cond_0
     invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v0
 
-    .line 1698
+    .line 1694
     if-nez v0, :cond_1
 
     const/4 v0, 0x0
@@ -4107,13 +4107,13 @@
 
     move-result-object v0
 
-    .line 1699
+    .line 1695
     :goto_0
     const/4 v2, 0x0
 
     if-eqz v0, :cond_3
 
-    .line 1700
+    .line 1696
     array-length v3, v0
 
     const/4 v4, 0x0
@@ -4123,7 +4123,7 @@
 
     aget-object v5, v0, v4
 
-    .line 1701
+    .line 1697
     invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v6
@@ -4134,16 +4134,16 @@
 
     if-eqz v5, :cond_2
 
-    .line 1702
+    .line 1698
     return v1
 
-    .line 1700
+    .line 1696
     :cond_2
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    .line 1706
+    .line 1702
     :cond_3
     return v2
 .end method
@@ -4151,19 +4151,19 @@
 .method private formatMb(J)Ljava/lang/String;
     .locals 3
 
-    .line 1647
+    .line 1643
     const-wide/16 v0, 0x0
 
     cmp-long v2, p1, v0
 
     if-gtz v2, :cond_0
 
-    .line 1648
+    .line 1644
     const-string p1, "\u2014"
 
     return-object p1
 
-    .line 1650
+    .line 1646
     :cond_0
     const-wide/16 v0, 0x400
 
@@ -4171,7 +4171,7 @@
 
     if-ltz v2, :cond_1
 
-    .line 1651
+    .line 1647
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     long-to-float p1, p1
@@ -4200,7 +4200,7 @@
 
     return-object p1
 
-    .line 1653
+    .line 1649
     :cond_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4226,7 +4226,7 @@
 .method private freeMb()J
     .locals 4
 
-    .line 1639
+    .line 1635
     :try_start_0
     new-instance v0, Landroid/os/StatFs;
 
@@ -4236,7 +4236,7 @@
 
     invoke-direct {v0, v1}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
 
-    .line 1640
+    .line 1636
     invoke-virtual {v0}, Landroid/os/StatFs;->getAvailableBytes()J
 
     move-result-wide v0
@@ -4249,11 +4249,11 @@
 
     return-wide v0
 
-    .line 1641
+    .line 1637
     :catchall_0
     move-exception v0
 
-    .line 1642
+    .line 1638
     const-wide/16 v0, 0x0
 
     return-wide v0
@@ -4262,20 +4262,20 @@
 .method private ghostButton(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 3
 
-    .line 1946
+    .line 1942
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1947
+    .line 1943
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1948
+    .line 1944
     const/high16 p1, 0x41500000    # 13.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1949
+    .line 1945
     const-string p1, "sans-serif-medium"
 
     const/4 v1, 0x0
@@ -4286,17 +4286,17 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1950
+    .line 1946
     iget p1, p0, Lcom/termux/app/ux/UxLinuxActivity;->textDim:I
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1951
+    .line 1947
     const/16 p1, 0x11
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1952
+    .line 1948
     const/high16 p1, 0x41200000    # 10.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxLinuxActivity;->dp(F)I
@@ -4309,7 +4309,7 @@
 
     invoke-virtual {v0, v1, v2, v1, p1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1953
+    .line 1949
     iget p1, p0, Lcom/termux/app/ux/UxLinuxActivity;->textDim:I
 
     const/16 v2, 0x12
@@ -4326,7 +4326,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1954
+    .line 1950
     return-object v0
 .end method
 
@@ -4430,7 +4430,7 @@
 .method private handleLine(Ljava/lang/String;)V
     .locals 3
 
-    .line 1382
+    .line 1378
     const-string v0, "@@STAGE:"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -4441,7 +4441,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1383
+    .line 1379
     invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p1
@@ -4450,7 +4450,7 @@
 
     move-result-object p1
 
-    .line 1384
+    .line 1380
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->ui:Landroid/os/Handler;
 
     new-instance v1, Lcom/termux/app/ux/UxLinuxActivity$20;
@@ -4459,10 +4459,10 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1393
+    .line 1389
     return-void
 
-    .line 1395
+    .line 1391
     :cond_0
     const-string v0, "@@INFO:"
 
@@ -4472,10 +4472,10 @@
 
     if-eqz v0, :cond_1
 
-    .line 1396
+    .line 1392
     return-void
 
-    .line 1398
+    .line 1394
     :cond_1
     const-string v0, "@@ERROR:"
 
@@ -4485,7 +4485,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 1399
+    .line 1395
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4514,10 +4514,10 @@
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxLinuxActivity;->appendLog(Ljava/lang/String;)V
 
-    .line 1400
+    .line 1396
     return-void
 
-    .line 1402
+    .line 1398
     :cond_2
     const-string v0, "@@DONE"
 
@@ -4527,21 +4527,21 @@
 
     if-eqz v0, :cond_3
 
-    .line 1403
+    .line 1399
     return-void
 
-    .line 1405
+    .line 1401
     :cond_3
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxLinuxActivity;->appendLog(Ljava/lang/String;)V
 
-    .line 1406
+    .line 1402
     return-void
 .end method
 
 .method static hasRootfs(Ljava/io/File;)Z
     .locals 2
 
-    .line 1714
+    .line 1710
     new-instance v0, Ljava/io/File;
 
     const-string v1, "usr/lib/os-release"
@@ -4560,7 +4560,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1715
+    .line 1711
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -4573,7 +4573,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1716
+    .line 1712
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -4586,7 +4586,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1717
+    .line 1713
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -4599,7 +4599,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1718
+    .line 1714
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
 
     move-result p0
@@ -4617,7 +4617,7 @@
     :goto_0
     const/4 p0, 0x1
 
-    .line 1714
+    .line 1710
     :goto_1
     return p0
 .end method
@@ -4625,7 +4625,7 @@
 .method private home()Ljava/lang/String;
     .locals 1
 
-    .line 1924
+    .line 1920
     invoke-static {p0}, Lcom/termux/app/ux/UxLinuxActivity;->homePath(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -4636,14 +4636,14 @@
 .method static homePath(Landroid/content/Context;)Ljava/lang/String;
     .locals 2
 
-    .line 1908
+    .line 1904
     const-string v0, "HOME"
 
     invoke-static {v0}, Ljava/lang/System;->getenv(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1909
+    .line 1905
     if-eqz v0, :cond_0
 
     const-string v1, "/files/home"
@@ -4654,10 +4654,10 @@
 
     if-eqz v1, :cond_0
 
-    .line 1910
+    .line 1906
     return-object v0
 
-    .line 1912
+    .line 1908
     :cond_0
     new-instance v0, Ljava/io/File;
 
@@ -4679,7 +4679,7 @@
 .method static isSymlink(Ljava/io/File;)Z
     .locals 0
 
-    .line 1681
+    .line 1677
     :try_start_0
     invoke-virtual {p0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -4689,7 +4689,7 @@
 
     move-result-object p0
 
-    .line 1682
+    .line 1678
     iget p0, p0, Landroid/system/StructStat;->st_mode:I
 
     invoke-static {p0}, Landroid/system/OsConstants;->S_ISLNK(I)Z
@@ -4700,11 +4700,11 @@
 
     return p0
 
-    .line 1683
+    .line 1679
     :catchall_0
     move-exception p0
 
-    .line 1684
+    .line 1680
     const/4 p0, 0x0
 
     return p0
@@ -4898,7 +4898,7 @@
 .method static localIp()Ljava/lang/String;
     .locals 4
 
-    .line 1325
+    .line 1321
     :try_start_0
     invoke-static {}, Ljava/net/NetworkInterface;->getNetworkInterfaces()Ljava/util/Enumeration;
 
@@ -4926,7 +4926,7 @@
 
     check-cast v1, Ljava/net/NetworkInterface;
 
-    .line 1326
+    .line 1322
     invoke-virtual {v1}, Ljava/net/NetworkInterface;->isUp()Z
 
     move-result v2
@@ -4939,16 +4939,16 @@
 
     if-eqz v2, :cond_1
 
-    .line 1327
+    .line 1323
     goto :goto_0
 
-    .line 1329
+    .line 1325
     :cond_1
     invoke-virtual {v1}, Ljava/net/NetworkInterface;->getName()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1330
+    .line 1326
     if-eqz v2, :cond_0
 
     const-string v3, "rmnet"
@@ -4969,7 +4969,7 @@
 
     const-string v3, "tun"
 
-    .line 1331
+    .line 1327
     invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v3
@@ -4984,10 +4984,10 @@
 
     if-eqz v2, :cond_2
 
-    .line 1332
+    .line 1328
     goto :goto_0
 
-    .line 1334
+    .line 1330
     :cond_2
     invoke-virtual {v1}, Ljava/net/NetworkInterface;->getInterfaceAddresses()Ljava/util/List;
 
@@ -5010,12 +5010,12 @@
 
     check-cast v2, Ljava/net/InterfaceAddress;
 
-    .line 1335
+    .line 1331
     invoke-virtual {v2}, Ljava/net/InterfaceAddress;->getAddress()Ljava/net/InetAddress;
 
     move-result-object v2
 
-    .line 1336
+    .line 1332
     instance-of v3, v2, Ljava/net/Inet4Address;
 
     if-eqz v3, :cond_3
@@ -5026,7 +5026,7 @@
 
     if-nez v3, :cond_3
 
-    .line 1337
+    .line 1333
     invoke-virtual {v2}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
 
     move-result-object v0
@@ -5035,23 +5035,23 @@
 
     return-object v0
 
-    .line 1339
+    .line 1335
     :cond_3
     goto :goto_1
 
-    .line 1340
+    .line 1336
     :cond_4
     goto :goto_0
 
-    .line 1342
+    .line 1338
     :cond_5
     goto :goto_2
 
-    .line 1341
+    .line 1337
     :catchall_0
     move-exception v0
 
-    .line 1343
+    .line 1339
     :goto_2
     const-string v0, ""
 
@@ -5061,7 +5061,7 @@
 .method private static logCurrent(Lcom/termux/app/TermuxActivity;Lcom/termux/terminal/TerminalSession;Ljava/lang/String;)V
     .locals 3
 
-    .line 1535
+    .line 1531
     const-string v0, "UxLinux"
 
     :try_start_0
@@ -5069,7 +5069,7 @@
 
     move-result-object p0
 
-    .line 1536
+    .line 1532
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -5090,7 +5090,7 @@
 
     move-result-object p2
 
-    .line 1537
+    .line 1533
     if-nez p0, :cond_0
 
     const-string v1, "null"
@@ -5141,24 +5141,24 @@
 
     move-result-object p0
 
-    .line 1536
+    .line 1532
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1541
+    .line 1537
     goto :goto_2
 
-    .line 1539
+    .line 1535
     :catchall_0
     move-exception p0
 
-    .line 1540
+    .line 1536
     const-string p1, "probe failed"
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1542
+    .line 1538
     :goto_2
     return-void
 .end method
@@ -5166,21 +5166,21 @@
 .method private static mapArch(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    .line 1618
+    .line 1614
     const-string v0, "arm64"
 
     if-nez p0, :cond_0
 
-    .line 1619
+    .line 1615
     return-object v0
 
-    .line 1621
+    .line 1617
     :cond_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1622
+    .line 1618
     const-string v1, "aarch64"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -5197,7 +5197,7 @@
 
     goto :goto_4
 
-    .line 1625
+    .line 1621
     :cond_1
     const-string v1, "armv7"
 
@@ -5217,7 +5217,7 @@
 
     goto :goto_3
 
-    .line 1628
+    .line 1624
     :cond_2
     const-string v1, "x86_64"
 
@@ -5237,7 +5237,7 @@
 
     goto :goto_2
 
-    .line 1631
+    .line 1627
     :cond_3
     const-string v1, "i686"
 
@@ -5257,7 +5257,7 @@
 
     goto :goto_1
 
-    .line 1634
+    .line 1630
     :cond_4
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
@@ -5273,24 +5273,24 @@
     :goto_0
     return-object v0
 
-    .line 1632
+    .line 1628
     :cond_6
     :goto_1
     return-object v1
 
-    .line 1629
+    .line 1625
     :cond_7
     :goto_2
     return-object v2
 
-    .line 1626
+    .line 1622
     :cond_8
     :goto_3
     const-string p0, "armhf"
 
     return-object p0
 
-    .line 1623
+    .line 1619
     :cond_9
     :goto_4
     return-object v0
@@ -5633,7 +5633,7 @@
 .method private prefix()Ljava/lang/String;
     .locals 1
 
-    .line 1928
+    .line 1924
     invoke-static {p0}, Lcom/termux/app/ux/UxLinuxActivity;->prefixPath(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -5644,14 +5644,14 @@
 .method static prefixPath(Landroid/content/Context;)Ljava/lang/String;
     .locals 2
 
-    .line 1916
+    .line 1912
     const-string v0, "PREFIX"
 
     invoke-static {v0}, Ljava/lang/System;->getenv(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1917
+    .line 1913
     if-eqz v0, :cond_0
 
     const-string v1, "/files/usr"
@@ -5662,10 +5662,10 @@
 
     if-eqz v1, :cond_0
 
-    .line 1918
+    .line 1914
     return-object v0
 
-    .line 1920
+    .line 1916
     :cond_0
     new-instance v0, Ljava/io/File;
 
@@ -5782,10 +5782,10 @@
 .method private static readText(Ljava/io/File;)Ljava/lang/String;
     .locals 5
 
-    .line 1885
+    .line 1881
     nop
 
-    .line 1887
+    .line 1883
     const/4 v0, 0x0
 
     :try_start_0
@@ -5795,18 +5795,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 1888
+    .line 1884
     :try_start_1
     new-instance p0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {p0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 1889
+    .line 1885
     const/16 v2, 0x2000
 
     new-array v2, v2, [B
 
-    .line 1891
+    .line 1887
     :goto_0
     invoke-virtual {v1, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -5814,14 +5814,14 @@
 
     if-lez v3, :cond_0
 
-    .line 1892
+    .line 1888
     const/4 v4, 0x0
 
     invoke-virtual {p0, v2, v4, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_0
 
-    .line 1894
+    .line 1890
     :cond_0
     new-instance v2, Ljava/lang/String;
 
@@ -5835,27 +5835,27 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 1898
+    .line 1894
     nop
 
-    .line 1900
+    .line 1896
     :try_start_2
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 1902
+    .line 1898
     goto :goto_1
 
-    .line 1901
+    .line 1897
     :catchall_0
     move-exception p0
 
-    .line 1894
+    .line 1890
     :goto_1
     return-object v2
 
-    .line 1895
+    .line 1891
     :catchall_1
     move-exception p0
 
@@ -5866,27 +5866,27 @@
 
     move-object v1, v0
 
-    .line 1896
+    .line 1892
     :goto_2
     nop
 
-    .line 1898
+    .line 1894
     if-eqz v1, :cond_1
 
-    .line 1900
+    .line 1896
     :try_start_3
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 
-    .line 1902
+    .line 1898
     goto :goto_3
 
-    .line 1901
+    .line 1897
     :catchall_3
     move-exception p0
 
-    .line 1896
+    .line 1892
     :cond_1
     :goto_3
     return-object v0
@@ -7314,13 +7314,13 @@
 .method private static repairStartScript(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 7
 
-    .line 1835
+    .line 1831
     nop
 
-    .line 1836
+    .line 1832
     nop
 
-    .line 1838
+    .line 1834
     const-string v0, "COMMAND=\"proot\""
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -7335,7 +7335,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 1839
+    .line 1835
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -7362,7 +7362,7 @@
 
     move-result-object p0
 
-    .line 1846
+    .line 1842
     const-string v0, "COMMAND+=\" --link2symlink\"\n"
 
     const-string v1, ""
@@ -7371,16 +7371,16 @@
 
     move-result-object p0
 
-    .line 1847
+    .line 1843
     const/4 v0, 0x1
 
     goto :goto_0
 
-    .line 1838
+    .line 1834
     :cond_0
     const/4 v0, 0x0
 
-    .line 1851
+    .line 1847
     :goto_0
     const-string v1, "PROOT=\"/bin/proot\""
 
@@ -7400,7 +7400,7 @@
 
     if-nez v5, :cond_1
 
-    .line 1852
+    .line 1848
     const-string v5, "PROOT_TMP_DIR=\"/tmp\""
 
     invoke-virtual {p0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -7415,7 +7415,7 @@
 
     if-eqz v5, :cond_3
 
-    .line 1853
+    .line 1849
     :cond_1
     invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -7423,7 +7423,7 @@
 
     if-nez v0, :cond_2
 
-    .line 1854
+    .line 1850
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -7454,7 +7454,7 @@
 
     move-result-object p0
 
-    .line 1857
+    .line 1853
     :cond_2
     const-string v0, "PROOT=\"$SUROOT/bin/proot\""
 
@@ -7462,7 +7462,7 @@
 
     move-result-object p0
 
-    .line 1858
+    .line 1854
     const-string v0, "[ -x \"\" ] || PROOT=\"proot\""
 
     const-string v1, "[ -x \"$PROOT\" ] || PROOT=proot"
@@ -7471,14 +7471,14 @@
 
     move-result-object p0
 
-    .line 1859
+    .line 1855
     const-string v0, "[ -x \"\" ] || PROOT=proot"
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1860
+    .line 1856
     const-string v0, "export PROOT_TMP_DIR=\"/tmp\""
 
     const-string v1, "export PROOT_TMP_DIR=\"$SUROOT/tmp\""
@@ -7487,14 +7487,14 @@
 
     move-result-object p0
 
-    .line 1861
+    .line 1857
     const-string v0, "mkdir -p \"$PROOT_TMP_DIR\"\n"
 
     invoke-virtual {p0, v6, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1862
+    .line 1858
     const-string v0, "COMMAND=\"\"\n"
 
     const-string v1, "COMMAND=\"$PROOT\"\n"
@@ -7503,10 +7503,10 @@
 
     move-result-object p0
 
-    .line 1863
+    .line 1859
     const/4 v0, 0x1
 
-    .line 1867
+    .line 1863
     :cond_3
     const-string v1, "$SUROOT/bin/proot"
 
@@ -7540,17 +7540,17 @@
 
     if-nez v1, :cond_4
 
-    .line 1868
+    .line 1864
     const-string v1, "\nCOMMAND="
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v1
 
-    .line 1869
+    .line 1865
     if-ltz v1, :cond_4
 
-    .line 1870
+    .line 1866
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -7579,7 +7579,7 @@
 
     move-result-object p1
 
-    .line 1876
+    .line 1872
     invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
@@ -7592,10 +7592,10 @@
 
     move-result-object p0
 
-    .line 1877
+    .line 1873
     goto :goto_1
 
-    .line 1881
+    .line 1877
     :cond_4
     move v3, v0
 
@@ -7614,7 +7614,7 @@
 .method private resolveTheme()V
     .locals 3
 
-    .line 1972
+    .line 1968
     invoke-virtual {p0}, Lcom/termux/app/ux/UxLinuxActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -7638,7 +7638,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 1974
+    .line 1970
     :goto_0
     if-eqz v0, :cond_1
 
@@ -7658,7 +7658,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxLinuxActivity;->pageBg:I
 
-    .line 1975
+    .line 1971
     if-eqz v0, :cond_2
 
     const v1, -0xe8e5e1
@@ -7677,7 +7677,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxLinuxActivity;->cardBg:I
 
-    .line 1976
+    .line 1972
     if-eqz v0, :cond_3
 
     const v1, -0xd9d4cd
@@ -7696,7 +7696,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxLinuxActivity;->stroke:I
 
-    .line 1977
+    .line 1973
     if-eqz v0, :cond_4
 
     const v1, -0xd0b09
@@ -7715,7 +7715,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxLinuxActivity;->textMain:I
 
-    .line 1978
+    .line 1974
     if-eqz v0, :cond_5
 
     const v0, -0x675d4d
@@ -7734,7 +7734,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->textDim:I
 
-    .line 1979
+    .line 1975
     const-string v0, "colorPrimary"
 
     const v1, -0xc47d0a
@@ -7745,7 +7745,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->accent:I
 
-    .line 1980
+    .line 1976
     return-void
 .end method
 
@@ -7828,15 +7828,15 @@
 .method private round(IFI)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 1958
+    .line 1954
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1959
+    .line 1955
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1960
+    .line 1956
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxLinuxActivity;->dp(F)I
 
     move-result p1
@@ -7845,10 +7845,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1961
+    .line 1957
     if-eqz p3, :cond_0
 
-    .line 1962
+    .line 1958
     const/high16 p1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxLinuxActivity;->dp(F)I
@@ -7863,7 +7863,7 @@
 
     invoke-virtual {v0, p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1964
+    .line 1960
     :cond_0
     return-object v0
 .end method
@@ -8006,39 +8006,39 @@
 .method private runDesktopToggle(Ljava/lang/String;)V
     .locals 4
 
-    .line 1249
+    .line 1245
     iget-boolean v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->desktopBusy:Z
 
     if-eqz v0, :cond_0
 
-    .line 1250
+    .line 1246
     return-void
 
-    .line 1252
+    .line 1248
     :cond_0
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->desktopBusy:Z
 
-    .line 1253
+    .line 1249
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->logCard:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_1
 
-    .line 1254
+    .line 1250
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->logCard:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 1256
+    .line 1252
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->stageText:Landroid/widget/TextView;
 
     if-eqz v0, :cond_3
 
-    .line 1257
+    .line 1253
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->stageText:Landroid/widget/TextView;
 
     const-string v2, "start"
@@ -8059,29 +8059,29 @@
     :goto_0
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1258
+    .line 1254
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->stageText:Landroid/widget/TextView;
 
     iget v2, p0, Lcom/termux/app/ux/UxLinuxActivity;->accent:I
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1260
+    .line 1256
     :cond_3
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->progress:Landroid/widget/ProgressBar;
 
     if-eqz v0, :cond_4
 
-    .line 1261
+    .line 1257
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->progress:Landroid/widget/ProgressBar;
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 1263
+    .line 1259
     :cond_4
     invoke-direct {p0}, Lcom/termux/app/ux/UxLinuxActivity;->refreshDesktopUi()V
 
-    .line 1264
+    .line 1260
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/termux/app/ux/UxLinuxActivity$19;
@@ -8108,35 +8108,35 @@
 
     invoke-direct {v0, v1, p1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1296
+    .line 1292
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 1297
+    .line 1293
     return-void
 .end method
 
 .method private section(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 4
 
-    .line 1936
+    .line 1932
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1937
+    .line 1933
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1938
+    .line 1934
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1939
+    .line 1935
     iget p1, p0, Lcom/termux/app/ux/UxLinuxActivity;->textDim:I
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1940
+    .line 1936
     const-string p1, "sans-serif-medium"
 
     const/4 v1, 0x0
@@ -8147,7 +8147,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1941
+    .line 1937
     const/high16 p1, 0x40800000    # 4.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxLinuxActivity;->dp(F)I
@@ -8172,7 +8172,7 @@
 
     invoke-virtual {v0, v1, v2, p1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1942
+    .line 1938
     return-object v0
 .end method
 
@@ -8336,10 +8336,10 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1245
+    .line 1241
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 1246
+    .line 1242
     return-void
 .end method
 
@@ -8532,27 +8532,27 @@
 .method private stopDesktopWork()V
     .locals 2
 
-    .line 1300
+    .line 1296
     iget-object v0, p0, Lcom/termux/app/ux/UxLinuxActivity;->desktopProc:Ljava/lang/Process;
 
-    .line 1301
+    .line 1297
     if-nez v0, :cond_0
 
-    .line 1302
+    .line 1298
     return-void
 
-    .line 1304
+    .line 1300
     :cond_0
     const-string v1, "\u5df2\u8bf7\u6c42\u53d6\u6d88\u2026"
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->appendLog(Ljava/lang/String;)V
 
-    .line 1305
+    .line 1301
     const/4 v1, 0x0
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxLinuxActivity;->killTree(Ljava/lang/Process;Ljava/lang/String;)V
 
-    .line 1306
+    .line 1302
     return-void
 .end method
 
@@ -8609,7 +8609,7 @@
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 1984
+    .line 1980
     :try_start_0
     invoke-virtual {p0}, Lcom/termux/app/ux/UxLinuxActivity;->getResources()Landroid/content/res/Resources;
 
@@ -8625,19 +8625,19 @@
 
     move-result p1
 
-    .line 1985
+    .line 1981
     if-nez p1, :cond_0
 
-    .line 1986
+    .line 1982
     return p2
 
-    .line 1988
+    .line 1984
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 1989
+    .line 1985
     invoke-virtual {p0}, Lcom/termux/app/ux/UxLinuxActivity;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
@@ -8650,7 +8650,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 1990
+    .line 1986
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -8663,18 +8663,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 1992
+    .line 1988
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 1994
+    .line 1990
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 1995
+    .line 1991
     invoke-virtual {p0}, Lcom/termux/app/ux/UxLinuxActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -8689,15 +8689,15 @@
 
     return p1
 
-    .line 1999
+    .line 1995
     :cond_2
     goto :goto_0
 
-    .line 1998
+    .line 1994
     :catchall_0
     move-exception p1
 
-    .line 2000
+    .line 1996
     :goto_0
     return p2
 .end method
@@ -8705,7 +8705,7 @@
 .method private toast(Ljava/lang/String;)V
     .locals 1
 
-    .line 1932
+    .line 1928
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -8714,7 +8714,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1933
+    .line 1929
     return-void
 .end method
 
@@ -8726,7 +8726,7 @@
         }
     .end annotation
 
-    .line 1353
+    .line 1349
     new-instance v0, Ljava/io/File;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxLinuxActivity;->home()Ljava/lang/String;
@@ -8737,7 +8737,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1354
+    .line 1350
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v1
@@ -8752,7 +8752,7 @@
 
     goto :goto_0
 
-    .line 1355
+    .line 1351
     :cond_0
     new-instance p1, Ljava/lang/IllegalStateException;
 
@@ -8782,14 +8782,14 @@
 
     throw p1
 
-    .line 1357
+    .line 1353
     :cond_1
     :goto_0
     new-instance v1, Ljava/io/File;
 
     invoke-direct {v1, v0, p2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1358
+    .line 1354
     invoke-virtual {p0}, Lcom/termux/app/ux/UxLinuxActivity;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object p2
@@ -8798,17 +8798,17 @@
 
     move-result-object p1
 
-    .line 1359
+    .line 1355
     new-instance p2, Ljava/io/FileOutputStream;
 
     invoke-direct {p2, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 1360
+    .line 1356
     const/16 v0, 0x2000
 
     new-array v0, v0, [B
 
-    .line 1363
+    .line 1359
     :goto_1
     :try_start_0
     invoke-virtual {p1, v0}, Ljava/io/InputStream;->read([B)I
@@ -8819,85 +8819,85 @@
 
     if-lez v2, :cond_2
 
-    .line 1364
+    .line 1360
     invoke-virtual {p2, v0, v3, v2}, Ljava/io/OutputStream;->write([BII)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
     goto :goto_1
 
-    .line 1368
+    .line 1364
     :cond_2
     :try_start_1
     invoke-virtual {p2}, Ljava/io/OutputStream;->close()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1370
+    .line 1366
     goto :goto_2
 
-    .line 1369
+    .line 1365
     :catchall_0
     move-exception p2
 
-    .line 1372
+    .line 1368
     :goto_2
     :try_start_2
     invoke-virtual {p1}, Ljava/io/InputStream;->close()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 1374
+    .line 1370
     goto :goto_3
 
-    .line 1373
+    .line 1369
     :catchall_1
     move-exception p1
 
-    .line 1375
+    .line 1371
     nop
 
-    .line 1377
+    .line 1373
     :goto_3
     const/4 p1, 0x1
 
     invoke-virtual {v1, p1, v3}, Ljava/io/File;->setExecutable(ZZ)Z
 
-    .line 1378
+    .line 1374
     return-object v1
 
-    .line 1367
+    .line 1363
     :catchall_2
     move-exception v0
 
-    .line 1368
+    .line 1364
     :try_start_3
     invoke-virtual {p2}, Ljava/io/OutputStream;->close()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 
-    .line 1370
+    .line 1366
     goto :goto_4
 
-    .line 1369
+    .line 1365
     :catchall_3
     move-exception p2
 
-    .line 1372
+    .line 1368
     :goto_4
     :try_start_4
     invoke-virtual {p1}, Ljava/io/InputStream;->close()V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_4
 
-    .line 1374
+    .line 1370
     goto :goto_5
 
-    .line 1373
+    .line 1369
     :catchall_4
     move-exception p1
 
-    .line 1375
+    .line 1371
     :goto_5
     throw v0
 .end method
@@ -8910,7 +8910,7 @@
         }
     .end annotation
 
-    .line 1349
+    .line 1345
     const-string v0, "ux-rootfs-install.sh"
 
     const-string v1, ".ux-install.sh"
@@ -8925,18 +8925,18 @@
 .method private static upgradeStartScripts(Ljava/io/File;)V
     .locals 11
 
-    .line 1780
+    .line 1776
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 1781
+    .line 1777
     if-nez v0, :cond_0
 
-    .line 1782
+    .line 1778
     return-void
 
-    .line 1784
+    .line 1780
     :cond_0
     array-length v1, v0
 
@@ -8949,29 +8949,29 @@
 
     aget-object v4, v0, v3
 
-    .line 1785
+    .line 1781
     invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
 
     move-result v5
 
     if-nez v5, :cond_1
 
-    .line 1786
+    .line 1782
     goto :goto_4
 
-    .line 1788
+    .line 1784
     :cond_1
     invoke-virtual {v4}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v4
 
-    .line 1789
+    .line 1785
     if-nez v4, :cond_2
 
-    .line 1790
+    .line 1786
     goto :goto_4
 
-    .line 1792
+    .line 1788
     :cond_2
     array-length v5, v4
 
@@ -8982,12 +8982,12 @@
 
     aget-object v7, v4, v6
 
-    .line 1793
+    .line 1789
     invoke-virtual {v7}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v8
 
-    .line 1794
+    .line 1790
     const-string v9, "start-"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -9004,23 +9004,23 @@
 
     if-nez v8, :cond_3
 
-    .line 1795
+    .line 1791
     goto :goto_3
 
-    .line 1798
+    .line 1794
     :cond_3
     :try_start_0
     invoke-static {v7}, Lcom/termux/app/ux/UxLinuxActivity;->readText(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v8
 
-    .line 1799
+    .line 1795
     if-nez v8, :cond_4
 
-    .line 1800
+    .line 1796
     goto :goto_3
 
-    .line 1802
+    .line 1798
     :cond_4
     invoke-virtual {p0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -9030,7 +9030,7 @@
 
     move-result-object v9
 
-    .line 1803
+    .line 1799
     if-eqz v9, :cond_6
 
     invoke-virtual {v9, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -9041,18 +9041,18 @@
 
     goto :goto_2
 
-    .line 1806
+    .line 1802
     :cond_5
     nop
 
-    .line 1807
+    .line 1803
     new-instance v8, Ljava/io/FileOutputStream;
 
     invoke-direct {v8, v7}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 1809
+    .line 1805
     :try_start_1
     const-string v10, "UTF-8"
 
@@ -9064,56 +9064,56 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1811
+    .line 1807
     :try_start_2
     invoke-virtual {v8}, Ljava/io/OutputStream;->close()V
 
-    .line 1812
+    .line 1808
     nop
 
-    .line 1814
+    .line 1810
     const/4 v8, 0x1
 
     invoke-virtual {v7, v8, v2}, Ljava/io/File;->setExecutable(ZZ)Z
 
-    .line 1817
+    .line 1813
     goto :goto_3
 
-    .line 1811
+    .line 1807
     :catchall_0
     move-exception v7
 
     invoke-virtual {v8}, Ljava/io/OutputStream;->close()V
 
-    .line 1812
+    .line 1808
     throw v7
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 1804
+    .line 1800
     :cond_6
     :goto_2
     goto :goto_3
 
-    .line 1815
+    .line 1811
     :catchall_1
     move-exception v7
 
-    .line 1792
+    .line 1788
     :cond_7
     :goto_3
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_1
 
-    .line 1784
+    .line 1780
     :cond_8
     :goto_4
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 1820
+    .line 1816
     :cond_9
     return-void
 .end method
@@ -9121,7 +9121,7 @@
 .method private withAlpha(II)I
     .locals 1
 
-    .line 1968
+    .line 1964
     const v0, 0xffffff
 
     and-int/2addr p1, v0
@@ -9136,14 +9136,14 @@
 .method private static writeWhenReady(Lcom/termux/terminal/TerminalSession;Ljava/lang/String;I)V
     .locals 2
 
-    .line 1558
+    .line 1554
     invoke-virtual {p0}, Lcom/termux/terminal/TerminalSession;->getPid()I
 
     move-result v0
 
     if-lez v0, :cond_0
 
-    .line 1559
+    .line 1555
     const-string p2, "UTF-8"
 
     invoke-static {p2}, Ljava/nio/charset/Charset;->forName(Ljava/lang/String;)Ljava/nio/charset/Charset;
@@ -9154,7 +9154,7 @@
 
     move-result-object p1
 
-    .line 1560
+    .line 1556
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -9193,26 +9193,26 @@
 
     invoke-static {v0, p2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1561
+    .line 1557
     const/4 p2, 0x0
 
     array-length v0, p1
 
     invoke-virtual {p0, p1, p2, v0}, Lcom/termux/terminal/TerminalSession;->write([BII)V
 
-    .line 1562
+    .line 1558
     return-void
 
-    .line 1564
+    .line 1560
     :cond_0
     const/16 v0, 0x19
 
     if-lt p2, v0, :cond_1
 
-    .line 1565
+    .line 1561
     return-void
 
-    .line 1567
+    .line 1563
     :cond_1
     new-instance v0, Landroid/os/Handler;
 
@@ -9230,7 +9230,7 @@
 
     invoke-virtual {v0, v1, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1573
+    .line 1569
     return-void
 .end method
 
