@@ -139,6 +139,14 @@ apktool b + apksigner → adb install`。
 - 改 `smali_classes2/7/9` 里的原版类 → 直接改 smali，构建不会覆盖。
 - 改 `AndroidManifest.xml` / `res/` → 直接改，apktool 会带上。
 
+> ⚠️ **有三个类存在双份定义**：`HomeDashboardView`、`UxPageAnim`、`UxServicesPage`
+> 同时存在于 `smali_classes9/`（手改目录）和 `ai-src/`（编译成 `smali_classes17/`）。
+> dex 加载顺序 `classes9` 先于 `classes17`，所以**实际生效的是 classes9 那份**，
+> 只改 `ai-src` 里的同名 Java 不会有任何效果，而且极难排查。
+> 当前两份的字符串常量完全一致、只有行数差异。要改这三个类：
+> 先 `diff` 两份确认差异，改完两边一起构建；或删掉 `classes9` 副本后重建并**重新截图核对 UI**。
+> `build-svc.sh` 每次构建都会打印这三条提醒，看到就别忽略。
+
 ---
 
 ## 3. 通用踩坑
