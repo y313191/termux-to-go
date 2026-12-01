@@ -1,7 +1,10 @@
-# 签到框架（手机本地，无面板）
+# 签到框架（手机本地）
 
-和青龙同类的东西，只是去掉了 Web UI：**定时 + 脚本 + 日志 + 失败通知**，全部跑在 Termux 里，
+和青龙同类的东西，只是没有 Web UI：**定时 + 脚本 + 日志 + 失败通知**，全部跑在 Termux 里，
 不依赖 Docker、不吃云端。目录 `~/.signin`。
+
+界面的位置：App → 工具 → **自动签到**。那里面能看状态/跑一次/停用任务/改定时/看日志/编辑脚本，
+等价于下面这些命令，只是不用开终端。命令行仍然完整可用（cron 走的就是命令行这条路）。
 
 ```
 ~/.signin/
@@ -14,6 +17,21 @@
 ├── logs/              # 按天分文件；cron.log / boot.log 是调度输出
 └── state.json         # 每个任务最近一次结果
 ```
+
+## 界面（工具 → 自动签到）
+
+| 想干什么 | 界面上怎么点 | 等价的命令 |
+|---|---|---|
+| 看跑没跑、成没成 | 顶部状态卡 + 任务卡（红/绿点） | `python3 run.py --list` |
+| 立刻跑一遍 | 状态卡右侧「立即运行」 | `python3 run.py` |
+| 只跑一个 | 任务卡上的「▶ 运行」 | `python3 run.py <名字>` |
+| 今天先别跑它 | 任务卡「⋯」→ 停用 | 把 `tasks/x.py` 改名 `x.py.off` |
+| 改时间 | 「设置 → 定时时间」 | `bash setup.sh "30 7 * * *"` |
+| 看日志 | 「日志 → 查看全部」 | `tail -f logs/$(date +%F).log` |
+| 新建/改脚本 | 「＋ 新建任务」/「⋯ → 编辑脚本」 | `cp tasks/_template.py tasks/x.py && vim` |
+
+`~/.signin` 被删掉时，界面会显示「安装签到框架」，点一下就从 APK 内置的文件恢复
+（`accounts/`、`logs/`、已有的 `tasks/*.py` 都不会被覆盖）。
 
 ## 已经跑通的链路
 
@@ -97,4 +115,5 @@ termux-notification（装了 Termux:API 才有，否则只留日志）
 - **省电**：`setup.sh` 会 `termux-wake-lock`；如果系统仍然杀后台，去设置里给 Termux 关掉电池优化。
 - **看日志**：`tail -f ~/.signin/logs/$(date +%F).log`；调度器自己的输出在 `logs/cron.log`。
 - **手动补跑**：`cd ~/.signin && python3 run.py`（全部）或 `python3 run.py 名字`。
-- **改时间**：`bash setup.sh "30 7 * * *"`。
+- **改时间**：`bash setup.sh "30 7 * * *"`，或界面「定时时间」里改（会写 `~/.signin/schedule`，
+  界面读的是这个文件，不是 crontab）。

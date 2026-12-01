@@ -9,19 +9,19 @@
 
 ---
 
-## 0. 当前状态（v33，2026-12-01）
+## 0. 当前状态（v34，2026-12-01）
 
 ### 0.1 代码与版本
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v33**（手机本地签到框架 + 启动兜底，工作区干净） |
-| 上一个 tag | `v32`（移除智能录制）、`v31`（智能录制，**已撤销**）、`v30`（重复类清理） |
+| 当前版本 | **v34**（签到框架 + 工具页图形界面，工作区干净） |
+| 上一个 tag | `v33`（签到框架）、`v32`（移除智能录制）、`v31`（智能录制，**已撤销**） |
 | 工作区 | 干净（`git status` 应无改动；只有 `tmp/` 与 APK 被忽略） |
 | 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`，44M，**与当前源码一致**，已装真机验证 |
-| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 35 个 `.java` |
+| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 37 个 `.java` |
 
-**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v33` 回到当前。
+**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v34` 回到当前。
 要动大改之前先 `git tag vXX-试`，用户习惯按 tag 回退。
 
 ### 0.2 设备与连接
@@ -52,8 +52,8 @@
 | 文件 | 文件管理，内置 webui | `UxFilesView` / `UxFilesPage` + `webui/index.html` |
 | 远程 | **VNC** 客户端（触摸板/鼠标双模式）+ **SSH** | `UxRemotePage`、`smali_classes9/.../vnc/*`、`UxSshView` |
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
-| 工具 | **自动点击器**（单点/多点，点击+滑动）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*` |
-| 后台 | **脚本签到**（Termux cron + `~/.signin`，不打包进 APK） | `UxSigninBoot`（启动兜底） |
+| 工具 | **自动点击器**（单点/多点，点击+滑动）、**跳开屏广告**、**自动签到**（状态/运行/定时/日志/编辑） | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*`、`UxSigninPanel` |
+| 后台 | **脚本签到**（Termux cron + `~/.signin`，脚本不打包、界面进 APK） | `UxSigninBoot`（启动兜底）、`UxSigninStore` |
 | 终端抽屉 | 左边缘拉手拉开，「AI 工具」分组 + **OpenCode 安装卡片** | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxSessionLauncher` |
 | 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI** | `TextSelectionCursorController$1.smali` + `UxAskAi` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
@@ -86,6 +86,9 @@
 - 抽屉里继续加卡片：`UxAutomationDrawer.tile()` + 主题辅助方法现成，照 OpenCode 卡片抄。
 - 问 AI：多轮对话、附加多个文件、把回答写到文件而不是终端。
 - 工具页的「条件动作」曾被实现又删除（见 5.2），用户目前不要，别自作主张恢复。
+- 签到界面可继续加的东西：**抓包助手**（把抓到的 curl 粘进来自动生成任务脚本）、
+  账号管理（`accounts/*.json` 的增删改，现在只能靠编辑任务脚本）、任务排序/分组、
+  手动「只跑今天没成功的」（`run.py --catchup` 已有，界面还没给按钮）。
 
 ---
 
@@ -100,8 +103,8 @@
 ├── termux-app/               原版 Termux 工程，提供签名密钥 app/testkey_untrusted.jks
 ├── tmpbuild/                 内置原生二进制（frpc / bore）
 └── vnc-lab/                  主工作区
-    ├── build-svc.sh          ★ 唯一构建入口（7 步）
-    ├── ai-src/com/termux/app/ux/   ★ Java 源码（35 类，编译后覆盖 smali_classes17）
+    ├── build-svc.sh          ★ 唯一构建入口（8 步）
+    ├── ai-src/com/termux/app/ux/   ★ Java 源码（37 类，编译后覆盖 smali_classes17）
     ├── ai-stubs/             编译期 stub（绝不进 dex）
     ├── apk-i18n/             ★ 反编译 APK 工程（smali + res + AndroidManifest）
     │   ├── smali_classes2/   原版视图层（长按菜单在这里，手改）
@@ -127,7 +130,8 @@ bash build-svc.sh              # 构建 + 签名 + 自动 adb 安装
 bash build-svc.sh --no-install # 只构建（日常改代码用这个，装的时候走 adbp.sh）
 ```
 
-7 步链：`javac(stub) → javac(ai-src) → d8 → apktool d（dex→smali）→ 拷 smali/资源 + 数十项校验 →
+8 步链：`javac(stub) → javac(ai-src) → d8 → apktool d（dex→smali）→ 拷 smali/资源 + 数十项校验 →
+同步签到框架到 assets →
 apktool b + apksigner → adb install`。
 
 - 中间产物全部落 `vnc-lab/tmp/`，根目录不留垃圾。
@@ -345,6 +349,35 @@ Termux 上游 `vim 9.2.1400-1`（2026-11-29 构建）的 ELF `DT_NEEDED` 里有 
   `lib.py` 不处理签名，遇到要签名就得单独为那个站点写（通常要逆 so，不建议）。
 - **设备现状**：有 Magisk（`/product/bin/magisk`），但 `adb shell su -c id` 是 Permission denied
   —— 需要在手机上点授权。抓 App 内部 HTTPS 必须先 root + 系统证书（用户证书 Android 7+ 不认）。
+
+### 4.11 工具页：自动签到界面（v34）
+
+用户原话：「我希望有 gui 放工具页面」。v33 只有命令行，这版把 shell 动作搬进 GUI。
+
+- **入口**：`UxToolPage` 的「自动化」组第三张卡（tag `ux_tool_signin`）→ `UxSigninPanel`。
+  面板结构与 `UxAdSkipPanel` 一致（返回+24f 标题+圆角卡+药丸按钮），`detailHost` 复用。
+- **数据层 `UxSigninStore`**（只做读写，不持有 View）：
+  - `probe()` 一次给出：是否装好、crond 是否在跑、定时表达式、下次触发、任务数组、今日成功/失败。
+  - 任务 = `tasks/<名>.py`；**停用 = 改名为 `.py.off`**（`run.py` 只 glob `*.py`，不用改脚本）。
+  - 状态读 `state.json`（`org.json`）；日志读 `logs/<今天>.log` 尾部，空了退 `cron.log`。
+  - 定时表达式另存 `~/.signin/schedule`：**crontab 落在 `$PREFIX/var/spool`，App 读不到也不该读**；
+    老版本没有这个文件时退回 `crontab -l` 解析第一行。
+  - 起进程一律带 `PREFIX/HOME/PATH/TMPDIR` 并**删掉 `LD_PRELOAD`/`LD_LIBRARY_PATH`**（同 `UxSigninBoot`）。
+- **面板能力**：状态卡（调度/下次/今日统计）、任务卡（红绿点+上次结果）、「立即运行」（流式输出，
+  关掉对话框进程照跑）、任务菜单（上次结果/编辑脚本/停用启用/删除）、新建任务（从 `_template.py`
+  复制并替换 `NAME`）、内置编辑器（等宽、**不折行**、横向滚动）、定时设置（4 个预设 + 任意 5 段
+  cron，保存即 `setup.sh` 写 crontab 并重启 crond）、今天日志（全屏、默认滚到最新）。
+- **安装源**：`vnc-lab/signin/` 是唯一来源，构建第 6 步把 `run.py/lib.py/boot.sh/setup.sh/README.md/
+  tasks/_template.py` 同步进 `apk-i18n/assets/ux-signin/`；**accounts / logs / state.json 绝不进 APK**
+  （build-svc.sh 有反向校验）。`~/.signin` 不存在时面板显示「安装签到框架」，点一下解压 + `setup.sh`，
+  **已存在的 `tasks/*.py` 不覆盖**。
+- **UI 两个坑**（都踩过）：
+  1. 编辑脚本的小窗对话框 + 键盘 = 窗口被 pan 到屏幕外，标题和按钮都看不见 —— 改**全屏对话框 +
+     `SOFT_INPUT_ADJUST_RESIZE`** 才稳。
+  2. 运行对话框固定 320dp 高，只跑一个任务时一大片白 —— 高度按输出行数长，上限 320dp。
+- **验证**：真机点完六条链路（运行全部/单任务、停用→`.py.off`、删除、新建+编辑、定时改 20:00 再改回
+  08:10 并核对 `crontab -l`、日志全屏）；再把 `~/.signin` 移走测「未安装 → 一键安装」，
+  装完 `ls` 与 `crontab -l` 都对，最后把备份移回。
 
 
 ## 5. 已下线功能（只留教训，代码已删）

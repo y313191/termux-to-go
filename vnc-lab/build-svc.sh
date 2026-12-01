@@ -36,29 +36,29 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "[1/7] 编译 stub..."
+echo "[1/8] 编译 stub..."
 mkdir -p "$BUILD/stubs"
 $JDK/javac -nowarn -encoding UTF-8 -source 8 -target 8 -cp "$AJ" -d "$BUILD/stubs" \
   $(find "$L/ai-stubs" -name '*.java')
 
-echo "[2/7] 编译业务源码..."
+echo "[2/8] 编译业务源码..."
 mkdir -p "$BUILD/classes"
 $JDK/javac -nowarn -encoding UTF-8 -source 8 -target 8 -cp "$AJ:$BUILD/stubs" -d "$BUILD/classes" \
   $(find "$L/ai-src" -name '*.java')
 
-echo "[3/7] d8 转 dex (stub 不进 dex)..."
+echo "[3/8] d8 转 dex (stub 不进 dex)..."
 mkdir -p "$BUILD/dex"
 $JDK/java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 \
   --lib "$AJ" --min-api 21 --output "$BUILD/dex" \
   $(find "$BUILD/classes" -name '*.class') >/dev/null 2>&1
 [ -f "$BUILD/dex/classes.dex" ] || { echo "!! dex 生成失败"; exit 1; }
 
-echo "[4/7] apktool 解码 dex 为 smali..."
+echo "[4/8] apktool 解码 dex 为 smali..."
 (cd "$BUILD/dex" && zip -q "$BUILD/classes.apk" classes.dex)
 $JDK/java -jar "$L/apktool.jar" d "$BUILD/classes.apk" -o "$BUILD/smali" -f -p "$L/apktool-framework" >/dev/null 2>&1
 [ -d "$BUILD/smali/smali/com/termux/app/ux" ] || { echo "!! smali 解码失败"; exit 1; }
 
-echo "[5/7] 注入 smali + 校验..."
+echo "[5/8] 注入 smali + 校验..."
 DST=$L/apk-i18n/smali_classes17/com/termux/app/ux
 mkdir -p "$DST"
 cp -f "$BUILD/smali/smali/com/termux/app/ux/"*.smali "$DST/"
@@ -154,10 +154,19 @@ grep -q '问 AI' "$TS_SEL" \
 check "签到启动兜底" UxSigninBoot "$DST/UxBootstrapGate.smali"
 check "签到进程入口" UxSigninBoot "$DST/DefaultTermuxConfig.smali"
 
-# 后台签到：启动时兜 crond + 补跑当天漏掉的（脚本在 ~/.signin，不打包进 APK）
-[ -f "$DST/UxSigninBoot.smali" ] || { echo "!! 校验失败: UxSigninBoot 类缺失"; exit 1; }
-check "签到启动兜底" UxSigninBoot "$DST/UxBootstrapGate.smali"
-check "签到进程入口" UxSigninBoot "$DST/DefaultTermuxConfig.smali"
+# 签到图形界面（v34）：工具页 → 自动签到。数据层 UxSigninStore，面板 UxSigninPanel。
+[ -f "$DST/UxSigninPanel.smali" ] || { echo "!! 校验失败: UxSigninPanel 类缺失"; exit 1; }
+[ -f "$DST/UxSigninStore.smali" ] || { echo "!! 校验失败: UxSigninStore 类缺失"; exit 1; }
+check "签到面板入口" ux_tool_signin "$DST/UxToolPage.smali"
+check "签到面板打开" openSignin "$DST/UxToolPage.smali"
+grep -q 'ux_tool_signin' "$DST/UxToolPage.smali" || { echo "!! 校验失败: 工具页缺签到卡片"; exit 1; }
+# 界面和命令行必须用同一套约定：定时表达式写回 crontab、任务停用靠改后缀
+# 注意调用的落点在匿名内部类里（UxSigninPanel$8 之类），要按前缀全量 grep
+grep -q -- 'applySchedule' "$DST"/UxSigninPanel*.smali \
+  || { echo "!! 校验失败: 改定时没走 applySchedule"; exit 1; }
+check "定时文件" '/.signin/schedule' "$DST/UxSigninStore.smali"
+grep -q '.py.off' "$DST/UxSigninStore.smali" || { echo "!! 校验失败: 停用任务没有改后缀"; exit 1; }
+grep -q 'setup.sh' "$DST/UxSigninStore.smali" || { echo "!! 校验失败: 改定时没走 setup.sh"; exit 1; }
 
 # 智能录制（v31）已下线：按控件录制不好用，用户要求移除。
 # 它与坐标点击器不共享任何存储/浮条，唯一交集是同一个无障碍服务，所以删得干净。
@@ -216,7 +225,30 @@ grep -q 'setVncFullscreen' "$L/apk-i18n/smali_classes9/com/termux/app/ux/UxShell
   || { echo "!! 校验失败: 全屏未联动隐藏远程页头部"; exit 1; }
 true
 
-echo "[6/7] apktool 构建 + apksigner 签名..."
+echo "[6/8] 同步签到框架到 assets（工具页「自动签到」的安装源）..."
+# 单一来源仍是 vnc-lab/signin/，这里只是构建时同步一份进 APK：
+# 不带 accounts（cookie）、logs、state.json、__pycache__ —— 凭据和运行记录绝不进安装包。
+rm -rf "$L/apk-i18n/assets/ux-signin"
+mkdir -p "$L/apk-i18n/assets/ux-signin/tasks"
+for f in run.py lib.py boot.sh setup.sh README.md; do
+  cp -f "$L/signin/$f" "$L/apk-i18n/assets/ux-signin/$f"
+done
+for f in _template.py selfcheck.py; do
+  cp -f "$L/signin/tasks/$f" "$L/apk-i18n/assets/ux-signin/tasks/$f"
+done
+[ -f "$L/apk-i18n/assets/ux-signin/run.py" ] || { echo "!! 同步签到框架失败"; exit 1; }
+# 安装源完整性：文件齐、且凭据/日志绝不进包
+for a in run.py lib.py boot.sh setup.sh tasks/_template.py; do
+  [ -f "$L/apk-i18n/assets/ux-signin/$a" ] || { echo "!! 校验失败: assets 缺 $a"; exit 1; }
+done
+[ -d "$L/apk-i18n/assets/ux-signin/accounts" ] && { echo "!! 校验失败: assets 里混进了 accounts"; exit 1; }
+[ -d "$L/apk-i18n/assets/ux-signin/logs" ] && { echo "!! 校验失败: assets 里混进了 logs"; exit 1; }
+[ -f "$L/apk-i18n/assets/ux-signin/state.json" ] && { echo "!! 校验失败: assets 里混进了 state.json"; exit 1; }
+# 界面靠这个文件显示/改定时，setup.sh 必须写它
+grep -q 'echo "$WHEN" > "$S/schedule"' "$L/signin/setup.sh" \
+  || { echo "!! 校验失败: setup.sh 没写 schedule 文件"; exit 1; }
+
+echo "[7/8] apktool 构建 + apksigner 签名..."
 $JDK/java -jar "$L/apktool.jar" b "$L/apk-i18n" -o "$BUILD/unsigned.apk" -f -p "$L/apktool-framework" 2>&1 | tail -20 | tee "$TMP_ROOT/logs/apktool-build.log"
 [ -f "$BUILD/unsigned.apk" ] || { echo "!! apktool build 失败"; exit 1; }
 $JDK/java -jar "$BT/lib/apksigner.jar" sign --ks "$KS" --ks-key-alias alias \
@@ -229,9 +261,9 @@ fi
 echo "产物: $OUT ($(du -h "$OUT" | cut -f1))"
 
 if [ "$1" != "--no-install" ]; then
-  echo "[7/7] 安装到 $DEVICE..."
+  echo "[8/8] 安装到 $DEVICE..."
   $ADB -s "$DEVICE" install --no-incremental -r "$OUT"
 else
-  echo "[7/7] 跳过安装 (--no-install)"
+  echo "[8/8] 跳过安装 (--no-install)"
 fi
 echo "完成"

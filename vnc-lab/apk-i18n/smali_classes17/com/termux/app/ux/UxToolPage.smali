@@ -22,6 +22,8 @@
 
 .field private rootView:Lcom/termux/app/ux/UxTouchGuard;
 
+.field private signin:Lcom/termux/app/ux/UxSigninPanel;
+
 .field private stroke:I
 
 .field private textDim:I
@@ -33,10 +35,10 @@
 .method public constructor <init>(Lcom/termux/app/ux/UxShellActivity;)V
     .locals 0
 
-    .line 43
+    .line 44
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBasePage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
 
-    .line 44
+    .line 45
     return-void
 .end method
 
@@ -62,6 +64,15 @@
     .locals 0
 
     .line 21
+    invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->openSignin()V
+
+    return-void
+.end method
+
+.method static synthetic access$300(Lcom/termux/app/ux/UxToolPage;)V
+    .locals 0
+
+    .line 21
     invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->closeDetail()V
 
     return-void
@@ -70,7 +81,7 @@
 .method private buildList()V
     .locals 8
 
-    .line 94
+    .line 101
     new-instance v0, Landroid/widget/ScrollView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -79,28 +90,28 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listScroll:Landroid/widget/ScrollView;
 
-    .line 95
+    .line 102
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listScroll:Landroid/widget/ScrollView;
 
     iget v1, p0, Lcom/termux/app/ux/UxToolPage;->pageBg:I
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
 
-    .line 96
+    .line 103
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listScroll:Landroid/widget/ScrollView;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    .line 97
+    .line 104
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listScroll:Landroid/widget/ScrollView;
 
     const-string v2, "ux_tools_list"
 
     invoke-virtual {v0, v2}, Landroid/widget/ScrollView;->setTag(Ljava/lang/Object;)V
 
-    .line 99
+    .line 106
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -109,12 +120,12 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
-    .line 100
+    .line 107
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 101
+    .line 108
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     const/high16 v2, 0x41800000    # 16.0f
@@ -137,7 +148,7 @@
 
     invoke-virtual {v0, v3, v5, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 102
+    .line 109
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listScroll:Landroid/widget/ScrollView;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
@@ -152,17 +163,17 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 104
+    .line 111
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 105
+    .line 112
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 106
+    .line 113
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -185,24 +196,24 @@
 
     invoke-virtual {v0, v3, v4, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 108
+    .line 115
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 109
+    .line 116
     const-string v4, "\u5de5\u5177"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 110
+    .line 117
     const/high16 v4, 0x41c00000    # 24.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 111
+    .line 118
     const-string v4, "sans-serif"
 
     invoke-static {v4, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -211,52 +222,52 @@
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 112
+    .line 119
     iget v1, p0, Lcom/termux/app/ux/UxToolPage;->textMain:I
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 113
+    .line 120
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 115
+    .line 122
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 116
+    .line 123
     const-string v3, "\u81ea\u52a8\u5316\u4e0e\u5c0f\u5de5\u5177"
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 117
+    .line 124
     const/high16 v3, 0x41480000    # 12.5f
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 118
+    .line 125
     iget v3, p0, Lcom/termux/app/ux/UxToolPage;->textDim:I
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 119
+    .line 126
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
 
     move-result v2
 
     invoke-virtual {v1, v5, v2, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 120
+    .line 127
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 121
+    .line 128
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 123
+    .line 130
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     const-string v1, "\u81ea\u52a8\u5316"
@@ -267,7 +278,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 124
+    .line 131
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     new-instance v1, Lcom/termux/app/ux/UxToolPage$1;
@@ -286,7 +297,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 131
+    .line 138
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     new-instance v1, Lcom/termux/app/ux/UxToolPage$2;
@@ -305,7 +316,26 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 139
+    .line 145
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
+
+    new-instance v1, Lcom/termux/app/ux/UxToolPage$3;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxToolPage$3;-><init>(Lcom/termux/app/ux/UxToolPage;)V
+
+    const-string v2, "\u81ea\u52a8\u7b7e\u5230"
+
+    const-string v3, "\u5b9a\u65f6\u8dd1\u811a\u672c\u7b7e\u5230 \u00b7 \u7ed3\u679c\u548c\u65e5\u5fd7\u90fd\u5728\u672c\u673a"
+
+    const-string v4, "ux_tool_signin"
+
+    invoke-direct {p0, v2, v3, v4, v1}, Lcom/termux/app/ux/UxToolPage;->toolCard(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 153
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     const-string v1, "\u5c4f\u5e55"
@@ -316,7 +346,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 140
+    .line 154
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->listContent:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->screenInfoCard()Landroid/view/View;
@@ -325,48 +355,59 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 141
+    .line 155
     return-void
 .end method
 
 .method private closeDetail()V
     .locals 2
 
-    .line 268
+    .line 302
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     if-nez v0, :cond_0
 
-    .line 269
+    .line 303
     return-void
 
-    .line 271
+    .line 305
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     if-eqz v0, :cond_1
 
-    .line 272
+    .line 306
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAutoClickerPanel;->onHide()V
 
-    .line 274
+    .line 308
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     if-eqz v0, :cond_2
 
-    .line 275
+    .line 309
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAdSkipPanel;->onHide()V
 
-    .line 279
+    .line 311
     :cond_2
-    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
 
     if-eqz v0, :cond_3
+
+    .line 312
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxSigninPanel;->onHide()V
+
+    .line 316
+    :cond_3
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
+
+    if-eqz v0, :cond_4
 
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
@@ -380,9 +421,9 @@
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
-    if-ne v0, v1, :cond_3
+    if-ne v0, v1, :cond_4
 
-    .line 280
+    .line 317
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
@@ -393,11 +434,11 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 282
-    :cond_3
+    .line 319
+    :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_5
 
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
@@ -411,9 +452,9 @@
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
-    if-ne v0, v1, :cond_4
+    if-ne v0, v1, :cond_5
 
-    .line 283
+    .line 320
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
@@ -424,27 +465,58 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 285
-    :cond_4
+    .line 322
+    :cond_5
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    if-eqz v0, :cond_6
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxSigninPanel;->getView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    if-ne v0, v1, :cond_6
+
+    .line 323
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v1}, Lcom/termux/app/ux/UxSigninPanel;->getView()Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
+
+    .line 325
+    :cond_6
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxTouchGuard;->removeView(Landroid/view/View;)V
 
-    .line 286
+    .line 326
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
-    .line 287
+    .line 327
     return-void
 .end method
 
 .method private dp(F)I
     .locals 1
 
-    .line 344
+    .line 384
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -471,25 +543,25 @@
 .method private openAdSkip()V
     .locals 4
 
-    .line 248
+    .line 262
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     if-nez v0, :cond_0
 
-    .line 249
+    .line 263
     new-instance v0, Lcom/termux/app/ux/UxAdSkipPanel;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    new-instance v2, Lcom/termux/app/ux/UxToolPage$4;
+    new-instance v2, Lcom/termux/app/ux/UxToolPage$5;
 
-    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxToolPage$4;-><init>(Lcom/termux/app/ux/UxToolPage;)V
+    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxToolPage$5;-><init>(Lcom/termux/app/ux/UxToolPage;)V
 
     invoke-direct {v0, v1, v2}, Lcom/termux/app/ux/UxAdSkipPanel;-><init>(Lcom/termux/app/ux/UxShellActivity;Ljava/lang/Runnable;)V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
-    .line 256
+    .line 270
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
@@ -497,7 +569,7 @@
 
     if-nez v0, :cond_1
 
-    .line 257
+    .line 271
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -506,14 +578,14 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
-    .line 258
+    .line 272
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     iget v2, p0, Lcom/termux/app/ux/UxToolPage;->pageBg:I
 
     invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 259
+    .line 273
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
@@ -524,7 +596,7 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/termux/app/ux/UxTouchGuard;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 261
+    .line 275
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
@@ -532,12 +604,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 262
+    .line 276
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->removeAllViews()V
 
-    .line 263
+    .line 277
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
@@ -552,44 +624,44 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 264
+    .line 278
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAdSkipPanel;->onShow()V
 
-    .line 265
+    .line 279
     return-void
 .end method
 
 .method private openClicker()V
     .locals 4
 
-    .line 228
+    .line 242
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     const/4 v1, -0x1
 
     if-nez v0, :cond_1
 
-    .line 229
+    .line 243
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     if-nez v0, :cond_0
 
-    .line 230
+    .line 244
     new-instance v0, Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    new-instance v3, Lcom/termux/app/ux/UxToolPage$3;
+    new-instance v3, Lcom/termux/app/ux/UxToolPage$4;
 
-    invoke-direct {v3, p0}, Lcom/termux/app/ux/UxToolPage$3;-><init>(Lcom/termux/app/ux/UxToolPage;)V
+    invoke-direct {v3, p0}, Lcom/termux/app/ux/UxToolPage$4;-><init>(Lcom/termux/app/ux/UxToolPage;)V
 
     invoke-direct {v0, v2, v3}, Lcom/termux/app/ux/UxAutoClickerPanel;-><init>(Lcom/termux/app/ux/UxShellActivity;Ljava/lang/Runnable;)V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
-    .line 237
+    .line 251
     :cond_0
     new-instance v0, Landroid/widget/FrameLayout;
 
@@ -599,14 +671,14 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
-    .line 238
+    .line 252
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     iget v2, p0, Lcom/termux/app/ux/UxToolPage;->pageBg:I
 
     invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 239
+    .line 253
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
@@ -617,7 +689,7 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/termux/app/ux/UxTouchGuard;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 241
+    .line 255
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
@@ -625,12 +697,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 242
+    .line 256
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->removeAllViews()V
 
-    .line 243
+    .line 257
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
@@ -645,19 +717,112 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 244
+    .line 258
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAutoClickerPanel;->onShow()V
 
-    .line 245
+    .line 259
+    return-void
+.end method
+
+.method private openSignin()V
+    .locals 4
+
+    .line 282
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    if-nez v0, :cond_0
+
+    .line 283
+    new-instance v0, Lcom/termux/app/ux/UxSigninPanel;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    new-instance v2, Lcom/termux/app/ux/UxToolPage$6;
+
+    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxToolPage$6;-><init>(Lcom/termux/app/ux/UxToolPage;)V
+
+    invoke-direct {v0, v1, v2}, Lcom/termux/app/ux/UxSigninPanel;-><init>(Lcom/termux/app/ux/UxShellActivity;Ljava/lang/Runnable;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    .line 290
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    const/4 v1, -0x1
+
+    if-nez v0, :cond_1
+
+    .line 291
+    new-instance v0, Landroid/widget/FrameLayout;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v0, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    .line 292
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    iget v2, p0, Lcom/termux/app/ux/UxToolPage;->pageBg:I
+
+    invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+
+    .line 293
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v3, v1, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v2, v3}, Lcom/termux/app/ux/UxTouchGuard;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 295
+    :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    const-string v2, "ux_signin_host"
+
+    invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
+
+    .line 296
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0}, Landroid/widget/FrameLayout;->removeAllViews()V
+
+    .line 297
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v2}, Lcom/termux/app/ux/UxSigninPanel;->getView()Landroid/view/View;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v3, v1, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 298
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxSigninPanel;->onShow()V
+
+    .line 299
     return-void
 .end method
 
 .method private pxToDp(ILandroid/util/DisplayMetrics;)Ljava/lang/String;
     .locals 0
 
-    .line 222
+    .line 236
     int-to-float p1, p1
 
     iget p2, p2, Landroid/util/DisplayMetrics;->density:F
@@ -678,7 +843,7 @@
 .method private resolveTheme()V
     .locals 3
 
-    .line 292
+    .line 332
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -704,7 +869,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 294
+    .line 334
     :goto_0
     if-eqz v0, :cond_1
 
@@ -724,7 +889,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxToolPage;->pageBg:I
 
-    .line 295
+    .line 335
     if-eqz v0, :cond_2
 
     const v1, -0xe8e5e1
@@ -743,7 +908,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxToolPage;->cardBg:I
 
-    .line 296
+    .line 336
     if-eqz v0, :cond_3
 
     const v1, -0xd9d4cd
@@ -762,7 +927,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxToolPage;->stroke:I
 
-    .line 297
+    .line 337
     if-eqz v0, :cond_4
 
     const v1, -0xd0b09
@@ -781,7 +946,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxToolPage;->textMain:I
 
-    .line 298
+    .line 338
     if-eqz v0, :cond_5
 
     const v0, -0x675d4d
@@ -800,7 +965,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxToolPage;->textDim:I
 
-    .line 299
+    .line 339
     const-string v0, "colorPrimary"
 
     const v1, -0xc47d0a
@@ -811,22 +976,22 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxToolPage;->accent:I
 
-    .line 300
+    .line 340
     return-void
 .end method
 
 .method private round(III)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 334
+    .line 374
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 335
+    .line 375
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 336
+    .line 376
     int-to-float p1, p2
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -837,10 +1002,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 337
+    .line 377
     if-eqz p3, :cond_0
 
-    .line 338
+    .line 378
     const/high16 p1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -855,7 +1020,7 @@
 
     invoke-virtual {v0, p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 340
+    .line 380
     :cond_0
     return-object v0
 .end method
@@ -863,19 +1028,19 @@
 .method private screenInfoCard()Landroid/view/View;
     .locals 10
 
-    .line 188
+    .line 202
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 189
+    .line 203
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 190
+    .line 204
     iget v2, p0, Lcom/termux/app/ux/UxToolPage;->cardBg:I
 
     const/16 v3, 0x10
@@ -888,7 +1053,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 191
+    .line 205
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -909,7 +1074,7 @@
 
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 192
+    .line 206
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -918,7 +1083,7 @@
 
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 193
+    .line 207
     const/high16 v3, 0x41000000    # 8.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -927,17 +1092,17 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 194
+    .line 208
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 196
+    .line 210
     iget-object v2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v2}, Lcom/termux/app/ux/UxClickOverlay;->realScreenSize(Landroid/content/Context;)[I
 
     move-result-object v2
 
-    .line 197
+    .line 211
     iget-object v3, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v3}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -948,7 +1113,7 @@
 
     move-result-object v3
 
-    .line 198
+    .line 212
     iget v4, v3, Landroid/util/DisplayMetrics;->widthPixels:I
 
     iget v5, v3, Landroid/util/DisplayMetrics;->heightPixels:I
@@ -957,7 +1122,7 @@
 
     move-result v4
 
-    .line 199
+    .line 213
     iget v5, v3, Landroid/util/DisplayMetrics;->widthPixels:I
 
     iget v6, v3, Landroid/util/DisplayMetrics;->heightPixels:I
@@ -966,24 +1131,24 @@
 
     move-result v5
 
-    .line 201
+    .line 215
     new-instance v6, Landroid/widget/TextView;
 
     iget-object v7, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 202
+    .line 216
     const-string v7, "\u5c4f\u5e55\u4fe1\u606f"
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 203
+    .line 217
     const/high16 v7, 0x41680000    # 14.5f
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 204
+    .line 218
     const-string v7, "sans-serif-medium"
 
     const/4 v8, 0x0
@@ -994,22 +1159,22 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 205
+    .line 219
     iget v7, p0, Lcom/termux/app/ux/UxToolPage;->textMain:I
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 206
+    .line 220
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 208
+    .line 222
     new-instance v6, Landroid/widget/TextView;
 
     iget-object v7, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 209
+    .line 223
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -1090,7 +1255,7 @@
 
     move-result-object v1
 
-    .line 212
+    .line 226
     invoke-direct {p0, v4, v3}, Lcom/termux/app/ux/UxToolPage;->pxToDp(ILandroid/util/DisplayMetrics;)Ljava/lang/String;
 
     move-result-object v2
@@ -1121,20 +1286,20 @@
 
     move-result-object v1
 
-    .line 209
+    .line 223
     invoke-virtual {v6, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 213
+    .line 227
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-virtual {v6, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 214
+    .line 228
     iget v1, p0, Lcom/termux/app/ux/UxToolPage;->textDim:I
 
     invoke-virtual {v6, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 215
+    .line 229
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -1147,7 +1312,7 @@
 
     invoke-virtual {v6, v1, v2}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 216
+    .line 230
     const/high16 v1, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -1156,37 +1321,37 @@
 
     invoke-virtual {v6, v8, v1, v8, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 217
+    .line 231
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 218
+    .line 232
     return-object v0
 .end method
 
 .method private sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 4
 
-    .line 324
+    .line 364
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 325
+    .line 365
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 326
+    .line 366
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 327
+    .line 367
     iget p1, p0, Lcom/termux/app/ux/UxToolPage;->textDim:I
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 328
+    .line 368
     const-string p1, "sans-serif-medium"
 
     const/4 v1, 0x0
@@ -1197,7 +1362,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 329
+    .line 369
     const/high16 p1, 0x40800000    # 4.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -1222,14 +1387,14 @@
 
     invoke-virtual {v0, v1, v2, p1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 330
+    .line 370
     return-object v0
 .end method
 
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 304
+    .line 344
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -1249,19 +1414,19 @@
 
     move-result p1
 
-    .line 305
+    .line 345
     if-nez p1, :cond_0
 
-    .line 306
+    .line 346
     return p2
 
-    .line 308
+    .line 348
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 309
+    .line 349
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getTheme()Landroid/content/res/Resources$Theme;
@@ -1276,7 +1441,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 310
+    .line 350
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -1289,18 +1454,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 312
+    .line 352
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 314
+    .line 354
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 315
+    .line 355
     iget-object p1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -1317,15 +1482,15 @@
 
     return p1
 
-    .line 319
+    .line 359
     :cond_2
     goto :goto_0
 
-    .line 318
+    .line 358
     :catchall_0
     move-exception p1
 
-    .line 320
+    .line 360
     :goto_0
     return p2
 .end method
@@ -1333,24 +1498,24 @@
 .method private toolCard(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     .locals 6
 
-    .line 144
+    .line 158
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 145
+    .line 159
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 146
+    .line 160
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 147
+    .line 161
     iget v3, p0, Lcom/termux/app/ux/UxToolPage;->cardBg:I
 
     iget v4, p0, Lcom/termux/app/ux/UxToolPage;->stroke:I
@@ -1361,7 +1526,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 148
+    .line 162
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -1384,18 +1549,18 @@
 
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 149
+    .line 163
     invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 150
+    .line 164
     const/4 p3, 0x1
 
     invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 151
+    .line 165
     invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 152
+    .line 166
     new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -1404,7 +1569,7 @@
 
     invoke-direct {p4, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 153
+    .line 167
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -1413,20 +1578,20 @@
 
     iput v4, p4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 154
+    .line 168
     invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 156
+    .line 170
     new-instance p4, Landroid/widget/LinearLayout;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p4, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 157
+    .line 171
     invoke-virtual {p4, p3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 158
+    .line 172
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -1435,22 +1600,22 @@
 
     invoke-virtual {v0, p4, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 160
+    .line 174
     new-instance p3, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p3, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 161
+    .line 175
     invoke-virtual {p3, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 162
+    .line 176
     const/high16 p1, 0x41680000    # 14.5f
 
     invoke-virtual {p3, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 163
+    .line 177
     const-string p1, "sans-serif-medium"
 
     invoke-static {p1, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -1459,35 +1624,35 @@
 
     invoke-virtual {p3, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 164
+    .line 178
     iget p1, p0, Lcom/termux/app/ux/UxToolPage;->textMain:I
 
     invoke-virtual {p3, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 165
+    .line 179
     invoke-virtual {p4, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 167
+    .line 181
     new-instance p1, Landroid/widget/TextView;
 
     iget-object p3, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p1, p3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 168
+    .line 182
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 169
+    .line 183
     const/high16 p2, 0x41380000    # 11.5f
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 170
+    .line 184
     iget p2, p0, Lcom/termux/app/ux/UxToolPage;->textDim:I
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 171
+    .line 185
     const/high16 p2, 0x40400000    # 3.0f
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
@@ -1496,17 +1661,17 @@
 
     invoke-virtual {p1, v1, p2, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 172
+    .line 186
     invoke-virtual {p4, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 174
+    .line 188
     new-instance p1, Landroid/widget/ImageView;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p1, p2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 175
+    .line 189
     iget-object p2, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p2}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -1515,12 +1680,12 @@
 
     iget-object p3, p0, Lcom/termux/app/ux/UxToolPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 176
+    .line 190
     invoke-virtual {p3}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object p3
 
-    .line 175
+    .line 189
     const-string p4, "ux_ic_forward"
 
     const-string v1, "drawable"
@@ -1529,19 +1694,19 @@
 
     move-result p2
 
-    .line 177
+    .line 191
     if-eqz p2, :cond_0
 
-    .line 178
+    .line 192
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 180
+    .line 194
     :cond_0
     iget p2, p0, Lcom/termux/app/ux/UxToolPage;->textDim:I
 
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 181
+    .line 195
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 p3, 0x41800000    # 16.0f
@@ -1556,17 +1721,17 @@
 
     invoke-direct {p2, p4, p3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 182
+    .line 196
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxToolPage;->dp(F)I
 
     move-result p3
 
     iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 183
+    .line 197
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 184
+    .line 198
     return-object v0
 .end method
 
@@ -1575,20 +1740,20 @@
 .method public onBackPressed()Z
     .locals 1
 
-    .line 84
+    .line 91
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_0
 
-    .line 85
+    .line 92
     invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->closeDetail()V
 
-    .line 86
+    .line 93
     const/4 v0, 0x1
 
     return v0
 
-    .line 88
+    .line 95
     :cond_0
     const/4 v0, 0x0
 
@@ -1598,31 +1763,31 @@
 .method public onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
     .locals 2
 
-    .line 48
+    .line 49
     invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->resolveTheme()V
 
-    .line 50
+    .line 51
     new-instance v0, Lcom/termux/app/ux/UxTouchGuard;
 
     invoke-direct {v0, p1}, Lcom/termux/app/ux/UxTouchGuard;-><init>(Landroid/content/Context;)V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
-    .line 51
+    .line 52
     iget-object p1, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     const-string v0, "ux_tool_page"
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxTouchGuard;->setTag(Ljava/lang/Object;)V
 
-    .line 52
+    .line 53
     iget-object p1, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     iget v0, p0, Lcom/termux/app/ux/UxToolPage;->pageBg:I
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxTouchGuard;->setBackgroundColor(I)V
 
-    .line 53
+    .line 54
     iget-object p1, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     new-instance v0, Landroid/view/ViewGroup$LayoutParams;
@@ -1633,15 +1798,15 @@
 
     invoke-virtual {p2, p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 55
+    .line 56
     iget-object p1, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     iput-object p1, p0, Lcom/termux/app/ux/UxToolPage;->root:Landroid/view/View;
 
-    .line 57
+    .line 58
     invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->buildList()V
 
-    .line 58
+    .line 59
     iget-object p1, p0, Lcom/termux/app/ux/UxToolPage;->rootView:Lcom/termux/app/ux/UxTouchGuard;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxToolPage;->listScroll:Landroid/widget/ScrollView;
@@ -1652,46 +1817,57 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/termux/app/ux/UxTouchGuard;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 59
+    .line 60
     return-void
 .end method
 
 .method public onHide()V
     .locals 1
 
-    .line 74
+    .line 78
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     if-eqz v0, :cond_0
 
-    .line 75
+    .line 79
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAutoClickerPanel;->onHide()V
 
-    .line 77
+    .line 81
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     if-eqz v0, :cond_1
 
-    .line 78
+    .line 82
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAdSkipPanel;->onHide()V
 
-    .line 80
+    .line 84
     :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    if-eqz v0, :cond_2
+
+    .line 85
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxSigninPanel;->onHide()V
+
+    .line 87
+    :cond_2
     return-void
 .end method
 
 .method public onShow()V
     .locals 2
 
-    .line 63
+    .line 64
     invoke-direct {p0}, Lcom/termux/app/ux/UxToolPage;->resolveTheme()V
 
-    .line 64
+    .line 65
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_0
@@ -1714,12 +1890,12 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 65
+    .line 66
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->clicker:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAutoClickerPanel;->onShow()V
 
-    .line 67
+    .line 68
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
 
@@ -1743,12 +1919,41 @@
 
     if-ne v0, v1, :cond_1
 
-    .line 68
+    .line 69
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->adSkip:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxAdSkipPanel;->onShow()V
 
-    .line 70
+    .line 71
     :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxSigninPanel;->getView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxToolPage;->detailHost:Landroid/widget/FrameLayout;
+
+    if-ne v0, v1, :cond_2
+
+    .line 72
+    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage;->signin:Lcom/termux/app/ux/UxSigninPanel;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxSigninPanel;->onShow()V
+
+    .line 74
+    :cond_2
     return-void
 .end method

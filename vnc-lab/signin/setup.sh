@@ -14,6 +14,10 @@ mkdir -p "$S/tasks" "$S/logs" "$S/accounts"
 chmod 700 "$S/accounts"
 find "$S/accounts" -name '*.json' -exec chmod 600 {} \; 2>/dev/null || true
 
+# 界面（工具页 → 自动签到）读这个文件显示/修改定时：crontab 落在 $PREFIX/var/spool 里，
+# App 进程读不到，也不该去读，所以表达式另存一份纯文本。
+echo "$WHEN" > "$S/schedule"
+
 TMP=$(mktemp)
 {
   echo "# 签到：每天定时跑一遍全部任务（改时间重跑 setup.sh 即可）"

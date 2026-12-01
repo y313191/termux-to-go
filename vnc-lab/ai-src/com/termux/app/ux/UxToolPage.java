@@ -31,6 +31,7 @@ public class UxToolPage extends UxBasePage {
     private FrameLayout detailHost;
     private UxAutoClickerPanel clicker;
     private UxAdSkipPanel adSkip;
+    private UxSigninPanel signin;
 
     private int pageBg;
     private int cardBg;
@@ -67,6 +68,9 @@ public class UxToolPage extends UxBasePage {
         if (detailHost != null && adSkip != null && adSkip.getView().getParent() == detailHost) {
             adSkip.onShow();
         }
+        if (detailHost != null && signin != null && signin.getView().getParent() == detailHost) {
+            signin.onShow();
+        }
     }
 
     @Override
@@ -76,6 +80,9 @@ public class UxToolPage extends UxBasePage {
         }
         if (adSkip != null) {
             adSkip.onHide();
+        }
+        if (signin != null) {
+            signin.onHide();
         }
     }
 
@@ -133,6 +140,13 @@ public class UxToolPage extends UxBasePage {
                     @Override
                     public void onClick(View v) {
                         openAdSkip();
+                    }
+                }));
+        listContent.addView(toolCard("自动签到", "定时跑脚本签到 · 结果和日志都在本机",
+                "ux_tool_signin", new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        openSignin();
                     }
                 }));
 
@@ -264,6 +278,26 @@ public class UxToolPage extends UxBasePage {
         adSkip.onShow();
     }
 
+    private void openSignin() {
+        if (signin == null) {
+            signin = new UxSigninPanel(activity, new Runnable() {
+                @Override
+                public void run() {
+                    closeDetail();
+                }
+            });
+        }
+        if (detailHost == null) {
+            detailHost = new FrameLayout(activity);
+            detailHost.setBackgroundColor(pageBg);
+            rootView.addView(detailHost, new FrameLayout.LayoutParams(-1, -1));
+        }
+        detailHost.setTag("ux_signin_host");
+        detailHost.removeAllViews();
+        detailHost.addView(signin.getView(), new FrameLayout.LayoutParams(-1, -1));
+        signin.onShow();
+    }
+
     private void closeDetail() {
         if (detailHost == null) {
             return;
@@ -274,6 +308,9 @@ public class UxToolPage extends UxBasePage {
         if (adSkip != null) {
             adSkip.onHide();
         }
+        if (signin != null) {
+            signin.onHide();
+        }
         // detach the panels first: a view cannot be added to a new parent while it still has one,
         // and panels are reused (keeping scroll position and callbacks) on the next open
         if (clicker != null && clicker.getView().getParent() == detailHost) {
@@ -281,6 +318,9 @@ public class UxToolPage extends UxBasePage {
         }
         if (adSkip != null && adSkip.getView().getParent() == detailHost) {
             detailHost.removeView(adSkip.getView());
+        }
+        if (signin != null && signin.getView().getParent() == detailHost) {
+            detailHost.removeView(signin.getView());
         }
         rootView.removeView(detailHost);
         detailHost = null;
