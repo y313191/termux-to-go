@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 46
+    .line 48
     iput-object p1, p0, Lcom/termux/app/ux/UxBootstrapGate$1;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .locals 4
 
-    .line 48
+    .line 50
     const-string v0, "/data/data/com.termux/files/usr-staging"
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBootstrapGate;->wipe(Ljava/lang/String;)I
@@ -58,7 +58,7 @@
 
     add-int/2addr v1, v3
 
-    .line 49
+    .line 51
     invoke-static {v2}, Lcom/termux/app/ux/UxBootstrapGate;->lexists(Ljava/lang/String;)Z
 
     move-result v2
@@ -78,7 +78,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 50
+    .line 52
     :goto_0
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -112,7 +112,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 51
+    .line 53
     iget-object v0, p0, Lcom/termux/app/ux/UxBootstrapGate$1;->val$act:Landroid/app/Activity;
 
     new-instance v1, Lcom/termux/app/ux/UxBootstrapGate$1$1;
@@ -121,6 +121,6 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 56
+    .line 58
     return-void
 .end method

@@ -36,7 +36,7 @@
 .method private static countChildren(Ljava/io/File;I)I
     .locals 4
 
-    .line 117
+    .line 119
     const/16 v0, 0x40
 
     const/4 v1, 0x0
@@ -51,23 +51,23 @@
 
     goto :goto_1
 
-    .line 120
+    .line 122
     :cond_0
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p0
 
-    .line 121
+    .line 123
     if-nez p0, :cond_1
 
-    .line 122
+    .line 124
     return v1
 
-    .line 124
+    .line 126
     :cond_1
     nop
 
-    .line 125
+    .line 127
     const/4 v0, 0x0
 
     :goto_0
@@ -75,7 +75,7 @@
 
     if-ge v1, v2, :cond_2
 
-    .line 126
+    .line 128
     aget-object v2, p0, v1
 
     add-int/lit8 v3, p1, 0x1
@@ -88,16 +88,16 @@
 
     add-int/2addr v0, v2
 
-    .line 125
+    .line 127
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 128
+    .line 130
     :cond_2
     return v0
 
-    .line 118
+    .line 120
     :cond_3
     :goto_1
     return v1
@@ -126,10 +126,13 @@
     .line 41
     invoke-static {p0}, Lcom/termux/app/ux/UxDepSetup;->ensure(Landroid/content/Context;)V
 
-    .line 42
-    return-void
+    .line 43
+    invoke-static {p0}, Lcom/termux/app/ux/UxSigninBoot;->ensure(Landroid/content/Context;)V
 
     .line 44
+    return-void
+
+    .line 46
     :cond_1
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -159,7 +162,7 @@
 
     const-string v2, "/data/data/com.termux/files/usr-staging"
 
-    .line 45
+    .line 47
     invoke-static {v2}, Lcom/termux/app/ux/UxBootstrapGate;->lexists(Ljava/lang/String;)Z
 
     move-result v2
@@ -172,10 +175,10 @@
 
     move-result-object v1
 
-    .line 44
+    .line 46
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 46
+    .line 48
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/termux/app/ux/UxBootstrapGate$1;
@@ -184,24 +187,24 @@
 
     invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 57
+    .line 59
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 60
+    .line 62
     goto :goto_0
 
-    .line 58
+    .line 60
     :catchall_0
     move-exception p0
 
-    .line 59
+    .line 61
     const-string v1, "ensure failed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 61
+    .line 63
     :goto_0
     return-void
 .end method
@@ -209,7 +212,7 @@
 .method private static install(Landroid/app/Activity;)V
     .locals 7
 
-    .line 70
+    .line 72
     :try_start_0
     const-string v0, "com.termux.app.TermuxInstaller"
 
@@ -217,7 +220,7 @@
 
     move-result-object v0
 
-    .line 71
+    .line 73
     const-string v1, "setupBootstrapIfNeeded"
 
     const/4 v2, 0x2
@@ -240,10 +243,10 @@
 
     move-result-object v0
 
-    .line 73
+    .line 75
     invoke-virtual {v0, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 74
+    .line 76
     new-instance v1, Lcom/termux/app/ux/UxBootstrapGate$2;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBootstrapGate$2;-><init>(Landroid/app/Activity;)V
@@ -260,21 +263,21 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 90
+    .line 92
     goto :goto_0
 
-    .line 88
+    .line 90
     :catchall_0
     move-exception p0
 
-    .line 89
+    .line 91
     const-string v0, "UxBootstrapGate"
 
     const-string v1, "install failed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 91
+    .line 93
     :goto_0
     return-void
 .end method
@@ -282,7 +285,7 @@
 .method public static installed()Z
     .locals 2
 
-    .line 65
+    .line 67
     new-instance v0, Ljava/io/File;
 
     const-string v1, "/data/data/com.termux/files/usr/bin/bash"
@@ -321,7 +324,7 @@
 .method private static isRealDirectory(Ljava/io/File;)Z
     .locals 2
 
-    .line 134
+    .line 136
     const/4 v0, 0x0
 
     :try_start_0
@@ -352,18 +355,18 @@
     :cond_0
     return v0
 
-    .line 135
+    .line 137
     :catchall_0
     move-exception p0
 
-    .line 136
+    .line 138
     return v0
 .end method
 
 .method public static lexists(Ljava/lang/String;)Z
     .locals 6
 
-    .line 153
+    .line 155
     const/4 v0, 0x0
 
     :try_start_0
@@ -371,7 +374,7 @@
 
     invoke-direct {v1, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 154
+    .line 156
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result p0
@@ -380,16 +383,16 @@
 
     if-eqz p0, :cond_0
 
-    .line 155
+    .line 157
     return v2
 
-    .line 157
+    .line 159
     :cond_0
     invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object p0
 
-    .line 158
+    .line 160
     if-nez p0, :cond_1
 
     const/4 p0, 0x0
@@ -401,11 +404,11 @@
 
     move-result-object p0
 
-    .line 159
+    .line 161
     :goto_0
     if-eqz p0, :cond_3
 
-    .line 160
+    .line 162
     const/4 v3, 0x0
 
     :goto_1
@@ -413,7 +416,7 @@
 
     if-ge v3, v4, :cond_3
 
-    .line 161
+    .line 163
     aget-object v4, p0, v3
 
     invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -428,24 +431,24 @@
 
     if-eqz v4, :cond_2
 
-    .line 162
+    .line 164
     return v2
 
-    .line 160
+    .line 162
     :cond_2
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 167
+    .line 169
     :cond_3
     goto :goto_2
 
-    .line 166
+    .line 168
     :catchall_0
     move-exception p0
 
-    .line 168
+    .line 170
     :goto_2
     return v0
 .end method
@@ -453,7 +456,7 @@
 .method private static rmrf(Ljava/lang/String;)V
     .locals 6
 
-    .line 142
+    .line 144
     const-string v0, "\'"
 
     :try_start_0
@@ -483,7 +486,7 @@
 
     move-result-object v0
 
-    .line 143
+    .line 145
     invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
 
     move-result-object v1
@@ -518,19 +521,19 @@
 
     move-result-object v0
 
-    .line 144
+    .line 146
     invoke-virtual {v0}, Ljava/lang/Process;->waitFor()I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 147
+    .line 149
     goto :goto_0
 
-    .line 145
+    .line 147
     :catchall_0
     move-exception v0
 
-    .line 146
+    .line 148
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -563,7 +566,7 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 148
+    .line 150
     :goto_0
     return-void
 .end method
@@ -571,7 +574,7 @@
 .method public static wipe(Ljava/lang/String;)I
     .locals 4
 
-    .line 102
+    .line 104
     const/4 v0, 0x0
 
     :try_start_0
@@ -579,17 +582,17 @@
 
     invoke-direct {v1, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 103
+    .line 105
     invoke-static {p0}, Lcom/termux/app/ux/UxBootstrapGate;->lexists(Ljava/lang/String;)Z
 
     move-result v2
 
     if-nez v2, :cond_0
 
-    .line 104
+    .line 106
     return v0
 
-    .line 106
+    .line 108
     :cond_0
     invoke-static {v1, v0}, Lcom/termux/app/ux/UxBootstrapGate;->countChildren(Ljava/io/File;I)I
 
@@ -597,10 +600,10 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    .line 107
+    .line 109
     invoke-static {p0}, Lcom/termux/app/ux/UxBootstrapGate;->rmrf(Ljava/lang/String;)V
 
-    .line 108
+    .line 110
     invoke-static {p0}, Lcom/termux/app/ux/UxBootstrapGate;->lexists(Ljava/lang/String;)Z
 
     move-result p0
@@ -617,11 +620,11 @@
     :goto_0
     return v0
 
-    .line 109
+    .line 111
     :catchall_0
     move-exception v1
 
-    .line 110
+    .line 112
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -654,6 +657,6 @@
 
     invoke-static {v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 111
+    .line 113
     return v0
 .end method

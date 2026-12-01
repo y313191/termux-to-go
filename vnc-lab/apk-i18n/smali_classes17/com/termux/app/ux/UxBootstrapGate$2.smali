@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 74
+    .line 76
     iput-object p1, p0, Lcom/termux/app/ux/UxBootstrapGate$2;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,12 +43,12 @@
 .method public run()V
     .locals 3
 
-    .line 76
+    .line 78
     invoke-static {}, Lcom/termux/app/ux/UxBootstrapGate;->installed()Z
 
     move-result v0
 
-    .line 77
+    .line 79
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -71,23 +71,23 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 78
+    .line 80
     if-eqz v0, :cond_0
 
-    .line 80
+    .line 82
     iget-object v0, p0, Lcom/termux/app/ux/UxBootstrapGate$2;->val$act:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxDepSetup;->ensure(Landroid/content/Context;)V
 
     goto :goto_0
 
-    .line 84
+    .line 86
     :cond_0
     const-string v0, "installer returned without a usable prefix"
 
     invoke-static {v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 86
+    .line 88
     :goto_0
     return-void
 .end method

@@ -149,6 +149,16 @@ grep -q 'UxAskAi' "$TS_SEL" \
 grep -q '问 AI' "$TS_SEL" \
   || { echo "!! 校验失败: 长按菜单缺少「问 AI」项"; exit 1; }
 
+# 后台签到：启动时兜 crond + 补跑当天漏掉的（脚本在 ~/.signin，不打包进 APK）
+[ -f "$DST/UxSigninBoot.smali" ] || { echo "!! 校验失败: UxSigninBoot 类缺失"; exit 1; }
+check "签到启动兜底" UxSigninBoot "$DST/UxBootstrapGate.smali"
+check "签到进程入口" UxSigninBoot "$DST/DefaultTermuxConfig.smali"
+
+# 后台签到：启动时兜 crond + 补跑当天漏掉的（脚本在 ~/.signin，不打包进 APK）
+[ -f "$DST/UxSigninBoot.smali" ] || { echo "!! 校验失败: UxSigninBoot 类缺失"; exit 1; }
+check "签到启动兜底" UxSigninBoot "$DST/UxBootstrapGate.smali"
+check "签到进程入口" UxSigninBoot "$DST/DefaultTermuxConfig.smali"
+
 # 智能录制（v31）已下线：按控件录制不好用，用户要求移除。
 # 它与坐标点击器不共享任何存储/浮条，唯一交集是同一个无障碍服务，所以删得干净。
 # 反向校验：源码、smali、资源 id 上报都不许回流（回流会让点击器平白多收一份事件）。

@@ -9,19 +9,19 @@
 
 ---
 
-## 0. 当前状态（v32，2026-12-01）
+## 0. 当前状态（v33，2026-12-01）
 
 ### 0.1 代码与版本
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v32**（移除智能录制；点击器保留滑动，工作区干净） |
-| 上一个 tag | `v31`（智能录制，**已撤销**）、`v30`（重复类清理）、`v29`（问 AI 去噪音） |
+| 当前版本 | **v33**（手机本地签到框架 + 启动兜底，工作区干净） |
+| 上一个 tag | `v32`（移除智能录制）、`v31`（智能录制，**已撤销**）、`v30`（重复类清理） |
 | 工作区 | 干净（`git status` 应无改动；只有 `tmp/` 与 APK 被忽略） |
 | 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`，44M，**与当前源码一致**，已装真机验证 |
-| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 34 个 `.java` |
+| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 35 个 `.java` |
 
-**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v32` 回到当前。
+**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v33` 回到当前。
 要动大改之前先 `git tag vXX-试`，用户习惯按 tag 回退。
 
 ### 0.2 设备与连接
@@ -53,6 +53,7 @@
 | 远程 | **VNC** 客户端（触摸板/鼠标双模式）+ **SSH** | `UxRemotePage`、`smali_classes9/.../vnc/*`、`UxSshView` |
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
 | 工具 | **自动点击器**（单点/多点，点击+滑动）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*` |
+| 后台 | **脚本签到**（Termux cron + `~/.signin`，不打包进 APK） | `UxSigninBoot`（启动兜底） |
 | 终端抽屉 | 左边缘拉手拉开，「AI 工具」分组 + **OpenCode 安装卡片** | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxSessionLauncher` |
 | 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI** | `TextSelectionCursorController$1.smali` + `UxAskAi` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
@@ -70,7 +71,12 @@
    opencode 就攒完一次性吐。开头那行暗色「询问中…」就是为此加的。想要流式就得放弃空输出检测。
 3. **Debian proot 容器**：App 里已无容器功能（v26 删除），用户自己用脚本装。
    历史上「App 内 Debian 跑不起来」的结论反复过，最终定性见 5.1，别再从 seccomp / `--link2symlink` 重新查。
-4. **MIUI 重装 APK 会解绑无障碍服务**：`settings get secure enabled_accessibility_services` 变 `null`，
+4. **apt 源别用清华**：`mirrors.tuna.tsinghua.edu.cn/termux/apt/termux-main` 会返回
+   `File has unexpected size (InRelease 与 Packages 不一致)` —— 镜像同步延迟，apt 直接罢工，
+   表现是 `Package 'python' has no installation candidate`。换中科大
+   （`mirrors.ustc.edu.cn/termux/apt/termux-main`）立刻好。另外 `sources.list.d/` 里
+   `hope2333.list` 与 `hope2333-bootstrap.list` 内容重复，会刷 warning，删掉后者。
+5. **MIUI 重装 APK 会解绑无障碍服务**：`settings get secure enabled_accessibility_services` 变 `null`，
    自动点击器 / 跳广告会静默失效，必须走系统 UI 重新打开（或 `vnc-lab/regrant-a11y.sh`）。
    **`am force-stop com.termux` 同样会解绑**（服务在本进程里），测完别直接用 force-stop 清状态，
    要么改用 `regrant-a11y.sh`，要么做完再授权一次。
@@ -95,7 +101,7 @@
 ├── tmpbuild/                 内置原生二进制（frpc / bore）
 └── vnc-lab/                  主工作区
     ├── build-svc.sh          ★ 唯一构建入口（7 步）
-    ├── ai-src/com/termux/app/ux/   ★ Java 源码（34 类，编译后覆盖 smali_classes17）
+    ├── ai-src/com/termux/app/ux/   ★ Java 源码（35 类，编译后覆盖 smali_classes17）
     ├── ai-stubs/             编译期 stub（绝不进 dex）
     ├── apk-i18n/             ★ 反编译 APK 工程（smali + res + AndroidManifest）
     │   ├── smali_classes2/   原版视图层（长按菜单在这里，手改）
@@ -309,6 +315,37 @@ Termux 上游 `vim 9.2.1400-1`（2026-11-29 构建）的 ELF `DT_NEEDED` 里有 
 库齐时只多一次 `File.exists`，不联网。
 
 ---
+
+### 4.10 后台签到：脚本 + 定时（v33）
+
+用户的原话是「青龙面板这种脚本签到更可靠一点，但是我不知道这种怎么做」。结论：
+**青龙那套（定时 + 脚本 + 日志）就是核心，Web 面板是壳**，手机上没必要为了壳装 Docker
+（Android 上根本跑不起 Docker），所以做成脚本目录 `~/.signin`，源码在 `vnc-lab/signin/`。
+
+- **不打包进 APK**：脚本在 `~/.signin`，由 cron 和 App 启动两条路触发。改脚本不用重新装机。
+- **组成**：`run.py`（调度器，子进程跑每个任务、写 `logs/YYYY-MM-DD.log`、更新 `state.json`、
+  失败才通知）、`lib.py`（读账号 / 带重试请求 / JSON 抠取，**只用标准库**，不装 requests）、
+  `tasks/*.py`（一个任务一个脚本，`_` 开头跳过）、`accounts/*.json`（cookie，600 权限）、
+  `boot.sh`（App 启动时调）、`setup.sh`（crontab + crond）。
+- **结果约定**：任务打印 `OK: 说明` 或 `FAIL: 原因`；只认最后一行，没打印就按退出码。
+  「已签到」必须当成功，否则每天第二次跑就红。
+- **调度**：Termux 的 `crond`（cronie 包）。默认每天 08:10，`bash setup.sh "30 7 * * *"` 改。
+  注意 **cronie 的 crond 没有 `-b`**，`crond -b` 会直接打 usage；默认就后台，用 `crond -P`
+  （`-P` = 继承环境 PATH，默认路径也是 `$PREFIX/bin`，但我们自己装的解释器要它）。
+  `termux-job-scheduler` 在这个精简 bootstrap 里**不存在**，别找。
+- **两条兜底**（重要，否则"今天没签上"没人知道）：
+  1. `UxSigninBoot.ensure()` 挂在 `UxBootstrapGate.ensure()` 与 `DefaultTermuxConfig.installIfNeeded()`，
+     App 启动时后台跑 `boot.sh`：crond 不在就拉起 + `run.py --catchup`。
+     进程内 30 分钟节流，`~/.signin` 不存在直接返回（不用这个功能就是零开销）。
+  2. `--catchup` 自己判断：`state.json` 里今天没成功记录的任务才跑，已完成的跳过 ——
+     所以 cron 和启动兜底同时触发也不会重复签。
+- **能脚本化的前提**：接口没有 native 签名。判断方法见 `vnc-lab/signin/README.md` 的表：
+  请求头有无 `sign/signature/x-sign`、时间戳是否参与签名、**同一请求重放两次会不会报签名错**。
+  大厂 App（淘宝/美团/拼多多）基本都过不了这一关，硬做只会天天修。
+  `lib.py` 不处理签名，遇到要签名就得单独为那个站点写（通常要逆 so，不建议）。
+- **设备现状**：有 Magisk（`/product/bin/magisk`），但 `adb shell su -c id` 是 Permission denied
+  —— 需要在手机上点授权。抓 App 内部 HTTPS 必须先 root + 系统证书（用户证书 Android 7+ 不认）。
+
 
 ## 5. 已下线功能（只留教训，代码已删）
 

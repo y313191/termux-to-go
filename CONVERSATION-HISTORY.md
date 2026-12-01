@@ -5,18 +5,19 @@
 
 ---
 
-## 进度总览（截至 2026-12-01 21:05，v32）
+## 进度总览（截至 2026-12-01 21:25，v33）
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v32**（tag `v32`，工作区干净） |
+| 当前版本 | **v33**（tag `v33`，工作区干净） |
 | 产物 | `vnc-lab/termux-uxsvc-signed.apk` 44M，与源码一致，已装机 |
 | 设备 | Redmi Note 8，1080×2340，Android 17；adb 端口 `192.168.10.11:41385`（会变，`tmp/adbp.sh` 会自己回退 mDNS 并回填） |
 
 **已完成**：五页骨架（首页/文件/远程/服务/工具）、自动点击器（单点/多点，点击+滑动）、
 跳开屏广告、
 VNC 客户端（触摸板+鼠标双模式）、SSH、内网穿透/FTP/HTTP、终端抽屉 + OpenCode 卡片、
-长按「问 AI」（去噪音 + 自定义提问）、初始化自动补库。
+长按「问 AI」（去噪音 + 自定义提问）、初始化自动补库、
+**后台签到框架**（Termux cron + `~/.signin` 脚本，App 启动兜底补跑）。
 
 **已下线**：Linux 容器页 + proot 安装 + XFCE 桌面（v26 全删，用户改用脚本自装）、
 条件动作规则（v10 加、v12 删）、**智能录制 / 按控件录制（v31 加、v32 删，用户实测判定不好用）**。
@@ -205,6 +206,27 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
   盲点坐标很容易点到「取消」，表现是"点了完成但没弹命名框、悬浮球也没了"。
   以后点录制条先用截图量按钮中心（`vnc-lab/pngtool.py` 可按像素扫），不要靠记忆里的坐标。
 
+#### v33：手机本地签到框架（当前版本）
+
+> 「其实我觉得青龙面板这种脚本签到更可靠一点，但是我不知道这种怎么做，你能帮我安排一下吗」
+
+- 判断：青龙的核心是「定时 + 脚本 + 日志」，Web 面板是壳；Android 跑不起 Docker，
+  于是做成 `~/.signin` 脚本目录（源码 `vnc-lab/signin/`），不打包进 APK，改脚本不用装机。
+- 组成：`run.py`（调度+日志+state+失败通知）、`lib.py`（标准库请求，不装 requests）、
+  `tasks/*.py`、`accounts/*.json`（600）、`boot.sh`、`setup.sh`。
+- 调度：Termux `crond`，默认每天 08:10。**cronie 的 crond 没有 `-b`**（会打 usage），用 `crond -P`；
+  `termux-job-scheduler` 在这个 bootstrap 里不存在。
+- 兜底：`UxSigninBoot` 挂在初始化流程，App 启动时跑 `boot.sh`（拉起 crond + `run.py --catchup`），
+  进程内 30 分钟节流；`--catchup` 只看今天没成功的任务，避免 cron 与启动重复签。
+- 环境坑：清华 Termux 源当时正在同步（`InRelease` 与 `Packages` 大小不一致），
+  apt 报 `Package 'python' has no installation candidate`；换中科大源立刻好。
+  另外 `sources.list.d` 里两个 hope2333 文件重复，删一个。
+- **验证**：手机装 python 3.14 → `run.py selfcheck` 请求百度成功 → 设 21:09 的 crontab，
+  21:09:01 真的触发并写入 state → 删 state 后重启 App，logcat `UxSigninBoot: boot.sh exit=0`，
+  crond 自己回来、catchup 补跑成功。
+- **未完成**：具体 App 的签到脚本还没有 —— 需要用户给 App 名并抓一次请求；
+  App 内部 HTTPS 要 root + 系统证书（设备有 Magisk，adb 的 su 被拒，需手机点授权）。
+
 ---
 
 ## 待办 / 悬而未决
@@ -213,6 +235,8 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
    （Termux 里没有 `script`/`stdbuf`，需要自己起一个 pty 转发）。
 2. 抽屉里继续加卡片（`tile()` 现成）；问 AI 可扩展多轮/多文件。
 3. 容器改脚本化安装时，直接套 `AGENTS.md` 5.1 的结论，**不要**重新验证 seccomp / `--link2symlink`。
-4. 智能录制已整体下线（v32）。用户要的「抗遮挡/抗加载慢的签到」目前**没有方案**：
+4. **签到脚本还差最后一步**：框架通了，但具体站点/App 的接口要用户抓包提供。
+   判断能否脚本化的关键：请求头有无 `sign/signature`、时间戳是否参与签名、重放两次会不会报签名错。
+5. 智能录制已整体下线（v32）。用户要的「抗遮挡/抗加载慢的签到」目前**没有方案**：
    现有的多点点击器只能按坐标点。若用户再提，先解决 AGENTS 5.3 列的「看得见 + 改得动」，
    别直接照 v31 重写一遍。
