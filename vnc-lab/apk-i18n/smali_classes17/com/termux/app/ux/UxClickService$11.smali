@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickService;)V
     .locals 0
 
-    .line 1320
+    .line 1288
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 2
 
-    .line 1323
+    .line 1291
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
@@ -47,10 +47,10 @@
 
     if-nez v0, :cond_0
 
-    .line 1324
+    .line 1292
     return-void
 
-    .line 1328
+    .line 1296
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
@@ -79,7 +79,7 @@
     :goto_0
     const/4 v0, 0x1
 
-    .line 1329
+    .line 1297
     :goto_1
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
@@ -89,6 +89,6 @@
 
     invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxClickOverlay;->setMarkerTouchThrough(Z)V
 
-    .line 1330
+    .line 1298
     return-void
 .end method

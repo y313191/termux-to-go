@@ -103,13 +103,6 @@ public class UxClickService extends AccessibilityService {
     // splash ad skipper (shares this service's accessibility connection)
     private UxAdSkipEngine adSkip;
 
-    /**
-     * Smart recorder / player. It lives in the same service because only an accessibility service
-     * may read the widget tree and inject gestures; its state is completely separate from the
-     * coordinate clicker above (own storage, own floating bars, own run flags).
-     */
-    private UxSmartFlow smart;
-
     // playback
     private boolean playing;
     private UxClickStore.Script current;
@@ -179,7 +172,6 @@ public class UxClickService extends AccessibilityService {
         // alive, which would leave window-content access disabled and make ad skipping a no-op.
         UxAdSkipEngine.applyServiceInfo(this);
         adSkip = new UxAdSkipEngine(this);
-        smart = new UxSmartFlow(this);
         overlay = new UxClickOverlay(this, new UxClickOverlay.Host() {
             @Override
             public void onMarkerMoved(int x, int y) {
@@ -537,11 +529,8 @@ public class UxClickService extends AccessibilityService {
         }
     };
 
-    /** Stop both the single point loop and the config playback (and a running smart task). */
+    /** Stop both the single point loop and the config playback. */
     public void stopRun() {
-        if (smart != null && smart.isPlaying()) {
-            smart.stopPlay();
-        }
         boolean was = playing || singleMode;
         singleMode = false;
         handler.removeCallbacks(singleStep);
@@ -562,19 +551,9 @@ public class UxClickService extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
-        // The smart recorder needs every click and every window change, also while it plays back
-        // (the window key of the current screen is what pins a step to a page), so it is fed first.
-        if (smart != null) {
-            smart.onEvent(event);
-        }
         if (adSkip != null) {
             adSkip.onEvent(event);
         }
-    }
-
-    /** The smart recorder/player of this service, or null before the service connects. */
-    public UxSmartFlow smart() {
-        return smart;
     }
 
     /** Reload the ad skipper after its settings changed in the tool panel. */
@@ -590,9 +569,6 @@ public class UxClickService extends AccessibilityService {
         if (recording) {
             stopRecording(false);
         }
-        if (smart != null) {
-            smart.dispose();
-        }
     }
 
     @Override
@@ -601,10 +577,6 @@ public class UxClickService extends AccessibilityService {
         if (adSkip != null) {
             adSkip.shutdown();
             adSkip = null;
-        }
-        if (smart != null) {
-            smart.dispose();
-            smart = null;
         }
         stopRun();
         hideOverlay();
@@ -632,15 +604,11 @@ public class UxClickService extends AccessibilityService {
      * the single point loop is running.
      */
     public boolean isRunning() {
-        return playing || singleMode || (smart != null && smart.isPlaying());
+        return playing || singleMode;
     }
 
     /** Countdown, then arm the capture layer. Call from the UI thread. */
     public void startRecording() {
-        if (smart != null && smart.isBusy()) {
-            toast("智能录制正在运行，先结束它");
-            return;
-        }
         if (recording || isRunning()) {
             toast(isRunning() ? "正在自动点击，先停止再录制" : "已经在录制中");
             return;

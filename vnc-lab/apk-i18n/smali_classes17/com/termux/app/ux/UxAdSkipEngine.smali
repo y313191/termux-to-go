@@ -290,17 +290,17 @@
 
     iput v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->feedbackType:I
 
-    .line 149
-    const/16 v1, 0x50
+    .line 146
+    const/16 v1, 0x40
 
     iput v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags:I
 
-    .line 151
+    .line 147
     const-wide/16 v1, 0x64
 
     iput-wide v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->notificationTimeout:J
 
-    .line 152
+    .line 148
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
@@ -309,32 +309,32 @@
 
     if-lt v1, v2, :cond_0
 
-    .line 156
+    .line 152
     :try_start_1
     const-class v1, Landroid/accessibilityservice/AccessibilityServiceInfo;
 
     const-string v2, "canPerformGestures"
 
-    .line 157
+    .line 153
     invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v1
 
-    .line 158
+    .line 154
     const/4 v2, 0x1
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Field;->setBoolean(Ljava/lang/Object;Z)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 160
+    .line 156
     goto :goto_0
 
-    .line 159
+    .line 155
     :catchall_0
     move-exception v1
 
-    .line 162
+    .line 158
     :cond_0
     :goto_0
     :try_start_2
@@ -342,14 +342,14 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 164
+    .line 160
     goto :goto_1
 
-    .line 163
+    .line 159
     :catchall_1
     move-exception p0
 
-    .line 165
+    .line 161
     :goto_1
     return-void
 .end method
@@ -357,7 +357,7 @@
 .method private arm(JZ)V
     .locals 6
 
-    .line 329
+    .line 325
     iget-boolean v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->pressedThisWindow:Z
 
     const/4 v1, 0x0
@@ -376,33 +376,33 @@
 
     goto :goto_0
 
-    .line 334
+    .line 330
     :cond_0
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 335
+    .line 331
     iget-wide v4, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
     cmp-long v0, v2, v4
 
     if-ltz v0, :cond_1
 
-    .line 336
+    .line 332
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 337
+    .line 333
     iput-boolean v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanQueued:Z
 
-    .line 338
+    .line 334
     return-void
 
-    .line 340
+    .line 336
     :cond_1
     if-nez p3, :cond_2
 
@@ -410,10 +410,10 @@
 
     if-eqz p3, :cond_2
 
-    .line 342
+    .line 338
     return-void
 
-    .line 344
+    .line 340
     :cond_2
     iget-object p3, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
 
@@ -421,12 +421,12 @@
 
     invoke-virtual {p3, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 345
+    .line 341
     const/4 p3, 0x1
 
     iput-boolean p3, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanQueued:Z
 
-    .line 346
+    .line 342
     iget-object p3, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanRunnable:Ljava/lang/Runnable;
@@ -439,10 +439,10 @@
 
     invoke-virtual {p3, v0, p1, p2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 347
+    .line 343
     return-void
 
-    .line 330
+    .line 326
     :cond_3
     :goto_0
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
@@ -451,17 +451,17 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 331
+    .line 327
     iput-boolean v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanQueued:Z
 
-    .line 332
+    .line 328
     return-void
 .end method
 
 .method private canStealWindow(Ljava/lang/String;)Z
     .locals 3
 
-    .line 269
+    .line 265
     const/4 v0, 0x1
 
     :try_start_0
@@ -471,19 +471,19 @@
 
     move-result-object v1
 
-    .line 270
+    .line 266
     if-nez v1, :cond_0
 
-    .line 271
+    .line 267
     return v0
 
-    .line 273
+    .line 269
     :cond_0
     invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
     move-result-object v2
 
-    .line 274
+    .line 270
     if-nez v2, :cond_1
 
     const-string v2, ""
@@ -495,11 +495,11 @@
 
     move-result-object v2
 
-    .line 275
+    .line 271
     :goto_0
     invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->recycle()V
 
-    .line 276
+    .line 272
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -514,7 +514,7 @@
 
     goto :goto_1
 
-    .line 280
+    .line 276
     :cond_2
     invoke-static {v2}, Lcom/termux/app/ux/UxAdSkipEngine;->ignored(Ljava/lang/String;)Z
 
@@ -524,36 +524,36 @@
 
     return p1
 
-    .line 277
+    .line 273
     :cond_3
     :goto_1
     return v0
 
-    .line 281
+    .line 277
     :catchall_0
     move-exception p1
 
-    .line 282
+    .line 278
     return v0
 .end method
 
 .method private find(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 8
 
-    .line 428
+    .line 424
     new-instance v0, Ljava/util/ArrayDeque;
 
     invoke-direct {v0}, Ljava/util/ArrayDeque;-><init>()V
 
-    .line 429
+    .line 425
     new-instance v1, Ljava/util/ArrayDeque;
 
     invoke-direct {v1}, Ljava/util/ArrayDeque;-><init>()V
 
-    .line 430
+    .line 426
     invoke-virtual {v0, p1}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
 
-    .line 431
+    .line 427
     const/4 p1, 0x0
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -562,10 +562,10 @@
 
     invoke-virtual {v1, v2}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
 
-    .line 432
+    .line 428
     const/4 v2, 0x0
 
-    .line 433
+    .line 429
     :goto_0
     invoke-virtual {v0}, Ljava/util/ArrayDeque;->isEmpty()Z
 
@@ -577,14 +577,14 @@
 
     if-ge v2, v3, :cond_4
 
-    .line 434
+    .line 430
     invoke-virtual {v0}, Ljava/util/ArrayDeque;->poll()Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Landroid/view/accessibility/AccessibilityNodeInfo;
 
-    .line 435
+    .line 431
     invoke-virtual {v1}, Ljava/util/ArrayDeque;->poll()Ljava/lang/Object;
 
     move-result-object v5
@@ -595,35 +595,35 @@
 
     move-result v5
 
-    .line 436
+    .line 432
     if-nez v4, :cond_0
 
-    .line 437
+    .line 433
     goto :goto_0
 
-    .line 439
+    .line 435
     :cond_0
     add-int/lit8 v2, v2, 0x1
 
-    .line 441
+    .line 437
     :try_start_0
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxAdSkipEngine;->skipTarget(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v6
 
-    .line 442
+    .line 438
     if-eqz v6, :cond_1
 
-    .line 443
+    .line 439
     return-object v6
 
-    .line 445
+    .line 441
     :cond_1
     const/16 v6, 0xe
 
     if-ge v5, v6, :cond_3
 
-    .line 446
+    .line 442
     const/4 v6, 0x0
 
     :goto_1
@@ -635,18 +635,18 @@
 
     if-ge v2, v3, :cond_3
 
-    .line 447
+    .line 443
     invoke-virtual {v4, v6}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v7
 
-    .line 448
+    .line 444
     if-eqz v7, :cond_2
 
-    .line 449
+    .line 445
     invoke-virtual {v0, v7}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
 
-    .line 450
+    .line 446
     add-int/lit8 v7, v5, 0x1
 
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -657,25 +657,25 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 446
+    .line 442
     :cond_2
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_1
 
-    .line 455
+    .line 451
     :cond_3
     goto :goto_2
 
-    .line 454
+    .line 450
     :catchall_0
     move-exception v3
 
-    .line 456
+    .line 452
     :goto_2
     goto :goto_0
 
-    .line 457
+    .line 453
     :cond_4
     const/4 p1, 0x0
 
@@ -685,7 +685,7 @@
 .method private static ignored(Ljava/lang/String;)Z
     .locals 3
 
-    .line 611
+    .line 607
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -697,7 +697,7 @@
 
     if-ge v1, v2, :cond_1
 
-    .line 612
+    .line 608
     sget-object v2, Lcom/termux/app/ux/UxAdSkipEngine;->IGNORED:[Ljava/lang/String;
 
     aget-object v2, v2, v1
@@ -708,18 +708,18 @@
 
     if-eqz v2, :cond_0
 
-    .line 613
+    .line 609
     const/4 p0, 0x1
 
     return p0
 
-    .line 611
+    .line 607
     :cond_0
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 616
+    .line 612
     :cond_1
     return v0
 .end method
@@ -727,7 +727,7 @@
 .method private isTargetWindowPackage(Ljava/lang/CharSequence;)Z
     .locals 4
 
-    .line 413
+    .line 409
     const/4 v0, 0x0
 
     if-eqz p1, :cond_3
@@ -746,13 +746,13 @@
 
     goto :goto_0
 
-    .line 416
+    .line 412
     :cond_0
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 417
+    .line 413
     iget-object v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->windowPkg:Ljava/lang/String;
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -763,10 +763,10 @@
 
     if-eqz v1, :cond_1
 
-    .line 418
+    .line 414
     return v2
 
-    .line 420
+    .line 416
     :cond_1
     const-string v1, "com.coolapk.market"
 
@@ -791,7 +791,7 @@
     :cond_2
     return v0
 
-    .line 414
+    .line 410
     :cond_3
     :goto_0
     return v0
@@ -800,7 +800,7 @@
 .method private static looksLikeInAppActivity(Ljava/lang/String;)Z
     .locals 25
 
-    .line 293
+    .line 289
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     move-object/from16 v1, p0
@@ -809,7 +809,7 @@
 
     move-result-object v0
 
-    .line 296
+    .line 292
     const/4 v1, 0x0
 
     const/4 v2, 0x0
@@ -821,7 +821,7 @@
 
     if-ge v2, v3, :cond_1
 
-    .line 297
+    .line 293
     sget-object v3, Lcom/termux/app/ux/UxAdSkipEngine;->SPLASH_ACTIVITY_HINTS:[Ljava/lang/String;
 
     aget-object v3, v3, v2
@@ -832,16 +832,16 @@
 
     if-eqz v3, :cond_0
 
-    .line 298
+    .line 294
     return v1
 
-    .line 296
+    .line 292
     :cond_0
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 301
+    .line 297
     :cond_1
     const-string v23, "folder"
 
@@ -891,7 +891,7 @@
 
     move-result-object v2
 
-    .line 306
+    .line 302
     const/4 v3, 0x0
 
     :goto_1
@@ -899,7 +899,7 @@
 
     if-ge v3, v4, :cond_3
 
-    .line 307
+    .line 303
     aget-object v4, v2, v3
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -908,18 +908,18 @@
 
     if-eqz v4, :cond_2
 
-    .line 308
+    .line 304
     const/4 v0, 0x1
 
     return v0
 
-    .line 306
+    .line 302
     :cond_2
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 311
+    .line 307
     :cond_3
     return v1
 .end method
@@ -927,7 +927,7 @@
 .method private press(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .locals 5
 
-    .line 579
+    .line 575
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -938,10 +938,10 @@
 
     iput-wide v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->selfClickUntil:J
 
-    .line 580
+    .line 576
     nop
 
-    .line 582
+    .line 578
     const/16 v0, 0x10
 
     const/4 v1, 0x0
@@ -953,16 +953,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 584
+    .line 580
     goto :goto_0
 
-    .line 583
+    .line 579
     :catchall_0
     move-exception v0
 
     const/4 v0, 0x0
 
-    .line 585
+    .line 581
     :goto_0
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -986,15 +986,15 @@
 
     invoke-static {v3, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 586
+    .line 582
     new-instance v2, Landroid/graphics/Rect;
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
 
-    .line 587
+    .line 583
     invoke-virtual {p1, v2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 588
+    .line 584
     if-nez v0, :cond_0
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
@@ -1009,15 +1009,15 @@
 
     if-lez p1, :cond_0
 
-    .line 591
+    .line 587
     invoke-static {}, Lcom/termux/app/ux/UxClickService;->get()Lcom/termux/app/ux/UxClickService;
 
     move-result-object p1
 
-    .line 592
+    .line 588
     if-eqz p1, :cond_0
 
-    .line 593
+    .line 589
     invoke-virtual {v2}, Landroid/graphics/Rect;->centerX()I
 
     move-result v0
@@ -1030,7 +1030,7 @@
 
     move-result v0
 
-    .line 594
+    .line 590
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1055,7 +1055,7 @@
 
     move-result-object p1
 
-    .line 595
+    .line 591
     invoke-virtual {v2}, Landroid/graphics/Rect;->centerY()I
 
     move-result v2
@@ -1078,33 +1078,33 @@
 
     move-result-object p1
 
-    .line 594
+    .line 590
     invoke-static {v3, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 598
+    .line 594
     :cond_0
     if-nez v0, :cond_1
 
-    .line 599
+    .line 595
     return-void
 
-    .line 601
+    .line 597
     :cond_1
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->pressedThisWindow:Z
 
-    .line 602
+    .line 598
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 603
+    .line 599
     iput-boolean v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanQueued:Z
 
-    .line 604
+    .line 600
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
 
     iget v1, v0, Lcom/termux/app/ux/UxAdSkipStore$Config;->skippedCount:I
@@ -1113,14 +1113,14 @@
 
     iput v1, v0, Lcom/termux/app/ux/UxAdSkipStore$Config;->skippedCount:I
 
-    .line 605
+    .line 601
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->windowPkg:Ljava/lang/String;
 
     iput-object v0, p1, Lcom/termux/app/ux/UxAdSkipStore$Config;->lastSkipPkg:Ljava/lang/String;
 
-    .line 606
+    .line 602
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -1129,28 +1129,28 @@
 
     iput-wide v0, p1, Lcom/termux/app/ux/UxAdSkipStore$Config;->lastSkipAt:J
 
-    .line 607
+    .line 603
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->service:Landroid/accessibilityservice/AccessibilityService;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxAdSkipStore;->save(Landroid/content/Context;Lcom/termux/app/ux/UxAdSkipStore$Config;)V
 
-    .line 608
+    .line 604
     return-void
 .end method
 
 .method private scan()V
     .locals 12
 
-    .line 350
+    .line 346
     const-string v0, "UxAdSkip"
 
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanQueued:Z
 
-    .line 351
+    .line 347
     iget-object v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
 
     if-eqz v2, :cond_d
@@ -1167,37 +1167,37 @@
 
     goto/16 :goto_6
 
-    .line 354
+    .line 350
     :cond_0
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 355
+    .line 351
     iget-wide v4, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
     cmp-long v6, v2, v4
 
     if-ltz v6, :cond_1
 
-    .line 356
+    .line 352
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 357
+    .line 353
     return-void
 
-    .line 359
+    .line 355
     :cond_1
     iput-wide v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->lastScanAt:J
 
-    .line 361
+    .line 357
     nop
 
-    .line 362
+    .line 358
     :try_start_0
     iget-object v4, p0, Lcom/termux/app/ux/UxAdSkipEngine;->service:Landroid/accessibilityservice/AccessibilityService;
 
@@ -1205,7 +1205,7 @@
 
     move-result-object v4
 
-    .line 363
+    .line 359
     if-eqz v4, :cond_2
 
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
@@ -1214,7 +1214,7 @@
 
     if-eqz v5, :cond_2
 
-    .line 364
+    .line 360
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
     move-result-object v5
@@ -1228,21 +1228,21 @@
     :cond_2
     const-string v5, "null"
 
-    .line 370
+    .line 366
     :goto_0
     iget-object v6, p0, Lcom/termux/app/ux/UxAdSkipEngine;->service:Landroid/accessibilityservice/AccessibilityService;
 
-    .line 371
+    .line 367
     invoke-virtual {v6}, Landroid/accessibilityservice/AccessibilityService;->getWindows()Ljava/util/List;
 
     move-result-object v6
 
-    .line 372
+    .line 368
     const/4 v7, 0x0
 
     if-eqz v6, :cond_7
 
-    .line 373
+    .line 369
     const/4 v8, 0x0
 
     :goto_1
@@ -1254,14 +1254,14 @@
 
     if-nez v7, :cond_7
 
-    .line 374
+    .line 370
     invoke-interface {v6, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v9
 
     check-cast v9, Landroid/view/accessibility/AccessibilityWindowInfo;
 
-    .line 375
+    .line 371
     if-eqz v9, :cond_6
 
     invoke-virtual {v9}, Landroid/view/accessibility/AccessibilityWindowInfo;->getType()I
@@ -1272,22 +1272,22 @@
 
     if-ne v10, v11, :cond_3
 
-    .line 376
+    .line 372
     goto :goto_2
 
-    .line 378
+    .line 374
     :cond_3
     invoke-virtual {v9}, Landroid/view/accessibility/AccessibilityWindowInfo;->getRoot()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v9
 
-    .line 379
+    .line 375
     if-nez v9, :cond_4
 
-    .line 380
+    .line 376
     goto :goto_2
 
-    .line 382
+    .line 378
     :cond_4
     invoke-virtual {v9}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
@@ -1297,26 +1297,26 @@
 
     move-result v10
 
-    .line 383
+    .line 379
     if-eqz v10, :cond_5
 
-    .line 384
+    .line 380
     invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAdSkipEngine;->find(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v7
 
-    .line 386
+    .line 382
     :cond_5
     invoke-virtual {v9}, Landroid/view/accessibility/AccessibilityNodeInfo;->recycle()V
 
-    .line 373
+    .line 369
     :cond_6
     :goto_2
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_1
 
-    .line 390
+    .line 386
     :cond_7
     if-nez v7, :cond_8
 
@@ -1332,23 +1332,23 @@
 
     if-eqz v8, :cond_8
 
-    .line 391
+    .line 387
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxAdSkipEngine;->find(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v7
 
-    .line 393
+    .line 389
     :cond_8
     if-eqz v4, :cond_9
 
-    .line 394
+    .line 390
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->recycle()V
 
-    .line 397
+    .line 393
     :cond_9
     if-eqz v7, :cond_a
 
-    .line 398
+    .line 394
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1371,12 +1371,12 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 399
+    .line 395
     invoke-direct {p0, v7}, Lcom/termux/app/ux/UxAdSkipEngine;->press(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
     goto :goto_4
 
-    .line 400
+    .line 396
     :cond_a
     iget-wide v7, p0, Lcom/termux/app/ux/UxAdSkipEngine;->lastDiagAt:J
 
@@ -1388,7 +1388,7 @@
 
     if-lez v4, :cond_c
 
-    .line 402
+    .line 398
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1421,7 +1421,7 @@
 
     move-result-object v4
 
-    .line 403
+    .line 399
     if-nez v6, :cond_b
 
     goto :goto_3
@@ -1440,24 +1440,24 @@
 
     move-result-object v1
 
-    .line 402
+    .line 398
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 404
+    .line 400
     iput-wide v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->lastDiagAt:J
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 408
+    .line 404
     :cond_c
     :goto_4
     goto :goto_5
 
-    .line 406
+    .line 402
     :catchall_0
     move-exception v1
 
-    .line 407
+    .line 403
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1478,11 +1478,11 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 409
+    .line 405
     :goto_5
     return-void
 
-    .line 352
+    .line 348
     :cond_d
     :goto_6
     return-void
@@ -1491,27 +1491,27 @@
 .method private skipTarget(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 13
 
-    .line 462
+    .line 458
     nop
 
-    .line 463
+    .line 459
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 464
+    .line 460
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getContentDescription()Ljava/lang/CharSequence;
 
     move-result-object v1
 
-    .line 465
+    .line 461
     const-string v2, " "
 
     const-string v3, ""
 
     if-eqz v0, :cond_0
 
-    .line 466
+    .line 462
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1538,15 +1538,15 @@
 
     goto :goto_0
 
-    .line 465
+    .line 461
     :cond_0
     move-object v0, v3
 
-    .line 468
+    .line 464
     :goto_0
     if-eqz v1, :cond_1
 
-    .line 469
+    .line 465
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1571,7 +1571,7 @@
 
     move-result-object v0
 
-    .line 471
+    .line 467
     :cond_1
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -1585,7 +1585,7 @@
 
     move-result-object v1
 
-    .line 472
+    .line 468
     const-string v4, "\u8df3\u8fc7"
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1608,7 +1608,7 @@
 
     if-eqz v1, :cond_3
 
-    .line 473
+    .line 469
     :cond_2
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1632,7 +1632,7 @@
 
     move-result-object v1
 
-    .line 474
+    .line 470
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getViewIdResourceName()Ljava/lang/String;
 
     move-result-object v4
@@ -1659,7 +1659,7 @@
 
     move-result-object v1
 
-    .line 475
+    .line 471
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->isClickable()Z
 
     move-result v4
@@ -1672,10 +1672,10 @@
 
     move-result-object v1
 
-    .line 473
+    .line 469
     invoke-static {v7, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 480
+    .line 476
     :cond_3
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->isVisibleToUser()Z
 
@@ -1685,10 +1685,10 @@
 
     if-nez v1, :cond_4
 
-    .line 481
+    .line 477
     return-object v4
 
-    .line 486
+    .line 482
     :cond_4
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -1702,10 +1702,10 @@
 
     if-le v1, v8, :cond_5
 
-    .line 487
+    .line 483
     return-object v4
 
-    .line 489
+    .line 485
     :cond_5
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -1713,12 +1713,12 @@
 
     move-result-object v1
 
-    .line 490
+    .line 486
     invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 493
+    .line 489
     const/4 v8, 0x0
 
     const/4 v9, 0x0
@@ -1730,7 +1730,7 @@
 
     if-ge v9, v10, :cond_8
 
-    .line 494
+    .line 490
     sget-object v10, Lcom/termux/app/ux/UxAdSkipEngine;->BLOCK_WORDS:[Ljava/lang/String;
 
     aget-object v10, v10, v9
@@ -1741,7 +1741,7 @@
 
     move-result-object v10
 
-    .line 495
+    .line 491
     invoke-virtual {v1, v10}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v11
@@ -1756,24 +1756,24 @@
 
     goto :goto_2
 
-    .line 493
+    .line 489
     :cond_6
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_1
 
-    .line 496
+    .line 492
     :cond_7
     :goto_2
     return-object v4
 
-    .line 499
+    .line 495
     :cond_8
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getViewIdResourceName()Ljava/lang/String;
 
     move-result-object v9
 
-    .line 500
+    .line 496
     if-nez v9, :cond_9
 
     goto :goto_3
@@ -1785,11 +1785,11 @@
 
     move-result-object v3
 
-    .line 501
+    .line 497
     :goto_3
     nop
 
-    .line 502
+    .line 498
     const/4 v10, 0x0
 
     :goto_4
@@ -1799,7 +1799,7 @@
 
     if-ge v10, v11, :cond_c
 
-    .line 503
+    .line 499
     sget-object v11, Lcom/termux/app/ux/UxAdSkipEngine;->SKIP_WORDS:[Ljava/lang/String;
 
     aget-object v11, v11, v10
@@ -1810,7 +1810,7 @@
 
     move-result-object v11
 
-    .line 504
+    .line 500
     invoke-virtual {v1, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v12
@@ -1823,7 +1823,7 @@
 
     if-nez v12, :cond_b
 
-    .line 505
+    .line 501
     invoke-virtual {v3, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v11
@@ -1832,39 +1832,39 @@
 
     goto :goto_5
 
-    .line 502
+    .line 498
     :cond_a
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_4
 
-    .line 506
+    .line 502
     :cond_b
     :goto_5
     nop
 
-    .line 507
+    .line 503
     const/4 v1, 0x1
 
     goto :goto_6
 
-    .line 502
+    .line 498
     :cond_c
     const/4 v1, 0x0
 
-    .line 510
+    .line 506
     :goto_6
     if-eqz v1, :cond_d
 
-    .line 511
+    .line 507
     new-instance v2, Landroid/graphics/Rect;
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
 
-    .line 512
+    .line 508
     invoke-virtual {p1, v2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 513
+    .line 509
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1895,7 +1895,7 @@
 
     move-result-object v0
 
-    .line 514
+    .line 510
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->isClickable()Z
 
     move-result v3
@@ -1924,7 +1924,7 @@
 
     move-result-object v0
 
-    .line 515
+    .line 511
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxAdSkipEngine;->splashZoneBounds(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v2
@@ -1937,10 +1937,10 @@
 
     move-result-object v0
 
-    .line 513
+    .line 509
     invoke-static {v7, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 517
+    .line 513
     :cond_d
     if-eqz v1, :cond_12
 
@@ -1952,7 +1952,7 @@
 
     goto :goto_8
 
-    .line 520
+    .line 516
     :cond_e
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->isClickable()Z
 
@@ -1960,16 +1960,16 @@
 
     if-eqz v0, :cond_f
 
-    .line 521
+    .line 517
     return-object p1
 
-    .line 524
+    .line 520
     :cond_f
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 525
+    .line 521
     nop
 
     :goto_7
@@ -1979,7 +1979,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 526
+    .line 522
     invoke-virtual {v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->isClickable()Z
 
     move-result v1
@@ -1992,25 +1992,25 @@
 
     if-eqz v1, :cond_10
 
-    .line 527
+    .line 523
     return-object v0
 
-    .line 529
+    .line 525
     :cond_10
     invoke-virtual {v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 525
+    .line 521
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_7
 
-    .line 534
+    .line 530
     :cond_11
     return-object p1
 
-    .line 518
+    .line 514
     :cond_12
     :goto_8
     return-object v4
@@ -2019,15 +2019,15 @@
 .method private splashZoneBounds(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
     .locals 10
 
-    .line 543
+    .line 539
     new-instance v0, Landroid/graphics/Rect;
 
     invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
 
-    .line 544
+    .line 540
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 545
+    .line 541
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result p1
@@ -2044,7 +2044,7 @@
 
     goto/16 :goto_6
 
-    .line 548
+    .line 544
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->service:Landroid/accessibilityservice/AccessibilityService;
 
@@ -2058,7 +2058,7 @@
 
     iget p1, p1, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    .line 549
+    .line 545
     iget-object v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->service:Landroid/accessibilityservice/AccessibilityService;
 
     invoke-virtual {v2}, Landroid/accessibilityservice/AccessibilityService;->getResources()Landroid/content/res/Resources;
@@ -2071,14 +2071,14 @@
 
     iget v2, v2, Landroid/util/DisplayMetrics;->heightPixels:I
 
-    .line 550
+    .line 546
     if-lez p1, :cond_c
 
     if-gtz v2, :cond_1
 
     goto/16 :goto_5
 
-    .line 554
+    .line 550
     :cond_1
     iget v3, v0, Landroid/graphics/Rect;->right:I
 
@@ -2098,7 +2098,7 @@
 
     goto/16 :goto_4
 
-    .line 558
+    .line 554
     :cond_2
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
@@ -2134,18 +2134,18 @@
 
     goto :goto_3
 
-    .line 561
+    .line 557
     :cond_3
     invoke-virtual {v0}, Landroid/graphics/Rect;->centerX()I
 
     move-result v3
 
-    .line 562
+    .line 558
     invoke-virtual {v0}, Landroid/graphics/Rect;->centerY()I
 
     move-result v5
 
-    .line 563
+    .line 559
     int-to-float v5, v5
 
     const v6, 0x3ee66666    # 0.45f
@@ -2165,7 +2165,7 @@
     :cond_4
     const/4 v6, 0x0
 
-    .line 564
+    .line 560
     :goto_0
     int-to-float v3, v3
 
@@ -2184,7 +2184,7 @@
     :cond_5
     const/4 v8, 0x0
 
-    .line 569
+    .line 565
     :goto_1
     const v9, 0x3f333333    # 0.7f
 
@@ -2210,7 +2210,7 @@
 
     if-lez v3, :cond_7
 
-    .line 570
+    .line 566
     :cond_6
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
@@ -2245,7 +2245,7 @@
     :cond_7
     const/4 p1, 0x0
 
-    .line 571
+    .line 567
     :goto_2
     if-nez v6, :cond_8
 
@@ -2259,22 +2259,22 @@
     :cond_9
     return v1
 
-    .line 559
+    .line 555
     :cond_a
     :goto_3
     return v1
 
-    .line 555
+    .line 551
     :cond_b
     :goto_4
     return v1
 
-    .line 551
+    .line 547
     :cond_c
     :goto_5
     return v1
 
-    .line 546
+    .line 542
     :cond_d
     :goto_6
     return v1
@@ -2283,29 +2283,29 @@
 .method private stopWindow()V
     .locals 2
 
-    .line 316
+    .line 312
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->pressedThisWindow:Z
 
-    .line 317
+    .line 313
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
-    .line 318
+    .line 314
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 319
+    .line 315
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanQueued:Z
 
-    .line 320
+    .line 316
     return-void
 .end method
 
@@ -2314,7 +2314,7 @@
 .method public onEvent(Landroid/view/accessibility/AccessibilityEvent;)V
     .locals 10
 
-    .line 169
+    .line 165
     if-eqz p1, :cond_e
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
@@ -2329,13 +2329,13 @@
 
     goto/16 :goto_3
 
-    .line 174
+    .line 170
     :cond_0
     invoke-static {}, Lcom/termux/app/ux/UxClickService;->get()Lcom/termux/app/ux/UxClickService;
 
     move-result-object v0
 
-    .line 175
+    .line 171
     if-eqz v0, :cond_1
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxClickService;->isRunning()Z
@@ -2344,33 +2344,33 @@
 
     if-eqz v0, :cond_1
 
-    .line 176
+    .line 172
     return-void
 
-    .line 178
+    .line 174
     :cond_1
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityEvent;->getEventType()I
 
     move-result v0
 
-    .line 179
+    .line 175
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityEvent;->getPackageName()Ljava/lang/CharSequence;
 
     move-result-object v1
 
-    .line 180
+    .line 176
     if-nez v1, :cond_2
 
-    .line 181
+    .line 177
     return-void
 
-    .line 183
+    .line 179
     :cond_2
     invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 184
+    .line 180
     invoke-static {v1}, Lcom/termux/app/ux/UxAdSkipEngine;->ignored(Ljava/lang/String;)Z
 
     move-result v2
@@ -2387,20 +2387,20 @@
 
     goto/16 :goto_2
 
-    .line 187
+    .line 183
     :cond_3
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 195
+    .line 191
     const/4 v4, 0x1
 
     const-string v5, "UxAdSkip"
 
     if-ne v0, v4, :cond_5
 
-    .line 196
+    .line 192
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->windowPkg:Ljava/lang/String;
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2425,7 +2425,7 @@
 
     if-gez v4, :cond_4
 
-    .line 198
+    .line 194
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2450,14 +2450,14 @@
 
     invoke-static {v5, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 199
+    .line 195
     invoke-direct {p0}, Lcom/termux/app/ux/UxAdSkipEngine;->stopWindow()V
 
-    .line 201
+    .line 197
     :cond_4
     return-void
 
-    .line 203
+    .line 199
     :cond_5
     const/16 v6, 0x1000
 
@@ -2469,7 +2469,7 @@
 
     goto/16 :goto_1
 
-    .line 208
+    .line 204
     :cond_6
     const/16 v6, 0x20
 
@@ -2479,16 +2479,16 @@
 
     if-eq v0, v7, :cond_7
 
-    .line 210
+    .line 206
     return-void
 
-    .line 212
+    .line 208
     :cond_7
     const/4 v7, 0x0
 
     if-ne v0, v6, :cond_a
 
-    .line 216
+    .line 212
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->windowPkg:Ljava/lang/String;
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2497,14 +2497,14 @@
 
     if-nez v0, :cond_b
 
-    .line 220
+    .line 216
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxAdSkipEngine;->canStealWindow(Ljava/lang/String;)Z
 
     move-result v0
 
     if-nez v0, :cond_8
 
-    .line 221
+    .line 217
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2525,14 +2525,14 @@
 
     invoke-static {v5, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 222
+    .line 218
     return-void
 
-    .line 224
+    .line 220
     :cond_8
     iput-object v1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->windowPkg:Ljava/lang/String;
 
-    .line 225
+    .line 221
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanCfg:Lcom/termux/app/ux/UxAdSkipStore$Config;
 
     iget v0, v0, Lcom/termux/app/ux/UxAdSkipStore$Config;->scanWindowMs:I
@@ -2543,15 +2543,15 @@
 
     iput-wide v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
-    .line 226
+    .line 222
     iput-boolean v7, p0, Lcom/termux/app/ux/UxAdSkipEngine;->pressedThisWindow:Z
 
-    .line 235
+    .line 231
     invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityEvent;->getClassName()Ljava/lang/CharSequence;
 
     move-result-object p1
 
-    .line 236
+    .line 232
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2582,7 +2582,7 @@
 
     invoke-static {v5, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 237
+    .line 233
     if-eqz p1, :cond_9
 
     invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
@@ -2595,29 +2595,29 @@
 
     if-eqz p1, :cond_9
 
-    .line 238
+    .line 234
     const-string p1, "  FILTERED as in-app"
 
     invoke-static {v5, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 239
+    .line 235
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
-    .line 240
+    .line 236
     return-void
 
-    .line 244
+    .line 240
     :cond_9
     const-wide/16 v0, 0x226
 
     invoke-direct {p0, v0, v1, v4}, Lcom/termux/app/ux/UxAdSkipEngine;->arm(JZ)V
 
-    .line 245
+    .line 241
     goto :goto_0
 
-    .line 249
+    .line 245
     :cond_a
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipEngine;->windowPkg:Ljava/lang/String;
 
@@ -2637,7 +2637,7 @@
 
     if-gez p1, :cond_b
 
-    .line 254
+    .line 250
     iget-wide v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->lastEventAt:J
 
     sub-long v0, v2, v0
@@ -2648,30 +2648,30 @@
 
     if-ltz p1, :cond_b
 
-    .line 255
+    .line 251
     iput-wide v2, p0, Lcom/termux/app/ux/UxAdSkipEngine;->lastEventAt:J
 
-    .line 256
+    .line 252
     const-wide/16 v0, 0x50
 
     invoke-direct {p0, v0, v1, v7}, Lcom/termux/app/ux/UxAdSkipEngine;->arm(JZ)V
 
-    .line 259
+    .line 255
     :cond_b
     :goto_0
     return-void
 
-    .line 205
+    .line 201
     :cond_c
     :goto_1
     return-void
 
-    .line 185
+    .line 181
     :cond_d
     :goto_2
     return-void
 
-    .line 170
+    .line 166
     :cond_e
     :goto_3
     return-void

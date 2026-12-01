@@ -149,22 +149,21 @@ grep -q 'UxAskAi' "$TS_SEL" \
 grep -q '问 AI' "$TS_SEL" \
   || { echo "!! 校验失败: 长按菜单缺少「问 AI」项"; exit 1; }
 
-# 智能录制：按控件录制（资源 id / 文字 / 描述 / 窗口）+ 等元素出现 + 滑动
-for f in UxSmartStore UxSmartFlow UxSmartPanel; do
-  [ -f "$DST/$f.smali" ] || { echo "!! 校验失败: $f 类缺失"; exit 1; }
+# 智能录制（v31）已下线：按控件录制不好用，用户要求移除。
+# 它与坐标点击器不共享任何存储/浮条，唯一交集是同一个无障碍服务，所以删得干净。
+# 反向校验：源码、smali、资源 id 上报都不许回流（回流会让点击器平白多收一份事件）。
+for gone in \
+  "$L/ai-src/com/termux/app/ux/UxSmartFlow.java" \
+  "$L/ai-src/com/termux/app/ux/UxSmartStore.java" \
+  "$L/ai-src/com/termux/app/ux/UxSmartPanel.java" ; do
+  [ -e "$gone" ] && { echo "!! 校验失败: 智能录制残留文件 $gone"; exit 1; }
 done
-check "智能录制接入服务" UxSmartFlow "$DST/UxClickService.smali"
-check "被动录制点击" recordClick "$DST/UxSmartFlow.smali"
-check "资源 id 定位" findAccessibilityNodeInfosByViewId "$DST/UxSmartFlow.smali"
-check "节点点击" performAction "$DST/UxSmartFlow.smali"
-check "滑动回放" doSwipe "$DST/UxSmartFlow.smali"
-check "等待窗口切换" windowMatches "$DST/UxSmartFlow.smali"
-check "坐标兜底" fallbackCoord "$DST/UxSmartFlow.smali"
-# 常量被 javac 折成立即数（0x50），smali 里看不到字段名，所以盯 Java 源码
-check "上报资源 id" FLAG_REPORT_VIEW_IDS "$L/ai-src/com/termux/app/ux/UxAdSkipEngine.java"
-check "工具页入口" UxSmartPanel "$DST/UxToolPage.smali"
+ls "$DST" | grep -q '^UxSmart' \
+  && { echo "!! 校验失败: smali 里还有 UxSmart* 残留"; exit 1; }
+grep -rq 'UxSmart' "$DST/" \
+  && { echo "!! 校验失败: 仍有代码引用 UxSmart"; exit 1; }
 grep -q 'flagReportViewIds' "$L/apk-i18n/res/xml/ux_click_service.xml" \
-  || { echo "!! 校验失败: 无障碍配置没开 flagReportViewIds"; exit 1; }
+  && { echo "!! 校验失败: 无障碍配置又打开了 flagReportViewIds（只有智能录制需要）"; exit 1; }
 
 # 经典点击器：录制层抬手判定 + 滑动回放
 check "经典录制滑动" onCapturedSwipe "$DST/UxClickService.smali"

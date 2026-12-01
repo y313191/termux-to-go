@@ -143,11 +143,7 @@ public final class UxAdSkipEngine {
                     | AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
                     | AccessibilityEvent.TYPE_VIEW_CLICKED;
             info.feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC;
-            // FLAG_REPORT_VIEW_IDS makes getViewIdResourceName() return "pkg:id/name";
-            // without it the smart recorder can only match widgets by text, which breaks on
-            // icon-only buttons and on pages with several identical labels.
-            info.flags = AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
-                    | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+            info.flags = AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
             info.notificationTimeout = 100;
             if (Build.VERSION.SDK_INT >= 26) {
                 // canPerformGestures is only on the runtime class; setting it through reflection

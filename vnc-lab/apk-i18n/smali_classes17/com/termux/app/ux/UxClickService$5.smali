@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickService;)V
     .locals 0
 
-    .line 790
+    .line 758
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$5;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .locals 1
 
-    .line 793
+    .line 761
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$5;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$1000(Lcom/termux/app/ux/UxClickService;)V
 
-    .line 794
+    .line 762
     return-void
 .end method
