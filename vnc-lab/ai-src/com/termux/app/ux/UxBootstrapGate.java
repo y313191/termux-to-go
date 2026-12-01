@@ -39,8 +39,6 @@ public final class UxBootstrapGate {
             if (installed()) {
                 // 环境已就绪：顺手确认上游包漏声明的库（libpixman / libacl）在不在
                 UxDepSetup.ensure(act);
-                // 后台签到：crond 被系统回收 / 重启后不会自己回来，这里拉起来并补跑当天漏掉的
-                UxSigninBoot.ensure(act);
                 return;
             }
             Log.i(TAG, "bootstrap incomplete, prefix=" + lexists(USR)

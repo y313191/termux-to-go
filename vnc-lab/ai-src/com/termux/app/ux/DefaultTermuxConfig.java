@@ -36,8 +36,6 @@ public final class DefaultTermuxConfig {
         }
         // 进程启动时就确认一遍「上游包漏声明的库」是否齐全（库齐时只是一次 File.exists）
         UxDepSetup.ensure(ctx);
-        // 后台签到兜底：crond 不在就拉起来，并补跑今天还没成功的任务（内部 30 分钟节流）
-        UxSigninBoot.ensure(ctx);
         if (sDone) {
             return;
         }

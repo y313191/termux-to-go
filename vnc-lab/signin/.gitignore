@@ -1,9 +1,0 @@
-# 账号文件里是登录态，永远不要进仓库
-accounts/*.json
-accounts/*.json.tmp
-
-# 运行时产物
-logs/
-state.json
-__pycache__/
-*.pyc

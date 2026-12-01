@@ -243,6 +243,22 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
 - 验证：真机跑通六条链路 + 「删掉 ~/.signin 再一键安装」；定时改 20:00 → 核对 `crontab -l`
   → 改回 08:10。
 
+#### v35：整体移除脚本签到
+
+> v34 做完界面，隔一天用户说「算了，清理掉 自动签到这个功能和页面」
+
+- 起因：用户想签到汽水音乐，让我先查 GitHub。结论是**没有青龙式纯接口签到库** —— 全是 UI 自动化
+  （Hamibot/Auto.js、AScript、ADB+OCR）；汽水音乐 App 接口还要 `x-helios`/`x-medusa` 签名、
+  sessionid 只能抓包，cron 跑脚本点不了屏幕。听完直接让删。
+- 删干净：`UxSigninBoot` / `UxSigninPanel` / `UxSigninStore` 三个类、`vnc-lab/signin/` 源码、
+  `assets/ux-signin`、工具页第三张卡与 `openSignin`/`onShow`/`onHide`/`closeDetail` 的分支、
+  `UxBootstrapGate` 与 `DefaultTermuxConfig` 两处钩子。
+- 构建从 8 步回到 7 步；签到的前向校验改成**反向校验**（源码/smali/assets/`ux_tool_signin` 一律不许回流）。
+- 手机端：`crontab -r`（原来只有签到那一条）、删 `~/.signin`；删前 `tar` 备份到
+  `vnc-lab/tmp/removed/signin-backup.tar`（`tasks/` 只有模板、`accounts/` 为空）。
+- 重装 APK 后 MIUI 又解绑无障碍 → `regrant-a11y.sh` 恢复，`dumpsys` 确认 Bound services 已回来。
+- 真机验证：工具页只剩「自动点击器 / 跳开屏广告」，两个面板都能正常进。
+
 ---
 
 ## 待办 / 悬而未决
@@ -251,8 +267,9 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
    （Termux 里没有 `script`/`stdbuf`，需要自己起一个 pty 转发）。
 2. 抽屉里继续加卡片（`tile()` 现成）；问 AI 可扩展多轮/多文件。
 3. 容器改脚本化安装时，直接套 `AGENTS.md` 5.1 的结论，**不要**重新验证 seccomp / `--link2symlink`。
-4. **签到脚本还差最后一步**：框架和界面都通了，但具体站点/App 的接口要用户抓包提供。
-   判断能否脚本化的关键：请求头有无 `sign/signature`、时间戳是否参与签名、重放两次会不会报签名错。
+4. **脚本签到已整体下线（v35）**：想签 App（淘宝/汽水音乐）就必须动屏幕，cron 脚本这条路走不通
+   （汽水音乐接口要 `x-helios`/`x-medusa` 签名）。`tasks/` 下的任务脚本随目录一起删了，
+   若哪天要签「有公开 HTTP 接口」的站点，按 AGENTS 5.4 的经验重做，别直接复活 v33。
 5. 智能录制已整体下线（v32）。用户要的「抗遮挡/抗加载慢的签到」目前**没有方案**：
    现有的多点点击器只能按坐标点。若用户再提，先解决 AGENTS 5.3 列的「看得见 + 改得动」，
    别直接照 v31 重写一遍。
