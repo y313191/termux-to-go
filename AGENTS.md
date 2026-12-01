@@ -9,28 +9,29 @@
 
 ---
 
-## 0. 当前状态（v29，2026-12-01）
+## 0. 当前状态（v30，2026-12-01）
 
 ### 0.1 代码与版本
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v29**（tag `v29`，工作区干净） |
-| 上一个 tag | `v22`（容器不再自动启动） |
+| 当前版本 | **v30**（重复类清理 + adb 端口自愈，工作区干净） |
+| 上一个 tag | `v29`（问 AI 去噪音 / 自定义提问）、`v22`（容器不再自动启动） |
 | 工作区 | 干净（`git status` 应无改动；只有 `tmp/` 与 APK 被忽略） |
 | 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`，44M，**与当前源码一致**，已装真机验证 |
 | 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 34 个 `.java` |
 
-**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v29` 回到当前。
+**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v30` 回到当前。
 要动大改之前先 `git tag vXX-试`，用户习惯按 tag 回退。
 
 ### 0.2 设备与连接
 
 - Redmi Note 8（ginkgo），**1080×2340，density 440**，Android 17 / SDK 37。
-- 无线调试端口**每次开调试都可能变**（历史：38133 → 39003 → **37063**）。
+- 无线调试端口**每次开调试都可能变**（历史：38133 → 39003 → 37063 → **41385**）。
   mDNS 名：`adb-aacfcca3-I5oJAZ._adb-tls-connect._tcp`。
-- **只用 `vnc-lab/tmp/adbp.sh`**：它里面只有一行 `D=192.168.10.11:37063` 记录当前端口，
-  自动 `start-server → connect（重试 3 次）→ exec`，连不上以 `ADB_UNAVAILABLE` 退出（code 9）。
+- **只用 `vnc-lab/tmp/adbp.sh`**：先用 `D=IP:端口` 连，失败自动退回 mDNS 设备名，
+  连上后把 mdns 表里的真实 `ip:port` 回填到 `D=` 行（不再需要手改端口）。
+  内部 `start-server → connect（重试 3 次）→ 回退 mDNS → exec`，全失败才 `ADB_UNAVAILABLE`（code 9）。
   ```bash
   cd /home/yi/WorkBuddy/2026-11-26-15-36-06
   ./vnc-lab/tmp/adbp.sh shell 'echo ok'          # 探活
@@ -38,7 +39,8 @@
   ./vnc-lab/tmp/adbp.sh shell 'input tap 540 1200'
   cat local.txt | ./vnc-lab/tmp/adbp.sh shell 'run-as com.termux sh -c "cat > files/home/x.sh"'   # 传脚本
   ```
-  端口变了就改 `adbp.sh` 里那一行；`build-svc.sh` 的 `DEVICE` 也从这里读，不用改两处。
+  端口变了不用改文件；只有想走快路径时才顺手把 `D=` 更新成新端口。
+  `build-svc.sh` 的 `DEVICE` 也从这里读，不用改两处。
 - `run-as com.termux` 是**查文件/跑脚本的主力通道**（比 `adb shell` 权限贴合），
   路径一律相对 `files/`（= `/data/data/com.termux/files`），即 `files/usr`、`files/home`。
 
@@ -46,7 +48,7 @@
 
 | 页面 / 入口 | 内容 | 主要实现 |
 |---|---|---|
-| 首页 | 仪表盘（存储/内存环、快捷入口） | `HomeDashboardView.smali`（smali_classes9） |
+| 首页 | 仪表盘（存储/内存环、快捷入口） | `HomeDashboardView`（ai-src → classes17） |
 | 文件 | 文件管理，内置 webui | `UxFilesView` / `UxFilesPage` + `webui/index.html` |
 | 远程 | **VNC** 客户端（触摸板/鼠标双模式）+ **SSH** | `UxRemotePage`、`smali_classes9/.../vnc/*`、`UxSshView` |
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
@@ -55,7 +57,8 @@
 | 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI** | `TextSelectionCursorController$1.smali` + `UxAskAi` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
 
-> 所有 ux 业务类都在 `smali_classes17`（构建时由 `ai-src` 编译生成并覆盖），
+> 所有 ux 业务类（含首页 `HomeDashboardView`、`UxPageAnim`、`UxServicesPage`）都在 `smali_classes17`，
+> 由 `ai-src` 编译生成并覆盖，**改 Java 就是唯一来源**；
 > **唯独 VNC 那批在 `smali_classes9`，是手工改的 smali，构建不会覆盖**（见 4.4）。
 
 ### 0.4 已知问题（**别再当 bug 重查**）
@@ -95,7 +98,7 @@
     ├── apk-i18n/             ★ 反编译 APK 工程（smali + res + AndroidManifest）
     │   ├── smali_classes2/   原版视图层（长按菜单在这里，手改）
     │   ├── smali_classes7/   原版 app 层（TermuxActivity / TermuxService）
-    │   ├── smali_classes9/   ux 页面 + VNC（手改，构建不覆盖）
+    │   ├── smali_classes9/   页面骨架 + VNC（手改，构建不覆盖）
     │   └── smali_classes17/  ux 业务类（构建时被 ai-src 覆盖）
     ├── apktool.jar / apktool-framework/
     ├── tmp/                  ★ 所有调试垃圾（见第 6 节）：build/ jvm/ screenshots/ logs/ diag/
@@ -139,13 +142,12 @@ apktool b + apksigner → adb install`。
 - 改 `smali_classes2/7/9` 里的原版类 → 直接改 smali，构建不会覆盖。
 - 改 `AndroidManifest.xml` / `res/` → 直接改，apktool 会带上。
 
-> ⚠️ **有三个类存在双份定义**：`HomeDashboardView`、`UxPageAnim`、`UxServicesPage`
-> 同时存在于 `smali_classes9/`（手改目录）和 `ai-src/`（编译成 `smali_classes17/`）。
-> dex 加载顺序 `classes9` 先于 `classes17`，所以**实际生效的是 classes9 那份**，
-> 只改 `ai-src` 里的同名 Java 不会有任何效果，而且极难排查。
-> 当前两份的字符串常量完全一致、只有行数差异。要改这三个类：
-> 先 `diff` 两份确认差异，改完两边一起构建；或删掉 `classes9` 副本后重建并**重新截图核对 UI**。
-> `build-svc.sh` 每次构建都会打印这三条提醒，看到就别忽略。
+> ⚠️ **重复类已清理（v30）**：`HomeDashboardView`、`UxPageAnim`、`UxServicesPage` 以前在
+> `smali_classes9/`（手改目录）和 `ai-src/`（编译成 `smali_classes17/`）各有一份，
+> dex 加载顺序 `classes9` 在前 → 改 `ai-src` 完全不生效，极难排查。
+> v30 已删掉 `classes9` 副本，**现在唯一来源是 `ai-src/*.java`**；`build-svc.sh` 里改成
+> 反向硬校验（`classes9` 一旦又出现这三个类，或 `classes17` 缺了，直接构建失败）。
+> 所以：**别再往 `smali_classes9` 里放这三个类**，改 UI 就改 Java，构建后截图核对。
 
 ---
 

@@ -5,13 +5,13 @@
 
 ---
 
-## 进度总览（截至 2026-12-01 18:00，v29）
+## 进度总览（截至 2026-12-01 18:40，v30）
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v29**（tag `v29`，工作区干净） |
+| 当前版本 | **v30**（tag `v30`，工作区干净） |
 | 产物 | `vnc-lab/termux-uxsvc-signed.apk` 44M，与源码一致，已装机 |
-| 设备 | Redmi Note 8，1080×2340，Android 17；adb 端口 `192.168.10.11:37063`（会变，见 `tmp/adbp.sh`） |
+| 设备 | Redmi Note 8，1080×2340，Android 17；adb 端口 `192.168.10.11:41385`（会变，`tmp/adbp.sh` 会自己回退 mDNS 并回填） |
 
 **已完成**：五页骨架（首页/文件/远程/服务/工具）、自动点击器（单点/多点/悬浮控制器）、
 跳开屏广告、VNC 客户端（触摸板+鼠标双模式）、SSH、内网穿透/FTP/HTTP、终端抽屉 + OpenCode 卡片、
@@ -82,7 +82,7 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
 **是误判**。实际是当时损坏的 rootfs / 临时配置；干净重装 + 默认参数即可跑。
 与此无关的因素包括 seccomp、`--link2symlink`、`PROOT_NO_SECCOMP`、`LD_PRELOAD` shim。
 
-### 第三阶段：聚焦 VNC 与 AI 能力（v26–v29）
+### 第三阶段：聚焦 VNC 与 AI 能力（v26–v30）
 
 #### v26：侧边栏移除 Linux 容器，并彻底下线容器功能
 
@@ -122,7 +122,7 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
   `UxAskAi` 把选中文本写文件后注入 `opencode run --file …`。
 - 验证：真机 40s 输出完整中文回答，回到 `$`。
 
-#### v29：问 AI 去噪音 + 支持自定义提问（当前版本）
+#### v29：问 AI 去噪音 + 支持自定义提问
 
 > 「提问时会先输出bild big-pickle 这些噪音过程，我希望只需用看到回答，不要这些噪音。
 > 2. 目前还不能自定义提问，点击后自动提问的提示词有时候用不上，可能还需要可以自己输入」
@@ -141,6 +141,22 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
   配置被自动升级；空输出/失败有中文提示。
 - **副作用**：测试把 opencode 免费额度（big-pickle）用掉了，用户若遇 `Free usage limit reached`
   需连 provider 或换模型。
+
+#### v30：清掉双份类 + adb 端口自愈（当前版本）
+
+> 「刚刚你说的问题你先帮我修一下」——指 v29 收尾时列出的遗留项里唯一没修的那个：
+> `HomeDashboardView` / `UxPageAnim` / `UxServicesPage` 在 `smali_classes9` 和 `ai-src` 各有一份，
+> dex 里 `classes9` 先加载，所以改 Java 不生效。
+
+- 先核对：两份的字段、父类、方法签名、字符串常量完全一致，只有 javac 与手写 smali 的指令数差异
+  → 判定为同一份逻辑，可以安全删副本。
+- 删掉 `smali_classes9` 里 7 个文件（3 个类 + 4 个内部类），rebuild + 装机；
+  用 `dexdump -d` 逐 dex 验证「类定义」只剩 `classes17` 一份（不是靠 strings 猜，strings 会匹配到引用）。
+- 真机核对：首页三个环（80/62/84%、存储/内存/CPU 文案）、服务页三张卡片、五个 tab 来回切换均与改动前一致，
+  logcat 无 FATAL / ClassNotFound。
+- `build-svc.sh` 的「重复类提醒」升级成**反向硬校验**：`classes9` 再出现这三个类、或 `classes17` 缺了，直接构建失败。
+- 顺手修 `tmp/adbp.sh`：端口从 37063 漂到 41385 后整个调试入口直接 `ADB_UNAVAILABLE`，
+  现在连不上会自动退回 mDNS 设备名，并把 mdns 表里的真实 `ip:port` 回填到 `D=`。
 
 ---
 

@@ -149,12 +149,14 @@ grep -q 'UxAskAi' "$TS_SEL" \
 grep -q '问 AI' "$TS_SEL" \
   || { echo "!! 校验失败: 长按菜单缺少「问 AI」项"; exit 1; }
 
-# 重复类告警：这三个类在 smali_classes9（手改目录）和 smali_classes17（ai-src 编译产物）
-# 里各有一份，dex 加载顺序 classes9 在前 → 只改 ai-src 可能不生效。两边同步，或删掉 classes9 副本。
+# 重复类反向校验：HomeDashboardView / UxPageAnim / UxServicesPage 曾经在 classes9 和
+# classes17 各有一份，dex 加载顺序 classes9 在前 → 改 ai-src 根本不生效（v29 前踩过）。
+# 现在唯一来源是 ai-src（编译进 classes17），classes9 一旦又冒出副本就直接失败。
 for dup in HomeDashboardView UxPageAnim UxServicesPage; do
-  if [ -f "$L/apk-i18n/smali_classes9/com/termux/app/ux/$dup.smali" ]; then
-    echo "   ! 注意: $dup 在 smali_classes9 也有一份（先于 classes17 加载），改动需两边同步"
-  fi
+  [ -f "$L/apk-i18n/smali_classes9/com/termux/app/ux/$dup.smali" ] \
+    && { echo "!! 校验失败: $dup 又在 smali_classes9 出现（会盖住 ai-src 版本），请删除"; exit 1; }
+  [ -f "$DST/$dup.smali" ] \
+    || { echo "!! 校验失败: $dup 未从 ai-src 编译进 classes17"; exit 1; }
 done
 
 # 拉手可上下拖动：位置按比例持久化，否则换个屏幕/旋转就飘走
