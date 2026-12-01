@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 638
+    .line 670
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$3;->this$0:Lcom/termux/app/ux/UxClickService;
 
     iput p2, p0, Lcom/termux/app/ux/UxClickService$3;->val$left:I
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 641
+    .line 673
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$3;->this$0:Lcom/termux/app/ux/UxClickService;
 
     iget v1, p0, Lcom/termux/app/ux/UxClickService$3;->val$left:I
@@ -56,6 +56,6 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxClickService;->access$900(Lcom/termux/app/ux/UxClickService;I)V
 
-    .line 642
+    .line 674
     return-void
 .end method

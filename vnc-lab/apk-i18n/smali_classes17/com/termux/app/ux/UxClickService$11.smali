@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxClickService;->tap(II)Z
+    value = Lcom/termux/app/ux/UxClickService;->inject(Landroid/graphics/Path;III)Z
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickService;)V
     .locals 0
 
-    .line 1191
+    .line 1320
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 2
 
-    .line 1194
+    .line 1323
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
@@ -47,14 +47,14 @@
 
     if-nez v0, :cond_0
 
-    .line 1195
+    .line 1324
     return-void
 
-    .line 1199
+    .line 1328
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$1700(Lcom/termux/app/ux/UxClickService;)Z
+    invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$1800(Lcom/termux/app/ux/UxClickService;)Z
 
     move-result v0
 
@@ -79,7 +79,7 @@
     :goto_0
     const/4 v0, 0x1
 
-    .line 1200
+    .line 1329
     :goto_1
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
@@ -89,6 +89,6 @@
 
     invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxClickOverlay;->setMarkerTouchThrough(Z)V
 
-    .line 1201
+    .line 1330
     return-void
 .end method

@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 560
+    .line 563
     iput-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$12;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$12;->val$et:Landroid/widget/EditText;
@@ -51,7 +51,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 2
 
-    .line 563
+    .line 566
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$12;->val$et:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -66,17 +66,17 @@
 
     move-result-object p1
 
-    .line 564
+    .line 567
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p2
 
     if-nez p2, :cond_0
 
-    .line 565
+    .line 568
     return-void
 
-    .line 567
+    .line 570
     :cond_0
     iget-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$12;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
@@ -90,11 +90,11 @@
 
     invoke-static {p2, v0, v1, p1}, Lcom/termux/app/ux/UxClickStore;->rename(Landroid/content/Context;JLjava/lang/String;)V
 
-    .line 568
+    .line 571
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$12;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxAutoClickerPanel;->reload()V
 
-    .line 569
+    .line 572
     return-void
 .end method

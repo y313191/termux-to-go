@@ -31,6 +31,7 @@ public class UxToolPage extends UxBasePage {
     private FrameLayout detailHost;
     private UxAutoClickerPanel clicker;
     private UxAdSkipPanel adSkip;
+    private UxSmartPanel smart;
 
     private int pageBg;
     private int cardBg;
@@ -67,6 +68,9 @@ public class UxToolPage extends UxBasePage {
         if (detailHost != null && adSkip != null && adSkip.getView().getParent() == detailHost) {
             adSkip.onShow();
         }
+        if (detailHost != null && smart != null && smart.getView().getParent() == detailHost) {
+            smart.onShow();
+        }
     }
 
     @Override
@@ -76,6 +80,9 @@ public class UxToolPage extends UxBasePage {
         }
         if (adSkip != null) {
             adSkip.onHide();
+        }
+        if (smart != null) {
+            smart.onHide();
         }
     }
 
@@ -126,6 +133,13 @@ public class UxToolPage extends UxBasePage {
                     @Override
                     public void onClick(View v) {
                         openClicker();
+                    }
+                }));
+        listContent.addView(toolCard("智能录制", "按控件录制一遍操作：等页面加载、抗遮挡、支持滑动",
+                "ux_tool_smart", new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        openSmart();
                     }
                 }));
         listContent.addView(toolCard("跳开屏广告", "打开应用时自动跳过开屏广告 · 免 root",
@@ -244,6 +258,30 @@ public class UxToolPage extends UxBasePage {
         clicker.onShow();
     }
 
+    /**
+     * Smart recorder page. It shares the accessibility service with the clicker but none of its
+     * storage or state, so opening one never touches the other's running task.
+     */
+    private void openSmart() {
+        if (smart == null) {
+            smart = new UxSmartPanel(activity, new Runnable() {
+                @Override
+                public void run() {
+                    closeDetail();
+                }
+            });
+        }
+        if (detailHost == null) {
+            detailHost = new FrameLayout(activity);
+            detailHost.setBackgroundColor(pageBg);
+            rootView.addView(detailHost, new FrameLayout.LayoutParams(-1, -1));
+        }
+        detailHost.setTag("ux_smart_host");
+        detailHost.removeAllViews();
+        detailHost.addView(smart.getView(), new FrameLayout.LayoutParams(-1, -1));
+        smart.onShow();
+    }
+
     private void openAdSkip() {
         if (adSkip == null) {
             adSkip = new UxAdSkipPanel(activity, new Runnable() {
@@ -274,6 +312,9 @@ public class UxToolPage extends UxBasePage {
         if (adSkip != null) {
             adSkip.onHide();
         }
+        if (smart != null) {
+            smart.onHide();
+        }
         // detach the panels first: a view cannot be added to a new parent while it still has one,
         // and panels are reused (keeping scroll position and callbacks) on the next open
         if (clicker != null && clicker.getView().getParent() == detailHost) {
@@ -281,6 +322,9 @@ public class UxToolPage extends UxBasePage {
         }
         if (adSkip != null && adSkip.getView().getParent() == detailHost) {
             detailHost.removeView(adSkip.getView());
+        }
+        if (smart != null && smart.getView().getParent() == detailHost) {
+            detailHost.removeView(smart.getView());
         }
         rootView.removeView(detailHost);
         detailHost = null;

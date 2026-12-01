@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 534
+    .line 537
     iput-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -47,12 +47,12 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 1
 
-    .line 537
+    .line 540
     const/4 p1, 0x1
 
     if-nez p2, :cond_0
 
-    .line 538
+    .line 541
     iget-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -61,11 +61,11 @@
 
     goto :goto_0
 
-    .line 539
+    .line 542
     :cond_0
     if-ne p2, p1, :cond_1
 
-    .line 540
+    .line 543
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -76,13 +76,13 @@
 
     goto :goto_0
 
-    .line 541
+    .line 544
     :cond_1
     const/4 p1, 0x2
 
     if-ne p2, p1, :cond_2
 
-    .line 542
+    .line 545
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -91,7 +91,7 @@
 
     goto :goto_0
 
-    .line 544
+    .line 547
     :cond_2
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$11;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
@@ -99,7 +99,7 @@
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxAutoClickerPanel;->access$1000(Lcom/termux/app/ux/UxAutoClickerPanel;Lcom/termux/app/ux/UxClickStore$Script;)V
 
-    .line 546
+    .line 549
     :goto_0
     return-void
 .end method

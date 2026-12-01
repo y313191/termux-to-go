@@ -9,19 +9,19 @@
 
 ---
 
-## 0. 当前状态（v30，2026-12-01）
+## 0. 当前状态（v31，2026-12-01）
 
 ### 0.1 代码与版本
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v30**（重复类清理 + adb 端口自愈，工作区干净） |
-| 上一个 tag | `v29`（问 AI 去噪音 / 自定义提问）、`v22`（容器不再自动启动） |
+| 当前版本 | **v31**（智能录制：按控件录制/回放 + 滑动，工作区干净） |
+| 上一个 tag | `v30`（重复类清理）、`v29`（问 AI 去噪音）、`v22`（容器不再自动启动） |
 | 工作区 | 干净（`git status` 应无改动；只有 `tmp/` 与 APK 被忽略） |
 | 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`，44M，**与当前源码一致**，已装真机验证 |
-| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 34 个 `.java` |
+| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 37 个 `.java` |
 
-**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v30` 回到当前。
+**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v31` 回到当前。
 要动大改之前先 `git tag vXX-试`，用户习惯按 tag 回退。
 
 ### 0.2 设备与连接
@@ -52,7 +52,7 @@
 | 文件 | 文件管理，内置 webui | `UxFilesView` / `UxFilesPage` + `webui/index.html` |
 | 远程 | **VNC** 客户端（触摸板/鼠标双模式）+ **SSH** | `UxRemotePage`、`smali_classes9/.../vnc/*`、`UxSshView` |
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
-| 工具 | **自动点击器**（单点/多点 + 悬浮控制器）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*` |
+| 工具 | **自动点击器**（单点/多点，点击+滑动）、**智能录制**（按控件录制/回放）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxSmartPanel`、`UxSmartFlow`、`UxClickService`、`UxAdSkip*` |
 | 终端抽屉 | 左边缘拉手拉开，「AI 工具」分组 + **OpenCode 安装卡片** | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxSessionLauncher` |
 | 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI** | `TextSelectionCursorController$1.smali` + `UxAskAi` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
@@ -71,10 +71,15 @@
 3. **Debian proot 容器**：App 里已无容器功能（v26 删除），用户自己用脚本装。
    历史上「App 内 Debian 跑不起来」的结论反复过，最终定性见 5.1，别再从 seccomp / `--link2symlink` 重新查。
 4. **MIUI 重装 APK 会解绑无障碍服务**：`settings get secure enabled_accessibility_services` 变 `null`，
-   自动点击器 / 跳广告会静默失效，必须走系统 UI 重新打开（或 `vnc-lab/regrant-a11y.sh`）。
+   自动点击器 / 跳广告 / 智能录制会静默失效，必须走系统 UI 重新打开（或 `vnc-lab/regrant-a11y.sh`）。
+   **`am force-stop com.termux` 同样会解绑**（服务在本进程里），测完别直接用 force-stop 清状态，
+   要么改用 `regrant-a11y.sh`，要么做完再授权一次。
 
 ### 0.5 可能接续的需求（用户提过 / 文档留白处）
 
+- 智能录制的延伸（用户还没提，但结构已经留好）：定时执行（配 automation）、失败重试、
+  多任务串跑、把任务导出成 JSON 分享；混合渲染页面（不暴露控件）只能靠「记手势」的坐标步骤，
+  再加就得走截图 + 模板匹配，那是另一套东西。
 - 抽屉里继续加卡片：`UxAutomationDrawer.tile()` + 主题辅助方法现成，照 OpenCode 卡片抄。
 - 问 AI：多轮对话、附加多个文件、把回答写到文件而不是终端。
 - 工具页的「条件动作」曾被实现又删除（见 5.2），用户目前不要，别自作主张恢复。
@@ -93,7 +98,7 @@
 ├── tmpbuild/                 内置原生二进制（frpc / bore）
 └── vnc-lab/                  主工作区
     ├── build-svc.sh          ★ 唯一构建入口（7 步）
-    ├── ai-src/com/termux/app/ux/   ★ Java 源码（34 类，编译后覆盖 smali_classes17）
+    ├── ai-src/com/termux/app/ux/   ★ Java 源码（37 类，编译后覆盖 smali_classes17）
     ├── ai-stubs/             编译期 stub（绝不进 dex）
     ├── apk-i18n/             ★ 反编译 APK 工程（smali + res + AndroidManifest）
     │   ├── smali_classes2/   原版视图层（长按菜单在这里，手改）
@@ -216,6 +221,9 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
   这是「单点只点一次就停」的根因修复（注入点击落回自己的按钮会触发 `stopRun`）。
 - 单点/多点循环配置分离：`singleLoopForever/singleLoopCount` vs `loopForever/loopCount`。
 - 横竖屏坐标适配：`adaptMarkerToScreen` 越界时按宽高互换比例回拉，只在越界时动作。
+- **滑动**：录制层在 `ACTION_UP` 才判定（按下不立即记），位移 > 24dp 记为 `Point.TYPE_SWIPE`，
+  存 `ex/ey/dur`；回放走 `inject()` 生成两点路径。抬手判定是必须的 —— 按下就记会把每次滑动变成一次误点。
+- 坐标录制天然脆：页面慢、按钮挪位、弹窗遮挡就失效。要按控件录制请用 4.10 的智能录制（两者独立）。
 
 ### 4.6 工具页：跳开屏广告
 
@@ -303,6 +311,46 @@ Termux 上游 `vim 9.2.1400-1`（2026-11-29 构建）的 ELF `DT_NEEDED` 里有 
 库齐时只多一次 `File.exists`，不联网。
 
 ---
+
+### 4.10 工具页：智能录制（v31）
+
+解决的是「在某 App 里点一次签到」这种要**反复做、但页面会变**的活。和 4.5 的坐标点击器**完全独立**：
+自己的存储（`uxsmart` prefs）、自己的浮条、自己的运行状态；唯一共用的是 `UxClickService` 这个无障碍连接
+（一台设备只能有一个 a11y 服务，这是硬约束，不是设计选择）。
+
+- **文件**：`UxSmartStore`（模型+JSON）、`UxSmartFlow`（录制/回放/浮条/快照）、`UxSmartPanel`（UI）。
+- **一个步骤（Step）存什么**：`viewId`（`pkg:id/name`）、`text`、`desc`、`cls`、`pkg`、
+  `win`（`pkg/窗口类名`）、`x/y`（录制点，仅作兜底）、滑动再加 `x2/y2/dur`、`delay`（前一步到这一步的间隔）、`timeout`。
+- **录制是"被动"的**：不加全屏层，用户照常用手点，服务从 `TYPE_VIEW_CLICKED` 事件里抓控件指纹。
+  所以录制不会吃触摸、不会挡屏幕；这也是「一边截图一边录」可行、而坐标录制不可行的原因。
+- **回放顺序**：等窗口（`win` 对上）→ 轮询找控件（`viewId` → `text` → `desc` → 全树扫描，250ms 一次）
+  → `ACTION_CLICK`（不可点就向上找可点父节点，再不行才点 bounds 中心）→ 都不行才回退录制坐标。
+  `timeout` 默认 6s，任务菜单可调 3/6/10/15s；`fallbackCoord` 可关，关了就是找不到即停。
+- **功率点：click 事件比页面切换晚**。用户点「存储空间」后，事件到达时新页面已经铺好了，
+  这时按坐标回查会拿到**新页面**上的控件（实测取到了「音频」）。所以录制期间在
+  `TYPE_WINDOW_CONTENT_CHANGED` 上节流 150ms 拍**界面快照**（只存有名字的控件 + bounds），
+  点击时用「点击前」的快照解析标签，而不是点击后现查。
+- **快照选哪个控件**：按「控件中心到手指的距离」排序，但对 id 结尾是 `title` 的加分、
+  `summary/description` 的减分 —— 列表行的副标题常带会变的数字（"已使用 85% - 还剩 9.70 GB"），
+  拿它当选择器回放必挂。
+- **`viewId` 要 `flagReportViewIds`**：`UxAdSkipEngine.applyServiceInfo()` 里已加上
+  （`0x40|0x10 = 0x50`），XML 也同步；漏了这个 flag，`getViewIdResourceName()` 返回 null，
+  就只能靠文字匹配。
+- **自己的窗口不算"当前窗口"**：浮条 / 手势层也是 window，`TYPE_WINDOW_STATE_CHANGED` 里必须
+  过滤掉本包，否则录滑动那一步会被盖成 `com.termux/...`，回放永远等不到这个窗口。
+- **回放前先拉起目标 App**：`play()` 里比对前台包名，不一致就 `getLaunchIntentForPackage`。
+  没有这一步，任务会在 Termux 里空转 6 秒后按坐标点击，把**我们自己的界面**点走（踩过：
+  一点任务就跳到「服务」页）。
+- **滑动**：浮条「记手势」→ 一次性全屏层画一笔，位移 > 24dp 记为 swipe，否则记为坐标点击。
+  为什么不用"用户自己划一下就自动记"：a11y 拿不到别的 App 的原始触摸，只能靠一次性层去采样。
+- **浮条**：录制条 = `步数 / 记手势 / 返回 / 等 2s / 完成 / 取消`，可上下拖动（避免压住要点的按钮）；
+  运行条 = `▶ 运行 n/m · 动作` + 停止。
+- **日志**：`adb logcat -s UxSmart` 能看到每一步「click by widget ... @ Rect」或
+  「widget not found, fallback to x,y」——排查回放只信这个，不要靠猜。
+
+**真机验证过的链路**（Redmi Note 8，设置 App）：录制「点存储空间 → 划一下」→ 存成 2 步 →
+回放时自动拉起设置 → 按 `android:id/title · "存储空间"` 点中（日志里 bounds 与录制点不同，
+说明确实没走坐标）→ 滑动把存储页滚到底。
 
 ## 5. 已下线功能（只留教训，代码已删）
 

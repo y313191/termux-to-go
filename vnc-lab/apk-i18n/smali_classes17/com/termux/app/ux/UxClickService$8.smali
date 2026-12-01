@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickService;)V
     .locals 0
 
-    .line 804
+    .line 836
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$8;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 807
+    .line 839
     iget-object p1, p0, Lcom/termux/app/ux/UxClickService$8;->this$0:Lcom/termux/app/ux/UxClickService;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxClickService;->stopRecording(Z)V
 
-    .line 808
+    .line 840
     return-void
 .end method

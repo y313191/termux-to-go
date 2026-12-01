@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxAutoClickerPanel;)V
     .locals 0
 
-    .line 501
+    .line 504
     iput-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$10;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 4
 
-    .line 504
+    .line 507
     iget-object v0, p0, Lcom/termux/app/ux/UxAutoClickerPanel$10;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxAutoClickerPanel;->access$100(Lcom/termux/app/ux/UxAutoClickerPanel;)Landroid/widget/ScrollView;
@@ -73,6 +73,6 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/ScrollView;->smoothScrollTo(II)V
 
-    .line 505
+    .line 508
     return-void
 .end method

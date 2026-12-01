@@ -103,6 +103,13 @@ public class UxClickService extends AccessibilityService {
     // splash ad skipper (shares this service's accessibility connection)
     private UxAdSkipEngine adSkip;
 
+    /**
+     * Smart recorder / player. It lives in the same service because only an accessibility service
+     * may read the widget tree and inject gestures; its state is completely separate from the
+     * coordinate clicker above (own storage, own floating bars, own run flags).
+     */
+    private UxSmartFlow smart;
+
     // playback
     private boolean playing;
     private UxClickStore.Script current;
@@ -172,6 +179,7 @@ public class UxClickService extends AccessibilityService {
         // alive, which would leave window-content access disabled and make ad skipping a no-op.
         UxAdSkipEngine.applyServiceInfo(this);
         adSkip = new UxAdSkipEngine(this);
+        smart = new UxSmartFlow(this);
         overlay = new UxClickOverlay(this, new UxClickOverlay.Host() {
             @Override
             public void onMarkerMoved(int x, int y) {
@@ -529,8 +537,11 @@ public class UxClickService extends AccessibilityService {
         }
     };
 
-    /** Stop both the single point loop and the config playback. */
+    /** Stop both the single point loop and the config playback (and a running smart task). */
     public void stopRun() {
+        if (smart != null && smart.isPlaying()) {
+            smart.stopPlay();
+        }
         boolean was = playing || singleMode;
         singleMode = false;
         handler.removeCallbacks(singleStep);
@@ -551,9 +562,19 @@ public class UxClickService extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
+        // The smart recorder needs every click and every window change, also while it plays back
+        // (the window key of the current screen is what pins a step to a page), so it is fed first.
+        if (smart != null) {
+            smart.onEvent(event);
+        }
         if (adSkip != null) {
             adSkip.onEvent(event);
         }
+    }
+
+    /** The smart recorder/player of this service, or null before the service connects. */
+    public UxSmartFlow smart() {
+        return smart;
     }
 
     /** Reload the ad skipper after its settings changed in the tool panel. */
@@ -569,6 +590,9 @@ public class UxClickService extends AccessibilityService {
         if (recording) {
             stopRecording(false);
         }
+        if (smart != null) {
+            smart.dispose();
+        }
     }
 
     @Override
@@ -577,6 +601,10 @@ public class UxClickService extends AccessibilityService {
         if (adSkip != null) {
             adSkip.shutdown();
             adSkip = null;
+        }
+        if (smart != null) {
+            smart.dispose();
+            smart = null;
         }
         stopRun();
         hideOverlay();
@@ -604,11 +632,15 @@ public class UxClickService extends AccessibilityService {
      * the single point loop is running.
      */
     public boolean isRunning() {
-        return playing || singleMode;
+        return playing || singleMode || (smart != null && smart.isPlaying());
     }
 
     /** Countdown, then arm the capture layer. Call from the UI thread. */
     public void startRecording() {
+        if (smart != null && smart.isBusy()) {
+            toast("智能录制正在运行，先结束它");
+            return;
+        }
         if (recording || isRunning()) {
             toast(isRunning() ? "正在自动点击，先停止再录制" : "已经在录制中");
             return;
@@ -646,7 +678,7 @@ public class UxClickService extends AccessibilityService {
     private void showCountdown(int left) {
         removeCountdown();
         TextView t = new TextView(uiCtx);
-        t.setText(left + " 秒后开始录制\n先切到要点击的页面");
+        t.setText(left + " 秒后开始录制\n点一下=点击 · 划一下=滑动");
         t.setTextSize(13f);
         t.setTextColor(Color.WHITE);
         t.setGravity(Gravity.CENTER);
@@ -857,7 +889,15 @@ public class UxClickService extends AccessibilityService {
         }
         TextView count = recordBar.findViewWithTag("uxclick_count");
         if (count != null) {
-            count.setText(recorded.size() + " 点" + (paused ? " · 已暂停" : ""));
+            int swipes = 0;
+            for (UxClickStore.Point p : recorded) {
+                if (p.isSwipe()) {
+                    swipes++;
+                }
+            }
+            String text = recorded.size() + " 步" + (swipes > 0 ? "（" + swipes + " 滑）" : "")
+                    + (paused ? " · 已暂停" : "");
+            count.setText(text);
         }
     }
 
@@ -866,6 +906,17 @@ public class UxClickService extends AccessibilityService {
         int gap = (int) Math.max(MIN_GAP, Math.min(MAX_GAP, now - lastTapAt));
         lastTapAt = now;
         recorded.add(new UxClickStore.Point(Math.round(x), Math.round(y), gap));
+        updateBarText();
+    }
+
+    /** A drag on the capture layer becomes a swipe step: start, end and how long it took. */
+    private void onCapturedSwipe(float x1, float y1, float x2, float y2, int dur) {
+        long now = SystemClock.uptimeMillis();
+        int gap = (int) Math.max(MIN_GAP, Math.min(MAX_GAP, now - lastTapAt));
+        lastTapAt = now;
+        recorded.add(new UxClickStore.Point(Math.round(x1), Math.round(y1), gap,
+                UxClickStore.Point.TYPE_SWIPE, Math.round(x2), Math.round(y2),
+                Math.max(80, Math.min(3000, dur))));
         updateBarText();
     }
 
@@ -983,6 +1034,16 @@ public class UxClickService extends AccessibilityService {
          */
         private final List<float[]> marks = new ArrayList<float[]>();
 
+        /** Gesture in progress: raw + local start, latest point and timestamp. */
+        private float downRawX;
+        private float downRawY;
+        private float downX;
+        private float downY;
+        private float curX;
+        private float curY;
+        private long downAt;
+        private boolean tracking;
+
         CaptureView() {
             super(uiCtx);
             ring.setStyle(Paint.Style.STROKE);
@@ -1003,30 +1064,81 @@ public class UxClickService extends AccessibilityService {
             onCaptureSized();
         }
 
+        /**
+         * Record on release, not on press: a finger that slides is a swipe, and treating its
+         * landing point as a tap would turn every scroll into a stray click.
+         *
+         * <p>getRawX/getRawY are absolute screen coordinates, which is what dispatchGesture
+         * expects. getX/getY are relative to this view, which is what the canvas works in.
+         */
         @Override
         public boolean onTouchEvent(MotionEvent ev) {
-            if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                // getRawX/getRawY are absolute screen coordinates, which is what
-                // dispatchGesture expects. getX/getY are relative to this view, which is what
-                // the canvas works in.
-                onCapturedTap(ev.getRawX(), ev.getRawY());
-                marks.add(new float[]{ev.getX(), ev.getY()});
-                invalidate();
-                return true;
+            switch (ev.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    downRawX = ev.getRawX();
+                    downRawY = ev.getRawY();
+                    downX = ev.getX();
+                    downY = ev.getY();
+                    curX = downX;
+                    curY = downY;
+                    downAt = SystemClock.uptimeMillis();
+                    tracking = true;
+                    invalidate();
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    if (tracking) {
+                        curX = ev.getX();
+                        curY = ev.getY();
+                        invalidate();
+                    }
+                    return true;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    if (!tracking) {
+                        return true;
+                    }
+                    tracking = false;
+                    float endRawX = ev.getRawX();
+                    float endRawY = ev.getRawY();
+                    int dur = (int) (SystemClock.uptimeMillis() - downAt);
+                    boolean swipe = Math.hypot(endRawX - downRawX, endRawY - downRawY) > dp(24);
+                    if (swipe) {
+                        onCapturedSwipe(downRawX, downRawY, endRawX, endRawY, dur);
+                        marks.add(new float[]{downX, downY, ev.getX(), ev.getY(), 1f});
+                    } else {
+                        onCapturedTap(endRawX, endRawY);
+                        marks.add(new float[]{ev.getX(), ev.getY(), 0, 0, 0f});
+                    }
+                    invalidate();
+                    return true;
+                default:
+                    return true;
             }
-            return true;
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
+            // Preview of the gesture while the finger is down.
+            if (tracking) {
+                canvas.drawLine(downX, downY, curX, curY, ring);
+            }
             for (int i = 0; i < marks.size(); i++) {
                 float[] m = marks.get(i);
-                canvas.drawCircle(m[0], m[1], dp(13), fill);
-                canvas.drawCircle(m[0], m[1], dp(13), ring);
                 String label = String.valueOf(i + 1);
-                text.getTextBounds(label, 0, label.length(), r);
-                canvas.drawText(label, m[0], m[1] + r.height() / 2f, text);
+                if (m[4] > 0) {
+                    // swipe: line from start to end, label at the start
+                    canvas.drawLine(m[0], m[1], m[2], m[3], ring);
+                    canvas.drawCircle(m[2], m[3], dp(6), fill);
+                    canvas.drawCircle(m[2], m[3], dp(6), ring);
+                    text.getTextBounds(label, 0, label.length(), r);
+                    canvas.drawText(label, m[0], m[1] + r.height() / 2f, text);
+                } else {
+                    canvas.drawCircle(m[0], m[1], dp(13), fill);
+                    canvas.drawCircle(m[0], m[1], dp(13), ring);
+                    text.getTextBounds(label, 0, label.length(), r);
+                    canvas.drawText(label, m[0], m[1] + r.height() / 2f, text);
+                }
             }
         }
     }
@@ -1098,7 +1210,9 @@ public class UxClickService extends AccessibilityService {
                 }
             }
             UxClickStore.Point p = current.points.get(pointIndex);
-            boolean ok = tap(p.x, p.y);
+            boolean ok = p.isSwipe()
+                    ? swipe(p.x, p.y, p.ex, p.ey, p.dur)
+                    : tap(p.x, p.y);
             pointIndex++;
             int nextDelay = ok ? nextGap() : 400;
             handler.postDelayed(this, nextDelay);
@@ -1164,25 +1278,40 @@ public class UxClickService extends AccessibilityService {
     }
 
     private boolean tap(int x, int y) {
-        // A touchable overlay swallows the injected gesture, so the click would land on the
-        // floating circle instead of the target app. Only the marker goes transparent: it sits
-        // exactly on the click target. The menu keeps its touch handling at all times because it
-        // owns the "stop" button, and a menu that cannot be tapped means the run cannot be
-        // stopped.
+        Path path = new Path();
+        path.moveTo(x, y);
+        return inject(path, TAP_MS, x, y);
+    }
+
+    /** Drag from one point to another; used by swipe steps recorded on the capture layer. */
+    private boolean swipe(int x1, int y1, int x2, int y2, int dur) {
+        Path path = new Path();
+        path.moveTo(x1, y1);
+        path.lineTo(x2, y2);
+        return inject(path, Math.max(80, Math.min(3000, dur)), x2, y2);
+    }
+
+    /**
+     * Inject one gesture.
+     *
+     * <p>A touchable overlay swallows the injected gesture, so the touch would land on the
+     * floating circle instead of the target app. Only the marker goes transparent: it sits
+     * exactly on the click target. The menu keeps its touch handling at all times because it
+     * owns the "stop" button, and a menu that cannot be tapped means the run cannot be stopped.
+     */
+    private boolean inject(Path path, int durationMs, int endX, int endY) {
         if (overlay != null) {
             overlay.setMarkerTouchThrough(true);
         }
         try {
-            Path path = new Path();
-            path.moveTo(x, y);
             GestureDescription.StrokeDescription stroke =
-                    new GestureDescription.StrokeDescription(path, 0, TAP_MS);
+                    new GestureDescription.StrokeDescription(path, 0, durationMs);
             GestureDescription gesture = new GestureDescription.Builder().addStroke(stroke).build();
             // Remember what we are about to inject, so the app can tell our own clicks apart
             // from a real finger touch.
             lastInjectUptime = SystemClock.uptimeMillis();
-            lastInjectX = x;
-            lastInjectY = y;
+            lastInjectX = endX;
+            lastInjectY = endY;
             return dispatchGesture(gesture, null, null);
         } catch (Throwable t) {
             return false;
@@ -1199,7 +1328,7 @@ public class UxClickService extends AccessibilityService {
                         boolean running = playing || singleMode;
                         overlay.setMarkerTouchThrough(running);
                     }
-                }, TAP_MS + 60);
+                }, durationMs + 60);
             }
         }
     }

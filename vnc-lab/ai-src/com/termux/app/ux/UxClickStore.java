@@ -77,14 +77,37 @@ public class UxClickStore {
     }
 
     public static class Point {
+        /** A single tap at (x, y). */
+        public static final int TYPE_TAP = 0;
+        /** A drag from (x, y) to (ex, ey) taking {@link #dur} ms. */
+        public static final int TYPE_SWIPE = 1;
+
         public int x;
         public int y;
         public int d;
+        public int type = TYPE_TAP;
+        /** Swipe end point; ignored for taps. */
+        public int ex;
+        public int ey;
+        /** Swipe duration in ms; ignored for taps. */
+        public int dur = 300;
 
         public Point(int x, int y, int d) {
             this.x = x;
             this.y = y;
             this.d = d;
+        }
+
+        public Point(int x, int y, int d, int type, int ex, int ey, int dur) {
+            this(x, y, d);
+            this.type = type;
+            this.ex = ex;
+            this.ey = ey;
+            this.dur = dur;
+        }
+
+        public boolean isSwipe() {
+            return type == TYPE_SWIPE;
         }
     }
 
@@ -103,9 +126,23 @@ public class UxClickStore {
             return sum;
         }
 
+        public int swipes() {
+            int n = 0;
+            for (Point p : points) {
+                if (p.isSwipe()) {
+                    n++;
+                }
+            }
+            return n;
+        }
+
         /** Rough wall clock duration of one loop, in ms (delay + gesture time per point). */
         public int duration() {
-            return totalDelay() + points.size() * UxClickService.TAP_MS;
+            int gestures = 0;
+            for (Point p : points) {
+                gestures += p.isSwipe() ? p.dur : UxClickService.TAP_MS;
+            }
+            return totalDelay() + gestures;
         }
     }
 
@@ -263,6 +300,14 @@ public class UxClickStore {
                 po.put("x", p.x);
                 po.put("y", p.y);
                 po.put("d", p.d);
+                if (p.type != Point.TYPE_TAP) {
+                    // Only written when not a plain tap, so recordings from older builds stay
+                    // byte-identical and a downgrade still reads them.
+                    po.put("t", p.type);
+                    po.put("ex", p.ex);
+                    po.put("ey", p.ey);
+                    po.put("dur", p.dur);
+                }
                 pts.put(po);
             }
             o.put("points", pts);
@@ -288,7 +333,9 @@ public class UxClickStore {
                 if (po == null) {
                     continue;
                 }
-                s.points.add(new Point(po.optInt("x", 0), po.optInt("y", 0), po.optInt("d", 300)));
+                s.points.add(new Point(po.optInt("x", 0), po.optInt("y", 0), po.optInt("d", 300),
+                        po.optInt("t", Point.TYPE_TAP), po.optInt("ex", 0), po.optInt("ey", 0),
+                        po.optInt("dur", 300)));
             }
         }
         return s;

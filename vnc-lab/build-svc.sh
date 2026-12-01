@@ -149,6 +149,28 @@ grep -q 'UxAskAi' "$TS_SEL" \
 grep -q '问 AI' "$TS_SEL" \
   || { echo "!! 校验失败: 长按菜单缺少「问 AI」项"; exit 1; }
 
+# 智能录制：按控件录制（资源 id / 文字 / 描述 / 窗口）+ 等元素出现 + 滑动
+for f in UxSmartStore UxSmartFlow UxSmartPanel; do
+  [ -f "$DST/$f.smali" ] || { echo "!! 校验失败: $f 类缺失"; exit 1; }
+done
+check "智能录制接入服务" UxSmartFlow "$DST/UxClickService.smali"
+check "被动录制点击" recordClick "$DST/UxSmartFlow.smali"
+check "资源 id 定位" findAccessibilityNodeInfosByViewId "$DST/UxSmartFlow.smali"
+check "节点点击" performAction "$DST/UxSmartFlow.smali"
+check "滑动回放" doSwipe "$DST/UxSmartFlow.smali"
+check "等待窗口切换" windowMatches "$DST/UxSmartFlow.smali"
+check "坐标兜底" fallbackCoord "$DST/UxSmartFlow.smali"
+# 常量被 javac 折成立即数（0x50），smali 里看不到字段名，所以盯 Java 源码
+check "上报资源 id" FLAG_REPORT_VIEW_IDS "$L/ai-src/com/termux/app/ux/UxAdSkipEngine.java"
+check "工具页入口" UxSmartPanel "$DST/UxToolPage.smali"
+grep -q 'flagReportViewIds' "$L/apk-i18n/res/xml/ux_click_service.xml" \
+  || { echo "!! 校验失败: 无障碍配置没开 flagReportViewIds"; exit 1; }
+
+# 经典点击器：录制层抬手判定 + 滑动回放
+check "经典录制滑动" onCapturedSwipe "$DST/UxClickService.smali"
+check "滑动点模型" isSwipe "$DST/UxClickStore\$Point.smali"
+check "滑动 JSON 字段" '"dur"' "$DST/UxClickStore.smali"
+
 # 重复类反向校验：HomeDashboardView / UxPageAnim / UxServicesPage 曾经在 classes9 和
 # classes17 各有一份，dex 加载顺序 classes9 在前 → 改 ai-src 根本不生效（v29 前踩过）。
 # 现在唯一来源是 ai-src（编译进 classes17），classes9 一旦又冒出副本就直接失败。

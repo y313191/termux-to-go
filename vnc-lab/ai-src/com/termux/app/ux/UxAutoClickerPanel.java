@@ -487,7 +487,10 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
                         + "单点模式：屏幕上有个蓝色圆圈，把它拖到要点的位置，"
                         + "回菜单点「开始」就会按间隔一直点。\n\n"
                         + "多点模式：在菜单里点「录制新配置」，按提示把一串操作做一遍，"
-                        + "再回到「我的配置」里回放。\n\n"
+                        + "再回到「我的配置」里回放。录制时点一下是点击，按住划一下是滑动，"
+                        + "滑动的方向和时长都会按你的手势回放。\n\n"
+                        + "要按控件录制（页面加载慢、按钮会挪位、可能被弹窗遮住），"
+                        + "用工具页的「智能录制」，两者互不影响。\n\n"
                         + "菜单里的「点击标记」可以收起蓝色圆圈，不需要时眼不见为净。")
                 .setPositiveButton("知道了", null)
                 .show();
@@ -642,7 +645,9 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         mid.addView(name);
 
         TextView meta = new TextView(act);
-        meta.setText(s.points.size() + " 个点 · 每轮约 " + seconds(s.duration()));
+        int swipes = s.swipes();
+        meta.setText(s.points.size() + " 步" + (swipes > 0 ? "（含 " + swipes + " 滑动）" : "")
+                + " · 每轮约 " + seconds(s.duration()));
         meta.setTextSize(11.5f);
         meta.setTextColor(textDim);
         meta.setPadding(0, dp(2), 0, 0);

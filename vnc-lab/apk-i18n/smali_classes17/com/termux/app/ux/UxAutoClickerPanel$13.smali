@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 579
+    .line 582
     iput-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$13;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxAutoClickerPanel$13;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 2
 
-    .line 582
+    .line 585
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$13;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAutoClickerPanel;->access$300(Lcom/termux/app/ux/UxAutoClickerPanel;)Lcom/termux/app/ux/UxShellActivity;
@@ -60,11 +60,11 @@
 
     invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxClickStore;->remove(Landroid/content/Context;J)V
 
-    .line 583
+    .line 586
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$13;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxAutoClickerPanel;->reload()V
 
-    .line 584
+    .line 587
     return-void
 .end method
