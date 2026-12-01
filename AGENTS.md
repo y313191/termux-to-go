@@ -15,14 +15,14 @@
 
 | 项 | 值 |
 |---|---|
-| 最后一个 git 提交 | `c8d13c8` tag **v22**（容器不再自动启动） |
-| **未提交改动** | **v23–v29 全部未提交**，约 100 个文件（`git status` 可见） |
+| 当前版本 | **v29**（tag `v29` = 提交 `b7b20dc`） |
+| 上一个 tag | `v22`（`c8d13c8`），v23–v29 一次性打包在这个提交里 |
+| 工作区 | 干净（`git status` 应无改动；只有 `tmp/` 与 APK 被忽略） |
 | 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`，44M，**与当前源码一致**，已装真机验证 |
 | 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 34 个 `.java` |
 
-**接手第一件事**：跑 `git status` 确认那 100 个改动还在。它们包含 v23–v29 的全部成果
-（VNC 触摸板、快捷菜单、容器下线、UxDepSetup、抽屉 OpenCode 卡片、问 AI），
-**丢了就等于回到 v22**。建议先 `git add -A && git commit && git tag v29` 固化（用户习惯按 tag 回滚）。
+**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v29` 回到当前。
+要动大改之前先 `git tag vXX-试`，用户习惯按 tag 回退。
 
 ### 0.2 设备与连接
 
