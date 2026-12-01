@@ -12,7 +12,11 @@ BT=$ROOT/android-sdk/build-tools/36.0.0
 ADB=$ROOT/android-sdk/platform-tools/adb
 KS=$ROOT/termux-app/app/testkey_untrusted.jks
 KSPASS=xrj45yWGLbsO7W0v
-DEVICE=192.168.10.11:39003
+# 设备地址单一来源：tmp/adbp.sh 里那行 D=…（无线调试端口会变，别在两处各写一份）
+if [ -z "${DEVICE:-}" ] && [ -f "$L/tmp/adbp.sh" ]; then
+    DEVICE=$(sed -n 's/^D=//p' "$L/tmp/adbp.sh" | head -1)
+fi
+DEVICE=${DEVICE:-192.168.10.11:5555}
 OUT=$L/termux-uxsvc-signed.apk
 PY=/home/yi/.workbuddy/binaries/python/versions/3.13.12/bin/python3
 
@@ -60,7 +64,8 @@ mkdir -p "$DST"
 cp -f "$BUILD/smali/smali/com/termux/app/ux/"*.smali "$DST/"
 
 check() {
-  grep -q "$2" "$3" || { echo "!! 校验失败: $1 ($3)"; exit 1; }
+  # -- 让以 - 开头的模式（如 --agent ask）不被 grep 当成选项
+  grep -q -- "$2" "$3" || { echo "!! 校验失败: $1 ($3)"; exit 1; }
 }
 check "横屏坐标适配" adaptMarkerToScreen "$DST/UxClickOverlay.smali"
 check "注入事件过滤" isInjectedEvent "$DST/UxClickService.smali"
@@ -84,41 +89,65 @@ check "服务事件接入" reloadAdSkip "$DST/UxClickService.smali"
 grep -q 'canRetrieveWindowContent="true"' "$L/apk-i18n/res/xml/ux_click_service.xml" \
   || { echo "!! 校验失败: 无障碍窗口内容读取未开启"; exit 1; }
 
-# Linux 容器（自动化侧边栏）
-check "容器安装脚本" unpackInstaller "$DST/UxLinuxActivity.smali"
-check "容器会话入口" createTermuxSession "$DST/UxLinuxActivity.smali"
-grep -rq 'config-only' "$DST" \
-  || { echo "!! 校验失败: 修复安装(--config-only) 未进 dex"; exit 1; }
+# Linux 容器功能已整体下线（v26）：页面 / 安装脚本 / 内置 proot / manifest 声明都不许回流。
+# 容器改由用户自己跑脚本安装，App 不再负责装 rootfs。
+for gone in \
+  "$L/ai-src/com/termux/app/ux/UxLinuxActivity.java" \
+  "$DST/UxLinuxActivity.smali" \
+  "$L/apk-i18n/assets/ux-rootfs-install.sh" \
+  "$L/apk-i18n/assets/ux-desktop.sh" \
+  "$L/apk-i18n/assets/proot-aarch64" ; do
+  if [ -e "$gone" ]; then
+    echo "!! 校验失败: Linux 容器残留文件 $gone"
+    exit 1
+  fi
+done
+ls "$DST" | grep -q '^UxLinuxActivity' \
+  && { echo "!! 校验失败: smali 里还有 UxLinuxActivity 残留"; exit 1; }
+grep -q 'UxLinuxActivity' "$L/apk-i18n/AndroidManifest.xml" \
+  && { echo "!! 校验失败: manifest 仍声明 UxLinuxActivity"; exit 1; }
+grep -rq 'UxLinuxActivity' "$DST/" \
+  && { echo "!! 校验失败: 仍有代码引用 UxLinuxActivity"; exit 1; }
+grep -rq 'suroot' "$DST/" \
+  && { echo "!! 校验失败: 仍有代码引用 ~/.suroot"; exit 1; }
+
+# 侧边栏（自动化抽屉）保留，但内容只剩外壳 —— 后续加功能时在这两个布局变体里加 ChildView
 check "自动化抽屉" UxAutomationDrawer "$DST/UxAutomationDrawer.smali"
+check "抽屉拉手" UxDrawerHandle "$DST/UxDrawerHandle.smali"
 for lay in "$L/apk-i18n/res/layout/activity_termux.xml" \
            "$L/apk-i18n/res/layout-v22/activity_termux.xml"; do
   grep -q 'UxAutomationDrawer' "$lay" \
-    || { echo "!! 校验失败: 抽屉未替换为自动化面板 ($lay)"; exit 1; }
+    || { echo "!! 校验失败: 抽屉面板缺失 ($lay)"; exit 1; }
   grep -q 'UxDrawerHandle' "$lay" \
     || { echo "!! 校验失败: 缺少拉手按钮 ($lay)"; exit 1; }
 done
-check "抽屉拉手" UxDrawerHandle "$DST/UxDrawerHandle.smali"
-grep -q 'UxLinuxActivity' "$L/apk-i18n/AndroidManifest.xml" \
-  || { echo "!! 校验失败: UxLinuxActivity 未注册"; exit 1; }
-[ -f "$L/apk-i18n/assets/ux-rootfs-install.sh" ] \
-  || { echo "!! 校验失败: 安装脚本资产缺失"; exit 1; }
-[ -f "$L/apk-i18n/assets/proot-aarch64" ] \
-  || { echo "!! 校验失败: 内置 proot 缺失"; exit 1; }
-[ "$(stat -c%s "$L/apk-i18n/assets/proot-aarch64")" -gt 1000000 ] \
-  || { echo "!! 校验失败: 内置 proot 体积异常"; exit 1; }
-grep -q 'proot-aarch64' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: 未引用内置 proot"; exit 1; }
-grep -q 'PROOT_TMP_DIR' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: 旧启动脚本升级逻辑缺失"; exit 1; }
-check "断链删除" isSymlink "$DST/UxLinuxActivity.smali"
-grep -q 'usr/lib/os-release' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: rootfs 完整性判定未收紧"; exit 1; }
-grep -q 'usr/lib/os-release' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
-  || { echo "!! 校验失败: 安装脚本完整性判定未收紧"; exit 1; }
-grep -q 'PROOT_TMP_DIR' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
-  || { echo "!! 校验失败: 启动脚本模板未指向内置 proot"; exit 1; }
-grep -q -- '--link2symlink' "$L/apk-i18n/assets/ux-rootfs-install.sh" \
-  && { echo "!! 校验失败: 静态 proot 不支持 --link2symlink"; exit 1; }
+
+# 抽屉里的 OpenCode 卡片：点一下就在新终端标签里跑用户指定的安装命令
+[ -f "$DST/UxOpenCodeIcon.smali" ] \
+  || { echo "!! 校验失败: OpenCode 图标类缺失"; exit 1; }
+[ -f "$DST/UxSessionLauncher.smali" ] \
+  || { echo "!! 校验失败: 终端会话启动器缺失"; exit 1; }
+check "OpenCode 图标引用" UxOpenCodeIcon "$DST/UxAutomationDrawer.smali"
+check "OpenCode 安装命令" 'hope2333.github.io/repo/install.sh' "$DST/UxAutomationDrawer.smali"
+grep -q -- '--install opencode' "$DST/UxAutomationDrawer.smali" \
+  || { echo "!! 校验失败: 安装命令参数缺失"; exit 1; }
+check "会话走 TermuxService" createTermuxSession "$DST/UxSessionLauncher.smali"
+check "安装后停留标签" 'read -r _' "$DST/UxAutomationDrawer.smali"
+
+# 长按选中文本 →「问 AI」：改的是原 APK 的 smali_classes2，不在 ai-src 里，必须盯住
+[ -f "$DST/UxAskAi.smali" ] \
+  || { echo "!! 校验失败: UxAskAi 类缺失"; exit 1; }
+check "问 AI 走 opencode run" 'opencode run' "$DST/UxAskAi.smali"
+# 只输出回答：stderr 必须被收进文件（否则终端里会冒出 "> build · <模型>" 横幅）
+grep -qF '2>\"$D.err\"' "$DST/UxAskAi.smali" \
+  || { echo "!! 校验失败: 问 AI 没把 stderr 收进文件"; exit 1; }
+check "问 AI 用只读 agent" '--agent ask' "$DST/UxAskAi.smali"
+check "问 AI 可自定义提问" 'setPositiveButton' "$DST/UxAskAi.smali"
+TS_SEL="$L/apk-i18n/smali_classes2/com/termux/view/textselection/TextSelectionCursorController\$1.smali"
+grep -q 'UxAskAi' "$TS_SEL" \
+  || { echo "!! 校验失败: 长按菜单没接入问 AI"; exit 1; }
+grep -q '问 AI' "$TS_SEL" \
+  || { echo "!! 校验失败: 长按菜单缺少「问 AI」项"; exit 1; }
 
 # 拉手可上下拖动：位置按比例持久化，否则换个屏幕/旋转就飘走
 grep -q 'KEY_FRAC' "$DST/UxDrawerHandle.smali" \
@@ -126,44 +155,24 @@ grep -q 'KEY_FRAC' "$DST/UxDrawerHandle.smali" \
 grep -q 'onTouchEvent' "$DST/UxDrawerHandle.smali" \
   || { echo "!! 校验失败: 拉手没有拖动逻辑"; exit 1; }
 
-# 远程桌面：Termux 原生（不进 proot）。Android 不让应用建硬链接、proot 又挡住 dbus
-# 凭据传递，桌面只能跑在 Termux 侧，容器保持命令行用途。
-[ -f "$L/apk-i18n/assets/ux-desktop.sh" ] \
-  || { echo "!! 校验失败: 桌面安装脚本资产缺失"; exit 1; }
-grep -q 'x11-repo' "$L/apk-i18n/assets/ux-desktop.sh" \
-  || { echo "!! 校验失败: 桌面脚本未添加 x11 仓库"; exit 1; }
-grep -q 'pkg install -y xfce4' "$L/apk-i18n/assets/ux-desktop.sh" \
-  || { echo "!! 校验失败: 桌面脚本未安装 xfce4"; exit 1; }
-grep -q 'bin/Xvnc' "$L/apk-i18n/assets/ux-desktop.sh" \
-  || { echo "!! 校验失败: 桌面脚本未直接起 Xvnc"; exit 1; }
-grep -q 'SecurityTypes None' "$L/apk-i18n/assets/ux-desktop.sh" \
-  || { echo "!! 校验失败: 桌面脚本缺少无密码 VNC 参数"; exit 1; }
-grep -q 'rfbport' "$L/apk-i18n/assets/ux-desktop.sh" \
-  || { echo "!! 校验失败: 桌面脚本缺少监听端口"; exit 1; }
-grep -q 'dbus-launch' "$L/apk-i18n/assets/ux-desktop.sh" \
-  || { echo "!! 校验失败: 桌面脚本缺少 dbus 会话"; exit 1; }
-grep -q -- '--link2symlink' "$L/apk-i18n/assets/ux-desktop.sh" \
-  && { echo "!! 校验失败: 桌面脚本不应再用 proot"; exit 1; }
-grep -q 'ux-desktop.sh' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: Java 未调用桌面脚本"; exit 1; }
-# desktop-serve.sh 字符串在匿名类 UxLinuxActivity$18.smali 里（startDesktopServe 的线程体），
-# 主文件 UxLinuxActivity.smali 里只有 "/.suroot/" 片段，所以这里 grep 整个 ux 目录。
-grep -rq 'desktop-serve.sh' "$DST/" \
-  || { echo "!! 校验失败: Java 未把桌面挂到 Termux 会话"; exit 1; }
-grep -q 'XFCE4' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: 桌面卡片 UI 缺失"; exit 1; }
+# 初始化自愈：Termux 上游 vim(9.2.1400-1) 的二进制链接了 libpixman-1 / libacl 却没声明依赖，
+# 新环境解压完要自动补装，否则用户装完 vim 直接 CANNOT LINK EXECUTABLE。
+check "依赖补齐类" UxDepSetup "$DST/UxDepSetup.smali"
+check "缺库清单" libpixman "$DST/UxDepSetup.smali"
+check "bootstrap 后就绪触发" UxDepSetup "$DST/UxBootstrapGate.smali"
+check "进程启动触发" UxDepSetup "$DST/DefaultTermuxConfig.smali"
 
-# 容器生命周期：只有点「进入容器」才起 proot；exit 之后清理容器残留并自动关掉标签页，
-# 不能让用户以为容器还在后台跑，也不能残留 sshd/cron 之类的进程。
-grep -q 'enter-' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: 容器入口包装脚本未生成"; exit 1; }
-grep -q 'readlink' "$DST/UxLinuxActivity.smali" \
-  || { echo "!! 校验失败: 容器退出后没有清理残留进程"; exit 1; }
-# 会话看护跑在匿名类里（UxLinuxActivity$N$1.smali），所以这几个标记按整个 ux 目录 grep。
-grep -rq 'removeFinishedSession' "$DST/" \
-  || { echo "!! 校验失败: 容器会话结束不会自动关闭标签页"; exit 1; }
-grep -rq 'pidsInRootfs' "$DST/" \
-  || { echo "!! 校验失败: 缺少容器运行状态探测"; exit 1; }
+# VNC 鼠标拖动模式 + 真全屏（smali_classes9 是原 APK 的 VNC 客户端实现）
+grep -q 'setMouseMode' "$L/apk-i18n/smali_classes9/com/termux/app/ux/vnc/VncSurfaceView.smali" \
+  || { echo "!! 校验失败: VNC 缺少鼠标模式开关"; exit 1; }
+grep -q 'handleMouseTouch' "$L/apk-i18n/smali_classes9/com/termux/app/ux/vnc/VncSurfaceView.smali" \
+  || { echo "!! 校验失败: VNC 缺少鼠标拖动处理"; exit 1; }
+grep -q 'mMouseButton' "$L/apk-i18n/smali_classes9/com/termux/app/ux/UxVncPage.smali" \
+  || { echo "!! 校验失败: VNC 缺少鼠标模式按钮"; exit 1; }
+grep -q 'toggleMouseMode' "$L/apk-i18n/smali_classes9/com/termux/app/ux/UxVncPage.smali" \
+  || { echo "!! 校验失败: VNC 缺少鼠标模式切换"; exit 1; }
+grep -q 'setVncFullscreen' "$L/apk-i18n/smali_classes9/com/termux/app/ux/UxShellActivity.smali" \
+  || { echo "!! 校验失败: 全屏未联动隐藏远程页头部"; exit 1; }
 true
 
 echo "[6/7] apktool 构建 + apksigner 签名..."

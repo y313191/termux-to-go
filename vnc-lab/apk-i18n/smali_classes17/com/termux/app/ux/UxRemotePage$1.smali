@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 117
+    .line 121
     iput-object p1, p0, Lcom/termux/app/ux/UxRemotePage$1;->this$0:Lcom/termux/app/ux/UxRemotePage;
 
     iput p2, p0, Lcom/termux/app/ux/UxRemotePage$1;->val$idx:I
@@ -47,13 +47,13 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 119
+    .line 123
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage$1;->this$0:Lcom/termux/app/ux/UxRemotePage;
 
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage$1;->val$idx:I
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxRemotePage;->access$000(Lcom/termux/app/ux/UxRemotePage;I)V
 
-    .line 120
+    .line 124
     return-void
 .end method

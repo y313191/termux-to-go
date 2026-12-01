@@ -2,7 +2,7 @@
 # Robust adb wrapper: the sandbox recycles the adb server between shell invocations,
 # so every call re-establishes the connection before running the real command.
 ADB=/home/yi/WorkBuddy/2026-11-26-15-36-06/android-sdk/platform-tools/adb
-D=192.168.10.11:39003
+D=192.168.10.11:37063
 
 $ADB start-server >/dev/null 2>&1
 

@@ -37,6 +37,8 @@ public final class UxBootstrapGate {
         }
         try {
             if (installed()) {
+                // 环境已就绪：顺手确认上游包漏声明的库（libpixman / libacl）在不在
+                UxDepSetup.ensure(act);
                 return;
             }
             Log.i(TAG, "bootstrap incomplete, prefix=" + lexists(USR)
@@ -73,7 +75,10 @@ public final class UxBootstrapGate {
                 public void run() {
                     boolean ok = installed();
                     Log.i(TAG, "bootstrap install finished, installed=" + ok);
-                    if (!ok) {
+                    if (ok) {
+                        // 刚解压出来的新 prefix：补上缺失的库，不打扰用户
+                        UxDepSetup.ensure(act);
+                    } else {
                         // The installer only reports through this callback, so make a failed
                         // extraction visible instead of leaving a dead prefix behind.
                         Log.e(TAG, "installer returned without a usable prefix");

@@ -16,6 +16,8 @@
 
 .field private cardBg:I
 
+.field private headerView:Landroid/view/View;
+
 .field private inputBg:I
 
 .field private mode:I
@@ -23,6 +25,8 @@
 .field private pageBg:I
 
 .field private pageRoot:Landroid/widget/LinearLayout;
+
+.field private segmentsView:Landroid/view/View;
 
 .field private ssh:Lcom/termux/app/ux/UxSshView;
 
@@ -41,7 +45,7 @@
 .method public constructor <init>(Lcom/termux/app/ux/UxShellActivity;)V
     .locals 0
 
-    .line 45
+    .line 48
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBasePage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
 
     .line 33
@@ -56,7 +60,7 @@
 
     iput p1, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
-    .line 46
+    .line 49
     return-void
 .end method
 
@@ -72,17 +76,17 @@
 .method private addHeader(Landroid/content/Context;)V
     .locals 7
 
-    .line 76
+    .line 79
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 77
+    .line 80
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 78
+    .line 81
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -107,22 +111,22 @@
 
     invoke-virtual {v0, v3, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 80
+    .line 83
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 81
+    .line 84
     const-string v4, "\u8fdc\u7a0b"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 82
+    .line 85
     const/high16 v4, 0x41c00000    # 24.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 83
+    .line 86
     const-string v4, "sans-serif"
 
     invoke-static {v4, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -131,50 +135,50 @@
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 84
+    .line 87
     iget v1, p0, Lcom/termux/app/ux/UxRemotePage;->textMain:I
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 85
+    .line 88
     const/4 v1, 0x0
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 86
+    .line 89
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 88
+    .line 91
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 89
+    .line 92
     const-string p1, "\u8fde\u63a5\u684c\u9762\u4e0e\u4e3b\u673a"
 
     invoke-virtual {v3, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 90
+    .line 93
     const/high16 p1, 0x41480000    # 12.5f
 
     invoke-virtual {v3, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 91
+    .line 94
     iget p1, p0, Lcom/termux/app/ux/UxRemotePage;->textDim:I
 
     invoke-virtual {v3, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 92
+    .line 95
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
 
     move-result p1
 
     invoke-virtual {v3, v1, p1, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 93
+    .line 96
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 95
+    .line 98
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -183,7 +187,7 @@
 
     invoke-direct {p1, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 96
+    .line 99
     const/high16 v1, 0x41800000    # 16.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -192,36 +196,39 @@
 
     iput v2, p1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 97
+    .line 100
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
 
     move-result v1
 
     iput v1, p1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 98
+    .line 101
     iget-object v1, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 99
+    .line 102
+    iput-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->headerView:Landroid/view/View;
+
+    .line 103
     return-void
 .end method
 
 .method private addSegments(Landroid/content/Context;)V
     .locals 8
 
-    .line 102
+    .line 106
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 103
+    .line 107
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 104
+    .line 108
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -242,7 +249,7 @@
 
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 105
+    .line 109
     iget v2, p0, Lcom/termux/app/ux/UxRemotePage;->inputBg:I
 
     const/16 v3, 0x10
@@ -253,12 +260,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 106
+    .line 110
     const-string v2, "ux_remote_segments"
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 108
+    .line 112
     const-string v2, "VNC"
 
     const-string v3, "SSH"
@@ -267,7 +274,7 @@
 
     move-result-object v2
 
-    .line 109
+    .line 113
     const/4 v3, 0x0
 
     :goto_0
@@ -275,50 +282,50 @@
 
     if-ge v3, v4, :cond_0
 
-    .line 110
+    .line 114
     nop
 
-    .line 111
+    .line 115
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 112
+    .line 116
     aget-object v5, v2, v3
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 113
+    .line 117
     const/high16 v5, 0x41500000    # 13.0f
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 114
+    .line 118
     const/16 v5, 0x11
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 115
+    .line 119
     const/4 v5, 0x1
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 116
+    .line 120
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 117
+    .line 121
     new-instance v5, Lcom/termux/app/ux/UxRemotePage$1;
 
     invoke-direct {v5, p0, v3}, Lcom/termux/app/ux/UxRemotePage$1;-><init>(Lcom/termux/app/ux/UxRemotePage;I)V
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 122
+    .line 126
     iget-object v5, p0, Lcom/termux/app/ux/UxRemotePage;->tabs:[Landroid/widget/TextView;
 
     aput-object v4, v5, v3
 
-    .line 123
+    .line 127
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x42100000    # 36.0f
@@ -331,7 +338,7 @@
 
     invoke-direct {v5, v1, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 124
+    .line 128
     const/high16 v6, 0x40000000    # 2.0f
 
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -344,15 +351,15 @@
 
     invoke-virtual {v5, v7, v1, v6, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 125
+    .line 129
     invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 109
+    .line 113
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 128
+    .line 132
     :cond_0
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -362,7 +369,7 @@
 
     invoke-direct {p1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 129
+    .line 133
     const/high16 v2, 0x41800000    # 16.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -381,19 +388,22 @@
 
     invoke-virtual {p1, v3, v4, v2, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 130
+    .line 134
     iget-object v1, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 131
+    .line 135
+    iput-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->segmentsView:Landroid/view/View;
+
+    .line 136
     return-void
 .end method
 
 .method private dp(F)I
     .locals 1
 
-    .line 269
+    .line 287
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -420,7 +430,7 @@
 .method private renderTabs()V
     .locals 7
 
-    .line 134
+    .line 152
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -432,18 +442,18 @@
 
     if-ge v1, v2, :cond_4
 
-    .line 135
+    .line 153
     iget-object v2, p0, Lcom/termux/app/ux/UxRemotePage;->tabs:[Landroid/widget/TextView;
 
     aget-object v2, v2, v1
 
-    .line 136
+    .line 154
     if-nez v2, :cond_0
 
-    .line 137
+    .line 155
     goto :goto_4
 
-    .line 139
+    .line 157
     :cond_0
     iget v3, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
@@ -458,7 +468,7 @@
     :cond_1
     const/4 v3, 0x0
 
-    .line 140
+    .line 158
     :goto_1
     if-eqz v3, :cond_2
 
@@ -472,7 +482,7 @@
     :goto_2
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 141
+    .line 159
     const-string v5, "sans-serif"
 
     invoke-static {v5, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -481,10 +491,10 @@
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 143
+    .line 161
     if-eqz v3, :cond_3
 
-    .line 144
+    .line 162
     iget v3, p0, Lcom/termux/app/ux/UxRemotePage;->cardBg:I
 
     const/16 v5, 0xc
@@ -497,16 +507,16 @@
 
     goto :goto_3
 
-    .line 146
+    .line 164
     :cond_3
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 147
+    .line 165
     invoke-virtual {v3, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 148
+    .line 166
     const/high16 v4, 0x41300000    # 11.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -517,7 +527,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 150
+    .line 168
     :goto_3
     new-instance v4, Landroid/graphics/drawable/RippleDrawable;
 
@@ -531,7 +541,7 @@
 
     or-int/2addr v5, v6
 
-    .line 151
+    .line 169
     invoke-static {v5}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v5
@@ -540,16 +550,16 @@
 
     invoke-direct {v4, v5, v3, v6}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    .line 150
+    .line 168
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 134
+    .line 152
     :goto_4
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 153
+    .line 171
     :cond_4
     return-void
 .end method
@@ -557,7 +567,7 @@
 .method private resolveTheme()V
     .locals 3
 
-    .line 226
+    .line 244
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -583,7 +593,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 228
+    .line 246
     :goto_0
     if-eqz v0, :cond_1
 
@@ -603,7 +613,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxRemotePage;->pageBg:I
 
-    .line 229
+    .line 247
     if-eqz v0, :cond_2
 
     const v1, -0xe8e5e1
@@ -622,7 +632,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxRemotePage;->cardBg:I
 
-    .line 230
+    .line 248
     if-eqz v0, :cond_3
 
     const v1, -0xd9d4cd
@@ -641,7 +651,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxRemotePage;->stroke:I
 
-    .line 231
+    .line 249
     if-eqz v0, :cond_4
 
     const v1, -0xd0b09
@@ -660,7 +670,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxRemotePage;->textMain:I
 
-    .line 232
+    .line 250
     if-eqz v0, :cond_5
 
     const v1, -0x675d4d
@@ -679,7 +689,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxRemotePage;->textDim:I
 
-    .line 233
+    .line 251
     if-eqz v0, :cond_6
 
     const v0, -0xe1dcd6
@@ -698,7 +708,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxRemotePage;->inputBg:I
 
-    .line 234
+    .line 252
     const-string v0, "colorPrimary"
 
     const v1, -0xc47d0a
@@ -709,22 +719,22 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxRemotePage;->accent:I
 
-    .line 235
+    .line 253
     return-void
 .end method
 
 .method private round(IIII)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 259
+    .line 277
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 260
+    .line 278
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 261
+    .line 279
     int-to-float p1, p2
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -735,10 +745,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 262
+    .line 280
     if-lez p3, :cond_0
 
-    .line 263
+    .line 281
     int-to-float p1, p3
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxRemotePage;->dp(F)I
@@ -747,7 +757,7 @@
 
     invoke-virtual {v0, p1, p4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 265
+    .line 283
     :cond_0
     return-object v0
 .end method
@@ -755,15 +765,15 @@
 .method private setMode(I)V
     .locals 4
 
-    .line 156
+    .line 174
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
     if-ne p1, v0, :cond_0
 
-    .line 157
+    .line 175
     return-void
 
-    .line 159
+    .line 177
     :cond_0
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
@@ -773,30 +783,30 @@
 
     if-eqz v0, :cond_1
 
-    .line 160
+    .line 178
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVncPage;->onHide()V
 
     goto :goto_0
 
-    .line 161
+    .line 179
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     if-eqz v0, :cond_2
 
-    .line 162
+    .line 180
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxSshView;->onHide()V
 
-    .line 164
+    .line 182
     :cond_2
     :goto_0
     iput p1, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
-    .line 165
+    .line 183
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     const/4 v1, 0x0
@@ -813,7 +823,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 166
+    .line 184
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVncPage;->getView()Landroid/view/View;
@@ -832,7 +842,7 @@
     :goto_1
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 168
+    .line 186
     :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
@@ -848,7 +858,7 @@
 
     if-eqz v0, :cond_6
 
-    .line 169
+    .line 187
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxSshView;->getView()Landroid/view/View;
@@ -865,7 +875,7 @@
     :goto_2
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 171
+    .line 189
     :cond_6
     if-nez p1, :cond_7
 
@@ -873,14 +883,14 @@
 
     if-eqz v0, :cond_7
 
-    .line 172
+    .line 190
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxVncPage;->onShow()V
 
     goto :goto_3
 
-    .line 173
+    .line 191
     :cond_7
     if-ne p1, v3, :cond_8
 
@@ -888,24 +898,24 @@
 
     if-eqz p1, :cond_8
 
-    .line 174
+    .line 192
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxSshView;->onShow()V
 
-    .line 176
+    .line 194
     :cond_8
     :goto_3
     invoke-direct {p0}, Lcom/termux/app/ux/UxRemotePage;->renderTabs()V
 
-    .line 177
+    .line 195
     return-void
 .end method
 
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 239
+    .line 257
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -925,19 +935,19 @@
 
     move-result p1
 
-    .line 240
+    .line 258
     if-nez p1, :cond_0
 
-    .line 241
+    .line 259
     return p2
 
-    .line 243
+    .line 261
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 244
+    .line 262
     iget-object v1, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getTheme()Landroid/content/res/Resources$Theme;
@@ -952,7 +962,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 245
+    .line 263
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -965,18 +975,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 247
+    .line 265
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 249
+    .line 267
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 250
+    .line 268
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -993,15 +1003,15 @@
 
     return p1
 
-    .line 254
+    .line 272
     :cond_2
     goto :goto_0
 
-    .line 253
+    .line 271
     :catchall_0
     move-exception p1
 
-    .line 255
+    .line 273
     :goto_0
     return p2
 .end method
@@ -1011,7 +1021,7 @@
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
     .locals 1
 
-    .line 210
+    .line 228
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
     if-nez v0, :cond_0
@@ -1020,7 +1030,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 211
+    .line 229
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxVncPage;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
@@ -1029,7 +1039,7 @@
 
     return p1
 
-    .line 213
+    .line 231
     :cond_0
     const/4 p1, 0x0
 
@@ -1039,7 +1049,7 @@
 .method public onBackPressed()Z
     .locals 1
 
-    .line 199
+    .line 217
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
     if-nez v0, :cond_0
@@ -1048,7 +1058,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 200
+    .line 218
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVncPage;->onBackPressed()Z
@@ -1057,13 +1067,13 @@
 
     return v0
 
-    .line 202
+    .line 220
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     if-eqz v0, :cond_1
 
-    .line 203
+    .line 221
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxSshView;->onBackPressed()Z
@@ -1072,7 +1082,7 @@
 
     return v0
 
-    .line 205
+    .line 223
     :cond_1
     const/4 v0, 0x0
 
@@ -1082,38 +1092,38 @@
 .method public onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
     .locals 5
 
-    .line 50
+    .line 53
     invoke-direct {p0}, Lcom/termux/app/ux/UxRemotePage;->resolveTheme()V
 
-    .line 52
+    .line 55
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
-    .line 53
+    .line 56
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 54
+    .line 57
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     iget v1, p0, Lcom/termux/app/ux/UxRemotePage;->pageBg:I
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 55
+    .line 58
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     const-string v1, "ux_remote_page"
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 56
+    .line 59
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     new-instance v1, Landroid/view/ViewGroup$LayoutParams;
@@ -1124,20 +1134,20 @@
 
     invoke-virtual {p2, v0, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 58
+    .line 61
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxRemotePage;->addHeader(Landroid/content/Context;)V
 
-    .line 59
+    .line 62
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxRemotePage;->addSegments(Landroid/content/Context;)V
 
-    .line 61
+    .line 64
     new-instance p2, Landroid/widget/FrameLayout;
 
     invoke-direct {p2, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     iput-object p2, p0, Lcom/termux/app/ux/UxRemotePage;->body:Landroid/widget/FrameLayout;
 
-    .line 62
+    .line 65
     iget-object p2, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->body:Landroid/widget/FrameLayout;
@@ -1152,7 +1162,7 @@
 
     invoke-virtual {p2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 64
+    .line 67
     new-instance p2, Lcom/termux/app/ux/UxVncPage;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -1161,14 +1171,14 @@
 
     iput-object p2, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
-    .line 65
+    .line 68
     iget-object p2, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->body:Landroid/widget/FrameLayout;
 
     invoke-virtual {p2, p1, v0}, Lcom/termux/app/ux/UxVncPage;->onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
 
-    .line 67
+    .line 70
     new-instance p1, Lcom/termux/app/ux/UxSshView;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -1177,7 +1187,7 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
-    .line 68
+    .line 71
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->body:Landroid/widget/FrameLayout;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
@@ -1192,7 +1202,7 @@
 
     invoke-virtual {p1, p2, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 69
+    .line 72
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxSshView;->getView()Landroid/view/View;
@@ -1203,22 +1213,22 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 71
+    .line 74
     iget-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->pageRoot:Landroid/widget/LinearLayout;
 
     iput-object p1, p0, Lcom/termux/app/ux/UxRemotePage;->root:Landroid/view/View;
 
-    .line 72
+    .line 75
     invoke-direct {p0}, Lcom/termux/app/ux/UxRemotePage;->renderTabs()V
 
-    .line 73
+    .line 76
     return-void
 .end method
 
 .method public onHide()V
     .locals 1
 
-    .line 190
+    .line 208
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
     if-nez v0, :cond_0
@@ -1227,25 +1237,25 @@
 
     if-eqz v0, :cond_0
 
-    .line 191
+    .line 209
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVncPage;->onHide()V
 
     goto :goto_0
 
-    .line 192
+    .line 210
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     if-eqz v0, :cond_1
 
-    .line 193
+    .line 211
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxSshView;->onHide()V
 
-    .line 195
+    .line 213
     :cond_1
     :goto_0
     return-void
@@ -1254,17 +1264,17 @@
 .method public onSessionsChanged()V
     .locals 1
 
-    .line 218
+    .line 236
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     if-eqz v0, :cond_0
 
-    .line 219
+    .line 237
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVncPage;->onSessionsChanged()V
 
-    .line 221
+    .line 239
     :cond_0
     return-void
 .end method
@@ -1272,7 +1282,7 @@
 .method public onShow()V
     .locals 1
 
-    .line 181
+    .line 199
     iget v0, p0, Lcom/termux/app/ux/UxRemotePage;->mode:I
 
     if-nez v0, :cond_0
@@ -1281,26 +1291,77 @@
 
     if-eqz v0, :cond_0
 
-    .line 182
+    .line 200
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->vnc:Lcom/termux/app/ux/UxVncPage;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVncPage;->onShow()V
 
     goto :goto_0
 
-    .line 183
+    .line 201
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     if-eqz v0, :cond_1
 
-    .line 184
+    .line 202
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->ssh:Lcom/termux/app/ux/UxSshView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxSshView;->onShow()V
 
-    .line 186
+    .line 204
     :cond_1
     :goto_0
+    return-void
+.end method
+
+.method public setVncFullscreen(Z)V
+    .locals 4
+
+    .line 143
+    iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->headerView:Landroid/view/View;
+
+    const/16 v1, 0x8
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_1
+
+    .line 144
+    iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->headerView:Landroid/view/View;
+
+    if-eqz p1, :cond_0
+
+    const/16 v3, 0x8
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v3, 0x0
+
+    :goto_0
+    invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
+
+    .line 146
+    :cond_1
+    iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->segmentsView:Landroid/view/View;
+
+    if-eqz v0, :cond_3
+
+    .line 147
+    iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->segmentsView:Landroid/view/View;
+
+    if-eqz p1, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    const/4 v1, 0x0
+
+    :goto_1
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 149
+    :cond_3
     return-void
 .end method

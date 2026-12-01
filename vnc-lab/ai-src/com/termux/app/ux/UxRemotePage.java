@@ -32,6 +32,9 @@ public class UxRemotePage extends UxBasePage {
     private UxSshView ssh;
     private final TextView[] tabs = new TextView[2];
     private int mode = TAB_VNC;
+    /** Header (title + subtitle) and VNC/SSH segment bar, hidden when VNC goes fullscreen. */
+    private View headerView;
+    private View segmentsView;
 
     private int pageBg;
     private int cardBg;
@@ -96,6 +99,7 @@ public class UxRemotePage extends UxBasePage {
         lp.leftMargin = dp(16);
         lp.rightMargin = dp(16);
         pageRoot.addView(head, lp);
+        headerView = head;
     }
 
     private void addSegments(Context c) {
@@ -128,6 +132,20 @@ public class UxRemotePage extends UxBasePage {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.setMargins(dp(16), dp(8), dp(16), 0);
         pageRoot.addView(bar, lp);
+        segmentsView = bar;
+    }
+
+    /**
+     * Hide/show this page's own chrome (title + segment switch) so the VNC viewer can occupy the
+     * whole screen. Called from {@code UxShellActivity.setVncImmersive} via the page array.
+     */
+    public void setVncFullscreen(boolean full) {
+        if (headerView != null) {
+            headerView.setVisibility(full ? View.GONE : View.VISIBLE);
+        }
+        if (segmentsView != null) {
+            segmentsView.setVisibility(full ? View.GONE : View.VISIBLE);
+        }
     }
 
     private void renderTabs() {

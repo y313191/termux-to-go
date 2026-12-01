@@ -1,13 +1,11 @@
 package com.termux.app.ux;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -16,25 +14,30 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
-import java.io.BufferedReader;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.termux.app.TermuxActivity;
+
 import java.io.File;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Replacement for Termux's session drawer: the app already switches sessions from the bottom tab
- * bar, so this panel hosts the automation entry points instead.
+ * bar, so this panel is a container for automation entry points.
  *
- * <p>Contents: one tile that opens {@link UxLinuxActivity} and a live list of installed rootfs
- * containers — tapping a container jumps straight into it, long pressing offers rebuild / delete.
- * The list is rebuilt from {@code ~/.suroot} every time the drawer is inflated and whenever the
- * user taps 刷新, so a container installed from the GUI shows up immediately.
+ * <p>目前只有一个入口：OpenCode 一键安装卡片。点它会在 Termux 里新开一个标签跑安装脚本，
+ * 输出直接显示在终端里（见 {@link UxSessionLauncher}）。
+ * {@link #tile(String, String, String, View.OnClickListener)} 与主题辅助方法保留，方便后续加条目。
  */
 public class UxAutomationDrawer extends ScrollView {
 
-    private static final String SUROOT = ".suroot";
+    private static final String PREFIX = "/data/data/com.termux/files/usr";
+    private static final String OPENCODE_BIN = PREFIX + "/bin/opencode";
+
+    /** 用户指定的安装入口，原样执行，不做改写。 */
+    static final String OPENCODE_INSTALL_CMD =
+            "curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode";
 
     private int textMain;
     private int textDim;
@@ -43,8 +46,8 @@ public class UxAutomationDrawer extends ScrollView {
     private int stroke;
 
     private LinearLayout content;
-    private LinearLayout listBox;
-    private TextView countLabel;
+    private TextView ocSubtitle;
+    private TextView ocBadge;
 
     public UxAutomationDrawer(Context context) {
         super(context);
@@ -86,51 +89,188 @@ public class UxAutomationDrawer extends ScrollView {
         title.setTextColor(textMain);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
 
-        TextView refresh = new TextView(getContext());
-        refresh.setText("刷新");
-        refresh.setTextSize(11.5f);
-        refresh.setTextColor(accent);
-        refresh.setPadding(dp(8), dp(6), 0, dp(6));
-        refresh.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                reload();
-            }
-        });
-        head.addView(refresh);
+        // ---- AI 工具
+        TextView section = sectionLabel("AI 工具");
+        content.addView(section);
 
-        TextView hint = new TextView(getContext());
-        hint.setText("会话可在底部标签栏切换");
-        hint.setTextSize(10.5f);
-        hint.setTextColor(withAlpha(textDim, 0xB0));
-        hint.setPadding(0, dp(3), 0, dp(10));
-        content.addView(hint);
+        View card = openCodeCard();
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(-1, -2);
+        content.addView(card, cardLp);
 
-        // ---- main tile: Linux container
-        content.addView(tile(">_", "Linux 容器", "Debian / Alpine · proot 免 root",
-                new OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        openLinux();
-                    }
-                }));
-
-        // ---- installed list
-        countLabel = new TextView(getContext());
-        countLabel.setText("已安装");
-        countLabel.setTextSize(11f);
-        countLabel.setTextColor(withAlpha(textDim, 0xC0));
-        countLabel.setPadding(dp(4), dp(16), dp(4), dp(6));
-        content.addView(countLabel);
-
-        listBox = new LinearLayout(getContext());
-        listBox.setOrientation(LinearLayout.VERTICAL);
-        content.addView(listBox, new LinearLayout.LayoutParams(-1, -2));
-
-        reload();
+        // ---- 后续功能占位
+        TextView more = new TextView(getContext());
+        more.setText("更多自动化能力建设中");
+        more.setTextSize(10f);
+        more.setTextColor(withAlpha(textDim, 0x80));
+        more.setPadding(dp(4), dp(14), dp(4), 0);
+        content.addView(more);
     }
 
-    private View tile(String glyph, String title, String subtitle, OnClickListener click) {
+    /** OpenCode 入口卡片：官方 logo + 名称 + 状态 + 右侧胶囊按钮。 */
+    private View openCodeCard() {
+        LinearLayout box = new LinearLayout(getContext());
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setPadding(dp(10), dp(10), dp(10), dp(10));
+        box.setClickable(true);
+        box.setFocusable(true);
+
+        GradientDrawable bg = round(withAlpha(surface, 0xE6), 15, stroke);
+        box.setBackground(new RippleDrawable(
+                ColorStateList.valueOf(withAlpha(accent, 0x33)), bg, null));
+
+        UxOpenCodeIcon logo = new UxOpenCodeIcon(getContext());
+        box.addView(logo, new LinearLayout.LayoutParams(dp(38), dp(38)));
+
+        LinearLayout mid = new LinearLayout(getContext());
+        mid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams midLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        midLp.leftMargin = dp(11);
+        box.addView(mid, midLp);
+
+        // 标题行：名字 + 状态胶囊（徽标放这里，副标题才能占满整行不被挤成两行）
+        LinearLayout titleRow = new LinearLayout(getContext());
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        mid.addView(titleRow);
+
+        TextView name = new TextView(getContext());
+        name.setText("OpenCode");
+        name.setTextSize(13.5f);
+        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setTextColor(textMain);
+        titleRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        ocBadge = new TextView(getContext());
+        ocBadge.setTextSize(9.5f);
+        ocBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        ocBadge.setGravity(Gravity.CENTER);
+        ocBadge.setPadding(dp(7), dp(2), dp(7), dp(2));
+        titleRow.addView(ocBadge, new LinearLayout.LayoutParams(-2, -2));
+
+        ocSubtitle = new TextView(getContext());
+        ocSubtitle.setTextSize(10f);
+        ocSubtitle.setTextColor(withAlpha(textDim, 0xCC));
+        ocSubtitle.setPadding(0, dp(3), 0, 0);
+        ocSubtitle.setSingleLine(true);
+        ocSubtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        mid.addView(ocSubtitle);
+
+        box.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                installOpenCode();
+            }
+        });
+
+        refreshOpenCode();
+        return box;
+    }
+
+    // ------------------------------------------------------------------ actions
+
+    private void installOpenCode() {
+        closeDrawer();
+        if (ocBadge != null) {
+            ocBadge.setText("安装中");
+            ocBadge.setTextColor(0xFFFFFFFF);
+            ocBadge.setBackground(round(accent, 99, 0));
+        }
+        String error = UxSessionLauncher.start("opencode", openCodeInstallScript());
+        if (error != null) {
+            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+            refreshOpenCode();
+            return;
+        }
+        // 装完（或装挂）之后把状态重新读一遍，让下次拉开抽屉看到的是真实结果
+        postDelayed(new Runnable() {
+            public void run() {
+                refreshOpenCode();
+            }
+        }, 20000L);
+    }
+
+    /**
+     * 组装跑在终端里的安装脚本。命令本身保持用户给的原样，
+     * 前后只加提示、退出码判断和「按回车关闭」，免得标签一闪就消失、日志看不到。
+     */
+    String openCodeInstallScript() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("set -o pipefail\n");
+        sb.append("export LANG=zh_CN.UTF-8\n");
+        sb.append("export DEBIAN_FRONTEND=noninteractive\n");
+        sb.append("cd ~\n");
+        sb.append("echo\n");
+        sb.append("echo '[OpenCode] 开始安装，首次会先配置 hope2333 软件源…'\n");
+        sb.append("echo\n");
+        sb.append(OPENCODE_INSTALL_CMD).append('\n');
+        sb.append("rc=$?\n");
+        sb.append("echo\n");
+        sb.append("if [ $rc -eq 0 ]; then echo '[OpenCode] 安装完成，输入 opencode 启动';");
+        sb.append(" else echo \"[OpenCode] 安装失败（退出码 $rc）\"; fi\n");
+        sb.append("echo\n");
+        sb.append("echo '按回车关闭此标签 …'\n");
+        sb.append("read -r _\n");
+        sb.append("exit $rc\n");
+        return sb.toString();
+    }
+
+    private void closeDrawer() {
+        try {
+            TermuxActivity activity = TermuxActivity.getLastInstance();
+            if (activity == null) {
+                return;
+            }
+            DrawerLayout drawer = activity.getDrawer();
+            if (drawer != null) {
+                drawer.closeDrawers();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------ state
+
+    private void refreshOpenCode() {
+        if (ocBadge == null || ocSubtitle == null) {
+            return;
+        }
+        boolean installed = openCodeInstalled();
+        ocBadge.setText(installed ? "已安装" : "安装");
+        ocBadge.setTextColor(installed ? withAlpha(textDim, 0xFF) : 0xFFFFFFFF);
+        ocBadge.setBackground(round(installed ? withAlpha(stroke, 0xFF) : accent, 99, 0));
+        ocSubtitle.setText(installed ? "已安装，点击可重装" : "一键安装 AI 编程助手");
+    }
+
+    private boolean openCodeInstalled() {
+        try {
+            return new File(OPENCODE_BIN).exists();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility == View.VISIBLE) {
+            refreshOpenCode();
+        }
+    }
+
+    // ------------------------------------------------------------------ pieces
+
+    private TextView sectionLabel(String text) {
+        TextView t = new TextView(getContext());
+        t.setText(text);
+        t.setTextSize(10f);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTextColor(withAlpha(textDim, 0xA8));
+        t.setPadding(dp(4), dp(15), dp(4), dp(7));
+        return t;
+    }
+
+    /** Single entry row: 图标 + 标题 + 副标题。留给后续功能直接复用。 */
+    private View tile(String glyph, String title, String subtitle, View.OnClickListener click) {
         LinearLayout box = new LinearLayout(getContext());
         box.setOrientation(LinearLayout.HORIZONTAL);
         box.setGravity(Gravity.CENTER_VERTICAL);
@@ -170,256 +310,7 @@ public class UxAutomationDrawer extends ScrollView {
         return box;
     }
 
-    // ------------------------------------------------------------------ data
-
-    private void reload() {
-        if (listBox == null) {
-            return;
-        }
-        listBox.removeAllViews();
-        countLabel.setText("已安装");
-        final Context ctx = getContext();
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                final List<String[]> found = scan();
-                post(new Runnable() {
-                    @Override
-                    public void run() {
-                        fill(found, ctx);
-                    }
-                });
-            }
-        }, "ux-drawer-scan").start();
-    }
-
-    /** Returns {distro, suite, arch, size}. */
-    private List<String[]> scan() {
-        List<String[]> out = new ArrayList<String[]>();
-        File base = new File(homePath(), SUROOT);
-        File[] kids = base.listFiles();
-        android.util.Log.i("UxDrawer", "scan base=" + base + " exists=" + base.exists()
-                + " kids=" + (kids == null ? -1 : kids.length));
-        if (kids == null) {
-            return out;
-        }
-        for (File d : kids) {
-            if (!d.isDirectory()) {
-                continue;
-            }
-            String name = d.getName();
-            if (name.startsWith(".")) {
-                continue;
-            }
-            int first = name.indexOf('-');
-            int last = name.lastIndexOf('-');
-            if (first <= 0 || last <= first) {
-                continue;
-            }
-            if (!UxLinuxActivity.hasRootfs(d)) {
-                continue;
-            }
-            String distro = name.substring(0, first);
-            String suite = name.substring(first + 1, last);
-            String arch = name.substring(last + 1);
-            // A rootfs without start-<distro>.sh means the install was interrupted; the page can
-            // finish it without downloading again, so flag it instead of offering "enter".
-            String ready = new File(d, "start-" + distro + ".sh").isFile() ? "1" : "0";
-            out.add(new String[]{distro, suite, arch, duSize(d), ready});
-        }
-        return out;
-    }
-
-    private void fill(List<String[]> items, final Context ctx) {
-        if (items.isEmpty()) {
-            TextView empty = new TextView(ctx);
-            empty.setText("还没有容器，点上面装一个");
-            empty.setTextSize(11f);
-            empty.setTextColor(withAlpha(textDim, 0xA0));
-            empty.setLineSpacing(0, 1.2f);
-            empty.setPadding(dp(4), dp(2), dp(4), dp(8));
-            listBox.addView(empty);
-            return;
-        }
-        countLabel.setText("已安装 · " + items.size());
-        for (final String[] it : items) {
-            listBox.addView(containerRow(it, ctx));
-        }
-    }
-
-    private View containerRow(final String[] it, final Context ctx) {
-        final String distro = it[0];
-        final String suite = it[1];
-        final String arch = it[2];
-        final boolean ready = it.length > 4 && "1".equals(it[4]);
-
-        LinearLayout row = new LinearLayout(ctx);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(round(surface, 12, stroke));
-        row.setPadding(dp(10), dp(9), dp(10), dp(9));
-        row.setTag("ux_drawer_container_" + distro + "-" + suite + "-" + arch);
-
-        TextView dot = new TextView(ctx);
-        dot.setText("●");
-        dot.setTextSize(9f);
-        dot.setTextColor(ready ? 0xFF2FA84F : 0xFFB45309);
-        row.addView(dot);
-
-        LinearLayout mid = new LinearLayout(ctx);
-        mid.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams midLp = new LinearLayout.LayoutParams(0, -2, 1f);
-        midLp.leftMargin = dp(8);
-        row.addView(mid, midLp);
-
-        TextView name = new TextView(ctx);
-        name.setText(prettyName(distro) + " " + suite);
-        name.setTextSize(12.5f);
-        name.setTextColor(textMain);
-        name.setSingleLine(true);
-        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        mid.addView(name);
-
-        TextView sub = new TextView(ctx);
-        sub.setText((ready ? "" : "待修复 · ")
-                + (it[3].isEmpty() ? arch : it[3] + " · " + arch));
-        sub.setTextSize(10f);
-        sub.setTextColor(withAlpha(textDim, 0xCC));
-        mid.addView(sub);
-
-        TextView go = new TextView(ctx);
-        go.setText(ready ? "进入" : "修复");
-        go.setTextSize(11f);
-        go.setTextColor(accent);
-        go.setPadding(dp(6), dp(2), 0, dp(2));
-        row.addView(go);
-
-        row.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (ready && UxLinuxActivity.enterContainer(ctx, distro, suite, arch)) {
-                    return;
-                }
-                openLinux();
-            }
-        });
-        row.setOnLongClickListener(new OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View v) {
-                showRowMenu(ctx, distro, suite, arch);
-                return true;
-            }
-        });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.bottomMargin = dp(6);
-        row.setLayoutParams(lp);
-        return row;
-    }
-
-    private void showRowMenu(final Context ctx, final String distro, final String suite,
-                             final String arch) {
-        new AlertDialog.Builder(ctx)
-                .setTitle(prettyName(distro) + " " + suite)
-                .setItems(new String[]{"进入容器", "打开 Linux 容器页面", "删除这个容器"}, 
-                        new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface d, int which) {
-                        if (which == 0) {
-                            UxLinuxActivity.enterContainer(ctx, distro, suite, arch);
-                        } else if (which == 1) {
-                            openLinux();
-                        } else {
-                            final File dir = new File(homePath() + "/" + SUROOT,
-                                    distro + "-" + suite + "-" + arch);
-                            new AlertDialog.Builder(ctx)
-                                    .setTitle("删除容器？")
-                                    .setMessage("会删除 " + dir.getName() + " 下的全部内容。")
-                                    .setPositiveButton("删除", new DialogInterface.OnClickListener() {
-                                        @Override
-                                        public void onClick(DialogInterface dd, int w) {
-                                            deleteTree(dir);
-                                            reload();
-                                        }
-                                    })
-                                    .setNegativeButton("取消", null)
-                                    .show();
-                        }
-                    }
-                })
-                .setNegativeButton("取消", null)
-                .show();
-    }
-
-    private void openLinux() {
-        Context ctx = getContext();
-        Intent i = new Intent();
-        i.setClassName(ctx, "com.termux.app.ux.UxLinuxActivity");
-        if (!(ctx instanceof Activity)) {
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        }
-        ctx.startActivity(i);
-    }
-
     // ------------------------------------------------------------------ helpers
-
-    private void deleteTree(File f) {
-        if (f == null || !f.exists()) {
-            return;
-        }
-        File[] kids = f.listFiles();
-        if (kids != null) {
-            for (File k : kids) {
-                deleteTree(k);
-            }
-        }
-        //noinspection ResultOfMethodCallIgnored
-        f.delete();
-    }
-
-    private String duSize(File d) {
-        try {
-            ProcessBuilder pb = new ProcessBuilder(prefixPath() + "/bin/du", "-sh",
-                    d.getAbsolutePath());
-            // See UxLinuxActivity.duSize: warnings share the stream with the size, so only the
-            // first line that starts with a digit is the value we want.
-            pb.redirectErrorStream(true);
-            Process p = pb.start();
-            BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()));
-            String size = "";
-            String line;
-            while ((line = br.readLine()) != null) {
-                String t = line.trim();
-                if (t.isEmpty() || !Character.isDigit(t.charAt(0))) {
-                    continue;
-                }
-                int tab = t.indexOf('\t');
-                size = tab > 0 ? t.substring(0, tab) : t.split("\\s+")[0];
-                break;
-            }
-            p.waitFor();
-            return size;
-        } catch (Throwable t) {
-            return "";
-        }
-    }
-
-    private static String prettyName(String distro) {
-        if ("alpine".equals(distro)) {
-            return "Alpine";
-        }
-        if ("debian".equals(distro)) {
-            return "Debian";
-        }
-        return distro;
-    }
-
-    private String homePath() {
-        return UxLinuxActivity.homePath(getContext());
-    }
-
-    private String prefixPath() {
-        return UxLinuxActivity.prefixPath(getContext());
-    }
 
     private void resolveTheme() {
         boolean dark = (getResources().getConfiguration().uiMode

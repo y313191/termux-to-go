@@ -12,6 +12,18 @@
 
 .field private mHost:Landroid/widget/EditText;
 
+.field private mDisconnectButton:Landroid/widget/Button;
+
+.field private mKeyboardButton:Landroid/widget/Button;
+
+.field private mMenuButton:Landroid/widget/Button;
+
+.field private mMenuOpen:Z
+
+.field private mMouseButton:Landroid/widget/Button;
+
+.field private mMouseMode:Z
+
 .field private mPageContainer:Landroid/view/ViewGroup;
 
 .field private mPassword:Landroid/widget/EditText;
@@ -85,6 +97,82 @@
     .line 33
     invoke-direct {p0}, Lcom/termux/app/ux/UxVncPage;->closeViewer()V
 
+    return-void
+.end method
+
+.method private styleButton(Landroid/widget/Button;)V
+    .locals 5
+    .param p1, "btn"    # Landroid/widget/Button;
+
+    if-eqz p1, :cond_done
+
+    .line 0
+    # 背景：半透明深色圆角磨砂
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/high16 v1, 0x41e00000    # 28.0f 圆角半径(dp)
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    const v1, 0xb0000000
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/16 v1, 0x33
+    const/16 v2, 0x22
+    invoke-static {v1, v2, v2, v2}, Landroid/graphics/Color;->argb(IIII)I
+    move-result v1
+    const/4 v2, 0x1
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 0
+    const/4 v1, -0x1
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextColor(I)V
+    const/high16 v1, 0x41600000    # 14.0f
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextSize(F)V
+    const/4 v1, 0x1
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setAllCaps(Z)V
+    const/high16 v1, 0x3f800000    # 1.0f
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setElevation(F)V
+
+    :cond_done
+    return-void
+.end method
+
+.method private styleButtonDanger(Landroid/widget/Button;)V
+    .locals 4
+    .param p1, "btn"    # Landroid/widget/Button;
+
+    if-eqz p1, :cond_done
+
+    .line 0
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const/high16 v1, 0x41e00000    # 28.0f
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    const v1, 0xb3000000
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/16 v1, 0x80
+    const/16 v2, 0xe0
+    const/16 v3, 0x60
+    invoke-static {v1, v2, v3, v3}, Landroid/graphics/Color;->argb(IIII)I
+    move-result v1
+    const/4 v2, 0x1
+    invoke-virtual {v0, v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 0
+    const/16 v1, 0xff
+    const/16 v2, 0xff
+    const/16 v3, 0x6b
+    invoke-static {v1, v2, v3, v3}, Landroid/graphics/Color;->argb(IIII)I
+    move-result v1
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextColor(I)V
+    const/high16 v1, 0x41600000    # 14.0f
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setTextSize(F)V
+    const/4 v1, 0x1
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setAllCaps(Z)V
+    const/high16 v1, 0x3f800000    # 1.0f
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setElevation(F)V
+
+    :cond_done
     return-void
 .end method
 
@@ -229,12 +317,22 @@
 
     .line 145
     .local v4, "keyboard":Landroid/widget/Button;
+    iput-object v4, p0, Lcom/termux/app/ux/UxVncPage;->mKeyboardButton:Landroid/widget/Button;
+
     const-string v5, "\u952e\u76d8"
 
     invoke-virtual {v4, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 146
     invoke-virtual {v4, v3}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxVncPage;->styleButton(Landroid/widget/Button;)V
+
+    const/16 v8, 0x14
+
+    const/16 v6, 0xa
+
+    invoke-virtual {v4, v8, v6, v8, v6}, Landroid/widget/Button;->setPadding(IIII)V
 
     .line 147
     new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
@@ -265,6 +363,72 @@
 
     invoke-virtual {v6, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
+    .line 155
+    const/16 v6, 0x8
+
+    invoke-virtual {v4, v6}, Landroid/widget/Button;->setVisibility(I)V
+
+    .line 156
+    new-instance v5, Landroid/widget/Button;
+
+    iget-object v6, p0, Lcom/termux/app/ux/UxVncPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v6}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    const-string v6, "\u9f20\u6807"
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    invoke-virtual {v5, v3}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxVncPage;->styleButton(Landroid/widget/Button;)V
+
+    const/16 v6, 0x14
+
+    const/16 v8, 0xa
+
+    invoke-virtual {v5, v6, v8, v6, v8}, Landroid/widget/Button;->setPadding(IIII)V
+
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v5, v1, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v6, 0x33
+
+    iput v6, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v5, v2, v2, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
+
+    iget-object v6, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    invoke-virtual {v6, v5}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    new-instance v6, Lcom/termux/app/ux/UxVncPage$$ExternalSyntheticLambda6;
+
+    invoke-direct {v6, p0}, Lcom/termux/app/ux/UxVncPage$$ExternalSyntheticLambda6;-><init>(Lcom/termux/app/ux/UxVncPage;)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxVncPage;->mViewerOverlay:Landroid/widget/FrameLayout;
+
+    iget-object v6, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    invoke-virtual {v5, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    const/16 v6, 0x8
+
+    invoke-virtual {v5, v6}, Landroid/widget/Button;->setVisibility(I)V
+
     .line 157
     new-instance v6, Landroid/widget/Button;
 
@@ -285,6 +449,14 @@
     iget-object v6, p0, Lcom/termux/app/ux/UxVncPage;->mFullscreenButton:Landroid/widget/Button;
 
     invoke-virtual {v6, v3}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    invoke-direct {p0, v6}, Lcom/termux/app/ux/UxVncPage;->styleButton(Landroid/widget/Button;)V
+
+    const/16 v8, 0x14
+
+    const/16 v7, 0xa
+
+    invoke-virtual {v6, v8, v7, v8, v7}, Landroid/widget/Button;->setPadding(IIII)V
 
     .line 160
     new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
@@ -321,6 +493,12 @@
 
     invoke-virtual {v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
+    iget-object v7, p0, Lcom/termux/app/ux/UxVncPage;->mFullscreenButton:Landroid/widget/Button;
+
+    const/16 v8, 0x8
+
+    invoke-virtual {v7, v8}, Landroid/widget/Button;->setVisibility(I)V
+
     .line 168
     new-instance v7, Landroid/widget/Button;
 
@@ -330,6 +508,8 @@
 
     .line 169
     .local v7, "disconnect":Landroid/widget/Button;
+    iput-object v7, p0, Lcom/termux/app/ux/UxVncPage;->mDisconnectButton:Landroid/widget/Button;
+
     const-string v8, "\u65ad\u5f00\u8fde\u63a5"
 
     invoke-virtual {v7, v8}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
@@ -337,8 +517,18 @@
     .line 170
     invoke-virtual {v7, v3}, Landroid/widget/Button;->setAllCaps(Z)V
 
+    invoke-direct {p0, v7}, Lcom/termux/app/ux/UxVncPage;->styleButtonDanger(Landroid/widget/Button;)V
+
+    const/16 v1, 0x14
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v7, v1, v2, v1, v2}, Landroid/widget/Button;->setPadding(IIII)V
+
     .line 171
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v1, -0x2
 
     invoke-direct {v3, v1, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
@@ -365,6 +555,72 @@
     iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mViewerOverlay:Landroid/widget/FrameLayout;
 
     invoke-virtual {v1, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    .line 177
+    const/16 v1, 0x8
+
+    invoke-virtual {v7, v1}, Landroid/widget/Button;->setVisibility(I)V
+
+    .line 178
+    new-instance v1, Landroid/widget/Button;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxVncPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v1, v2}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMenuButton:Landroid/widget/Button;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMenuButton:Landroid/widget/Button;
+
+    const-string v2, "\u83dc\u5355"
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMenuButton:Landroid/widget/Button;
+
+    const/4 v8, 0x0
+
+    invoke-virtual {v1, v8}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxVncPage;->styleButton(Landroid/widget/Button;)V
+
+    const/16 v8, 0x14
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v8, v2, v8, v2}, Landroid/widget/Button;->setPadding(IIII)V
+
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v2, -0x2
+
+    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v2, 0x35
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    const/16 v2, 0x18
+
+    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxVncPage;->mMenuButton:Landroid/widget/Button;
+
+    invoke-virtual {v2, v1}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMenuButton:Landroid/widget/Button;
+
+    new-instance v2, Lcom/termux/app/ux/UxVncPage$$ExternalSyntheticLambda7;
+
+    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxVncPage$$ExternalSyntheticLambda7;-><init>(Lcom/termux/app/ux/UxVncPage;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mViewerOverlay:Landroid/widget/FrameLayout;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxVncPage;->mMenuButton:Landroid/widget/Button;
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
     .line 179
     iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mVncSurface:Lcom/termux/app/ux/vnc/VncSurfaceView;
@@ -464,6 +720,12 @@
     iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->root:Landroid/view/View;
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxVncPage;->mMouseMode:Z
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
 
     .line 247
     return-void
@@ -902,6 +1164,102 @@
     return-void
 .end method
 
+.method private toggleMouseMode()V
+    .locals 3
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxVncPage;->mMouseMode:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxVncPage;->mMouseMode:Z
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mVncSurface:Lcom/termux/app/ux/vnc/VncSurfaceView;
+
+    if-eqz v1, :cond_1
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mVncSurface:Lcom/termux/app/ux/vnc/VncSurfaceView;
+
+    iget-boolean v2, p0, Lcom/termux/app/ux/UxVncPage;->mMouseMode:Z
+
+    invoke-virtual {v1, v2}, Lcom/termux/app/ux/vnc/VncSurfaceView;->setMouseMode(Z)V
+
+    :cond_1
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    if-eqz v1, :cond_3
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    iget-boolean v2, p0, Lcom/termux/app/ux/UxVncPage;->mMouseMode:Z
+
+    if-eqz v2, :cond_2
+
+    const-string v2, "\u89e6\u6478"
+
+    goto :goto_0
+
+    :cond_2
+    const-string v2, "\u9f20\u6807"
+
+    :goto_0
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_3
+    return-void
+.end method
+
+.method private toggleMenu()V
+    .locals 3
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxVncPage;->mMenuOpen:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxVncPage;->mMenuOpen:Z
+
+    iget-boolean v1, p0, Lcom/termux/app/ux/UxVncPage;->mMenuOpen:Z
+
+    if-nez v1, :cond_open
+
+    const/16 v2, 0x8
+
+    goto :goto_0
+
+    :cond_open
+    const/4 v2, 0x0
+
+    :goto_0
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mKeyboardButton:Landroid/widget/Button;
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setVisibility(I)V
+
+    :cond_1
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mMouseButton:Landroid/widget/Button;
+
+    if-eqz v1, :cond_2
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setVisibility(I)V
+
+    :cond_2
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mFullscreenButton:Landroid/widget/Button;
+
+    if-eqz v1, :cond_3
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setVisibility(I)V
+
+    :cond_3
+    iget-object v1, p0, Lcom/termux/app/ux/UxVncPage;->mDisconnectButton:Landroid/widget/Button;
+
+    if-eqz v1, :cond_4
+
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setVisibility(I)V
+
+    :cond_4
+    return-void
+.end method
+
 .method private toggleFullscreen()V
     .locals 2
 
@@ -1104,6 +1462,24 @@
 
     .line 176
     invoke-direct {p0}, Lcom/termux/app/ux/UxVncPage;->closeViewer()V
+
+    return-void
+.end method
+
+.method synthetic lambda$buildOverlay$4$com-termux-app-ux-UxVncPage(Landroid/view/View;)V
+    .locals 0
+    .param p1, "v"    # Landroid/view/View;
+
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVncPage;->toggleMouseMode()V
+
+    return-void
+.end method
+
+.method synthetic lambda$buildOverlay$5$com-termux-app-ux-UxVncPage(Landroid/view/View;)V
+    .locals 0
+    .param p1, "v"    # Landroid/view/View;
+
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVncPage;->toggleMenu()V
 
     return-void
 .end method

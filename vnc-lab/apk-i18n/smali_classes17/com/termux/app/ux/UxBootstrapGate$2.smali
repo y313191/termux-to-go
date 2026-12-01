@@ -17,11 +17,22 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .locals 0
+# instance fields
+.field final synthetic val$act:Landroid/app/Activity;
 
-    .line 72
+
+# direct methods
+.method constructor <init>(Landroid/app/Activity;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 74
+    iput-object p1, p0, Lcom/termux/app/ux/UxBootstrapGate$2;->val$act:Landroid/app/Activity;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,12 +43,12 @@
 .method public run()V
     .locals 3
 
-    .line 74
+    .line 76
     invoke-static {}, Lcom/termux/app/ux/UxBootstrapGate;->installed()Z
 
     move-result v0
 
-    .line 75
+    .line 77
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -60,15 +71,23 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 76
-    if-nez v0, :cond_0
+    .line 78
+    if-eqz v0, :cond_0
 
-    .line 79
+    .line 80
+    iget-object v0, p0, Lcom/termux/app/ux/UxBootstrapGate$2;->val$act:Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxDepSetup;->ensure(Landroid/content/Context;)V
+
+    goto :goto_0
+
+    .line 84
+    :cond_0
     const-string v0, "installer returned without a usable prefix"
 
     invoke-static {v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 81
-    :cond_0
+    .line 86
+    :goto_0
     return-void
 .end method

@@ -2801,6 +2801,21 @@
 
     .line 180
     :goto_0
+    iget-object v1, p0, Lcom/termux/app/ux/UxShellActivity;->mPages:[Lcom/termux/app/ux/UxPage;
+
+    if-eqz v1, :goto_1
+
+    const/4 v2, 0x2
+
+    aget-object v1, v1, v2
+
+    if-eqz v1, :goto_1
+
+    check-cast v1, Lcom/termux/app/ux/UxRemotePage;
+
+    invoke-virtual {v1, p1}, Lcom/termux/app/ux/UxRemotePage;->setVncFullscreen(Z)V
+
+    :goto_1
     return-void
 .end method
 

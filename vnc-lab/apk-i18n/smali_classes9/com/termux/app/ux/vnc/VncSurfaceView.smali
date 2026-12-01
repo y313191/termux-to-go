@@ -94,6 +94,24 @@
 
 .field private final mainHandler:Landroid/os/Handler;
 
+.field private mouseDown:Z
+
+.field private mouseMode:Z
+
+.field private lastTouchX:F
+
+.field private lastTouchY:F
+
+.field private downStartX:F
+
+.field private downStartY:F
+
+.field private downMoved:Z
+
+.field private tapPending:Z
+
+.field private lastTapTime:J
+
 .field private password:Ljava/lang/String;
 
 .field private port:I
@@ -519,8 +537,67 @@
     return-void
 .end method
 
+.method private drawMousePointer(Landroid/graphics/Canvas;)V
+    .locals 5
+    .param p1, "canvas"    # Landroid/graphics/Canvas;
+
+    iget v1, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    int-to-float v1, v1
+
+    iget v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->drawScale:F
+
+    mul-float/2addr v1, v2
+
+    iget v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->drawOffsetX:F
+
+    add-float/2addr v1, v2
+
+    iget v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
+
+    int-to-float v2, v2
+
+    iget v3, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->drawScale:F
+
+    mul-float/2addr v2, v3
+
+    iget v3, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->drawOffsetY:F
+
+    add-float/2addr v2, v3
+
+    new-instance v0, Landroid/graphics/Paint;
+
+    invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
+
+    const v4, -0x1000000
+
+    invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    const/high16 v3, 0x41c80000    # 25.0f
+
+    invoke-virtual {p1, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    const v4, -0x1
+
+    invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    const/high16 v3, 0x41a00000    # 20.0f
+
+    invoke-virtual {p1, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    const v4, -0x1000000
+
+    invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
+
+    const/high16 v3, 0x40e00000    # 7.0f
+
+    invoke-virtual {p1, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    return-void
+.end method
+
 .method private drawFrame()V
-    .locals 12
+    .locals 14
 
     .line 310
     invoke-virtual {p0}, Lcom/termux/app/ux/vnc/VncSurfaceView;->getHolder()Landroid/view/SurfaceHolder;
@@ -752,6 +829,14 @@
 
     invoke-virtual {v1, v6, v8, v5, v7}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
+    iget-boolean v12, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseMode:Z
+
+    if-eqz v12, :no_ptr
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/vnc/VncSurfaceView;->drawMousePointer(Landroid/graphics/Canvas;)V
+
+    :no_ptr
+
     .line 330
     .end local v3    # "vw":I
     .end local v4    # "vh":I
@@ -926,6 +1011,270 @@
     iput-object v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->inputHandler:Landroid/os/Handler;
 
     .line 111
+    return-void
+.end method
+
+.method private handleMouseTouch(Landroid/view/MotionEvent;)Z
+    .locals 14
+    .param p1, "event"    # Landroid/view/MotionEvent;
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/vnc/VncSurfaceView;->requestFocus()Z
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_down
+
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_up
+
+    const/4 v2, 0x2
+
+    if-eq v0, v2, :cond_move
+
+    const/4 v2, 0x5
+
+    if-eq v0, v2, :cond_ptr_down
+
+    return v1
+
+    :cond_down
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v3
+
+    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v4
+
+    iput v3, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTouchX:F
+
+    iput v4, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTouchY:F
+
+    iput v3, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downStartX:F
+
+    iput v4, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downStartY:F
+
+    iput-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    iput-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseDown:Z
+
+    iput v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->activePointerId:I
+
+    return v1
+
+    :cond_up
+    invoke-direct {p0}, Lcom/termux/app/ux/vnc/VncSurfaceView;->handleMouseTapUp()V
+
+    return v1
+
+    :cond_move
+    iget v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->activePointerId:I
+
+    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->findPointerIndex(I)I
+
+    move-result v2
+
+    if-ltz v2, :move_return
+
+    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getX(I)F
+
+    move-result v3
+
+    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getY(I)F
+
+    move-result v4
+
+    iget v5, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTouchX:F
+
+    sub-float v5, v3, v5
+
+    iget v6, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTouchY:F
+
+    sub-float v6, v4, v6
+
+    iput v3, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTouchX:F
+
+    iput v4, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTouchY:F
+
+    iget-boolean v8, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    if-nez v8, :slop_done
+
+    iget v9, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downStartX:F
+
+    sub-float v9, v3, v9
+
+    invoke-static {v9}, Ljava/lang/Math;->abs(F)F
+
+    move-result v9
+
+    const/high16 v10, 0x41400000    # 12.0f
+
+    cmpl-float v9, v9, v10
+
+    if-lez v9, :slop_y
+
+    const/4 v2, 0x1
+
+    iput-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    goto :slop_done
+
+    :slop_y
+    iget v9, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downStartY:F
+
+    sub-float v9, v4, v9
+
+    invoke-static {v9}, Ljava/lang/Math;->abs(F)F
+
+    move-result v9
+
+    cmpl-float v9, v9, v10
+
+    if-lez v9, :slop_done
+
+    const/4 v2, 0x1
+
+    iput-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    :slop_done
+    iget v11, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->drawScale:F
+
+    const v12, 0x38d1b717    # 1.0E-4f
+
+    invoke-static {v11, v12}, Ljava/lang/Math;->max(FF)F
+
+    move-result v11
+
+    div-float v5, v5, v11
+
+    div-float v6, v6, v11
+
+    float-to-int v5, v5
+
+    float-to-int v6, v6
+
+    iget v13, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    add-int/2addr v13, v5
+
+    iget v7, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
+
+    add-int/2addr v7, v6
+
+    iget v5, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->fbWidth:I
+
+    add-int/lit8 v5, v5, -0x1
+
+    invoke-static {v5, v13}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    const/4 v6, 0x0
+
+    invoke-static {v6, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v13
+
+    iget v5, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->fbHeight:I
+
+    add-int/lit8 v5, v5, -0x1
+
+    invoke-static {v5, v7}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    invoke-static {v6, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v7
+
+    iput v13, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    iput v7, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
+
+    iget v5, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    iget v6, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
+
+    const/4 v7, 0x0
+
+    invoke-direct {p0, v5, v6, v7}, Lcom/termux/app/ux/vnc/VncSurfaceView;->sendPointerRaw(III)V
+
+    :move_return
+    return v1
+
+    :cond_ptr_down
+    iget v6, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    iget v7, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
+
+    const/4 v2, 0x4
+
+    invoke-direct {p0, v6, v7, v2}, Lcom/termux/app/ux/vnc/VncSurfaceView;->sendPointerClick(III)V
+
+    return v1
+.end method
+
+.method private handleMouseTapUp()V
+    .locals 8
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    if-nez v0, :tap_done
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iget-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->tapPending:Z
+
+    if-eqz v2, :tap_single
+
+    iget-wide v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTapTime:J
+
+    sub-long v2, v0, v2
+
+    const-wide/16 v4, 0x190
+
+    cmp-long v2, v2, v4
+
+    if-gez v2, :tap_single
+
+    const/4 v2, 0x0
+
+    iput-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->tapPending:Z
+
+    iget v3, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    iget v4, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
+
+    const/4 v5, 0x1
+
+    invoke-direct {p0, v3, v4, v5}, Lcom/termux/app/ux/vnc/VncSurfaceView;->sendPointerClick(III)V
+
+    goto :tap_done
+
+    :tap_single
+    const/4 v2, 0x1
+
+    iput-boolean v2, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->tapPending:Z
+
+    iput-wide v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastTapTime:J
+
+    :tap_done
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseDown:Z
+
     return-void
 .end method
 
@@ -1399,6 +1748,18 @@
     iget v0, v9, Lcom/termux/app/ux/vnc/RfbProto;->framebufferHeight:I
 
     iput v0, v1, Lcom/termux/app/ux/vnc/VncSurfaceView;->fbHeight:I
+
+    iget v0, v1, Lcom/termux/app/ux/vnc/VncSurfaceView;->fbWidth:I
+
+    div-int/lit8 v0, v0, 0x4
+
+    iput v0, v1, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerX:I
+
+    iget v0, v1, Lcom/termux/app/ux/vnc/VncSurfaceView;->fbHeight:I
+
+    div-int/lit8 v0, v0, 0x4
+
+    iput v0, v1, Lcom/termux/app/ux/vnc/VncSurfaceView;->lastPointerY:I
 
     .line 199
     const-string v0, "VncSurfaceView"
@@ -3417,6 +3778,17 @@
 
     .line 348
     :cond_0
+    iget-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseMode:Z
+
+    if-eqz v0, :touch_legacy
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/vnc/VncSurfaceView;->handleMouseTouch(Landroid/view/MotionEvent;)Z
+
+    move-result v0
+
+    return v0
+
+    :touch_legacy
     invoke-virtual {p0}, Lcom/termux/app/ux/vnc/VncSurfaceView;->requestFocus()Z
 
     .line 350
@@ -3744,6 +4116,36 @@
     iput-object p1, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->listener:Lcom/termux/app/ux/vnc/VncSurfaceView$Listener;
 
     .line 125
+    return-void
+.end method
+
+.method public isMouseMode()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseMode:Z
+
+    return v0
+.end method
+
+.method public setMouseMode(Z)V
+    .locals 1
+    .param p1, "on"    # Z
+
+    iput-boolean p1, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseMode:Z
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->mouseDown:Z
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->tapPending:Z
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/vnc/VncSurfaceView;->downMoved:Z
+
+    :cond_0
+    invoke-direct {p0}, Lcom/termux/app/ux/vnc/VncSurfaceView;->redraw()V
+
     return-void
 .end method
 

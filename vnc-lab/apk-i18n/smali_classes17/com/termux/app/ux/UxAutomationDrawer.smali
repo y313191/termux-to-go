@@ -4,7 +4,11 @@
 
 
 # static fields
-.field private static final SUROOT:Ljava/lang/String; = ".suroot"
+.field private static final OPENCODE_BIN:Ljava/lang/String; = "/data/data/com.termux/files/usr/bin/opencode"
+
+.field static final OPENCODE_INSTALL_CMD:Ljava/lang/String; = "curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode"
+
+.field private static final PREFIX:Ljava/lang/String; = "/data/data/com.termux/files/usr"
 
 
 # instance fields
@@ -12,9 +16,9 @@
 
 .field private content:Landroid/widget/LinearLayout;
 
-.field private countLabel:Landroid/widget/TextView;
+.field private ocBadge:Landroid/widget/TextView;
 
-.field private listBox:Landroid/widget/LinearLayout;
+.field private ocSubtitle:Landroid/widget/TextView;
 
 .field private stroke:I
 
@@ -29,47 +33,47 @@
 .method public constructor <init>(Landroid/content/Context;)V
     .locals 0
 
-    .line 50
+    .line 53
     invoke-direct {p0, p1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 51
+    .line 54
     invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->init()V
 
-    .line 52
+    .line 55
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .locals 0
 
-    .line 55
+    .line 58
     invoke-direct {p0, p1, p2}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    .line 56
+    .line 59
     invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->init()V
 
-    .line 57
+    .line 60
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
     .locals 0
 
-    .line 60
+    .line 63
     invoke-direct {p0, p1, p2, p3}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    .line 61
+    .line 64
     invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->init()V
 
-    .line 62
+    .line 65
     return-void
 .end method
 
 .method static synthetic access$000(Lcom/termux/app/ux/UxAutomationDrawer;)V
     .locals 0
 
-    .line 35
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->reload()V
+    .line 33
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->installOpenCode()V
 
     return-void
 .end method
@@ -77,559 +81,58 @@
 .method static synthetic access$100(Lcom/termux/app/ux/UxAutomationDrawer;)V
     .locals 0
 
-    .line 35
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->openLinux()V
+    .line 33
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->refreshOpenCode()V
 
     return-void
 .end method
 
-.method static synthetic access$200(Lcom/termux/app/ux/UxAutomationDrawer;)Ljava/util/List;
-    .locals 0
-
-    .line 35
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->scan()Ljava/util/List;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static synthetic access$300(Lcom/termux/app/ux/UxAutomationDrawer;Ljava/util/List;Landroid/content/Context;)V
-    .locals 0
-
-    .line 35
-    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxAutomationDrawer;->fill(Ljava/util/List;Landroid/content/Context;)V
-
-    return-void
-.end method
-
-.method static synthetic access$400(Lcom/termux/app/ux/UxAutomationDrawer;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
-
-    .line 35
-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/termux/app/ux/UxAutomationDrawer;->showRowMenu(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$500(Lcom/termux/app/ux/UxAutomationDrawer;)Ljava/lang/String;
-    .locals 0
-
-    .line 35
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->homePath()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static synthetic access$600(Lcom/termux/app/ux/UxAutomationDrawer;Ljava/io/File;)V
-    .locals 0
-
-    .line 35
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxAutomationDrawer;->deleteTree(Ljava/io/File;)V
-
-    return-void
-.end method
-
-.method private containerRow([Ljava/lang/String;Landroid/content/Context;)Landroid/view/View;
-    .locals 13
-
-    .line 251
-    const/4 v0, 0x0
-
-    aget-object v4, p1, v0
-
-    .line 252
-    const/4 v1, 0x1
-
-    aget-object v5, p1, v1
-
-    .line 253
-    const/4 v2, 0x2
-
-    aget-object v6, p1, v2
-
-    .line 254
-    array-length v2, p1
-
-    const/4 v3, 0x4
-
-    if-le v2, v3, :cond_0
-
-    const-string v2, "1"
-
-    aget-object v3, p1, v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_0
-
-    const/4 v3, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v3, 0x0
-
-    .line 256
-    :goto_0
-    new-instance v8, Landroid/widget/LinearLayout;
-
-    invoke-direct {v8, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 257
-    invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 258
-    const/16 v2, 0x10
-
-    invoke-virtual {v8, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 259
-    iget v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->surface:I
-
-    const/high16 v7, 0x41400000    # 12.0f
-
-    iget v9, p0, Lcom/termux/app/ux/UxAutomationDrawer;->stroke:I
-
-    invoke-direct {p0, v2, v7, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->round(IFI)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v2
-
-    invoke-virtual {v8, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 260
-    const/high16 v2, 0x41200000    # 10.0f
-
-    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v7
-
-    const/high16 v9, 0x41100000    # 9.0f
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v10
-
-    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v11
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v12
-
-    invoke-virtual {v8, v7, v10, v11, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 261
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v10, "ux_drawer_container_"
-
-    invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    const-string v10, "-"
-
-    invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
-
-    .line 263
-    new-instance v7, Landroid/widget/TextView;
-
-    invoke-direct {v7, p2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 264
-    const-string v10, "\u25cf"
-
-    invoke-virtual {v7, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 265
-    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 266
-    if-eqz v3, :cond_1
-
-    const v9, -0xd057b1
-
-    goto :goto_1
-
-    :cond_1
-    const v9, -0x4bacf7
-
-    :goto_1
-    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 267
-    invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 269
-    new-instance v7, Landroid/widget/LinearLayout;
-
-    invoke-direct {v7, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 270
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 271
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    const/4 v11, -0x2
-
-    invoke-direct {v9, v0, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 272
-    const/high16 v10, 0x41000000    # 8.0f
-
-    invoke-direct {p0, v10}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v10
-
-    iput v10, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 273
-    invoke-virtual {v8, v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 275
-    new-instance v9, Landroid/widget/TextView;
-
-    invoke-direct {v9, p2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 276
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-static {v4}, Lcom/termux/app/ux/UxAutomationDrawer;->prettyName(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    const-string v12, " "
-
-    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 277
-    const/high16 v10, 0x41480000    # 12.5f
-
-    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 278
-    iget v10, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textMain:I
-
-    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 279
-    invoke-virtual {v9, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 280
-    sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v9, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    .line 281
-    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 283
-    new-instance v1, Landroid/widget/TextView;
-
-    invoke-direct {v1, p2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 284
-    new-instance v9, Ljava/lang/StringBuilder;
-
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
-
-    if-eqz v3, :cond_2
-
-    const-string v10, ""
-
-    goto :goto_2
-
-    :cond_2
-    const-string v10, "\u5f85\u4fee\u590d \u00b7 "
-
-    :goto_2
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    .line 285
-    const/4 v10, 0x3
-
-    aget-object v12, p1, v10
-
-    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v12
-
-    if-eqz v12, :cond_3
-
-    move-object p1, v6
-
-    goto :goto_3
-
-    :cond_3
-    new-instance v12, Ljava/lang/StringBuilder;
-
-    invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
-
-    aget-object p1, p1, v10
-
-    invoke-virtual {v12, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string v10, " \u00b7 "
-
-    invoke-virtual {p1, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    :goto_3
-    invoke-virtual {v9, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    .line 284
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 286
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 287
-    iget p1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
-
-    const/16 v2, 0xcc
-
-    invoke-direct {p0, p1, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
-
-    move-result p1
-
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 288
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 290
-    new-instance p1, Landroid/widget/TextView;
-
-    invoke-direct {p1, p2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 291
-    if-eqz v3, :cond_4
-
-    const-string v1, "\u8fdb\u5165"
-
-    goto :goto_4
-
-    :cond_4
-    const-string v1, "\u4fee\u590d"
-
-    :goto_4
-    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 292
-    const/high16 v1, 0x41300000    # 11.0f
-
-    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 293
-    iget v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
-
-    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 294
-    const/high16 v9, 0x40c00000    # 6.0f
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v1
-
-    const/high16 v2, 0x40000000    # 2.0f
-
-    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v7
-
-    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v2
-
-    invoke-virtual {p1, v1, v7, v0, v2}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 295
-    invoke-virtual {v8, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 297
-    new-instance v1, Lcom/termux/app/ux/UxAutomationDrawer$4;
-
-    move-object v2, p0
-
-    move-object v7, v6
-
-    move-object v6, v5
-
-    move-object v5, v4
-
-    move-object v4, p2
-
-    invoke-direct/range {v1 .. v7}, Lcom/termux/app/ux/UxAutomationDrawer$4;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;ZLandroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    move-object v3, v4
-
-    move-object v4, v5
-
-    move-object v5, v6
-
-    move-object v6, v7
-
-    invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 306
-    new-instance v1, Lcom/termux/app/ux/UxAutomationDrawer$5;
-
-    invoke-direct/range {v1 .. v6}, Lcom/termux/app/ux/UxAutomationDrawer$5;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
-
-    .line 313
-    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 p2, -0x1
-
-    invoke-direct {p1, p2, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 314
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result p2
-
-    iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    .line 315
-    invoke-virtual {v8, p1}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 316
-    return-object v8
-.end method
-
-.method private deleteTree(Ljava/io/File;)V
-    .locals 4
-
-    .line 366
-    if-eqz p1, :cond_2
-
-    invoke-virtual {p1}, Ljava/io/File;->exists()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    goto :goto_1
-
-    .line 369
-    :cond_0
-    invoke-virtual {p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
+.method private closeDrawer()V
+    .locals 1
+
+    .line 219
+    :try_start_0
+    invoke-static {}, Lcom/termux/app/TermuxActivity;->getLastInstance()Lcom/termux/app/TermuxActivity;
 
     move-result-object v0
 
-    .line 370
-    if-eqz v0, :cond_1
+    .line 220
+    if-nez v0, :cond_0
 
-    .line 371
-    array-length v1, v0
-
-    const/4 v2, 0x0
-
-    :goto_0
-    if-ge v2, v1, :cond_1
-
-    aget-object v3, v0, v2
-
-    .line 372
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->deleteTree(Ljava/io/File;)V
-
-    .line 371
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_0
-
-    .line 376
-    :cond_1
-    invoke-virtual {p1}, Ljava/io/File;->delete()Z
-
-    .line 377
+    .line 221
     return-void
 
-    .line 367
-    :cond_2
-    :goto_1
+    .line 223
+    :cond_0
+    invoke-virtual {v0}, Lcom/termux/app/TermuxActivity;->getDrawer()Landroidx/drawerlayout/widget/DrawerLayout;
+
+    move-result-object v0
+
+    .line 224
+    if-eqz v0, :cond_1
+
+    .line 225
+    invoke-virtual {v0}, Landroidx/drawerlayout/widget/DrawerLayout;->closeDrawers()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 228
+    :cond_1
+    goto :goto_0
+
+    .line 227
+    :catchall_0
+    move-exception v0
+
+    .line 229
+    :goto_0
     return-void
 .end method
 
 .method private dp(F)I
     .locals 1
 
-    .line 470
+    .line 361
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -651,343 +154,21 @@
     return p1
 .end method
 
-.method private duSize(Ljava/io/File;)Ljava/lang/String;
-    .locals 5
-
-    .line 381
-    const-string v0, ""
-
-    :try_start_0
-    new-instance v1, Ljava/lang/ProcessBuilder;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->prefixPath()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, "/bin/du"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "-sh"
-
-    .line 382
-    invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
-
-    move-result-object p1
-
-    filled-new-array {v2, v3, p1}, [Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-direct {v1, p1}, Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V
-
-    .line 385
-    const/4 p1, 0x1
-
-    invoke-virtual {v1, p1}, Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;
-
-    .line 386
-    invoke-virtual {v1}, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;
-
-    move-result-object p1
-
-    .line 387
-    new-instance v1, Ljava/io/BufferedReader;
-
-    new-instance v2, Ljava/io/InputStreamReader;
-
-    invoke-virtual {p1}, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
-
-    invoke-direct {v1, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-
-    .line 388
-    nop
-
-    .line 390
-    :cond_0
-    :goto_0
-    invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_3
-
-    .line 391
-    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 392
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v3
-
-    if-nez v3, :cond_0
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->charAt(I)C
-
-    move-result v4
-
-    invoke-static {v4}, Ljava/lang/Character;->isDigit(C)Z
-
-    move-result v4
-
-    if-nez v4, :cond_1
-
-    .line 393
-    goto :goto_0
-
-    .line 395
-    :cond_1
-    const/16 v1, 0x9
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v1
-
-    .line 396
-    if-lez v1, :cond_2
-
-    invoke-virtual {v2, v3, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :goto_1
-
-    :cond_2
-    const-string v1, "\\s+"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object v1
-
-    aget-object v1, v1, v3
-
-    .line 397
-    :goto_1
-    goto :goto_2
-
-    .line 390
-    :cond_3
-    move-object v1, v0
-
-    .line 399
-    :goto_2
-    invoke-virtual {p1}, Ljava/lang/Process;->waitFor()I
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 400
-    return-object v1
-
-    .line 401
-    :catchall_0
-    move-exception p1
-
-    .line 402
-    return-object v0
-.end method
-
-.method private fill(Ljava/util/List;Landroid/content/Context;)V
-    .locals 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/List<",
-            "[",
-            "Ljava/lang/String;",
-            ">;",
-            "Landroid/content/Context;",
-            ")V"
-        }
-    .end annotation
-
-    .line 234
-    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    .line 235
-    new-instance p1, Landroid/widget/TextView;
-
-    invoke-direct {p1, p2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 236
-    const-string p2, "\u8fd8\u6ca1\u6709\u5bb9\u5668\uff0c\u70b9\u4e0a\u9762\u88c5\u4e00\u4e2a"
-
-    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 237
-    const/high16 p2, 0x41300000    # 11.0f
-
-    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 238
-    iget p2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
-
-    const/16 v0, 0xa0
-
-    invoke-direct {p0, p2, v0}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
-
-    move-result p2
-
-    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 239
-    const/4 p2, 0x0
-
-    const v0, 0x3f99999a    # 1.2f
-
-    invoke-virtual {p1, p2, v0}, Landroid/widget/TextView;->setLineSpacing(FF)V
-
-    .line 240
-    const/high16 p2, 0x40800000    # 4.0f
-
-    invoke-direct {p0, p2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v0
-
-    const/high16 v1, 0x40000000    # 2.0f
-
-    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v1
-
-    invoke-direct {p0, p2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result p2
-
-    const/high16 v2, 0x41000000    # 8.0f
-
-    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v2
-
-    invoke-virtual {p1, v0, v1, p2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 241
-    iget-object p2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
-
-    invoke-virtual {p2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 242
-    return-void
-
-    .line 244
-    :cond_0
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "\u5df2\u5b89\u88c5 \u00b7 "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 245
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object p1
-
-    :goto_0
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [Ljava/lang/String;
-
-    .line 246
-    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
-
-    invoke-direct {p0, v0, p2}, Lcom/termux/app/ux/UxAutomationDrawer;->containerRow([Ljava/lang/String;Landroid/content/Context;)Landroid/view/View;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 247
-    goto :goto_0
-
-    .line 248
-    :cond_1
-    return-void
-.end method
-
-.method private homePath()Ljava/lang/String;
-    .locals 1
-
-    .line 417
-    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->homePath(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
 .method private init()V
-    .locals 12
+    .locals 8
 
-    .line 67
+    .line 70
     invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->resolveTheme()V
 
-    .line 68
+    .line 71
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxAutomationDrawer;->setVerticalScrollBarEnabled(Z)V
 
-    .line 69
+    .line 72
     invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxAutomationDrawer;->setFillViewport(Z)V
 
-    .line 71
+    .line 74
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -998,14 +179,14 @@
 
     iput-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
 
-    .line 72
+    .line 75
     iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
 
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 73
+    .line 76
     iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
 
     const/high16 v3, 0x41400000    # 12.0f
@@ -1028,11 +209,11 @@
 
     invoke-direct {p0, v7}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    move-result v8
+    move-result v7
 
-    invoke-virtual {v1, v4, v6, v3, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v1, v4, v6, v3, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 74
+    .line 77
     iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
 
     new-instance v3, Landroid/view/ViewGroup$LayoutParams;
@@ -1045,7 +226,7 @@
 
     invoke-virtual {p0, v1, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 77
+    .line 80
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -1054,250 +235,234 @@
 
     invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 78
+    .line 81
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 79
+    .line 82
     const/16 v3, 0x10
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 80
+    .line 83
     iget-object v3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 82
+    .line 85
     new-instance v3, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
-    move-result-object v8
+    move-result-object v7
 
-    invoke-direct {v3, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 83
-    const-string v8, "\u81ea\u52a8\u5316"
-
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 84
-    const/high16 v8, 0x41700000    # 15.0f
-
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 85
-    const-string v8, "sans-serif-medium"
-
-    invoke-static {v8, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v8
-
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-direct {v3, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 86
-    iget v8, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textMain:I
+    const-string v7, "\u81ea\u52a8\u5316"
 
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 87
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+    const/high16 v7, 0x41700000    # 15.0f
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-direct {v8, v0, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    .line 88
+    const-string v7, "sans-serif-medium"
 
-    invoke-virtual {v1, v3, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-static {v7, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 89
-    new-instance v3, Landroid/widget/TextView;
+    iget v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textMain:I
 
-    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
-
-    move-result-object v8
-
-    invoke-direct {v3, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 90
-    const-string v8, "\u5237\u65b0"
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v7, 0x3f800000    # 1.0f
 
-    .line 91
-    const/high16 v8, 0x41380000    # 11.5f
+    invoke-direct {v2, v0, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 92
-    iget v8, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
-
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 93
-    const/high16 v8, 0x41000000    # 8.0f
+    const-string v1, "AI \u5de5\u5177"
 
-    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result v8
-
-    const/high16 v9, 0x40c00000    # 6.0f
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v10
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v11
-
-    invoke-virtual {v3, v8, v10, v0, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+    move-result-object v1
 
     .line 94
-    new-instance v8, Lcom/termux/app/ux/UxAutomationDrawer$1;
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
 
-    invoke-direct {v8, p0}, Lcom/termux/app/ux/UxAutomationDrawer$1;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v3, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    .line 96
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->openCodeCard()Landroid/view/View;
 
-    .line 100
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    move-result-object v1
 
-    .line 102
+    .line 97
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v2, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 98
+    iget-object v3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v3, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 101
     new-instance v1, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 102
+    const-string v2, "\u66f4\u591a\u81ea\u52a8\u5316\u80fd\u529b\u5efa\u8bbe\u4e2d"
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 103
-    const-string v3, "\u4f1a\u8bdd\u53ef\u5728\u5e95\u90e8\u6807\u7b7e\u680f\u5207\u6362"
+    const/high16 v2, 0x41200000    # 10.0f
 
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 104
-    const/high16 v3, 0x41280000    # 10.5f
+    iget v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
 
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextSize(F)V
+    const/16 v3, 0x80
+
+    invoke-direct {p0, v2, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 105
-    iget v3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    const/16 v8, 0xb0
+    move-result v2
 
-    invoke-direct {p0, v3, v8}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 106
-    const/high16 v3, 0x40400000    # 3.0f
+    const/high16 v3, 0x41600000    # 14.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
     move-result v3
 
-    const/high16 v8, 0x41200000    # 10.0f
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+    move-result v4
 
-    move-result v8
+    invoke-virtual {v1, v2, v3, v4, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v1, v0, v3, v0, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+    .line 106
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 107
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
+    return-void
+.end method
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+.method private installOpenCode()V
+    .locals 4
 
-    .line 110
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
+    .line 172
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->closeDrawer()V
 
-    new-instance v1, Lcom/termux/app/ux/UxAutomationDrawer$2;
+    .line 173
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxAutomationDrawer$2;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
+    const/4 v1, 0x0
 
-    const-string v3, ">_"
+    if-eqz v0, :cond_0
 
-    const-string v8, "Linux \u5bb9\u5668"
+    .line 174
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
 
-    const-string v10, "Debian / Alpine \u00b7 proot \u514d root"
+    const-string v2, "\u5b89\u88c5\u4e2d"
 
-    invoke-direct {p0, v3, v8, v10, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->tile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    move-result-object v1
+    .line 175
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 v2, -0x1
 
-    .line 119
-    new-instance v0, Landroid/widget/TextView;
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
+    .line 176
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    iget v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
+
+    const/high16 v3, 0x42c60000    # 99.0f
+
+    invoke-direct {p0, v2, v3, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->round(IFI)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 178
+    :cond_0
+    const-string v0, "opencode"
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->openCodeInstallScript()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v0, v2}, Lcom/termux/app/ux/UxSessionLauncher;->start(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 179
+    if-eqz v0, :cond_1
+
+    .line 180
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-static {v2, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    iput-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
+    move-result-object v0
 
-    .line 120
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    const-string v1, "\u5df2\u5b89\u88c5"
+    .line 181
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->refreshOpenCode()V
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 182
+    return-void
 
-    .line 121
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
+    .line 185
+    :cond_1
+    new-instance v0, Lcom/termux/app/ux/UxAutomationDrawer$2;
 
-    const/high16 v1, 0x41300000    # 11.0f
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxAutomationDrawer$2;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+    const-wide/16 v1, 0x4e20
 
-    .line 122
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
+    invoke-virtual {p0, v0, v1, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    iget v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
+    .line 190
+    return-void
+.end method
 
-    const/16 v3, 0xc0
+.method private openCodeCard()Landroid/view/View;
+    .locals 12
 
-    invoke-direct {p0, v1, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 123
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
-
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v1
-
-    invoke-direct {p0, v7}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v3
-
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
-
-    move-result v7
-
-    invoke-virtual {v0, v1, v3, v5, v7}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 124
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
-
-    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 126
+    .line 111
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -1306,170 +471,481 @@
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
+    .line 112
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 113
+    const/16 v2, 0x10
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 114
+    const/high16 v3, 0x41200000    # 10.0f
+
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v4
+
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v5
+
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v7
+
+    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 115
+    const/4 v4, 0x1
+
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
+
+    .line 116
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setFocusable(Z)V
+
+    .line 118
+    iget v5, p0, Lcom/termux/app/ux/UxAutomationDrawer;->surface:I
+
+    const/16 v6, 0xe6
+
+    invoke-direct {p0, v5, v6}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
+
+    move-result v5
+
+    const/high16 v6, 0x41700000    # 15.0f
+
+    iget v7, p0, Lcom/termux/app/ux/UxAutomationDrawer;->stroke:I
+
+    invoke-direct {p0, v5, v6, v7}, Lcom/termux/app/ux/UxAutomationDrawer;->round(IFI)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v5
+
+    .line 119
+    new-instance v6, Landroid/graphics/drawable/RippleDrawable;
+
+    iget v7, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
+
+    .line 120
+    const/16 v8, 0x33
+
+    invoke-direct {p0, v7, v8}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
+
+    move-result v7
+
+    invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v7
+
+    const/4 v8, 0x0
+
+    invoke-direct {v6, v7, v5, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    .line 119
+    invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 122
+    new-instance v5, Lcom/termux/app/ux/UxOpenCodeIcon;
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-direct {v5, v6}, Lcom/termux/app/ux/UxOpenCodeIcon;-><init>(Landroid/content/Context;)V
+
+    .line 123
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v7, 0x42180000    # 38.0f
+
+    invoke-direct {p0, v7}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v8
+
+    invoke-direct {p0, v7}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {v6, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 125
+    new-instance v5, Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-direct {v5, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 126
+    invoke-virtual {v5, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 127
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/4 v7, -0x2
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-direct {v6, v1, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 128
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->content:Landroid/widget/LinearLayout;
+    const/high16 v9, 0x41300000    # 11.0f
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
+    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    move-result v9
 
-    invoke-direct {v2, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    iput v9, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 129
+    invoke-virtual {v0, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 130
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->reload()V
+    .line 132
+    new-instance v6, Landroid/widget/LinearLayout;
 
-    .line 131
-    return-void
-.end method
-
-.method private openLinux()V
-    .locals 3
-
-    .line 354
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object v9
 
-    .line 355
-    new-instance v1, Landroid/content/Intent;
+    invoke-direct {v6, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-direct {v1}, Landroid/content/Intent;-><init>()V
+    .line 133
+    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 356
-    const-string v2, "com.termux.app.ux.UxLinuxActivity"
+    .line 134
+    invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
+    .line 135
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 357
-    instance-of v2, v0, Landroid/app/Activity;
+    .line 137
+    new-instance v2, Landroid/widget/TextView;
 
-    if-nez v2, :cond_0
-
-    .line 358
-    const/high16 v2, 0x10000000
-
-    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 360
-    :cond_0
-    invoke-virtual {v0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-
-    .line 361
-    return-void
-.end method
-
-.method private prefixPath()Ljava/lang/String;
-    .locals 1
-
-    .line 421
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object v9
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxLinuxActivity;->prefixPath(Landroid/content/Context;)Ljava/lang/String;
+    invoke-direct {v2, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    move-result-object v0
+    .line 138
+    const-string v9, "OpenCode"
 
+    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 139
+    const/high16 v9, 0x41580000    # 13.5f
+
+    invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 140
+    const-string v9, "sans-serif-medium"
+
+    invoke-static {v9, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v10
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 141
+    iget v10, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textMain:I
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 142
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v10, v1, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v6, v2, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 144
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
+
+    move-result-object v8
+
+    invoke-direct {v2, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    .line 145
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    const/high16 v8, 0x41180000    # 9.5f
+
+    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 146
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    invoke-static {v9, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v8
+
+    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 147
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    const/16 v8, 0x11
+
+    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 148
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    const/high16 v8, 0x40e00000    # 7.0f
+
+    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v9
+
+    const/high16 v10, 0x40000000    # 2.0f
+
+    invoke-direct {p0, v10}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v8
+
+    invoke-direct {p0, v10}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v10
+
+    invoke-virtual {v2, v9, v11, v8, v10}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 149
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v8, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v6, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 151
+    new-instance v2, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-direct {v2, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    .line 152
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 153
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    iget v3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
+
+    const/16 v6, 0xcc
+
+    invoke-direct {p0, v3, v6}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 154
+    iget-object v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    const/high16 v3, 0x40400000    # 3.0f
+
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
+
+    move-result v3
+
+    invoke-virtual {v2, v1, v3, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 155
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 156
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    sget-object v2, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 157
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 159
+    new-instance v1, Lcom/termux/app/ux/UxAutomationDrawer$1;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxAutomationDrawer$1;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 165
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->refreshOpenCode()V
+
+    .line 166
     return-object v0
 .end method
 
-.method private static prettyName(Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
+.method private openCodeInstalled()Z
+    .locals 2
 
-    .line 407
-    const-string v0, "alpine"
+    .line 246
+    :try_start_0
+    new-instance v0, Ljava/io/File;
 
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const-string v1, "/data/data/com.termux/files/usr/bin/opencode"
 
-    move-result v0
+    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    if-eqz v0, :cond_0
-
-    .line 408
-    const-string p0, "Alpine"
-
-    return-object p0
-
-    .line 410
-    :cond_0
-    const-string v0, "debian"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    if-eqz v0, :cond_1
+    return v0
 
-    .line 411
-    const-string p0, "Debian"
+    .line 247
+    :catchall_0
+    move-exception v0
 
-    return-object p0
+    .line 248
+    const/4 v0, 0x0
 
-    .line 413
-    :cond_1
-    return-object p0
+    return v0
 .end method
 
-.method private reload()V
-    .locals 3
+.method private refreshOpenCode()V
+    .locals 5
 
-    .line 176
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
+    .line 234
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_5
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
 
     if-nez v0, :cond_0
 
-    .line 177
+    goto :goto_4
+
+    .line 237
+    :cond_0
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->openCodeInstalled()Z
+
+    move-result v0
+
+    .line 238
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_1
+
+    const-string v2, "\u5df2\u5b89\u88c5"
+
+    goto :goto_0
+
+    :cond_1
+    const-string v2, "\u5b89\u88c5"
+
+    :goto_0
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 239
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    const/16 v2, 0xff
+
+    if-eqz v0, :cond_2
+
+    iget v3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
+
+    invoke-direct {p0, v3, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
+
+    move-result v3
+
+    goto :goto_1
+
+    :cond_2
+    const/4 v3, -0x1
+
+    :goto_1
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 240
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocBadge:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_3
+
+    iget v3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->stroke:I
+
+    invoke-direct {p0, v3, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
+
+    move-result v2
+
+    goto :goto_2
+
+    :cond_3
+    iget v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
+
+    :goto_2
+    const/high16 v3, 0x42c60000    # 99.0f
+
+    const/4 v4, 0x0
+
+    invoke-direct {p0, v2, v3, v4}, Lcom/termux/app/ux/UxAutomationDrawer;->round(IFI)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 241
+    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->ocSubtitle:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_4
+
+    const-string v0, "\u5df2\u5b89\u88c5\uff0c\u70b9\u51fb\u53ef\u91cd\u88c5"
+
+    goto :goto_3
+
+    :cond_4
+    const-string v0, "\u4e00\u952e\u5b89\u88c5 AI \u7f16\u7a0b\u52a9\u624b"
+
+    :goto_3
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 242
     return-void
 
-    .line 179
-    :cond_0
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->listBox:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
-
-    .line 180
-    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->countLabel:Landroid/widget/TextView;
-
-    const-string v1, "\u5df2\u5b89\u88c5"
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 181
-    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    .line 182
-    new-instance v1, Ljava/lang/Thread;
-
-    new-instance v2, Lcom/termux/app/ux/UxAutomationDrawer$3;
-
-    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxAutomationDrawer$3;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;Landroid/content/Context;)V
-
-    const-string v0, "ux-drawer-scan"
-
-    invoke-direct {v1, v2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-
-    .line 193
-    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
-
-    .line 194
+    .line 235
+    :cond_5
+    :goto_4
     return-void
 .end method
 
 .method private resolveTheme()V
     .locals 3
 
-    .line 425
+    .line 316
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1493,7 +969,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 427
+    .line 318
     :goto_0
     if-eqz v0, :cond_1
 
@@ -1513,7 +989,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textMain:I
 
-    .line 428
+    .line 319
     if-eqz v0, :cond_2
 
     const v1, -0x675d4d
@@ -1532,7 +1008,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
 
-    .line 429
+    .line 320
     const-string v1, "colorPrimary"
 
     const v2, -0xc47d0a
@@ -1543,7 +1019,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
 
-    .line 430
+    .line 321
     if-eqz v0, :cond_3
 
     const v1, -0xe8e5e1
@@ -1562,7 +1038,7 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->surface:I
 
-    .line 431
+    .line 322
     if-eqz v0, :cond_4
 
     const v0, -0xd9d4cd
@@ -1581,22 +1057,22 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxAutomationDrawer;->stroke:I
 
-    .line 432
+    .line 323
     return-void
 .end method
 
 .method private round(IFI)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 456
+    .line 347
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 457
+    .line 348
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 458
+    .line 349
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
     move-result p1
@@ -1605,10 +1081,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 459
+    .line 350
     if-eqz p3, :cond_0
 
-    .line 460
+    .line 351
     const/high16 p1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
@@ -1623,356 +1099,86 @@
 
     invoke-virtual {v0, p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 462
+    .line 353
     :cond_0
     return-object v0
 .end method
 
-.method private scan()Ljava/util/List;
-    .locals 12
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()",
-            "Ljava/util/List<",
-            "[",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
+.method private sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 4
 
-    .line 198
-    new-instance v0, Ljava/util/ArrayList;
+    .line 263
+    new-instance v0, Landroid/widget/TextView;
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
-    .line 199
-    new-instance v1, Ljava/io/File;
+    move-result-object v1
 
-    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->homePath()Ljava/lang/String;
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    move-result-object v2
+    .line 264
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const-string v3, ".suroot"
+    .line 265
+    const/high16 p1, 0x41200000    # 10.0f
 
-    invoke-direct {v1, v2, v3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 200
-    invoke-virtual {v1}, Ljava/io/File;->listFiles()[Ljava/io/File;
+    .line 266
+    const-string p1, "sans-serif-medium"
 
-    move-result-object v2
+    const/4 v1, 0x0
 
-    .line 201
-    new-instance v3, Ljava/lang/StringBuilder;
+    invoke-static {p1, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p1
 
-    const-string v4, "scan base="
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 267
+    iget p1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
 
-    move-result-object v3
+    const/16 v1, 0xa8
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p1, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->withAlpha(II)I
 
-    move-result-object v3
+    move-result p1
 
-    const-string v4, " exists="
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 268
+    const/high16 p1, 0x40800000    # 4.0f
 
-    move-result-object v3
-
-    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
     move-result v1
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const/high16 v2, 0x41700000    # 15.0f
 
-    move-result-object v1
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    const-string v3, " kids="
+    move-result v2
 
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    move-result-object v1
+    move-result p1
 
-    .line 202
-    if-nez v2, :cond_0
+    const/high16 v3, 0x40e00000    # 7.0f
 
-    const/4 v3, -0x1
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
-    goto :goto_0
+    move-result v3
 
-    :cond_0
-    array-length v3, v2
+    invoke-virtual {v0, v1, v2, p1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    :goto_0
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 201
-    const-string v3, "UxDrawer"
-
-    invoke-static {v3, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 203
-    if-nez v2, :cond_1
-
-    .line 204
+    .line 269
     return-object v0
-
-    .line 206
-    :cond_1
-    array-length v1, v2
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x0
-
-    :goto_1
-    if-ge v4, v1, :cond_8
-
-    aget-object v5, v2, v4
-
-    .line 207
-    invoke-virtual {v5}, Ljava/io/File;->isDirectory()Z
-
-    move-result v6
-
-    if-nez v6, :cond_2
-
-    .line 208
-    goto :goto_3
-
-    .line 210
-    :cond_2
-    invoke-virtual {v5}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 211
-    const-string v7, "."
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_3
-
-    .line 212
-    goto :goto_3
-
-    .line 214
-    :cond_3
-    const/16 v7, 0x2d
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v8
-
-    .line 215
-    invoke-virtual {v6, v7}, Ljava/lang/String;->lastIndexOf(I)I
-
-    move-result v7
-
-    .line 216
-    if-lez v8, :cond_7
-
-    if-gt v7, v8, :cond_4
-
-    .line 217
-    goto :goto_3
-
-    .line 219
-    :cond_4
-    invoke-static {v5}, Lcom/termux/app/ux/UxLinuxActivity;->hasRootfs(Ljava/io/File;)Z
-
-    move-result v9
-
-    if-nez v9, :cond_5
-
-    .line 220
-    goto :goto_3
-
-    .line 222
-    :cond_5
-    invoke-virtual {v6, v3, v8}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v9
-
-    .line 223
-    add-int/lit8 v8, v8, 0x1
-
-    invoke-virtual {v6, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 224
-    add-int/lit8 v7, v7, 0x1
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 227
-    new-instance v7, Ljava/io/File;
-
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v11, "start-"
-
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    const-string v11, ".sh"
-
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-direct {v7, v5, v10}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    invoke-virtual {v7}, Ljava/io/File;->isFile()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_6
-
-    const-string v7, "1"
-
-    goto :goto_2
-
-    :cond_6
-    const-string v7, "0"
-
-    .line 228
-    :goto_2
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutomationDrawer;->duSize(Ljava/io/File;)Ljava/lang/String;
-
-    move-result-object v5
-
-    filled-new-array {v9, v8, v6, v5, v7}, [Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 206
-    :cond_7
-    :goto_3
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_1
-
-    .line 230
-    :cond_8
-    return-object v0
-.end method
-
-.method private showRowMenu(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 8
-
-    .line 321
-    new-instance v0, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    .line 322
-    invoke-static {p2}, Lcom/termux/app/ux/UxAutomationDrawer;->prettyName(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    const-string v1, "\u6253\u5f00 Linux \u5bb9\u5668\u9875\u9762"
-
-    const-string v2, "\u5220\u9664\u8fd9\u4e2a\u5bb9\u5668"
-
-    const-string v3, "\u8fdb\u5165\u5bb9\u5668"
-
-    filled-new-array {v3, v1, v2}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    new-instance v2, Lcom/termux/app/ux/UxAutomationDrawer$6;
-
-    move-object v3, p0
-
-    move-object v4, p1
-
-    move-object v5, p2
-
-    move-object v6, p3
-
-    move-object v7, p4
-
-    invoke-direct/range {v2 .. v7}, Lcom/termux/app/ux/UxAutomationDrawer$6;-><init>(Lcom/termux/app/ux/UxAutomationDrawer;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 323
-    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
-    .line 349
-    const-string p2, "\u53d6\u6d88"
-
-    const/4 p3, 0x0
-
-    invoke-virtual {p1, p2, p3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p1
-
-    .line 350
-    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-
-    .line 351
-    return-void
 .end method
 
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 436
+    .line 327
     :try_start_0
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getResources()Landroid/content/res/Resources;
 
@@ -1992,19 +1198,19 @@
 
     move-result p1
 
-    .line 437
+    .line 328
     if-nez p1, :cond_0
 
-    .line 438
+    .line 329
     return p2
 
-    .line 440
+    .line 331
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 441
+    .line 332
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -2021,7 +1227,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 442
+    .line 333
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -2034,18 +1240,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 444
+    .line 335
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 446
+    .line 337
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 447
+    .line 338
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
 
     move-result-object p1
@@ -2064,15 +1270,15 @@
 
     return p1
 
-    .line 451
+    .line 342
     :cond_2
     goto :goto_0
 
-    .line 450
+    .line 341
     :catchall_0
     move-exception p1
 
-    .line 452
+    .line 343
     :goto_0
     return p2
 .end method
@@ -2080,7 +1286,7 @@
 .method private tile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     .locals 7
 
-    .line 134
+    .line 274
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -2089,17 +1295,17 @@
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 135
+    .line 275
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 136
+    .line 276
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 137
+    .line 277
     iget v2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
 
     const/16 v3, 0x14
@@ -2116,7 +1322,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 138
+    .line 278
     const/high16 v2, 0x41200000    # 10.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
@@ -2137,10 +1343,10 @@
 
     invoke-virtual {v0, v3, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 139
+    .line 279
     invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 141
+    .line 281
     new-instance p4, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -2149,30 +1355,30 @@
 
     invoke-direct {p4, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 142
+    .line 282
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 143
+    .line 283
     const/high16 p1, 0x41500000    # 13.0f
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 144
+    .line 284
     sget-object p1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 145
+    .line 285
     iget p1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 146
+    .line 286
     const/16 p1, 0x11
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 147
+    .line 287
     iget p1, p0, Lcom/termux/app/ux/UxAutomationDrawer;->accent:I
 
     const/16 v3, 0x1f
@@ -2187,7 +1393,7 @@
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 148
+    .line 288
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x41f00000    # 30.0f
@@ -2204,7 +1410,7 @@
 
     invoke-virtual {v0, p4, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 150
+    .line 290
     new-instance p1, Landroid/widget/LinearLayout;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -2213,12 +1419,12 @@
 
     invoke-direct {p1, p4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 151
+    .line 291
     const/4 p4, 0x1
 
     invoke-virtual {p1, p4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 152
+    .line 292
     new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
@@ -2227,17 +1433,17 @@
 
     invoke-direct {p4, v1, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 153
+    .line 293
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
 
     move-result v2
 
     iput v2, p4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 154
+    .line 294
     invoke-virtual {v0, p1, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 156
+    .line 296
     new-instance p4, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -2246,15 +1452,15 @@
 
     invoke-direct {p4, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 157
+    .line 297
     invoke-virtual {p4, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 158
+    .line 298
     const/high16 p2, 0x41580000    # 13.5f
 
     invoke-virtual {p4, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 159
+    .line 299
     const-string p2, "sans-serif-medium"
 
     invoke-static {p2, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -2263,15 +1469,15 @@
 
     invoke-virtual {p4, p2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 160
+    .line 300
     iget p2, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textMain:I
 
     invoke-virtual {p4, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 161
+    .line 301
     invoke-virtual {p1, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 163
+    .line 303
     new-instance p2, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getContext()Landroid/content/Context;
@@ -2280,15 +1486,15 @@
 
     invoke-direct {p2, p4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 164
+    .line 304
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 165
+    .line 305
     const/high16 p3, 0x41280000    # 10.5f
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 166
+    .line 306
     iget p3, p0, Lcom/termux/app/ux/UxAutomationDrawer;->textDim:I
 
     const/16 p4, 0xcc
@@ -2299,7 +1505,7 @@
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 167
+    .line 307
     const/high16 p3, 0x40000000    # 2.0f
 
     invoke-direct {p0, p3}, Lcom/termux/app/ux/UxAutomationDrawer;->dp(F)I
@@ -2308,17 +1514,17 @@
 
     invoke-virtual {p2, v1, p3, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 168
+    .line 308
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 170
+    .line 310
     return-object v0
 .end method
 
 .method private withAlpha(II)I
     .locals 1
 
-    .line 466
+    .line 357
     const v0, 0xffffff
 
     and-int/2addr p1, v0
@@ -2328,4 +1534,119 @@
     or-int/2addr p1, p2
 
     return p1
+.end method
+
+
+# virtual methods
+.method protected onWindowVisibilityChanged(I)V
+    .locals 0
+
+    .line 254
+    invoke-super {p0, p1}, Landroid/widget/ScrollView;->onWindowVisibilityChanged(I)V
+
+    .line 255
+    if-nez p1, :cond_0
+
+    .line 256
+    invoke-direct {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->refreshOpenCode()V
+
+    .line 258
+    :cond_0
+    return-void
+.end method
+
+.method openCodeInstallScript()Ljava/lang/String;
+    .locals 4
+
+    .line 197
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 198
+    const-string v1, "set -o pipefail\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 199
+    const-string v1, "export LANG=zh_CN.UTF-8\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 200
+    const-string v1, "export DEBIAN_FRONTEND=noninteractive\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 201
+    const-string v1, "cd ~\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 202
+    const-string v1, "echo\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 203
+    const-string v2, "echo \'[OpenCode] \u5f00\u59cb\u5b89\u88c5\uff0c\u9996\u6b21\u4f1a\u5148\u914d\u7f6e hope2333 \u8f6f\u4ef6\u6e90\u2026\'\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 204
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 205
+    const-string v2, "curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const/16 v3, 0xa
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 206
+    const-string v2, "rc=$?\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 207
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 208
+    const-string v2, "if [ $rc -eq 0 ]; then echo \'[OpenCode] \u5b89\u88c5\u5b8c\u6210\uff0c\u8f93\u5165 opencode \u542f\u52a8\';"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 209
+    const-string v2, " else echo \"[OpenCode] \u5b89\u88c5\u5931\u8d25\uff08\u9000\u51fa\u7801 $rc\uff09\"; fi\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 210
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 211
+    const-string v1, "echo \'\u6309\u56de\u8f66\u5173\u95ed\u6b64\u6807\u7b7e \u2026\'\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 212
+    const-string v1, "read -r _\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 213
+    const-string v1, "exit $rc\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 214
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method

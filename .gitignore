@@ -8,6 +8,8 @@ vnc-lab/apktool-framework/
 
 # 构建中间产物
 vnc-lab/tmp/*
+# 例外：调试入口脚本要入库（adbp.sh 记录当前无线调试端口，是唯一的连接入口）
+!vnc-lab/tmp/adbp.sh
 !vnc-lab/tmp/adbx.sh
 vnc-lab/apk-i18n/build/
 vnc-lab/ai-smali*/

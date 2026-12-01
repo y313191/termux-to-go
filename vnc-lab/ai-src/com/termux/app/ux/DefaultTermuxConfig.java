@@ -34,6 +34,8 @@ public final class DefaultTermuxConfig {
         if (ctx == null) {
             return;
         }
+        // 进程启动时就确认一遍「上游包漏声明的库」是否齐全（库齐时只是一次 File.exists）
+        UxDepSetup.ensure(ctx);
         if (sDone) {
             return;
         }

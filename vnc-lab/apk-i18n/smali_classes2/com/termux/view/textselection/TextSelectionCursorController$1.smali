@@ -161,6 +161,26 @@
     .line 149
     goto :goto_0
 
+    # ux: 问 AI —— 选中内容交给 opencode，回答打印在当前终端
+    :pswitch_4
+    iget-object v0, p0, Lcom/termux/view/textselection/TextSelectionCursorController$1;->this$0:Lcom/termux/view/textselection/TextSelectionCursorController;
+
+    invoke-virtual {v0}, Lcom/termux/view/textselection/TextSelectionCursorController;->getSelectedText()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxAskAi;->ask(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/termux/view/textselection/TextSelectionCursorController$1;->this$0:Lcom/termux/view/textselection/TextSelectionCursorController;
+
+    invoke-static {v0}, Lcom/termux/view/textselection/TextSelectionCursorController;->access$000(Lcom/termux/view/textselection/TextSelectionCursorController;)Lcom/termux/view/TerminalView;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/termux/view/TerminalView;->stopTextSelectionMode()V
+
+    goto :goto_0
+
     .line 142
     :pswitch_3
     iget-object v0, p0, Lcom/termux/view/textselection/TextSelectionCursorController$1;->this$0:Lcom/termux/view/textselection/TextSelectionCursorController;
@@ -205,6 +225,7 @@
         :pswitch_2
         :pswitch_1
         :pswitch_0
+        :pswitch_4
     .end packed-switch
 .end method
 
@@ -324,6 +345,17 @@
     sget v5, Lcom/termux/view/R$string;->text_selection_more:I
 
     invoke-interface {p2, v3, v2, v3, v5}, Landroid/view/Menu;->add(IIII)Landroid/view/MenuItem;
+
+    # ux: 选中文本 → 问 AI（调 opencode，回答打印到当前终端）
+    const/4 v2, 0x5
+
+    const-string v5, "问 AI"
+
+    invoke-interface {p2, v3, v2, v3, v5}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
+
+    move-result-object v2
+
+    invoke-interface {v2, v0}, Landroid/view/MenuItem;->setShowAsAction(I)V
 
     .line 125
     return v4
