@@ -53,7 +53,7 @@
 | 远程 | **VNC** 客户端（触摸板/鼠标双模式）+ **SSH** | `UxRemotePage`、`smali_classes9/.../vnc/*`、`UxSshView` |
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
 | 工具 | **自动点击器**（单点/多点，点击+滑动）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*` |
-| 终端抽屉 | 左边缘拉手拉开，「AI 工具」分组 + **OpenCode 安装卡片** | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxSessionLauncher` |
+| 终端抽屉 | 左边缘拉手拉开，「AI 工具」+「服务面板」两组：**OpenCode 安装卡片**、**青龙面板卡片**（按需部署/启动/打开） | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxQinglong`、`UxQinglongIcon`、`UxSessionLauncher` |
 | 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI** | `TextSelectionCursorController$1.smali` + `UxAskAi` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
 
@@ -69,7 +69,8 @@
 2. **问 AI 不是逐字流式**：包装脚本为了判断"是否空输出"走了 `tee`，stdout 变管道，
    opencode 就攒完一次性吐。开头那行暗色「询问中…」就是为此加的。想要流式就得放弃空输出检测。
 3. **Debian proot 容器**：App 里已无容器功能（v26 删除），用户自己用脚本装。
-   历史上「App 内 Debian 跑不起来」的结论反复过，最终定性见 5.1，别再从 seccomp / `--link2symlink` 重新查。
+   历史上「App 内 Debian 跑不起来」的结论反复过，最终定性见 5.1；**v36 为装青龙又试了一次，
+   用 Termux 仓库的 proot 仍然一 fork 就死锁，结论见 5.5 —— 现在一律走 Termux 原生**。
 4. **apt 源别用清华**：`mirrors.tuna.tsinghua.edu.cn/termux/apt/termux-main` 会返回
    `File has unexpected size (InRelease 与 Packages 不一致)` —— 镜像同步延迟，apt 直接罢工，
    表现是 `Package 'python' has no installation candidate`。换中科大
@@ -82,7 +83,8 @@
 
 ### 0.5 可能接续的需求（用户提过 / 文档留白处）
 
-- 抽屉里继续加卡片：`UxAutomationDrawer.tile()` + 主题辅助方法现成，照 OpenCode 卡片抄。
+- 抽屉里继续加卡片：`UxAutomationDrawer.tile()` + 主题辅助方法现成，照 OpenCode / 青龙卡片抄
+  （青龙那套「异步探活 + 三态标题」可直接复用，见 4.10）。
 - 问 AI：多轮对话、附加多个文件、把回答写到文件而不是终端。
 - 条件动作（见 5.2）、智能录制（5.3）、脚本签到（5.4）都实现过又被删，用户目前都不要，别自作主张恢复。
 
@@ -268,13 +270,46 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
   （`ux_drawer_handle`），旋转/换分辨率不飘。点 `(25, 675)` 可拉开（1080×2340 竖屏）。
   它靠反射 `openDrawer(View)` 打开，**不能**加 `layout_gravity="start"` 当 DrawerLayout 直接子 View，
   否则会被当成抽屉面板；布局里用 `FrameLayout` 包住 TerminalView + 拉手。
-- 抽屉内容（v28 起）：「自动化」标题 + 「AI 工具」分组 + OpenCode 卡片。
+- 抽屉内容（v28 起）：「自动化」标题 + 「AI 工具」分组 + OpenCode 卡片；
+  v36 起再加「服务面板」分组 + 青龙面板卡片（挑选逻辑见 4.10）。
   卡片 = `UxOpenCodeIcon`（自绘 favicon 几何：深底 `#131010` + 白「回」字 + `#5A5858` 内块，
   22% 圆角裁切；ux 代码编译期没有 `R`，只能自绘）+ 名称 + 状态胶囊（安装/已安装）+ 单行副标题。
   徽标放**标题行右侧**，副标题 `setSingleLine`，否则 240dp 抽屉里会折两行。
 - 点卡片 → 关抽屉 → `UxSessionLauncher.start()` 新开标签跑
   `curl -fsSL https://hope2333.github.io/repo/install.sh | sh -s -- --install opencode`，
   尾部 `read -r _` 停留看日志；状态只看 `$PREFIX/bin/opencode` 是否存在。
+
+### 4.10 青龙面板（抽屉卡片，按需部署）
+
+**这版是 Termux 原生跑，不是容器**。原因见 5.5：proot 在本机 fork 死锁，dpkg 必然挂。
+装完 `http://127.0.0.1:5700`，数据在 `~/.ql/data`。
+
+- 卡片三态（`UxAutomationDrawer.tapQinglong()` / `paintQinglong()`）
+  - **部署**：`UxQinglong.extractInstaller()` 从 `assets/ux-qinglong/` 解出 `install.sh` +
+    `node_sqlite3.node` 到 `~/.ql/`，再新开标签跑 `bash ~/.ql/install.sh`；
+  - **启动**：`bash ~/.ql/run.sh`（前台，关标签 = 停面板）；
+  - **运行中**：直接 `openPanel()` 打开 `127.0.0.1:5700`。
+- **状态判定不能只看文件**（踩过三次）：
+  `/proc/net/tcp*` 在 App 域里被过滤、跨进程 `/proc/<pid>` 也未必 stat 得到。
+  最终方案 = **后台线程连一次 127.0.0.1:5700**（`UxQinglong.httpAlive()`，350ms 超时，
+  必须离开主线程），探到结果再回主线程刷新；文件判定只当兜底。
+- 部署脚本单一来源 `vnc-lab/qinglong/install.sh`，`build-svc.sh` 每次同步进 assets 并校验
+  （不许出现 proot/rootfs、必须有 `ignore-scripts`、`nodefix.js`、`static/build/app.js`）。
+- 安装脚本里三个**必须**的兼容处理（少一个就跑不起来）：
+  1. `npm install -g @whyour/qinglong@2.24.0 --ignore-scripts` —— postinstall 会去下载
+     android-arm64 根本不存在的 sqlite3 预编译包，直接失败；
+  2. 塞 `node_sqlite3.node`（N-API，随 APK 分发，2MB）：青龙有**两份** sqlite3
+     （主 1.1.4 找 `napi-v6-android-arm64/`，`@keyv/sqlite` 内嵌 5.1.7 找
+     `node-v<ABI>-android-arm64/`），两个目录都要写；覆盖用 `mv` 不用 `cp`（面板可能在跑）；
+  3. `sed` 把 `static/build/**` 里 5 处 `shell: '/bin/bash'` 改成 `$PREFIX/bin/bash`
+     —— Android 没有 `/bin`，任务一执行就 `spawn ENOENT`（退出码 -2）。
+     `nodefix.js` 里也包了 `child_process` 一层，但对没带 `-r` 的子进程无效，只能双保险。
+- `nodefix.js`（`-r` 预加载）修 `process.execPath`：Termux 返回 `/apex/.../linker64`，
+  青龙 fork 子进程会 `bad ELF magic`。
+- `run.sh` 自带**单实例**判断（连 5700，通了就提示已在运行并退出）：重复启动会让 gRPC
+  子服务抢 5500，刷一屏 `EADDRINUSE`；同时把 `$$` 写进 `~/.ql/panel.pid` 给抽屉兜底。
+- 已知无害报错：`[setSystemTimezone error] Invalid timezone` —— 它要求
+  `/usr/share/zoneinfo/<tz>` 存在（glibc 路径），Android 没有；`run.sh` 已显式 `TZ=Asia/Shanghai`。
 
 ### 4.8 长按「问 AI」
 
@@ -391,6 +426,24 @@ v34 两个都做完、真机六条链路全通过。**两天后用户直接说�
   固定高度的输出框内容少时留一大片白 → 高度按行数长、给上限。
 - 反向校验的写法（v35 起）照 `UxSmart*` 那套抄：源码文件不许存在、smali 不许有 `UxSignin*`、
   `grep -r UxSignin` 必须为空、assets 目录不许存在、工具页不许有 `ux_tool_signin`。
+
+### 5.5 proot 容器（v36 为装青龙又试了一次，仍不通）
+
+不是功能下线，是**别再选的路线**。为了跑青龙（它自带安装脚本只认 alpine/debian/ubuntu，
+还要写 `/etc/nginx`、跑 nginx），这次拿 Termux 仓库的 proot + 清华 LXC 的 Debian bookworm rootfs
+重新试，结论比 v26 更硬：
+
+- 宿主侧 `timeout -s KILL proot ... /bin/bash -c 'echo A'` 能过；**进去再 fork 任何东西就挂**
+  （`/bin/true` 都不返回，40s 后 KILL，RC=137），外部看是父进程 `D` 态、子进程 `t (tracing stop)`。
+- `--link2symlink` / `--kill-on-exit` / run-as vs ssh / pty vs 管道，**四种组合结果一致**；
+  `dpkg` 四次死锁（连只装 `ca-certificates` 也一样）。
+- proot 专属坑还有两个：`bash -s < script` 会挂，只能 `-b script:/provision.sh` 单文件 bind；
+  `/etc/resolv.conf` 在 Debian 镜像里是指向 systemd stub 的符号链接，必须先 `rm -f` 再写。
+- Android 侧：`tar -xJf --hard-dereference`（`fs.protected_hardlinks` 会让还原符号链接返回 EPERM）；
+  `env -u LD_PRELOAD` 再进 proot，否则 termux-exec 的预加载库会干扰。
+
+**没有再去试 proot-me 5.3.0**（5.1 说它能跑）：青龙在 Termux 原生已经跑通，没必要为容器再花时间。
+真要再碰容器，先按 5.1 换 proot-me 5.3.0 验证 fork 是否恢复，再谈装什么。
 
 ---
 

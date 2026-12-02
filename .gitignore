@@ -25,3 +25,6 @@ vnc-lab/yb-js/
 .Trash-0/
 *.log
 .DS_Store
+
+# 青龙部署文件由 build-svc.sh 从 vnc-lab/qinglong/ 同步进 assets（含 2MB 的 sqlite3 绑定），不入库
+vnc-lab/apk-i18n/assets/ux-qinglong/

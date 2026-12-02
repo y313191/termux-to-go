@@ -48,6 +48,12 @@ public class UxAutomationDrawer extends ScrollView {
     private LinearLayout content;
     private TextView ocSubtitle;
     private TextView ocBadge;
+    private TextView qlSubtitle;
+    private TextView qlBadge;
+    /** 上次探测到的青龙状态；null = 还没探测过。 */
+    private Boolean qlUp;
+    /** 探测序号，用来丢掉过期的异步结果。 */
+    private int qlProbe;
 
     public UxAutomationDrawer(Context context) {
         super(context);
@@ -96,6 +102,10 @@ public class UxAutomationDrawer extends ScrollView {
         View card = openCodeCard();
         LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(-1, -2);
         content.addView(card, cardLp);
+
+        // ---- 服务面板
+        content.addView(sectionLabel("服务面板"));
+        content.addView(qinglongCard(), new LinearLayout.LayoutParams(-1, -2));
 
         // ---- 后续功能占位
         TextView more = new TextView(getContext());
@@ -166,7 +176,110 @@ public class UxAutomationDrawer extends ScrollView {
         return box;
     }
 
+    /** 青龙面板入口卡片：结构与 OpenCode 卡一致（图标 + 名称 + 状态胶囊 + 副标题）。 */
+    private View qinglongCard() {
+        LinearLayout box = new LinearLayout(getContext());
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setPadding(dp(10), dp(10), dp(10), dp(10));
+        box.setClickable(true);
+        box.setFocusable(true);
+
+        GradientDrawable bg = round(withAlpha(surface, 0xE6), 15, stroke);
+        box.setBackground(new RippleDrawable(
+                ColorStateList.valueOf(withAlpha(accent, 0x33)), bg, null));
+
+        UxQinglongIcon logo = new UxQinglongIcon(getContext());
+        box.addView(logo, new LinearLayout.LayoutParams(dp(38), dp(38)));
+
+        LinearLayout mid = new LinearLayout(getContext());
+        mid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams midLp = new LinearLayout.LayoutParams(0, -2, 1f);
+        midLp.leftMargin = dp(11);
+        box.addView(mid, midLp);
+
+        LinearLayout titleRow = new LinearLayout(getContext());
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        mid.addView(titleRow);
+
+        TextView name = new TextView(getContext());
+        name.setText("青龙面板");
+        name.setTextSize(13.5f);
+        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setTextColor(textMain);
+        titleRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        qlBadge = new TextView(getContext());
+        qlBadge.setTextSize(9.5f);
+        qlBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        qlBadge.setGravity(Gravity.CENTER);
+        qlBadge.setPadding(dp(7), dp(2), dp(7), dp(2));
+        titleRow.addView(qlBadge, new LinearLayout.LayoutParams(-2, -2));
+
+        qlSubtitle = new TextView(getContext());
+        qlSubtitle.setTextSize(10f);
+        qlSubtitle.setTextColor(withAlpha(textDim, 0xCC));
+        qlSubtitle.setPadding(0, dp(3), 0, 0);
+        qlSubtitle.setSingleLine(true);
+        qlSubtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        mid.addView(qlSubtitle);
+
+        box.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                tapQinglong();
+            }
+        });
+
+        refreshQinglong();
+        return box;
+    }
+
     // ------------------------------------------------------------------ actions
+
+    /**
+     * 三态：运行中 → 直接开浏览器；已部署 → 新标签启动；未部署 → 解包脚本再部署。
+     * 部署本身在终端里跑（几步 apt/npm，5-15 分钟），抽屉不阻塞。
+     */
+    private void tapQinglong() {
+        if (Boolean.TRUE.equals(qlUp)) {
+            UxQinglong.openPanel(getContext());
+            return;
+        }
+        closeDrawer();
+        String error;
+        if (UxQinglong.installed()) {
+            if (qlBadge != null) {
+                qlBadge.setText("启动中");
+                qlBadge.setTextColor(0xFFFFFFFF);
+                qlBadge.setBackground(round(accent, 99, 0));
+            }
+            error = UxSessionLauncher.start("青龙面板", UxQinglong.runCommand());
+        } else {
+            error = UxQinglong.extractInstaller(getContext());
+            if (error != null) {
+                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+                refreshQinglong();
+                return;
+            }
+            if (qlBadge != null) {
+                qlBadge.setText("部署中");
+                qlBadge.setTextColor(0xFFFFFFFF);
+                qlBadge.setBackground(round(accent, 99, 0));
+            }
+            error = UxSessionLauncher.start("青龙部署", UxQinglong.installCommand());
+        }
+        if (error != null) {
+            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+            refreshQinglong();
+            return;
+        }
+        postDelayed(new Runnable() {
+            public void run() {
+                refreshQinglong();
+            }
+        }, 15000L);
+    }
 
     private void installOpenCode() {
         closeDrawer();
@@ -241,6 +354,59 @@ public class UxAutomationDrawer extends ScrollView {
         ocSubtitle.setText(installed ? "已安装，点击可重装" : "一键安装 AI 编程助手");
     }
 
+    private void refreshQinglong() {
+        if (qlBadge == null || qlSubtitle == null) {
+            return;
+        }
+        paintQinglong(Boolean.TRUE.equals(qlUp));
+        probeQinglong();
+    }
+
+    /**
+     * 端口探测必须离开主线程（连一次本机端口，最长 350ms）。
+     * 先按上次结果画一版，探到结果再改，抽屉不会卡住。
+     */
+    private void probeQinglong() {
+        final int token = ++qlProbe;
+        new Thread(new Runnable() {
+            public void run() {
+                final boolean up = UxQinglong.httpAlive();
+                post(new Runnable() {
+                    public void run() {
+                        if (token != qlProbe) {
+                            return;
+                        }
+                        android.util.Log.i("UxAutomationDrawer", "ql probe -> " + up);
+                        qlUp = up;
+                        paintQinglong(up);
+                    }
+                });
+            }
+        }, "ql-probe").start();
+    }
+
+    private void paintQinglong(boolean up) {
+        if (qlBadge == null || qlSubtitle == null) {
+            return;
+        }
+        if (up) {
+            qlBadge.setText("运行中");
+            qlBadge.setTextColor(0xFFFFFFFF);
+            qlBadge.setBackground(round(0xFF16A34A, 99, 0));
+            qlSubtitle.setText("127.0.0.1:5700 · 点击打开面板");
+        } else if (UxQinglong.installed()) {
+            qlBadge.setText("启动");
+            qlBadge.setTextColor(0xFFFFFFFF);
+            qlBadge.setBackground(round(accent, 99, 0));
+            qlSubtitle.setText("已部署，点击启动面板");
+        } else {
+            qlBadge.setText("部署");
+            qlBadge.setTextColor(0xFFFFFFFF);
+            qlBadge.setBackground(round(accent, 99, 0));
+            qlSubtitle.setText("按需部署 · 定时任务面板");
+        }
+    }
+
     private boolean openCodeInstalled() {
         try {
             return new File(OPENCODE_BIN).exists();
@@ -254,6 +420,7 @@ public class UxAutomationDrawer extends ScrollView {
         super.onWindowVisibilityChanged(visibility);
         if (visibility == View.VISIBLE) {
             refreshOpenCode();
+            refreshQinglong();
         }
     }
 

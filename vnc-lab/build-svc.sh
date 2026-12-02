@@ -221,6 +221,38 @@ grep -q 'toggleMouseMode' "$L/apk-i18n/smali_classes9/com/termux/app/ux/UxVncPag
   || { echo "!! 校验失败: VNC 缺少鼠标模式切换"; exit 1; }
 grep -q 'setVncFullscreen' "$L/apk-i18n/smali_classes9/com/termux/app/ux/UxShellActivity.smali" \
   || { echo "!! 校验失败: 全屏未联动隐藏远程页头部"; exit 1; }
+
+# 青龙面板（抽屉 → 服务面板）：部署脚本单一来源是 vnc-lab/qinglong/，构建时同步进 assets
+mkdir -p "$L/apk-i18n/assets/ux-qinglong"
+cp -f "$L/qinglong/install.sh" "$L/apk-i18n/assets/ux-qinglong/install.sh"
+cp -f "$L/qinglong/node_sqlite3.node" "$L/apk-i18n/assets/ux-qinglong/node_sqlite3.node"
+[ -s "$L/apk-i18n/assets/ux-qinglong/install.sh" ] \
+  || { echo "!! 同步青龙部署脚本失败"; exit 1; }
+# sqlite3 预编译绑定约 2MB，少了它设备上必然要现编（node-addon-api 会撞 clang 报错）
+[ -s "$L/apk-i18n/assets/ux-qinglong/node_sqlite3.node" ] \
+  || { echo "!! 同步青龙 sqlite3 绑定失败"; exit 1; }
+[ -f "$DST/UxQinglong.smali" ] || { echo "!! 校验失败: UxQinglong 类缺失"; exit 1; }
+[ -f "$DST/UxQinglongIcon.smali" ] || { echo "!! 校验失败: UxQinglongIcon 类缺失"; exit 1; }
+# 注意：smali 里中文是 \uXXXX 转义，校验只认方法名/路径这类 ASCII 特征
+check "青龙卡片构建" qinglongCard "$DST/UxAutomationDrawer.smali"
+check "青龙卡片点击" tapQinglong "$DST/UxAutomationDrawer.smali"
+check "青龙状态刷新" refreshQinglong "$DST/UxAutomationDrawer.smali"
+check "青龙解包路径" 'ux-qinglong' "$DST/UxQinglong.smali"
+check "青龙绑定解包" 'node_sqlite3.node' "$DST/UxQinglong.smali"
+check "青龙运行判定" '/proc/net/tcp' "$DST/UxQinglong.smali"
+# 青龙监听 :::5700（IPv6），只在 tcp6 表里；Android 还可能过滤 /proc/net，需进程表兜底
+check "青龙 IPv6 判定" '/proc/net/tcp6' "$DST/UxQinglong.smali"
+check "青龙进程兜底" 'build/app.js' "$DST/UxQinglong.smali"
+check "青龙 pid 判定" 'panel.pid' "$DST/UxQinglong.smali"
+check "青龙 pid 判定" 'panel.pid' "$DST/UxQinglong.smali"
+check "青龙部署目录" '\.ql' "$DST/UxQinglong.smali"
+# 路线是 Termux 原生：脚本里不许再出现容器调用（容器在本机第一次 fork 就挂死，
+# 结论见 AGENTS.md 5.5）。只认真正的命令行调用，避开注释里的踩坑记录。
+grep -Eq '^[^#]*(proot|rootfs|unshare)' "$L/apk-i18n/assets/ux-qinglong/install.sh" \
+  && { echo "!! 校验失败: 青龙安装脚本还在走容器路线"; exit 1; }
+check "青龙跳过 postinstall" 'ignore-scripts' "$L/apk-i18n/assets/ux-qinglong/install.sh"
+check "青龙 execPath 修正" 'nodefix.js' "$L/apk-i18n/assets/ux-qinglong/install.sh"
+check "青龙启动入口" 'static/build/app.js' "$L/apk-i18n/assets/ux-qinglong/install.sh"
 true
 
 echo "[6/7] apktool 构建 + apksigner 签名..."

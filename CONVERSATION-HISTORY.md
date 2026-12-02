@@ -261,15 +261,36 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
 
 ---
 
+#### v36：终端抽屉加青龙面板卡片（Termux 原生，按需部署）
+
+> 用户：「在终端会话页面，抽屉侧边栏里（已有自动化 OpenCode）加一个部署青龙面板的自动脚本，
+> 做一个类似 OpenCode 的卡片，点了就能自动部署」「这个是按需要部署的」
+
+- 先按用户提示试容器（proot + Debian rootfs），**四次复现一 fork 就死锁**，dpkg 必挂 → 放弃（详见 AGENTS 5.5）。
+- 转原生：`npm i -g @whyour/qinglong@2.24.0 --ignore-scripts` + 随 APK 分发预编译
+  `node_sqlite3.node`（两份 sqlite3 都要放）+ `nodefix.js` 修 `process.execPath` +
+  `sed` 把 5 处 `shell: '/bin/bash'` 改成 `$PREFIX/bin/bash`（否则任务一跑就 `spawn ENOENT`）。
+  前端由 Express 自带托管，不需要 nginx；`static/build/app.js` 直跑，绕过只认 alpine/debian 的 `start.sh`。
+- 卡片三态（部署 / 启动 / 运行中），状态靠**后台线程连 127.0.0.1:5700** 判定 ——
+  `/proc/net/tcp*` 在 App 域被过滤、跨进程 `/proc/<pid>` 也 stat 不到，文件判定连错三次。
+- 真机验证：卡片显示「部署」→ 点击解包 + 装（10s，npm 已有则跳过）→「启动」→ 面板起来
+  （`HTTP service started on :::5700`，任务退出码 0）→ 再点直接开浏览器到登录页。
+- 数据在 `~/.ql/data`，账号 `admin`/`admin123`（**尚未改**）。`~/.qinglong`（466MB，容器尝试的残留）待用户确认后删。
+
+---
+
 ## 待办 / 悬而未决
 
 1. 问 AI 若要**流式**：得放弃"空输出检测"（去掉 `tee`），或换一个能分配 pty 的方案
    （Termux 里没有 `script`/`stdbuf`，需要自己起一个 pty 转发）。
-2. 抽屉里继续加卡片（`tile()` 现成）；问 AI 可扩展多轮/多文件。
-3. 容器改脚本化安装时，直接套 `AGENTS.md` 5.1 的结论，**不要**重新验证 seccomp / `--link2symlink`。
+2. 抽屉里继续加卡片（照 OpenCode / 青龙三态卡抄）；问 AI 可扩展多轮/多文件。
+3. 容器路线：`AGENTS.md` 5.5 已定性（v36 用 Termux proot 又挂了一次），**不要再拿它装青龙**；
+   若真要碰，先按 5.1 换 proot-me 5.3.0 验证 fork。
 4. **脚本签到已整体下线（v35）**：想签 App（淘宝/汽水音乐）就必须动屏幕，cron 脚本这条路走不通
    （汽水音乐接口要 `x-helios`/`x-medusa` 签名）。`tasks/` 下的任务脚本随目录一起删了，
    若哪天要签「有公开 HTTP 接口」的站点，按 AGENTS 5.4 的经验重做，别直接复活 v33。
-5. 智能录制已整体下线（v32）。用户要的「抗遮挡/抗加载慢的签到」目前**没有方案**：
+5. 青龙面板：账号还是默认 `admin`/`admin123`，且监听 `0.0.0.0:5700`（局域网可达），建议改密码；
+   容器尝试残留的 `~/.qinglong`（466MB）待用户确认后删。
+6. 智能录制已整体下线（v32）。用户要的「抗遮挡/抗加载慢的签到」目前**没有方案**：
    现有的多点点击器只能按坐标点。若用户再提，先解决 AGENTS 5.3 列的「看得见 + 改得动」，
    别直接照 v31 重写一遍。
