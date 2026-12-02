@@ -256,6 +256,11 @@ grep -Eq '^[^#]*(proot|rootfs|unshare)' "$L/apk-i18n/assets/ux-qinglong/install.
 check "青龙跳过 postinstall" 'ignore-scripts' "$L/apk-i18n/assets/ux-qinglong/install.sh"
 check "青龙 execPath 修正" 'nodefix.js' "$L/apk-i18n/assets/ux-qinglong/install.sh"
 check "青龙启动入口" 'static/build/app.js' "$L/apk-i18n/assets/ux-qinglong/install.sh"
+# 依赖预装（v36 后半）：三组都要在，缺失任一说明清单被误删
+check "青龙依赖-Linux库" 'libxslt libjpeg-turbo libpng freetype' "$L/apk-i18n/assets/ux-qinglong/install.sh"
+check "青龙依赖-node" 'axios crypto-js png-js jsdom' "$L/apk-i18n/assets/ux-qinglong/install.sh"
+check "青龙依赖-python" 'requests httpx pycryptodome Pillow' "$L/apk-i18n/assets/ux-qinglong/install.sh"
+check "青龙依赖-NODE_PATH" 'NODE_PATH=' "$L/apk-i18n/assets/ux-qinglong/install.sh"
 true
 
 echo "[6/7] apktool 构建 + apksigner 签名..."

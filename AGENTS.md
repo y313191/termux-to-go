@@ -308,6 +308,18 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
   青龙 fork 子进程会 `bad ELF magic`。
 - `run.sh` 自带**单实例**判断（连 5700，通了就提示已在运行并退出）：重复启动会让 gRPC
   子服务抢 5500，刷一屏 `EADDRINUSE`；同时把 `$$` 写进 `~/.ql/panel.pid` 给抽屉兜底。
+- **脚本依赖预装（v36 后半）**：青龙「依赖管理」里点安装，在 Termux 里**多数装不了**——
+  Linux 依赖走 `apt`/`apk`（Termux 是 `pkg`）、node.js 依赖走 `pnpm`（没装）。所以
+  `install.sh` 的 `[4/7]` 步骤改成手动预装，三组都「已装则跳过」、失败只 warn 不中断：
+  1. **Linux 编译库**：`pkg install libxslt libjpeg-turbo libpng freetype`（lxml/Pillow
+     编译时的底层库；`gcc`→`clang-21`、`make`、`python` 头文件已由基础环境覆盖）；
+  2. **node.js**：`npm install -g axios crypto-js png-js jsdom moment date-fns qs
+     tough-cookie json5 ws@7.4.3 jieba` —— 但 npm 全局包 `require` 不到，必须 `run.sh`
+     里给面板 `env` 加 `NODE_PATH=$PREFIX/lib/node_modules`（任务经 bash spawn 会继承）；
+  3. **python**：`pip3 install requests httpx pycryptodome Pillow lxml beautifulsoup4
+     pyquery rsa pyaes ping3 canvas PyExecJS`。青龙默认用系统 `python3`+`pip3` 装系统
+     site-packages，装完就能 import。带 C 扩展的（lxml/Pillow/canvas）现场编译，
+     单个 4-5 分钟，`--no-cache-dir` 避免 Android 下缓存路径报错。
 - 已知无害报错：`[setSystemTimezone error] Invalid timezone` —— 它要求
   `/usr/share/zoneinfo/<tz>` 存在（glibc 路径），Android 没有；`run.sh` 已显式 `TZ=Asia/Shanghai`。
 - **停止 / 看日志（v36 后半）**：运行中时卡片胶囊下方多一行操作区（`actionChip()`），

@@ -39,7 +39,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)             # 本脚本与 node_sqlite3.node
 printf '\033[1m青龙面板部署\033[0m  版本 %s · 端口 %s\n' "$QL_VERSION" "$PORT"
 
 # ------------------------------------------------------------------ 1. 基础环境
-step "[1/6] 检查基础环境"
+step "[1/7] 检查基础环境"
 if ! have node; then
     info "安装 Node.js（首包较大，请耐心等）…"
     pkg install -y nodejs || die "nodejs 安装失败"
@@ -56,7 +56,7 @@ fi
 have npm || die "npm 不可用（pkg install nodejs 应自带 npm）"
 
 # ------------------------------------------------------------------ 2. 下载青龙
-step "[2/6] 下载青龙 $QL_VERSION"
+step "[2/7] 下载青龙 $QL_VERSION"
 if [ -f "$Q/static/build/app.js" ] && [ "$(node -p "require('$Q/package.json').version" 2>/dev/null)" = "$QL_VERSION" ]; then
     info "已是最新，跳过"
 else
@@ -69,7 +69,7 @@ fi
 [ -f "$Q/static/build/app.js" ] || die "青龙没装完整：缺 static/build/app.js"
 
 # ------------------------------------------------------------------ 3. sqlite3 原生绑定
-step "[3/6] 写入 sqlite3 原生绑定"
+step "[3/7] 写入 sqlite3 原生绑定"
 [ -f "$HERE/node_sqlite3.node" ] || die "缺少 node_sqlite3.node（应与 install.sh 同目录）"
 # 青龙有两份 sqlite3：主依赖 1.1.4 和 @keyv/sqlite 内嵌的 5.x，N-API 二进制通用。
 # 但两者找文件的目录名不一样：1.1.4 认 napi-v6-android-arm64，5.x 认 node-v<ABI>-android-arm64，
@@ -107,8 +107,47 @@ check_mod "$Q/node_modules/sqlite3" "青龙主依赖"
     && check_mod "$Q/node_modules/@keyv/sqlite/node_modules/sqlite3" "@keyv/sqlite"
 info "sqlite3 加载正常"
 
-# ------------------------------------------------------------------ 4. 启动脚本
-step "[4/6] 生成启动脚本"
+# ------------------------------------------------------------------ 4. 依赖预装
+step "[4/7] 预装脚本依赖（Linux / node.js / python）"
+
+# 4.1 Linux 编译库：青龙的「Linux 依赖」用 apt/apk，Termux 没有，只能手动映射成 pkg 包。
+#     下面这些是 python 组装 lxml/Pillow 等带 C 扩展的包时编译所需的底层库。
+#     gcc(→clang-21)/make/python(含头文件)/libxml2/libmagic/openssl/zlib 已在基础环境里。
+info "安装编译依赖库（lxml / Pillow 等需要）…"
+pkg install -y libxslt libjpeg-turbo libpng freetype 2>&1 | tail -1 || warn "编译库安装失败（不影响纯 Python 包）"
+
+# 4.2 node.js 依赖：青龙默认用 pnpm 装，Termux 里没有 pnpm，改用 npm 全局装。
+#     青龙跑 node 脚本时用 bash spawn，会继承面板的 NODE_PATH（run.sh 里已设置），
+#     所以全局装的包能被 require 到。全部「已装则跳过」，可重复执行。
+NODE_DEPS="axios crypto-js png-js jsdom moment date-fns qs tough-cookie json5 ws@7.4.3 jieba"
+info "安装 node.js 依赖（npm 全局）…"
+for dep in $NODE_DEPS; do
+    pkg_name=${dep%@*}
+    if [ -d "$PREFIX/lib/node_modules/$pkg_name" ]; then
+        info "  ✓ $pkg_name 已装"
+    else
+        npm install -g "$dep" --no-fund --no-audit --loglevel=error \
+            || warn "  ✗ $dep 安装失败"
+    fi
+done
+
+# 4.3 python 依赖：青龙默认用系统 python3 + pip3，装到系统 site-packages 即可 import。
+#     带 C 扩展的包（lxml/Pillow/canvas）会现场编译，clang 已有，较慢（单个几分钟）。
+#     注：canvas 在本机装不上——它新版依赖 cryptography（构建期需要 Rust），Termux 没装 rust；
+#     失败只 warn 不中断，绝大多数青龙脚本用不到 canvas（仅「生成验证码图」类场景需要）。
+PY_DEPS="requests httpx pycryptodome Pillow lxml beautifulsoup4 pyquery rsa pyaes ping3 canvas PyExecJS"
+info "安装 python 依赖（pip3，带 C 扩展的会编译，较慢）…"
+for dep in $PY_DEPS; do
+    if python3 -c "import importlib.util; exit(0 if importlib.util.find_spec('${dep%%[<=>!~]*}'.replace('-','_')) else 1)" 2>/dev/null; then
+        info "  ✓ ${dep%%[<=>!~]*} 已装"
+    else
+        pip3 install --no-cache-dir "$dep" 2>&1 | tail -1 \
+            || warn "  ✗ $dep 安装失败"
+    fi
+done
+
+# ------------------------------------------------------------------ 5. 启动脚本
+step "[5/7] 生成启动脚本"
 
 # 青龙所有定时任务都写死 shell: '/bin/bash'，Android 没有 /bin 目录。nodefix.js 里虽然
 # 也包了一层 child_process，但它对「没带 -r 预加载的子进程」无效（实测任务进程偶尔会这样），
@@ -173,7 +212,11 @@ cd "$Q" || { echo "青龙没装好：$Q"; exit 1; }
 # 抽屉靠这个 pid 判断「运行中」（Android 会过滤 /proc/net，端口不一定看得见）
 echo $$ > "$D/panel.pid"
 echo "青龙面板启动中 … http://127.0.0.1:5700"
-exec env TZ=Asia/Shanghai QL_DIR="$Q" QL_DATA_DIR="$D/data" node -r "$D/nodefix.js" static/build/app.js
+# NODE_PATH 让任务脚本 require 到 npm 全局装的包（青龙默认 pnpm 装，Termux 改 npm -g）
+exec env TZ=Asia/Shanghai \
+    NODE_PATH="$PREFIX/lib/node_modules" \
+    QL_DIR="$Q" QL_DATA_DIR="$D/data" \
+    node -r "$D/nodefix.js" static/build/app.js
 EOS
 
 chmod 755 "$QL/run.sh"
@@ -226,14 +269,14 @@ chmod 755 "$QL/log.sh"
 
 info "run.sh / stop.sh / log.sh / nodefix.js 就绪"
 
-# ------------------------------------------------------------------ 5. 自检
-step "[5/6] 自检"
+# ------------------------------------------------------------------ 6. 自检
+step "[6/7] 自检"
 info "安装目录：$QL"
 info "数据目录：$DATA"
 [ -d "$DATA/db" ] && info "已有数据库，登录信息会保留" || info "首次启动会引导创建管理员账号"
 
-# ------------------------------------------------------------------ 6. 完成
-step "[6/6] 完成"
+# ------------------------------------------------------------------ 7. 完成
+step "[7/7] 完成"
 touch "$MARK"
 printf '\n  \033[1;32m青龙面板已部署\033[0m\n\n'
 printf '  启动：  bash ~/.ql/run.sh   （或点抽屉里的「青龙面板」卡片）\n'

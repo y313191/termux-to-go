@@ -281,6 +281,12 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
   `log.sh`（前台 `tail -f`）。卡片运行中态多一行「停止 / 看日志」两个 `actionChip()` 按钮。
   真机验证完整链路：卡片启动 → 运行中显示两按钮 → 点停止（5700 释放、worker 无残留）→ 点看日志（实时 tail）。
   关键教训：别用 SSH `setsid` 起面板来测停止（进程组隔离导致 kill 送不到信号），真实链路是卡片前台启动。
+- **补充（同日）**：用户问「依赖管理里的 Linux/node.js/python 三组能不能部署时就装好」。结论：青龙
+  默认装不了——Linux 依赖走 apt/apk（Termux 用 pkg）、node.js 走 pnpm（没装）。改在 `install.sh`
+  `[4/7]` 步骤手动预装：Linux 编译库 `pkg install libxslt libjpeg-turbo libpng freetype`；
+  node.js `npm -g` 装 11 包 + `run.sh` 加 `NODE_PATH`（否则 require 不到）；python `pip3` 装 12 包
+  （带 C 扩展的现场编译，单个 4-5 分钟）。唯一装不上的是 `canvas`（依赖 cryptography→要 Rust）。
+  已实测：node 全局包带 NODE_PATH 可 require、python 包可 import、面板进程环境已带 NODE_PATH。
 
 ---
 
