@@ -50,6 +50,10 @@ public class UxAutomationDrawer extends ScrollView {
     private TextView ocBadge;
     private TextView qlSubtitle;
     private TextView qlBadge;
+    /** 运行中出现的操作行：停止 + 看日志。非运行态隐藏。 */
+    private View qlActions;
+    private TextView qlStop;
+    private TextView qlLog;
     /** 上次探测到的青龙状态；null = 还没探测过。 */
     private Boolean qlUp;
     /** 探测序号，用来丢掉过期的异步结果。 */
@@ -225,6 +229,32 @@ public class UxAutomationDrawer extends ScrollView {
         qlSubtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
         mid.addView(qlSubtitle);
 
+        // 运行中才出现的操作行：停止 + 看日志（平时 GONE，不占高）
+        qlActions = new LinearLayout(getContext());
+        ((LinearLayout) qlActions).setOrientation(LinearLayout.HORIZONTAL);
+        ((LinearLayout) qlActions).setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(-1, -2);
+        actLp.topMargin = dp(7);
+        mid.addView(qlActions, actLp);
+
+        qlStop = actionChip("停止");
+        qlStop.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                stopQinglong();
+            }
+        });
+        ((LinearLayout) qlActions).addView(qlStop, new LinearLayout.LayoutParams(-2, -2));
+
+        qlLog = actionChip("看日志");
+        qlLog.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                showQinglongLog();
+            }
+        });
+        LinearLayout.LayoutParams logLp = new LinearLayout.LayoutParams(-2, -2);
+        logLp.leftMargin = dp(8);
+        ((LinearLayout) qlActions).addView(qlLog, logLp);
+
         box.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 tapQinglong();
@@ -279,6 +309,31 @@ public class UxAutomationDrawer extends ScrollView {
                 refreshQinglong();
             }
         }, 15000L);
+    }
+
+    /** 停止面板：新开标签跑 stop.sh，结尾停住等回车。 */
+    private void stopQinglong() {
+        closeDrawer();
+        String error = UxSessionLauncher.start("停止青龙", UxQinglong.stopCommand());
+        if (error != null) {
+            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // 停完刷新状态；给 stop.sh 足够时间（kill + sleep 1）
+        postDelayed(new Runnable() {
+            public void run() {
+                refreshQinglong();
+            }
+        }, 4000L);
+    }
+
+    /** 看日志：新开标签 tail -f，Ctrl-C 退出。 */
+    private void showQinglongLog() {
+        closeDrawer();
+        String error = UxSessionLauncher.start("青龙日志", UxQinglong.logCommand());
+        if (error != null) {
+            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void installOpenCode() {
@@ -393,17 +448,26 @@ public class UxAutomationDrawer extends ScrollView {
             qlBadge.setText("运行中");
             qlBadge.setTextColor(0xFFFFFFFF);
             qlBadge.setBackground(round(0xFF16A34A, 99, 0));
-            qlSubtitle.setText("127.0.0.1:5700 · 点击打开面板");
+            qlSubtitle.setText("127.0.0.1:5700 · 点击卡片打开面板");
+            if (qlActions != null) {
+                qlActions.setVisibility(View.VISIBLE);
+            }
         } else if (UxQinglong.installed()) {
             qlBadge.setText("启动");
             qlBadge.setTextColor(0xFFFFFFFF);
             qlBadge.setBackground(round(accent, 99, 0));
             qlSubtitle.setText("已部署，点击启动面板");
+            if (qlActions != null) {
+                qlActions.setVisibility(View.GONE);
+            }
         } else {
             qlBadge.setText("部署");
             qlBadge.setTextColor(0xFFFFFFFF);
             qlBadge.setBackground(round(accent, 99, 0));
             qlSubtitle.setText("按需部署 · 定时任务面板");
+            if (qlActions != null) {
+                qlActions.setVisibility(View.GONE);
+            }
         }
     }
 
@@ -433,6 +497,21 @@ public class UxAutomationDrawer extends ScrollView {
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setTextColor(withAlpha(textDim, 0xA8));
         t.setPadding(dp(4), dp(15), dp(4), dp(7));
+        return t;
+    }
+
+    /** 小操作按钮（停止 / 看日志），描边胶囊样式。 */
+    private TextView actionChip(String text) {
+        TextView t = new TextView(getContext());
+        t.setText(text);
+        t.setTextSize(10f);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(10), dp(3), dp(10), dp(3));
+        t.setTextColor(accent);
+        t.setBackground(round(withAlpha(accent, 0x14), 99, 0));
+        t.setClickable(true);
+        t.setFocusable(true);
         return t;
     }
 

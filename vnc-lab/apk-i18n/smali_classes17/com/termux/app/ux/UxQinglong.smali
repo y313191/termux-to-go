@@ -1175,10 +1175,19 @@
     throw p0
 .end method
 
+.method public static logCommand()Ljava/lang/String;
+    .locals 1
+
+    .line 286
+    const-string v0, "cd ~ && bash ~/.ql/log.sh"
+
+    return-object v0
+.end method
+
 .method public static openPanel(Landroid/content/Context;)V
     .locals 3
 
-    .line 280
+    .line 291
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -1192,31 +1201,31 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 281
+    .line 292
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 282
+    .line 293
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 285
+    .line 296
     goto :goto_0
 
-    .line 283
+    .line 294
     :catchall_0
     move-exception p0
 
-    .line 284
+    .line 295
     const-string v0, "UxQinglong"
 
     const-string v1, "open panel failed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 286
+    .line 297
     :goto_0
     return-void
 .end method
@@ -1644,4 +1653,13 @@
 
     :goto_0
     return v0
+.end method
+
+.method public static stopCommand()Ljava/lang/String;
+    .locals 1
+
+    .line 280
+    const-string v0, "cd ~ && bash ~/.ql/stop.sh; echo; echo \'\u6309\u56de\u8f66\u5173\u95ed\u6b64\u6807\u7b7e \u2026\'; read -r _"
+
+    return-object v0
 .end method

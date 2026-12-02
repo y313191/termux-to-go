@@ -310,6 +310,18 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
   子服务抢 5500，刷一屏 `EADDRINUSE`；同时把 `$$` 写进 `~/.ql/panel.pid` 给抽屉兜底。
 - 已知无害报错：`[setSystemTimezone error] Invalid timezone` —— 它要求
   `/usr/share/zoneinfo/<tz>` 存在（glibc 路径），Android 没有；`run.sh` 已显式 `TZ=Asia/Shanghai`。
+- **停止 / 看日志（v36 后半）**：运行中时卡片胶囊下方多一行操作区（`actionChip()`），
+  两个按钮 —— 「停止」`UxQinglong.stopCommand()` 跑 `~/.ql/stop.sh`，「看日志」
+  `UxQinglong.logCommand()` 跑 `~/.ql/log.sh`（前台 `tail -f`）。
+  - `stop.sh` 核心 = **只 `kill panel.pid` 主进程 + 兜底清它「提前记录」的直接子进程**。
+    青龙 worker 是主进程子进程，主进程 SIGTERM 会优雅清理，但 worker 可能变孤儿继续占 5700，
+    所以要在 kill 前先 `CHILDREN=$(pgrep -P $ROOT)` 记下 pid，再逐个 kill。
+  - **别用 `pgrep -f` 匹配命令行**：App 终端（TermuxActivity fork 的 shell）里 procps 对
+    `/proc` 的可见性与 sshd 不同，`pgrep -f "build/app.js"` 匹配不到；而且 SSH 里
+    `pgrep -f` 还会匹配到「含该字符串的查询命令自身」造成误判。
+  - 面板通过卡片「启动」时是**前台**跑在终端会话里（父进程是终端，不是 1）；`setsid`
+    启动的面板（父进程是 1）走 App 的 `kill` 反而可能因进程组隔离送不到信号 ——
+    真实链路「卡片启动 → 卡片停止」已经验证通过，别再用 SSH `setsid` 起面板来测停止。
 
 ### 4.8 长按「问 AI」
 

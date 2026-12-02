@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
     .locals 0
 
-    .line 169
+    .line 173
     iput-object p1, p0, Lcom/termux/app/ux/UxAutomationDrawer$1;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 171
+    .line 175
     iget-object p1, p0, Lcom/termux/app/ux/UxAutomationDrawer$1;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAutomationDrawer;->access$000(Lcom/termux/app/ux/UxAutomationDrawer;)V
 
-    .line 172
+    .line 176
     return-void
 .end method

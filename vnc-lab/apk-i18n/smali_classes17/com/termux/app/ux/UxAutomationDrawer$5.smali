@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxAutomationDrawer;->probeQinglong()V
+    value = Lcom/termux/app/ux/UxAutomationDrawer;->tapQinglong()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxAutomationDrawer;
 
-.field final synthetic val$token:I
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxAutomationDrawer;I)V
+.method constructor <init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 371
+    .line 307
     iput-object p1, p0, Lcom/termux/app/ux/UxAutomationDrawer$5;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
-
-    iput p2, p0, Lcom/termux/app/ux/UxAutomationDrawer$5;->val$token:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,22 +36,13 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 1
 
-    .line 373
-    invoke-static {}, Lcom/termux/app/ux/UxQinglong;->httpAlive()Z
+    .line 309
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer$5;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
 
-    move-result v0
+    invoke-static {v0}, Lcom/termux/app/ux/UxAutomationDrawer;->access$400(Lcom/termux/app/ux/UxAutomationDrawer;)V
 
-    .line 374
-    iget-object v1, p0, Lcom/termux/app/ux/UxAutomationDrawer$5;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
-
-    new-instance v2, Lcom/termux/app/ux/UxAutomationDrawer$5$1;
-
-    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxAutomationDrawer$5$1;-><init>(Lcom/termux/app/ux/UxAutomationDrawer$5;Z)V
-
-    invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->post(Ljava/lang/Runnable;)Z
-
-    .line 384
+    .line 310
     return-void
 .end method

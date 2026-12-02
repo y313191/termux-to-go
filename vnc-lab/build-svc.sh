@@ -244,8 +244,11 @@ check "青龙运行判定" '/proc/net/tcp' "$DST/UxQinglong.smali"
 check "青龙 IPv6 判定" '/proc/net/tcp6' "$DST/UxQinglong.smali"
 check "青龙进程兜底" 'build/app.js' "$DST/UxQinglong.smali"
 check "青龙 pid 判定" 'panel.pid' "$DST/UxQinglong.smali"
-check "青龙 pid 判定" 'panel.pid' "$DST/UxQinglong.smali"
 check "青龙部署目录" '\.ql' "$DST/UxQinglong.smali"
+check "青龙停止命令" 'stop.sh' "$DST/UxQinglong.smali"
+check "青龙日志命令" 'log.sh' "$DST/UxQinglong.smali"
+check "青龙停止动作" stopQinglong "$DST/UxAutomationDrawer.smali"
+check "青龙日志动作" showQinglongLog "$DST/UxAutomationDrawer.smali"
 # 路线是 Termux 原生：脚本里不许再出现容器调用（容器在本机第一次 fork 就挂死，
 # 结论见 AGENTS.md 5.5）。只认真正的命令行调用，避开注释里的踩坑记录。
 grep -Eq '^[^#]*(proot|rootfs|unshare)' "$L/apk-i18n/assets/ux-qinglong/install.sh" \

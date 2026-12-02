@@ -177,7 +177,54 @@ exec env TZ=Asia/Shanghai QL_DIR="$Q" QL_DATA_DIR="$D/data" node -r "$D/nodefix.
 EOS
 
 chmod 755 "$QL/run.sh"
-info "run.sh / nodefix.js 就绪"
+
+# 停止脚本：kill panel.pid 主进程，并兜底清掉它的直接子进程（worker）。
+# 不依赖 pgrep -f（App 终端里 procps 对 /proc 可见性与 sshd 不同，匹配不到）。
+cat > "$QL/stop.sh" <<'EOS'
+#!/data/data/com.termux/files/usr/bin/bash
+# 由 install.sh 生成：停止青龙面板（杀主进程 + 兜底清 worker 子进程）
+D="$HOME/.ql"
+if [ ! -s "$D/panel.pid" ]; then
+    echo "青龙面板没在运行（没有 panel.pid）"
+    exit 0
+fi
+ROOT=$(cat "$D/panel.pid")
+# 先记下主进程的直接子进程，主进程退出后它们可能变孤儿，得提前拿 pid
+CHILDREN=$(pgrep -P "$ROOT" 2>/dev/null)
+# 优雅停止：SIGTERM 让青龙主进程自行清理
+if kill -0 "$ROOT" 2>/dev/null; then
+    kill "$ROOT" 2>/dev/null
+fi
+sleep 2
+# 主进程没退干净就 SIGKILL
+if kill -0 "$ROOT" 2>/dev/null; then
+    kill -9 "$ROOT" 2>/dev/null
+fi
+# 兜底：worker 可能变成孤儿继续占着 5700，逐个清掉（再递归清它们的子进程）
+for c in $CHILDREN; do
+    [ -n "$c" ] && kill "$c" 2>/dev/null
+done
+sleep 1
+for c in $CHILDREN; do
+    [ -n "$c" ] && kill -9 "$c" 2>/dev/null
+done
+rm -f "$D/panel.pid"
+echo "青龙面板已停止"
+EOS
+chmod 755 "$QL/stop.sh"
+
+# 日志脚本：前台 tail -f 面板日志，Ctrl-C 退出不影响面板本身
+cat > "$QL/log.sh" <<'EOS'
+#!/data/data/com.termux/files/usr/bin/bash
+# 由 install.sh 生成：实时查看青龙面板日志（Ctrl-C 退出，不影响面板）
+LOG="$HOME/.ql/panel.log"
+[ -f "$LOG" ] || { echo "还没有日志（面板尚未用后台方式启动过）：$LOG"; exit 1; }
+echo "实时日志：$LOG（Ctrl-C 退出）"
+tail -n 50 -f "$LOG"
+EOS
+chmod 755 "$QL/log.sh"
+
+info "run.sh / stop.sh / log.sh / nodefix.js 就绪"
 
 # ------------------------------------------------------------------ 5. 自检
 step "[5/6] 自检"
@@ -190,6 +237,8 @@ step "[6/6] 完成"
 touch "$MARK"
 printf '\n  \033[1;32m青龙面板已部署\033[0m\n\n'
 printf '  启动：  bash ~/.ql/run.sh   （或点抽屉里的「青龙面板」卡片）\n'
+printf '  停止：  bash ~/.ql/stop.sh\n'
+printf '  日志：  bash ~/.ql/log.sh\n'
 printf '  地址：  http://127.0.0.1:5700\n'
 printf '  数据：  ~/.ql/data\n\n'
 printf '  提示：面板默认只监听本机；要局域网访问请自行改端口转发，并务必设置强密码。\n\n'

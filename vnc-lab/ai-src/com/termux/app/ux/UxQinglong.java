@@ -275,6 +275,17 @@ public final class UxQinglong {
         return "cd ~ && bash ~/.ql/run.sh";
     }
 
+    /** 停止命令：走 stop.sh，杀整个进程树（含 gRPC 子服务），结尾停住等回车看结果。 */
+    public static String stopCommand() {
+        return "cd ~ && bash ~/.ql/stop.sh; "
+                + "echo; echo '按回车关闭此标签 …'; read -r _";
+    }
+
+    /** 看日志命令：前台 tail -f，Ctrl-C 退出不影响面板。 */
+    public static String logCommand() {
+        return "cd ~ && bash ~/.ql/log.sh";
+    }
+
     public static void openPanel(Context ctx) {
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(PANEL_URL));
