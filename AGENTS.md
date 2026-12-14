@@ -565,6 +565,10 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
   MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
   会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
+- **二级页必须带返回按钮**：从「更多」进入的页面（工具/设置/OpenVpn Core）标题行左侧统一放
+  `ux_ic_back` 的 40dp 圆形按钮（`UxTokens.pill(activity,false)` 底、contentDescription「返回」），
+  点击 `activity.switchTo(UxTabNav.MORE_PAGE)`；同时保留 `onBackPressed()` 走同一路径。
+  新建二级页时两处都要加，否则只能靠系统返回键。
 - **页面版式（2026-12-14 优化）**：配置条目改**两行**——首行文件名 + 操作，次行
   `host:port · 协议 · tun` 独占整宽（原来三项挤一行，副标题被截成 `8.217.193.93:10...`）；
   选中态是「当前」淡底 pill，未选中是「选择」pill，「删除」降为无底灰字，主次分明。

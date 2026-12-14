@@ -147,10 +147,32 @@ public class UxVpnPage extends UxBasePage {
         LinearLayout head = new LinearLayout(activity);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(0, dp(18), 0, dp(4));
         body.addView(head, new LinearLayout.LayoutParams(-1, -2));
 
+        // 返回按钮：与工具页/设置页一致，回「更多」
+        ImageView back = new ImageView(activity);
+        int bres = resDrawable("ux_ic_back");
+        if (bres != 0) {
+            back.setImageResource(bres);
+        }
+        back.setColorFilter(UxTokens.INK);
+        back.setPadding(dp(8), dp(8), dp(8), dp(8));
+        back.setBackground(UxTokens.pill(activity, false));
+        back.setClickable(true);
+        back.setContentDescription("返回");
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                activity.switchTo(UxTabNav.MORE_PAGE);
+            }
+        });
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(40), dp(40));
+        blp.rightMargin = dp(10);
+        head.addView(back, blp);
+
         TextView title = new TextView(activity);
-        title.setText("OpenVPN 全局代理");
+        title.setText("OpenVpn Core");
         title.setTextSize(UxTokens.FS_H1);
         title.setTypeface(UxTokens.titleFace());
         title.setTextColor(UxTokens.INK);

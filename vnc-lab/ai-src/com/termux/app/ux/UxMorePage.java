@@ -80,7 +80,7 @@ public class UxMorePage extends UxBasePage {
                     }
                 }));
 
-        content.addView(entryCard("设置", "偏好、Hosts 管理、检查更新、深色模式",
+        content.addView(entryCard("设置", "软件环境设置以及Hosts和软件更新检测......",
                 "ux_ic_settings", new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -88,7 +88,7 @@ public class UxMorePage extends UxBasePage {
                     }
                 }));
 
-        content.addView(entryCard("OpenVPN 全局代理", "导入 .ovpn，代理手机所有 App 流量",
+        content.addView(entryCard("OpenVpn Core", "内嵌openvpn原版核心工具",
                 "ux_ic_vpn", new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {

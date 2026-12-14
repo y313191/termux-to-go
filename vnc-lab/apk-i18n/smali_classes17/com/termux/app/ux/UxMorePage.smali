@@ -810,7 +810,7 @@
 
     const-string p2, "\u8bbe\u7f6e"
 
-    const-string v1, "\u504f\u597d\u3001Hosts \u7ba1\u7406\u3001\u68c0\u67e5\u66f4\u65b0\u3001\u6df1\u8272\u6a21\u5f0f"
+    const-string v1, "\u8f6f\u4ef6\u73af\u5883\u8bbe\u7f6e\u4ee5\u53caHosts\u548c\u8f6f\u4ef6\u66f4\u65b0\u68c0\u6d4b......"
 
     const-string v2, "ux_ic_settings"
 
@@ -825,9 +825,9 @@
 
     invoke-direct {p1, p0}, Lcom/termux/app/ux/UxMorePage$3;-><init>(Lcom/termux/app/ux/UxMorePage;)V
 
-    const-string p2, "OpenVPN \u5168\u5c40\u4ee3\u7406"
+    const-string p2, "OpenVpn Core"
 
-    const-string v1, "\u5bfc\u5165 .ovpn\uff0c\u4ee3\u7406\u624b\u673a\u6240\u6709 App \u6d41\u91cf"
+    const-string v1, "\u5185\u5d4copenvpn\u539f\u7248\u6838\u5fc3\u5de5\u5177"
 
     const-string v2, "ux_ic_vpn"
 

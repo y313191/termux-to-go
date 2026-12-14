@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxVpnPage;
 
-.field final synthetic val$onOk:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/Runnable;)V
+.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 979
+    .line 995
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$17;->this$0:Lcom/termux/app/ux/UxVpnPage;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$17;->val$onOk:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 982
+    .line 998
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$17;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$1000(Lcom/termux/app/ux/UxVpnPage;)Landroid/app/Dialog;
@@ -56,11 +47,6 @@
 
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    .line 983
-    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$17;->val$onOk:Ljava/lang/Runnable;
-
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
-
-    .line 984
+    .line 999
     return-void
 .end method
