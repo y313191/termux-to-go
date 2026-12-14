@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 442
+    .line 537
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$11;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$11;->val$user:Landroid/widget/EditText;
@@ -55,7 +55,7 @@
 .method public run()V
     .locals 5
 
-    .line 445
+    .line 540
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$11;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage$11;->val$user:Landroid/widget/EditText;
@@ -83,7 +83,7 @@
 
     move-result-object v1
 
-    .line 446
+    .line 541
     :goto_0
     iget-object v3, p0, Lcom/termux/app/ux/UxVpnPage$11;->val$pass:Landroid/widget/EditText;
 
@@ -104,7 +104,7 @@
 
     move-result-object v3
 
-    .line 447
+    .line 542
     :goto_1
     iget-object v4, p0, Lcom/termux/app/ux/UxVpnPage$11;->val$key:Landroid/widget/EditText;
 
@@ -123,10 +123,10 @@
 
     move-result-object v2
 
-    .line 445
+    .line 540
     :goto_2
     invoke-static {v0, v1, v3, v2}, Lcom/termux/app/ux/UxVpnPage;->access$800(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 448
+    .line 543
     return-void
 .end method

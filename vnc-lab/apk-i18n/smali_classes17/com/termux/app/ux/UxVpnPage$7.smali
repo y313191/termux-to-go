@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
 
-    .line 277
+    .line 363
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$7;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 2
 
-    .line 280
+    .line 366
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$7;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$600(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/ScrollView;
@@ -49,6 +49,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
 
-    .line 281
+    .line 367
     return-void
 .end method

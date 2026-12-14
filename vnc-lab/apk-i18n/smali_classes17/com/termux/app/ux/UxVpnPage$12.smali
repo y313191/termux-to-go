@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 486
+    .line 581
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$12;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$12;->val$text:Landroid/widget/EditText;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 3
 
-    .line 489
+    .line 584
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$12;->val$text:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -62,7 +62,7 @@
 
     move-result-object v0
 
-    .line 490
+    .line 585
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage$12;->val$name:Landroid/widget/EditText;
 
     invoke-virtual {v1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -77,14 +77,14 @@
 
     move-result-object v1
 
-    .line 491
+    .line 586
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
     if-eqz v2, :cond_0
 
-    .line 492
+    .line 587
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -117,12 +117,12 @@
 
     move-result-object v1
 
-    .line 494
+    .line 589
     :cond_0
     iget-object v2, p0, Lcom/termux/app/ux/UxVpnPage$12;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v2, v1, v0}, Lcom/termux/app/ux/UxVpnPage;->access$900(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 495
+    .line 590
     return-void
 .end method

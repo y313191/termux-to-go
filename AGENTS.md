@@ -507,7 +507,10 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **链路**：`VpnService.prepare()` 授权 → `UxVpnService` 前台通知 → 子线程 `UxOvpn3Client.prepare()`
   （真引擎 `eval_config`）→ `connect()` → 引擎回调 `socket_protect(fd)` / TUN builder →
   `Builder.establish()` → `CONNECTED` 事件才置「已连接」；`stop()` / `onRevoke()` 断开。
-  **绝不造假的 connected 状态**。全局流量靠引擎 `redirect-gateway` + 我们照单添加 0.0.0.0/0 路由。
+  **绝不造假的 connected 状态**。全局流量：引擎没 push `redirect-gateway` 时，我们在
+  `tun_builder_establish()` 里**强制补 `0.0.0.0/1` + `128.0.0.0/1`**（`redirect-gateway def1` 写法），
+  由 VpnService 合并成 `default dev tun0 table NNNN`，实现「代理所有 App」；用 /1 双路由而不是
+  0.0.0.0/0，是为了保留 `192.168.x/24` 这类更具体的局域网路由，否则 adb over Wi-Fi 会立刻断。
 - **来源与许可**：预编译 `libovpn3.so`（arm64-v8a，8.5MB）与 `net.openvpn.ovpn3` 的 42 个 SWIG 类
   来自 `github.com/I-Lednev/my-openvpn` 同一次构建，**必须同源**，否则 JNI 签名不匹配会崩。
   OpenVPN 3 Core 是 `MPL-2.0 OR AGPL-3.0` 双许可；个人自用不分发不触发 AGPL 的 conveying 义务，
@@ -516,11 +519,32 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
   key 密码弹窗（已支持）；导入时会给出明确错误，不假装能连。
 - **凭据**：账号/密码/私钥密码仅在连接时弹窗输入，经 Intent 传给 Service，只存活于本次会话内存，
   **不写 SharedPreferences**。
-- **授权交互**：手改的 `UxShellActivity` 没有 onActivityResult 转发，系统 VPN 授权用
-  `startActivity(prepare)` 后提示用户「授权后回到此页再点一次连接」；这是每安装/重装一次的一次性步骤。
+- **singleTop 是硬要求**：`UxShellActivity` 原来 `launchMode="singleTask"`，**singleTask/singleInstance 的
+  Activity 永远收不到 `startActivityForResult` 的结果**（Android 明文限制）。改成 `singleTop` 后
+  `onActivityResult` 才会回调。改 launchMode 前先想清楚多实例/通知栏重入行为。
+- **回调 hook**：`UxShellActivity`（smali_classes9）加 `onActivityResult(IILandroid/content/Intent;)V`，
+  只拦 `REQ_FILE=0x5650`，**直接调静态方法** `UxVpnPage.handleFileResult(Context, Intent)`。
+  不要转发给页面实例：跨 dex 遍历 `mPages` 用 `instance-of` / 类名匹配在真机上都没成功，
+  而且 Activity 重建后实例可能已换。静态方法只要 Context，最稳。
+  smali 改寄存器务必核对 `.locals`：`.locals N` 只有 v0..v(N-1) 是本地，vN 起是参数（p0=this），
+  越界写会把 this 覆盖成字符串，表现为「打开就闪退」+ `VerifyError`。
+- **文件导入**：`文件导入` 走 `ACTION_OPEN_DOCUMENT`（**不要套 createChooser**，某些 ROM 会丢 requestCode），
+  调系统文件管理器选择；`handleFileResult` 用 ContentResolver 读文本、`OpenableColumns.DISPLAY_NAME`
+  取名、`UxOvpnConfig.validate` 校验后存 `UxVpnProfileStore`。支持任意文档提供者（下载/网盘等）。
+- **授权交互**：`VpnService.prepare()` 用 `startActivityForResult(prepare, REQ_VPN)` 让系统对话框正常停留
+  （`startActivity` 启动的 `vpndialogs.ConfirmDialog` 在 MIUI 上约 40ms 就被自动 finish）；
+  但**不依赖回调**：授权后提示「再点一次连接」，`prepare()` 返回 null 时直接连。
+- **刷新不能重建视图**：`refreshState()` 每秒跑一次，早期版本每 tick 都 `removeAllViews()` 重建列表，
+  整页 relayout 导致点击的 DOWN/UP 落在不同布局上、**按钮点不动**。现在先算状态签名
+  （state/message/profile/traffic/log 长度/authored/配置名），没变就直接 return。
 - **构建**：`ai-src/net/openvpn/ovpn3/*.java` 与业务类一起 javac/d8，smali 落到 `classes17/net/openvpn/ovpn3/`，
   每次构建先清空该目录防残留；`build-svc.sh` 有 so / JNI / 权限 / service / 页面注册校验。
-- **状态**：已构建通过（138M），**待真机验证**（设备当时离线，需要新的无线调试端口）。
+- **状态**：**已真机跑通完整闭环**（2026-12-14，Redmi Note 8 / MIUI，真实配置 8.217.193.93:1094 TCP）：
+  更多页卡片 → 系统文件选择器导入 `04已使用.ovpn` → 配置区显示并设为已选 → 连接 → 引擎
+  `OpenVPN core 3.12_git` 起来、`socket_protect -> true`、`TUN local=10.8.0.6/24`、`EVENT CONNECTED`
+  → 状态「已连接 · 全局代理」、流量计数增长、`default dev tun0 table NNNN` 全路由
+  → 隧道网关 `ping 10.8.0.1` 0% 丢包 → 断开后 `state=off`、tun0 消失。
+  **注意**：此机无线调试 ADB 在系统对话框切换、VPN 建立/断开瞬间会掉线几秒，验证要单命令批量操作 + 重连重试。
 
 ### 4.7 终端抽屉 + 拉手
 

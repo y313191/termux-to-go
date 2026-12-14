@@ -179,7 +179,7 @@
 .method private static safe(Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
-    .line 519
+    .line 555
     if-nez p0, :cond_0
 
     const-string p0, ""
@@ -431,52 +431,52 @@
 .method public external_pki_cert_request(Lnet/openvpn/ovpn3/ClientAPI_ExternalPKICertRequest;)V
     .locals 1
 
-    .line 502
+    .line 538
     if-eqz p1, :cond_0
 
-    .line 503
+    .line 539
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lnet/openvpn/ovpn3/ClientAPI_ExternalPKICertRequest;->setError(Z)V
 
-    .line 504
+    .line 540
     const-string v0, "External PKI is not supported"
 
     invoke-virtual {p1, v0}, Lnet/openvpn/ovpn3/ClientAPI_ExternalPKICertRequest;->setErrorText(Ljava/lang/String;)V
 
-    .line 506
+    .line 542
     :cond_0
     const-string p1, "External PKI certificate request rejected"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
 
-    .line 507
+    .line 543
     return-void
 .end method
 
 .method public external_pki_sign_request(Lnet/openvpn/ovpn3/ClientAPI_ExternalPKISignRequest;)V
     .locals 1
 
-    .line 511
+    .line 547
     if-eqz p1, :cond_0
 
-    .line 512
+    .line 548
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lnet/openvpn/ovpn3/ClientAPI_ExternalPKISignRequest;->setError(Z)V
 
-    .line 513
+    .line 549
     const-string v0, "External PKI is not supported"
 
     invoke-virtual {p1, v0}, Lnet/openvpn/ovpn3/ClientAPI_ExternalPKISignRequest;->setErrorText(Ljava/lang/String;)V
 
-    .line 515
+    .line 551
     :cond_0
     const-string p1, "External PKI sign request rejected"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
 
-    .line 516
+    .line 552
     return-void
 .end method
 
@@ -1650,7 +1650,7 @@
 .end method
 
 .method public tun_builder_establish()I
-    .locals 11
+    .locals 13
 
     .line 423
     const-string v0, ": "
@@ -1790,7 +1790,7 @@
 
     check-cast v6, Ljava/lang/String;
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_5
+    .catchall {:try_start_0 .. :try_end_0} :catchall_7
 
     .line 443
     :try_start_1
@@ -1868,7 +1868,7 @@
 
     check-cast v6, Ljava/lang/String;
     :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_5
+    .catchall {:try_start_2 .. :try_end_2} :catchall_7
 
     .line 450
     :try_start_3
@@ -1901,7 +1901,7 @@
 
     move-result v6
     :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_5
+    .catchall {:try_start_4 .. :try_end_4} :catchall_7
 
     const-string v7, "/"
 
@@ -1914,7 +1914,7 @@
 
     check-cast v6, Lcom/termux/app/ux/UxOvpn3Client$Route;
     :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_7
 
     .line 456
     :try_start_6
@@ -1989,143 +1989,328 @@
     :goto_5
     goto :goto_4
 
-    .line 462
+    .line 466
     :cond_6
+    nop
+
+    .line 467
+    nop
+
+    .line 468
+    iget-object v5, p0, Lcom/termux/app/ux/UxOvpn3Client;->routes:Ljava/util/List;
+
+    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    const/4 v6, 0x0
+
+    move v8, v6
+
+    move v9, v8
+
+    :goto_6
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v10
+
+    const/4 v11, 0x1
+
+    if-eqz v10, :cond_9
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v10
+
+    check-cast v10, Lcom/termux/app/ux/UxOvpn3Client$Route;
+
+    .line 469
+    iget v12, v10, Lcom/termux/app/ux/UxOvpn3Client$Route;->prefix:I
+
+    if-nez v12, :cond_8
+
+    .line 470
+    iget-boolean v10, v10, Lcom/termux/app/ux/UxOvpn3Client$Route;->ipv6:Z
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_7
+
+    if-eqz v10, :cond_7
+
+    .line 471
+    move v9, v11
+
+    goto :goto_7
+
+    .line 473
+    :cond_7
+    move v8, v11
+
+    .line 476
+    :cond_8
+    :goto_7
+    goto :goto_6
+
+    .line 477
+    :cond_9
+    if-nez v8, :cond_a
+
+    .line 482
+    :try_start_8
+    const-string v5, "0.0.0.0"
+
+    invoke-virtual {v2, v5, v11}, Landroid/net/VpnService$Builder;->addRoute(Ljava/lang/String;I)Landroid/net/VpnService$Builder;
+
+    .line 483
+    const-string v5, "128.0.0.0"
+
+    invoke-virtual {v2, v5, v11}, Landroid/net/VpnService$Builder;->addRoute(Ljava/lang/String;I)Landroid/net/VpnService$Builder;
+
+    .line 484
+    const-string v5, "\u5168\u5c40\u8def\u7531 0.0.0.0/1 + 128.0.0.0/1 \u5df2\u6dfb\u52a0"
+
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+
+    .line 487
+    goto :goto_8
+
+    .line 485
+    :catchall_3
+    move-exception v5
+
+    .line 486
+    :try_start_9
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "\u5168\u5c40\u8def\u7531\u6dfb\u52a0\u5931\u8d25: "
+
+    invoke-virtual {v8, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
+
+    .line 489
+    :cond_a
+    :goto_8
+    iget-object v5, p0, Lcom/termux/app/ux/UxOvpn3Client;->localIp6:Ljava/lang/String;
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_7
+
+    if-eqz v5, :cond_b
+
+    if-nez v9, :cond_b
+
+    .line 491
+    :try_start_a
+    const-string v5, "::"
+
+    invoke-virtual {v2, v5, v11}, Landroid/net/VpnService$Builder;->addRoute(Ljava/lang/String;I)Landroid/net/VpnService$Builder;
+
+    .line 492
+    const-string v5, "8000::"
+
+    invoke-virtual {v2, v5, v11}, Landroid/net/VpnService$Builder;->addRoute(Ljava/lang/String;I)Landroid/net/VpnService$Builder;
+
+    .line 493
+    const-string v5, "\u5168\u5c40\u8def\u7531 ::/1 + 8000::/1 \u5df2\u6dfb\u52a0"
+
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_4
+
+    .line 496
+    goto :goto_9
+
+    .line 494
+    :catchall_4
+    move-exception v5
+
+    .line 495
+    :try_start_b
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "IPv6 \u5168\u5c40\u8def\u7531\u6dfb\u52a0\u5931\u8d25: "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
+
+    .line 498
+    :cond_b
+    :goto_9
     sget v5, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v6, 0x21
+    const/16 v8, 0x21
 
-    if-lt v5, v6, :cond_7
+    if-lt v5, v8, :cond_c
 
-    .line 463
+    .line 499
     iget-object v5, p0, Lcom/termux/app/ux/UxOvpn3Client;->excludedRoutes:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
 
-    :goto_6
+    :goto_a
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v6
+    move-result v8
 
-    if-eqz v6, :cond_7
+    if-eqz v8, :cond_c
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v8
 
-    check-cast v6, Lcom/termux/app/ux/UxOvpn3Client$Route;
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_5
+    check-cast v8, Lcom/termux/app/ux/UxOvpn3Client$Route;
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_7
 
-    .line 465
-    :try_start_8
-    new-instance v8, Landroid/net/IpPrefix;
+    .line 501
+    :try_start_c
+    new-instance v9, Landroid/net/IpPrefix;
 
-    iget-object v9, v6, Lcom/termux/app/ux/UxOvpn3Client$Route;->address:Ljava/lang/String;
+    iget-object v10, v8, Lcom/termux/app/ux/UxOvpn3Client$Route;->address:Ljava/lang/String;
 
-    .line 466
-    invoke-static {v9}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
+    .line 502
+    invoke-static {v10}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
 
-    move-result-object v9
+    move-result-object v10
 
-    iget v10, v6, Lcom/termux/app/ux/UxOvpn3Client$Route;->prefix:I
+    iget v11, v8, Lcom/termux/app/ux/UxOvpn3Client$Route;->prefix:I
 
-    invoke-direct {v8, v9, v10}, Landroid/net/IpPrefix;-><init>(Ljava/net/InetAddress;I)V
+    invoke-direct {v9, v10, v11}, Landroid/net/IpPrefix;-><init>(Ljava/net/InetAddress;I)V
 
-    .line 465
-    invoke-virtual {v2, v8}, Landroid/net/VpnService$Builder;->excludeRoute(Landroid/net/IpPrefix;)Landroid/net/VpnService$Builder;
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+    .line 501
+    invoke-virtual {v2, v9}, Landroid/net/VpnService$Builder;->excludeRoute(Landroid/net/IpPrefix;)Landroid/net/VpnService$Builder;
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_5
 
-    .line 470
-    goto :goto_7
+    .line 506
+    goto :goto_b
 
-    .line 467
-    :catchall_3
-    move-exception v8
+    .line 503
+    :catchall_5
+    move-exception v9
 
-    .line 468
-    :try_start_9
-    new-instance v9, Ljava/lang/StringBuilder;
+    .line 504
+    :try_start_d
+    new-instance v10, Ljava/lang/StringBuilder;
 
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "\u6392\u9664\u8def\u7531\u5931\u8d25 "
+    const-string v11, "\u6392\u9664\u8def\u7531\u5931\u8d25 "
 
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v9
+    move-result-object v10
 
-    iget-object v10, v6, Lcom/termux/app/ux/UxOvpn3Client$Route;->address:Ljava/lang/String;
+    iget-object v11, v8, Lcom/termux/app/ux/UxOvpn3Client$Route;->address:Ljava/lang/String;
 
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v9
+    move-result-object v10
 
-    invoke-virtual {v9, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v9
+    move-result-object v10
 
-    iget v6, v6, Lcom/termux/app/ux/UxOvpn3Client$Route;->prefix:I
+    iget v8, v8, Lcom/termux/app/ux/UxOvpn3Client$Route;->prefix:I
 
-    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    .line 469
-    invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v8
 
-    invoke-virtual {v8}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    invoke-virtual {v8, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v8
 
-    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 505
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v6
+    move-result-object v9
 
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v9}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v9
 
-    .line 468
-    invoke-direct {p0, v6}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_5
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 471
-    :goto_7
-    goto :goto_6
+    move-result-object v8
 
-    .line 474
-    :cond_7
-    :try_start_a
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 504
+    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_7
+
+    .line 507
+    :goto_b
+    goto :goto_a
+
+    .line 510
+    :cond_c
+    :try_start_e
     invoke-virtual {v2, v1}, Landroid/net/VpnService$Builder;->setUnderlyingNetworks([Landroid/net/Network;)Landroid/net/VpnService$Builder;
 
-    .line 475
-    const/4 v1, 0x0
+    .line 511
+    invoke-virtual {v2, v6}, Landroid/net/VpnService$Builder;->setMetered(Z)Landroid/net/VpnService$Builder;
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_6
 
-    invoke-virtual {v2, v1}, Landroid/net/VpnService$Builder;->setMetered(Z)Landroid/net/VpnService$Builder;
-    :try_end_a
-    .catchall {:try_start_a .. :try_end_a} :catchall_4
+    .line 513
+    goto :goto_c
 
-    .line 477
-    goto :goto_8
-
-    .line 476
-    :catchall_4
+    .line 512
+    :catchall_6
     move-exception v1
 
-    .line 479
-    :goto_8
-    :try_start_b
+    .line 515
+    :goto_c
+    :try_start_f
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2138,7 +2323,7 @@
 
     iget-object v5, p0, Lcom/termux/app/ux/UxOvpn3Client;->localIp:Ljava/lang/String;
 
-    if-nez v5, :cond_8
+    if-nez v5, :cond_d
 
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -2164,10 +2349,10 @@
 
     move-result-object v5
 
-    goto :goto_9
+    goto :goto_d
 
-    .line 480
-    :cond_8
+    .line 516
+    :cond_d
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -2192,7 +2377,7 @@
 
     move-result-object v5
 
-    :goto_9
+    :goto_d
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
@@ -2217,7 +2402,7 @@
 
     iget-object v5, p0, Lcom/termux/app/ux/UxOvpn3Client;->routes:Ljava/util/List;
 
-    .line 481
+    .line 517
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v5
@@ -2246,23 +2431,23 @@
 
     move-result-object v1
 
-    .line 479
+    .line 515
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
 
-    .line 483
+    .line 519
     invoke-virtual {v2}, Landroid/net/VpnService$Builder;->establish()Landroid/os/ParcelFileDescriptor;
 
     move-result-object v1
 
-    .line 484
-    if-nez v1, :cond_9
+    .line 520
+    if-nez v1, :cond_e
 
-    .line 485
+    .line 521
     const-string v1, "VpnService.Builder.establish() \u8fd4\u56de null"
 
     iput-object v1, p0, Lcom/termux/app/ux/UxOvpn3Client;->builderError:Ljava/lang/String;
 
-    .line 486
+    .line 522
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2283,16 +2468,16 @@
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
 
-    .line 487
+    .line 523
     return v4
 
-    .line 489
-    :cond_9
+    .line 525
+    :cond_e
     invoke-virtual {v1}, Landroid/os/ParcelFileDescriptor;->detachFd()I
 
     move-result v1
 
-    .line 490
+    .line 526
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2312,17 +2497,17 @@
     move-result-object v2
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
-    :try_end_b
-    .catchall {:try_start_b .. :try_end_b} :catchall_5
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_7
 
-    .line 491
+    .line 527
     return v1
 
-    .line 492
-    :catchall_5
+    .line 528
+    :catchall_7
     move-exception v1
 
-    .line 493
+    .line 529
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2339,18 +2524,18 @@
 
     move-result-object v2
 
-    .line 494
+    .line 530
     invoke-virtual {v1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object v3
 
-    if-nez v3, :cond_a
+    if-nez v3, :cond_f
 
     const-string v0, ""
 
-    goto :goto_a
+    goto :goto_e
 
-    :cond_a
+    :cond_f
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2371,7 +2556,7 @@
 
     move-result-object v0
 
-    :goto_a
+    :goto_e
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -2382,7 +2567,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxOvpn3Client;->builderError:Ljava/lang/String;
 
-    .line 495
+    .line 531
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2405,7 +2590,7 @@
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxOvpn3Client;->log(Ljava/lang/String;)V
 
-    .line 496
+    .line 532
     return v4
 .end method
 

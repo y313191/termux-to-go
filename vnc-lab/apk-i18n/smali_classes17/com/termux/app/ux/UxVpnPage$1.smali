@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
 
-    .line 40
+    .line 106
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$1;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public run()V
     .locals 3
 
-    .line 43
+    .line 109
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$1;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$000(Lcom/termux/app/ux/UxVpnPage;)V
 
-    .line 44
+    .line 110
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$1;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$100(Lcom/termux/app/ux/UxVpnPage;)Landroid/os/Handler;
@@ -54,6 +54,6 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 45
+    .line 111
     return-void
 .end method

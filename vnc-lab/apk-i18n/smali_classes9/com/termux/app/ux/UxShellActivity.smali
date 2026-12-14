@@ -2847,6 +2847,26 @@
     return-void
 .end method
 
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 1
+    .param p1, "requestCode"    # I
+    .param p2, "resultCode"    # I
+    .param p3, "data"    # Landroid/content/Intent;
+
+    invoke-super {p0, p1, p2, p3}, Landroidx/appcompat/app/AppCompatActivity;->onActivityResult(IILandroid/content/Intent;)V
+
+    # Document picker result (0x5650): handled by a static helper so it works even when
+    # the UxVpnPage instance cannot be found. VPN permission (0x5651) needs no handling:
+    # the service re-checks VpnService.prepare() whenever the page refreshes.
+    const/16 v0, 0x5650
+    if-ne p1, v0, :cond_done
+
+    invoke-static {p0, p3}, Lcom/termux/app/ux/UxVpnPage;->handleFileResult(Landroid/content/Context;Landroid/content/Intent;)V
+
+    :cond_done
+    return-void
+.end method
+
 .method public switchTo(I)V
     .locals 0
     .param p1, "page"    # I

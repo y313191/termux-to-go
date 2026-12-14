@@ -459,6 +459,42 @@ public final class UxOvpn3Client extends ClientAPI_OpenVPNClient {
                             + ": " + t.getClass().getSimpleName());
                 }
             }
+
+            // Force a global tunnel: the goal is "proxy every app", so a profile that does not
+            // push redirect-gateway must still route all traffic into the TUN. The underlying
+            // sockets are protected via socket_protect(), so this cannot loop back.
+            boolean hasDefaultV4 = false;
+            boolean hasDefaultV6 = false;
+            for (Route r : routes) {
+                if (r.prefix == 0) {
+                    if (r.ipv6) {
+                        hasDefaultV6 = true;
+                    } else {
+                        hasDefaultV4 = true;
+                    }
+                }
+            }
+            if (!hasDefaultV4) {
+                try {
+                    // redirect-gateway "def1" style: two /1 routes cover every IPv4 address while
+                    // leaving more specific on-link routes (LAN, adb over Wi-Fi, VPN server) intact.
+                    // A plain 0.0.0.0/0 would also swallow the LAN and cut local debugging.
+                    builder.addRoute("0.0.0.0", 1);
+                    builder.addRoute("128.0.0.0", 1);
+                    log("全局路由 0.0.0.0/1 + 128.0.0.0/1 已添加");
+                } catch (Throwable t) {
+                    log("全局路由添加失败: " + t.getClass().getSimpleName());
+                }
+            }
+            if (localIp6 != null && !hasDefaultV6) {
+                try {
+                    builder.addRoute("::", 1);
+                    builder.addRoute("8000::", 1);
+                    log("全局路由 ::/1 + 8000::/1 已添加");
+                } catch (Throwable t) {
+                    log("IPv6 全局路由添加失败: " + t.getClass().getSimpleName());
+                }
+            }
             if (Build.VERSION.SDK_INT >= 33) {
                 for (Route r : excludedRoutes) {
                     try {

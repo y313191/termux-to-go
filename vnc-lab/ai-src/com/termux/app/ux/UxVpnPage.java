@@ -1,13 +1,18 @@
 package com.termux.app.ux;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.net.VpnService;
 import android.os.Handler;
+import android.provider.OpenableColumns;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,10 +22,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.List;
 
@@ -32,8 +37,69 @@ import java.util.List;
  */
 public class UxVpnPage extends UxBasePage {
 
+    /** startActivityForResult request codes (routed through UxShellActivity.onActivityResult). */
+    public static final int REQ_FILE = 0x5650;   // 'VP'
+    public static final int REQ_VPN = 0x5651;
+
     public UxVpnPage(UxShellActivity a) {
         super(a);
+    }
+
+    /**
+     * Static entry called by UxShellActivity.onActivityResult for the document picker.
+     *
+     * <p>Deliberately static: the result must be handled even when the page instance cannot be
+     * located (activity recreated, page not created yet, cross-dex lookup quirks). It only needs
+     * a Context, so it writes the profile straight into {@link UxVpnProfileStore}.
+     */
+    public static void handleFileResult(Context ctx, Intent data) {
+        if (ctx == null || data == null || data.getData() == null) {
+            return;
+        }
+        Uri uri = data.getData();
+        String name = null;
+        Cursor cur = null;
+        try {
+            cur = ctx.getContentResolver().query(uri,
+                    new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null);
+            if (cur != null && cur.moveToFirst()) {
+                name = cur.getString(0);
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (cur != null) {
+                cur.close();
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        try {
+            InputStream in = ctx.getContentResolver().openInputStream(uri);
+            if (in == null) {
+                Toast.makeText(ctx, "无法读取所选文件", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+            String line;
+            while ((line = r.readLine()) != null) {
+                sb.append(line).append('\n');
+            }
+            r.close();
+        } catch (Throwable t) {
+            Toast.makeText(ctx, "读取失败: " + t.getClass().getSimpleName(),
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        String raw = sb.toString();
+        String error = UxOvpnConfig.validate(raw);
+        if (error != null) {
+            Toast.makeText(ctx, error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (name == null || name.trim().isEmpty()) {
+            name = "配置" + (UxVpnProfileStore.all(ctx).size() + 1);
+        }
+        UxVpnProfileStore.save(ctx, name, raw);
+        Toast.makeText(ctx, "已导入「" + name + "」", Toast.LENGTH_SHORT).show();
     }
 
     private final Handler ui = new Handler();
@@ -54,6 +120,8 @@ public class UxVpnPage extends UxBasePage {
     private TextView connectButton;
     private TextView prepareButton;
     private ScrollView logScroll;
+    /** Signature of the last rendered state; skips redundant UI work each tick. */
+    private String lastSignature;
 
     @Override
     public void onCreate(Context ctx, ViewGroup container) {
@@ -243,6 +311,27 @@ public class UxVpnPage extends UxBasePage {
             String state = UxVpnState.state(activity);
             String message = UxVpnState.message(activity);
             String profile = UxVpnState.profile(activity);
+            String traffic = "↑ " + UxVpnState.formatBytes(UxVpnState.bytesOut(activity))
+                    + "   ↓ " + UxVpnState.formatBytes(UxVpnState.bytesIn(activity));
+            String logText = UxVpnState.logs(activity);
+            boolean authorized = VpnService.prepare(activity) == null;
+            List<UxVpnProfileStore.Profile> profiles = UxVpnProfileStore.all(activity);
+
+            // Rebuilding views every second makes the whole page relayout and swallows taps
+            // (DOWN and UP land on different layouts). Only touch the UI when something changed.
+            StringBuilder sig = new StringBuilder(64);
+            sig.append(state).append('|').append(message).append('|').append(profile)
+                    .append('|').append(traffic).append('|').append(logText == null ? 0 : logText.length())
+                    .append('|').append(authorized).append('|').append(profiles.size());
+            for (int i = 0; i < profiles.size(); i++) {
+                sig.append(',').append(profiles.get(i).name);
+            }
+            String signature = sig.toString();
+            if (signature.equals(lastSignature)) {
+                return;
+            }
+            lastSignature = signature;
+
             int dotColor = UxTokens.MUTED;
             String label = "未连接";
             if (UxVpnState.CONNECTING.equals(state)) {
@@ -258,21 +347,18 @@ public class UxVpnPage extends UxBasePage {
             stateDot.setBackground(UxTokens.dot(activity, dotColor));
             stateLabel.setText(label);
             stateMessage.setText((profile.isEmpty() ? "" : profile + " · ") + message);
-            trafficView.setText("↑ " + UxVpnState.formatBytes(UxVpnState.bytesOut(activity))
-                    + "   ↓ " + UxVpnState.formatBytes(UxVpnState.bytesIn(activity)));
+            trafficView.setText(traffic);
 
             boolean connected = UxVpnState.ON.equals(state)
                     || UxVpnState.CONNECTING.equals(state);
             connectButton.setText(connected ? "断开" : "连接");
-            boolean authorized = VpnService.prepare(activity) == null;
             prepareButton.setVisibility(authorized ? View.GONE : View.VISIBLE);
             prepareButton.setText(authorized ? "已授权" : "系统授权");
 
-            String log = UxVpnState.logs(activity);
-            if (log == null || log.isEmpty()) {
+            if (logText == null || logText.isEmpty()) {
                 logView.setText("尚无日志");
             } else {
-                logView.setText(log);
+                logView.setText(logText);
             }
             logScroll.post(new Runnable() {
                 @Override
@@ -309,10 +395,12 @@ public class UxVpnPage extends UxBasePage {
 
             LinearLine mid = new LinearLine();
             TextView name = new TextView(activity);
-            name.setText(p.name + (p.name.equals(activeName) ? "  · 已选中" : ""));
+            name.setText(p.name);
             name.setTextSize(UxTokens.FS_H2);
             name.setTypeface(UxTokens.titleFace());
             name.setTextColor(UxTokens.INK);
+            name.setSingleLine(true);
+            name.setEllipsize(TextUtils.TruncateAt.END);
             mid.add(name, new LinearLayout.LayoutParams(-2, -2));
 
             UxOvpnConfig cfg = UxOvpnConfig.parse(p.config);
@@ -321,13 +409,19 @@ public class UxVpnPage extends UxBasePage {
             desc.setTextSize(UxTokens.FS_SMALL);
             desc.setTextColor(UxTokens.MUTED);
             desc.setPadding(0, dp(3), 0, 0);
+            desc.setSingleLine(true);
+            desc.setEllipsize(TextUtils.TruncateAt.END);
             mid.add(desc, new LinearLayout.LayoutParams(-2, -2));
             row.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
 
             final String activeTarget = p.name;
-            TextView pick = pill("选择", !p.name.equals(activeName), new View.OnClickListener() {
+            boolean isActive = p.name.equals(activeName);
+            TextView pick = pill(isActive ? "已选" : "选择", !isActive, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    if (activeTarget.equals(UxVpnProfileStore.active(activity))) {
+                        return;
+                    }
                     UxVpnProfileStore.setActive(activity, activeTarget);
                     refreshState();
                 }
@@ -402,11 +496,12 @@ public class UxVpnPage extends UxBasePage {
             }
             return;
         }
-        // No onActivityResult hook in the hand-edited shell activity: ask the user to tap
-        // "连接" once more after granting. This is a one-time step per install/reinstall.
+        // The system dialog stays alive with startActivityForResult, but this shell activity is
+        // singleTop and the result is not forwarded, so we do not depend on a callback: ask the
+        // user to grant once, then tap connect again (one-time step per install).
         try {
-            activity.startActivity(prepare);
-            activity.toast("授权后回到此页，再点一次连接");
+            activity.startActivityForResult(prepare, REQ_VPN);
+            activity.toast("请允许 VPN 授权，然后回到此页再点一次连接");
         } catch (Throwable t) {
             activity.toast("无法打开 VPN 授权界面: " + t.getClass().getSimpleName());
         }
@@ -496,37 +591,61 @@ public class UxVpnPage extends UxBasePage {
         });
     }
 
+    /** Opens the system document picker instead of asking for an absolute path. */
     private void showFileImport() {
-        LinearLayout box = new LinearLayout(activity);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(12), dp(20), 0);
-        final EditText path = field("/sdcard/Download/client.ovpn");
-        path.setSingleLine(true);
-        box.addView(labeled("文件路径", path));
-        showInputDialog("从文件导入", box, new Runnable() {
-            @Override
-            public void run() {
-                String p = path.getText().toString().trim();
-                if (p.isEmpty()) {
-                    activity.toast("请输入文件路径");
-                    return;
-                }
-                StringBuilder sb = new StringBuilder();
-                try {
-                    BufferedReader r = new BufferedReader(new InputStreamReader(
-                            new FileInputStream(new File(p)), "UTF-8"));
-                    String line;
-                    while ((line = r.readLine()) != null) {
-                        sb.append(line).append('\n');
-                    }
-                    r.close();
-                } catch (Throwable t) {
-                    activity.toast("读取失败: " + t.getClass().getSimpleName());
-                    return;
-                }
-                importConfig(UxOvpnConfig.suggestName(p), sb.toString());
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        pick.addCategory(Intent.CATEGORY_OPENABLE);
+        pick.setType("*/*");
+        try {
+            // No createChooser: a chooser wrapper can drop the requestCode on some ROMs,
+            // so call the system document picker directly to keep the result callback intact.
+            activity.startActivityForResult(pick, REQ_FILE);
+        } catch (Throwable t) {
+            activity.toast("无法打开文件选择器: " + t.getClass().getSimpleName());
+        }
+    }
+
+    private void importFromUri(Uri uri) {
+        String name = queryDisplayName(uri);
+        StringBuilder sb = new StringBuilder();
+        try {
+            InputStream in = activity.getContentResolver().openInputStream(uri);
+            if (in == null) {
+                activity.toast("无法读取所选文件");
+                return;
             }
-        });
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+            String line;
+            while ((line = r.readLine()) != null) {
+                sb.append(line).append('\n');
+            }
+            r.close();
+        } catch (Throwable t) {
+            activity.toast("读取失败: " + t.getClass().getSimpleName());
+            return;
+        }
+        if (name == null || name.trim().isEmpty()) {
+            name = "配置" + (UxVpnProfileStore.all(activity).size() + 1);
+        }
+        importConfig(name, sb.toString());
+    }
+
+    private String queryDisplayName(Uri uri) {
+        String name = null;
+        Cursor cur = null;
+        try {
+            cur = activity.getContentResolver().query(uri,
+                    new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null);
+            if (cur != null && cur.moveToFirst()) {
+                name = cur.getString(0);
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (cur != null) {
+                cur.close();
+            }
+        }
+        return name;
     }
 
     private void importConfig(String name, String raw) {
