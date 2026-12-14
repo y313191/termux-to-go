@@ -19,7 +19,7 @@ package com.termux.app.ux;
  */
 public final class UxUpdateVersion {
     // BUILD_VERSION_BEGIN
-    public static final String LOCAL_VERSION = "rc0.118-v14.00";
+    public static final String LOCAL_VERSION = "rc0.118-v14.01";
     // BUILD_VERSION_END
 
     private UxUpdateVersion() {}
