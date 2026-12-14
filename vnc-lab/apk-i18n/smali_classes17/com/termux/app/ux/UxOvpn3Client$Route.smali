@@ -26,18 +26,18 @@
 .method constructor <init>(Ljava/lang/String;IZ)V
     .locals 0
 
-    .line 53
+    .line 54
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 54
+    .line 55
     iput-object p1, p0, Lcom/termux/app/ux/UxOvpn3Client$Route;->address:Ljava/lang/String;
 
-    .line 55
+    .line 56
     iput p2, p0, Lcom/termux/app/ux/UxOvpn3Client$Route;->prefix:I
 
-    .line 56
+    .line 57
     iput-boolean p3, p0, Lcom/termux/app/ux/UxOvpn3Client$Route;->ipv6:Z
 
-    .line 57
+    .line 58
     return-void
 .end method

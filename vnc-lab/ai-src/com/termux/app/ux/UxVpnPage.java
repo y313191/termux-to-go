@@ -567,7 +567,12 @@ public class UxVpnPage extends UxBasePage {
             TextView edit = textAction("编辑", UxTokens.MUTED, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    showEditProfile(activeTarget);
+                    UxOvpnEditor.open(activity, activeTarget, new Runnable() {
+                        @Override
+                        public void run() {
+                            refreshState();
+                        }
+                    });
                 }
             });
             LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-2, dp(26));

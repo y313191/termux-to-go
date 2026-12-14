@@ -23,6 +23,7 @@ import net.openvpn.ovpn3.DnsServer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 
 /**
@@ -429,6 +430,7 @@ public final class UxOvpn3Client extends ClientAPI_OpenVPNClient {
         try {
             VpnService.Builder builder = service.newTunBuilder();
             builder.setSession("OpenVPN · " + profileName);
+            applyPerApp(builder);
             if (mtu > 0) {
                 builder.setMtu(mtu);
             }
@@ -530,6 +532,32 @@ public final class UxOvpn3Client extends ClientAPI_OpenVPNClient {
                     + (t.getMessage() == null ? "" : ": " + t.getMessage());
             log("TUN establish 失败: " + builderError);
             return -1;
+        }
+    }
+
+    /** Restricts the tunnel to (or excludes) selected packages when per-app mode is on. */
+    private void applyPerApp(VpnService.Builder builder) {
+        try {
+            String mode = UxVpnAppStore.mode(service);
+            if (UxVpnAppStore.MODE_ALL.equals(mode)) {
+                return;
+            }
+            Set<String> apps = UxVpnAppStore.apps(service);
+            int applied = 0;
+            for (String pkg : apps) {
+                try {
+                    if (UxVpnAppStore.MODE_ALLOW.equals(mode)) {
+                        builder.addAllowedApplication(pkg);
+                    } else {
+                        builder.addDisallowedApplication(pkg);
+                    }
+                    applied++;
+                } catch (Throwable ignored) {
+                }
+            }
+            log("分流: " + mode + " 已应用 " + applied + "/" + apps.size() + " 个应用");
+        } catch (Throwable t) {
+            log("分流设置应用失败: " + t.getClass().getSimpleName());
         }
     }
 

@@ -543,6 +543,28 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
   （否则断开后页面还挂着上次的 9.0/7.6）。服务进程被 MIUI 回收重建时内存字段会丢，profile/start
   要回落到 `UxVpnState.profile()` / `UxVpnState.time()`。页面只在 ON/CONNECTING 时显示实时流量，
   历史区（累计 + 会话数 + 最近 3 条）常驻。
+- **结构化配置编辑器（2026-12-14）**：配置卡片的「编辑」打开 `UxOvpnEditor`（全屏 Dialog，8 个可折叠分组：
+  基本 / 服务器列表 / IP 和 DNS / 路由 / 认证和加密 / 高级 / 允许的应用 / 生成的配置），
+  对齐 ics-openvpn 的设置面板。字段↔指令映射全部集中在 `UxOvpnMapper.applyFields()`（纯 Java，无
+  Android 依赖），编辑器只负责取值。
+- **非破坏性编辑**：`UxOvpnDoc` 保留原始行，只重写发生变化的指令，注释、`<connection>`、未映射指令
+  一律原样保留。真机验证：不改任何字段保存，文件 5518 字节 /111 行**逐字节一致**；只改兼容模式时
+  111→112 行，仅新增 `compat-mode 2.4.0`。
+- **两个必须记住的坑**：
+  1. `UxOvpnDoc.has(name)` **必须同时识别内联块**。`<tls-crypt>` 解析后 name 为 null，只查指令会让
+     编辑器以为"没有 TLS 认证"，保存时把整个密钥块删掉（曾把用户真实配置的连接能力破坏）。
+  2. `setBlock()` 存在时**必须就地替换**。早期实现是"删除 + 插入到第一个块前"，导致 ca/cert/key
+     顺序被反转，破坏"无改动即不变"的承诺。
+- **回归测试**：`bash vnc-lab/tests/run.sh` 跑 34 项纯 JVM 断言（DocTest 21 + ApplyTest 13），
+  覆盖往返无损、单指令增删改、块增删、多值指令、flag 形态等，不需要设备。改编辑器逻辑先跑它。
+- **应用分流（per-app）**：`UxVpnAppStore`（prefs `ux_vpn_apps`：mode all/allow/exclude + 包名集合）、
+  `UxAppPicker`（列出已安装应用，点选切换）、`UxOvpn3Client.applyPerApp()` 在 establish 前调
+  `addAllowedApplication` / `addDisallowedApplication`。Android 11+ 需 `QUERY_ALL_PACKAGES` 权限
+  （已加 Manifest）。两个全屏 Dialog 都要加 `statusBar_height` 的 paddingTop，否则顶栏「保存/完成」
+  会被状态栏或 MIUI 通知压住点不到。
+- **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
+  MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
+  会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
 - **页面版式（2026-12-14 优化）**：配置条目改**两行**——首行文件名 + 操作，次行
   `host:port · 协议 · tun` 独占整宽（原来三项挤一行，副标题被截成 `8.217.193.93:10...`）；
   选中态是「当前」淡底 pill，未选中是「选择」pill，「删除」降为无底灰字，主次分明。
