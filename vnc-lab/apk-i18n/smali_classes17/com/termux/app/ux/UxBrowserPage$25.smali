@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1172
+    .line 1232
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$25;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .locals 1
 
-    .line 1174
+    .line 1234
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$25;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$2700(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1175
+    .line 1235
     return-void
 .end method

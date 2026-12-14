@@ -565,6 +565,17 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
   MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
   会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
+- **内嵌浏览器按 Via 布局重做（2026-12-14 终版）**：顶栏=返回(离开浏览器)+地址栏(失焦显标题/聚焦显URL)+刷新；
+  底栏=5 个纯图标「‹ › ⌂ [标签数方框] ⋯」，标签数用描边数字方框(22dp)表示，Via 同款；中间是新标签页
+  (标题+搜索框+书签网格)。「更多」=底部弹出 Dialog，圆角把手 + 4×2 网格(书签/历史/下载/无痕/分享/添加书签/
+  电脑模式/设置) + 底部居中原点 + 右下角收起箭头，Via 同款。多标签：`tabSessions`/`tabTitles`/`activeTab`
+  列表，`newTab`/`activateTab`/`closeTab`/`showTabs`；切标签要 `geckoView.setSession(新session)` **并重挂
+  `bindDelegates()`**（GeckoSession 每 session 一套 delegate，已抽成 `bindDelegates()` 复用）。
+  坑：`UxDialog.list` 参数顺序是 (title,items,subs,onPick,**negativeLabel,neutralLabel**,onNeutral)，
+  negative=左按钮纯关闭、neutral=右按钮带回调，容易把「新建标签」放错位置导致点了没反应。
+  `target=_blank` 现在 `onNewSession` 里 `newTab(uri)` 开真标签。历史记录走 `ux_browser_history` prefs，
+  无痕 `incognito` 标志跳过记录。Via 参考：顶栏是「盾牌+标题+刷新」无常驻地址栏、标题可点变输入框；
+  菜单 3 页×10 项横向滑动+页码点+右下退出/收起（我们简化为单页 8 项）。图标在 drawable/ux_ic_bm_*.xml。
 - **内嵌浏览器（UxBrowserPage，GeckoView）**：底部 tab 已从 6 个减到 5 个，「浏览」收进「更多」页
   第一张卡片（`switchTo(6)`）。**删 tab 不要动 smali**：把 `activity_ux_shell.xml` 里
   `ux_tab_browse` 设成 `android:visibility="gone"` 即可，`UxTabNav.TAB_TO_PAGE` 的 6 项映射保持不变。

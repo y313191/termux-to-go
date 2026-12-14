@@ -1,6 +1,8 @@
 package com.termux.app.ux;
 
 import android.content.Context;
+import android.content.DialogInterface;
+import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -16,6 +18,8 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowManager;
+import android.view.Window;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -87,9 +91,19 @@ public class UxBrowserPage extends UxBasePage {
     private ImageView more;
     private LinearLayout noticeBar;
     private TextView noticeText;
+    /** Open tabs, in strip order. Each holds its own page history. */
+    private final java.util.List<GeckoSession> tabSessions = new java.util.ArrayList<>();
+    private final java.util.List<String> tabTitles = new java.util.ArrayList<>();
+    private int activeTab;
+    /** Incognito: skip history recording. */
+    private boolean incognito;
+
     private FrameLayout contentWrap;
     private View newTabView;
     private LinearLayout bottomBar;
+    private ImageView navBack;
+    private ImageView navForward;
+    private TextView tabCounterView;
 
     private int pageBg;
     private int barBg;
@@ -136,12 +150,11 @@ public class UxBrowserPage extends UxBasePage {
         topBar.setPadding(dp(4), dp(6), dp(4), dp(6));
 
         back = barIcon(ctx, "ux_ic_back");
-        forward = barIcon(ctx, "ux_ic_forward");
+        forward = barIcon(ctx, "ux_ic_forward");   // used by the bottom bar
         reload = barIcon(ctx, "ux_ic_refresh");
         more = barIcon(ctx, "ux_ic_more");
 
         topBar.addView(back, barIconLp());
-        topBar.addView(forward, barIconLp());
 
         address = new EditText(ctx);
         address.setSingleLine(true);
@@ -221,11 +234,11 @@ public class UxBrowserPage extends UxBasePage {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(2)));
 
         // ---- nav / reload / more handlers -------------------------------
+        // Top-left: leave the browser and return to the app's 更多 page. Page history lives on
+        // the bottom bar (退回/前进), so this is unambiguous.
         back.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if (session != null && canGoBack) {
-                    session.goBack();
-                }
+                activity.switchTo(UxTabNav.MORE_PAGE);
             }
         });
         forward.setOnClickListener(new View.OnClickListener() {
@@ -340,7 +353,7 @@ public class UxBrowserPage extends UxBasePage {
 
     // ------------------------------------------------------------------ chrome
 
-    /** Bottom bar: the four actions worth one thumb-reach. */
+    /** Bottom bar, Via-style: five bare icons, no labels. */
     private void buildBottomBar(Context ctx) {
         View line = new View(ctx);
         line.setBackgroundColor(stroke);
@@ -352,61 +365,92 @@ public class UxBrowserPage extends UxBasePage {
         bottomBar.setGravity(Gravity.CENTER_VERTICAL);
         bottomBar.setBackgroundColor(barBg);
         rootLayout.addView(bottomBar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
 
-        bottomBar.addView(barGlyph("\u2302", "主页", new View.OnClickListener() {
+        navBack = navIcon("ux_ic_back", "网页后退", new View.OnClickListener() {
+            public void onClick(View v) {
+                if (session != null && canGoBack) {
+                    session.goBack();
+                }
+            }
+        });
+        bottomBar.addView(navBack, barGlyphLp());
+
+        navForward = navIcon("ux_ic_forward", "网页前进", new View.OnClickListener() {
+            public void onClick(View v) {
+                if (session != null && canGoForward) {
+                    session.goForward();
+                }
+            }
+        });
+        bottomBar.addView(navForward, barGlyphLp());
+
+        bottomBar.addView(navIcon("ux_ic_home", "主页", new View.OnClickListener() {
             public void onClick(View v) {
                 if (session != null) {
                     session.loadUri(HOME_URL);
                 }
             }
         }), barGlyphLp());
-        bottomBar.addView(barGlyph("\u2606", "书签", new View.OnClickListener() {
+
+        bottomBar.addView(tabCounter(), barGlyphLp());
+
+        bottomBar.addView(navIcon("ux_ic_more", "菜单", new View.OnClickListener() {
             public void onClick(View v) {
-                showBookmarks();
+                showMorePanel();
             }
         }), barGlyphLp());
-        bottomBar.addView(barGlyph("\u2193", "下载", new View.OnClickListener() {
+    }
+
+    private ImageView navIcon(String drawableName, String desc, View.OnClickListener click) {
+        ImageView iv = new ImageView(activity);
+        int res = resDrawable(drawableName);
+        if (res != 0) {
+            iv.setImageResource(res);
+        }
+        iv.setColorFilter(textMain);
+        iv.setPadding(dp(12), dp(12), dp(12), dp(12));
+        iv.setClickable(true);
+        iv.setContentDescription(desc);
+        iv.setOnClickListener(click);
+        return iv;
+    }
+
+    /** Tab count as a stroked square — reads as "how many tabs" without an icon. */
+    private View tabCounter() {
+        LinearLayout wrap = new LinearLayout(activity);
+        wrap.setGravity(Gravity.CENTER);
+        wrap.setClickable(true);
+        wrap.setContentDescription("标签");
+        wrap.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                showDownloads();
+                showTabs();
             }
-        }), barGlyphLp());
-        bottomBar.addView(barGlyph("\u22ef", "菜单", new View.OnClickListener() {
-            public void onClick(View v) {
-                showMoreMenu(v);
-            }
-        }), barGlyphLp());
+        });
+
+        tabCounterView = new TextView(activity);
+        tabCounterView.setTextSize(11.5f);
+        tabCounterView.setGravity(Gravity.CENTER);
+        tabCounterView.setTextColor(textMain);
+        tabCounterView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0x00000000);
+        bg.setCornerRadius(dp(5));
+        bg.setStroke(Math.max(1, dp(1.4f)), textMain);
+        tabCounterView.setBackground(bg);
+        tabCounterView.setText(String.valueOf(Math.max(1, tabCount())));
+        wrap.addView(tabCounterView, new LinearLayout.LayoutParams(dp(22), dp(22)));
+        return wrap;
+    }
+
+    private void refreshTabCounter() {
+        if (tabCounterView != null) {
+            tabCounterView.setText(String.valueOf(Math.max(1, tabCount())));
+        }
     }
 
     private LinearLayout.LayoutParams barGlyphLp() {
         return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-    }
-
-    private View barGlyph(String glyph, String label, View.OnClickListener click) {
-        LinearLayout wrap = new LinearLayout(activity);
-        wrap.setOrientation(LinearLayout.VERTICAL);
-        wrap.setGravity(Gravity.CENTER);
-        wrap.setClickable(true);
-        wrap.setContentDescription(label);
-        wrap.setOnClickListener(click);
-
-        TextView g = new TextView(activity);
-        g.setText(glyph);
-        g.setTextSize(17f);
-        g.setTextColor(textMain);
-        g.setGravity(Gravity.CENTER);
-        wrap.addView(g, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        TextView l = new TextView(activity);
-        l.setText(label);
-        l.setTextSize(9.5f);
-        l.setTextColor(textDim);
-        l.setGravity(Gravity.CENTER);
-        l.setPadding(0, dp(1), 0, 0);
-        wrap.addView(l, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return wrap;
     }
 
     /** First screen: wordmark, a search field that hands focus to the address bar, bookmarks. */
@@ -633,122 +677,17 @@ public class UxBrowserPage extends UxBasePage {
             session = new GeckoSession();
             session.open(sRuntime);
             session.setActive(true);
+            tabSessions.clear();
+            tabTitles.clear();
+            tabSessions.add(session);
+            tabTitles.add("新标签");
+            activeTab = 0;
 
             // Apply persisted UA mode (desktop/mobile) before the first load.
             desktopUa = uaPrefs().getBoolean("desktop", false);
             applyUaMode();
 
-            session.setProgressDelegate(new GeckoSession.ProgressDelegate() {
-                @Override
-                public void onPageStart(GeckoSession s, String url) {
-                    currentTitle = "";
-                    setLoading(true);
-                }
-
-                @Override
-                public void onPageStop(GeckoSession s, boolean success) {
-                    setLoading(false);
-                }
-
-                @Override
-                public void onProgressChange(GeckoSession s, int p) {
-                    updateProgress(p);
-                }
-            });
-
-            session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
-                @Override
-                public void onLocationChange(GeckoSession s, String url,
-                                             java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms,
-                                             Boolean isSameDocument) {
-                    refreshAddressDisplay();
-                    updateNewTabVisibility();
-                    if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
-                        addressHadFocusOnDown = false;
-                    }
-                }
-
-                @Override
-                public void onCanGoBack(GeckoSession s, boolean value) {
-                    canGoBack = value;
-                    refreshNavButtons();
-                }
-
-                @Override
-                public void onCanGoForward(GeckoSession s, boolean value) {
-                    canGoForward = value;
-                    refreshNavButtons();
-                }
-
-                @Override
-                public org.mozilla.geckoview.GeckoResult<org.mozilla.geckoview.AllowOrDeny>
-                        onLoadRequest(GeckoSession s,
-                                      GeckoSession.NavigationDelegate.LoadRequest req) {
-                    // Direct file links (.apk/.zip/.mp4/… ) are downloads, not pages. Hand them to
-                    // our proxy-aware downloader instead of letting Gecko try to render them.
-                    try {
-                        if (req != null && req.uri != null && isDownloadUrl(req.uri)) {
-                            String name = UxDownloader.nameFromUrl(req.uri);
-                            UxDownloader.enqueue(activity.getApplicationContext(), req.uri, name, false);
-                            showNotice("已开始下载：" + name);
-                            return org.mozilla.geckoview.GeckoResult.fromValue(
-                                    org.mozilla.geckoview.AllowOrDeny.DENY);
-                        }
-                    } catch (Throwable ignored) {
-                    }
-                    return org.mozilla.geckoview.GeckoResult.fromValue(
-                            org.mozilla.geckoview.AllowOrDeny.ALLOW);
-                }
-            });
-
-            session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
-                @Override
-                public org.mozilla.geckoview.GeckoResult<GeckoSession> onNewSession(
-                        final GeckoSession s, String uri) {
-                    // window.open / target=_blank used to be dropped silently. Without a tab
-                    // strip, the honest fallback is to open it in the current tab.
-                    if (uri != null && geckoView != null) {
-                        final String target = uri;
-                        geckoView.post(new Runnable() {
-                            public void run() {
-                                try {
-                                    if (session != null) {
-                                        session.loadUri(target);
-                                    }
-                                } catch (Throwable ignored) {
-                                }
-                            }
-                        });
-                    }
-                    return null;
-                }
-            });
-
-            session.setContentDelegate(new GeckoSession.ContentDelegate() {
-                @Override
-                public void onTitleChange(GeckoSession s, String title) {
-                    if (title != null && !title.isEmpty()) {
-                        currentTitle = title;
-                    }
-                    refreshAddressDisplay();
-                }
-
-                @Override
-                public void onCrash(GeckoSession s) {
-                    try {
-                        Toast.makeText(activity, "浏览器内核崩溃，请重试", Toast.LENGTH_SHORT).show();
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
-
-            // REQUIRED. Without an Autofill delegate, GeckoView dispatches
-            // GeckoView:Autocomplete:Fetch:* events with no listener and then SIGSEGVs on any page
-            // that contains a form (the GitHub login page did it reliably: "No listener for
-            // GeckoView:Autocomplete:Fetch:Login" immediately before "Fatal signal 11 ... in tid
-            // (Gecko)"). An empty delegate — every method is a default no-op — is enough to stop it.
-            session.setAutofillDelegate(new org.mozilla.geckoview.Autofill.Delegate() {
-            });
+            bindDelegates();
 
             geckoView.setSession(session);
             sessionReady = true;
@@ -776,7 +715,124 @@ public class UxBrowserPage extends UxBasePage {
      * {@code -setPref} args could not set these (string "1" was ignored for the int pref), but the
      * GeckoPreferenceController API is confirmed working on this device. Also logs the effective
      * values back so we can prove from logcat that the engine really is proxied.
+
+
+    /**
+     * Wires every delegate onto the CURRENT {@link #session}. Called for the first session and
+     * again on every tab switch, because GeckoSession holds a single delegate instance.
      */
+    private void bindDelegates() {
+        if (session == null) {
+            return;
+        }
+            session.setProgressDelegate(new GeckoSession.ProgressDelegate() {
+
+                @Override
+                public void onPageStop(GeckoSession s, boolean success) {
+                    setLoading(false);
+                }
+
+                @Override
+                public void onProgressChange(GeckoSession s, int p) {
+                    updateProgress(p);
+                }
+            });
+
+            session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
+                @Override
+                public void onLocationChange(GeckoSession s, String url,
+                                             java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms,
+                                             Boolean isSameDocument) {
+                    refreshAddressDisplay();
+                    updateNewTabVisibility();
+                    if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
+                        addressHadFocusOnDown = false;
+                        recordHistory(url, currentTitle);
+                    }
+                }
+
+                @Override
+                public void onCanGoBack(GeckoSession s, boolean value) {
+                    canGoBack = value;
+                    refreshNavButtons();
+                }
+
+                @Override
+                public void onCanGoForward(GeckoSession s, boolean value) {
+                    canGoForward = value;
+                    refreshNavButtons();
+                }
+
+
+                @Override
+                public org.mozilla.geckoview.GeckoResult<org.mozilla.geckoview.AllowOrDeny>
+                        onLoadRequest(GeckoSession s,
+                                      GeckoSession.NavigationDelegate.LoadRequest req) {
+                    // Direct file links (.apk/.zip/.mp4/… ) are downloads, not pages. Hand them to
+                    // our proxy-aware downloader instead of letting Gecko try to render them.
+                    try {
+                        if (req != null && req.uri != null && isDownloadUrl(req.uri)) {
+                            String name = UxDownloader.nameFromUrl(req.uri);
+                            UxDownloader.enqueue(activity.getApplicationContext(), req.uri, name, false);
+                            showNotice("已开始下载：" + name);
+                            return org.mozilla.geckoview.GeckoResult.fromValue(
+                                    org.mozilla.geckoview.AllowOrDeny.DENY);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    return org.mozilla.geckoview.GeckoResult.fromValue(
+                            org.mozilla.geckoview.AllowOrDeny.ALLOW);
+                }
+            });
+
+            session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
+                @Override
+                public org.mozilla.geckoview.GeckoResult<GeckoSession> onNewSession(
+                        final GeckoSession s, String uri) {
+                    // target=_blank / window.open now spawns a real tab.
+                    if (uri != null && geckoView != null) {
+                        final String target = uri;
+                        geckoView.post(new Runnable() {
+                            public void run() {
+                                newTab(target);
+                            }
+                        });
+                    }
+                    return null;
+                }
+            });
+
+            session.setContentDelegate(new GeckoSession.ContentDelegate() {
+                @Override
+                public void onTitleChange(GeckoSession s, String title) {
+                    if (title != null && !title.isEmpty()) {
+                        currentTitle = title;
+                        int idx = tabSessions.indexOf(s);
+                        if (idx >= 0 && idx < tabTitles.size()) {
+                            tabTitles.set(idx, title);
+                        }
+                    }
+                    refreshAddressDisplay();
+                }
+
+                @Override
+                public void onCrash(GeckoSession s) {
+                    try {
+                        Toast.makeText(activity, "浏览器内核崩溃，请重试", Toast.LENGTH_SHORT).show();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+
+            // REQUIRED. Without an Autofill delegate, GeckoView dispatches
+            // GeckoView:Autocomplete:Fetch:* events with no listener and then SIGSEGVs on any page
+            // that contains a form (the GitHub login page did it reliably: "No listener for
+            // GeckoView:Autocomplete:Fetch:Login" immediately before "Fatal signal 11 ... in tid
+            // (Gecko)"). An empty delegate — every method is a default no-op — is enough to stop it.
+            session.setAutofillDelegate(new org.mozilla.geckoview.Autofill.Delegate() {
+            });
+    }
+
     private void applyProxyPrefs() {
         final int USER = org.mozilla.geckoview.GeckoPreferenceController.PREF_BRANCH_USER;
         try {
@@ -1110,6 +1166,15 @@ public class UxBrowserPage extends UxBasePage {
         return iv;
     }
 
+    private int resDrawable(String name) {
+        try {
+            return activity.getResources().getIdentifier(name, "drawable",
+                    activity.getPackageName());
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
     private LinearLayout.LayoutParams barIconLp() {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(40), dp(40));
         lp.leftMargin = dp(1);
@@ -1258,6 +1323,405 @@ public class UxBrowserPage extends UxBasePage {
         lp.leftMargin = dp(14);
         lp.rightMargin = dp(14);
         parent.addView(v, lp);
+    }
+
+    // ------------------------------------------------------------------ tabs
+
+    private int tabCount() {
+        return tabSessions.isEmpty() ? 1 : tabSessions.size();
+    }
+
+    /** Opens a new tab and makes it active. */
+    private void newTab(String url) {
+        try {
+            GeckoSession s = new GeckoSession();
+            s.open(sRuntime);
+            s.setActive(true);
+            tabSessions.add(s);
+            tabTitles.add("新标签");
+            activeTab = tabSessions.size() - 1;
+            session = s;
+            bindDelegates();
+            geckoView.setSession(s);
+            if (url != null && !url.isEmpty()) {
+                s.loadUri(url);
+            } else {
+                showNewTabPage();
+            }
+            refreshTabCounter();
+        } catch (Throwable t) {
+            Toast.makeText(activity, "新建标签失败", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void activateTab(int index) {
+        if (index < 0 || index >= tabSessions.size() || index == activeTab) {
+            return;
+        }
+        activeTab = index;
+        session = tabSessions.get(index);
+        try {
+            session.setActive(true);
+            geckoView.setSession(session);
+        } catch (Throwable ignored) {
+        }
+        bindDelegates();
+        currentTitle = tabTitles.size() > index ? tabTitles.get(index) : "";
+        refreshAddressDisplay();
+        updateNewTabVisibility();
+        refreshNavButtons();
+        refreshTabCounter();
+    }
+
+    private void closeTab(int index) {
+        if (tabSessions.size() <= 1) {
+            Toast.makeText(activity, "至少保留一个标签", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            GeckoSession s = tabSessions.remove(index);
+            tabTitles.remove(index);
+            try {
+                s.close();
+            } catch (Throwable ignored) {
+            }
+            if (activeTab >= tabSessions.size()) {
+                activeTab = tabSessions.size() - 1;
+            }
+            session = tabSessions.get(activeTab);
+            geckoView.setSession(session);
+            bindDelegates();
+            refreshTabCounter();
+            refreshAddressDisplay();
+            updateNewTabVisibility();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Tab list: switch, close, or open a new one. */
+    private void showTabs() {
+        final int n = tabSessions.size();
+        String[] titles = new String[Math.max(1, n)];
+        for (int i = 0; i < n; i++) {
+            String t = tabTitles.get(i);
+            if (t == null || t.trim().isEmpty()) {
+                t = "新标签";
+            }
+            titles[i] = (i == activeTab ? "● " : "") + t;
+        }
+        if (titles.length == 0) {
+            titles = new String[]{"新标签"};
+        }
+        // UxDialog.list 的语义：negativeLabel=左侧按钮(只关弹窗)、neutralLabel=右侧按钮(带回调)。
+        // 这里把「新建标签」放右侧、带回调；「关闭」放左侧纯关闭。
+        UxDialog.list(activity, "标签", titles, new String[0], new UxDialog.RowClick() {
+            public void onClick(Dialog dlg, int index) {
+                if (index >= 0 && index < tabSessions.size()) {
+                    activateTab(index);
+                }
+            }
+        }, "关闭", "新建标签", new android.content.DialogInterface.OnClickListener() {
+            public void onClick(android.content.DialogInterface d, int which) {
+                newTab(null);
+            }
+        });
+    }
+
+    /** Resets the visible session to the blank start page (used when a tab is created empty). */
+    private void showNewTabPage() {
+        try {
+            if (session != null) {
+                session.loadUri("about:blank");
+            }
+        } catch (Throwable ignored) {
+        }
+        if (newTabView != null) {
+            newTabView.setVisibility(View.VISIBLE);
+        }
+    }
+
+    // ------------------------------------------------------------------ overflow panel
+
+    /** Bottom sheet with the eight actions, laid out 4 x 2 like Via's menu. */
+    private void showMorePanel() {
+        try {
+            final Dialog dlg = new Dialog(activity);
+            dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+            LinearLayout sheet = new LinearLayout(activity);
+            sheet.setOrientation(LinearLayout.VERTICAL);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(UxTokens.SURFACE);
+            float r = dp(20);
+            bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+            sheet.setBackground(bg);
+            sheet.setPadding(dp(8), dp(10), dp(8), dp(26));
+
+            View handle = new View(activity);
+            GradientDrawable hb = new GradientDrawable();
+            hb.setColor(UxTokens.BORDER);
+            hb.setCornerRadius(dp(2));
+            handle.setBackground(hb);
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(dp(36), Math.max(1, dp(4)));
+            hlp.gravity = Gravity.CENTER_HORIZONTAL;
+            sheet.addView(handle, hlp);
+
+            LinearLayout row1 = panelRow();
+            row1.addView(panelItem(dlg, "ux_ic_bm_bookmark", "书签", new Runnable() {
+                public void run() { showBookmarks(); }
+            }));
+            row1.addView(panelItem(dlg, "ux_ic_bm_history", "历史", new Runnable() {
+                public void run() { showHistory(); }
+            }));
+            row1.addView(panelItem(dlg, "ux_ic_bm_download", "下载", new Runnable() {
+                public void run() { showDownloads(); }
+            }));
+            row1.addView(panelItem(dlg, "ux_ic_bm_incognito", "无痕", new Runnable() {
+                public void run() { toggleIncognito(); }
+            }));
+            sheet.addView(row1, rowLp(14));
+
+            LinearLayout row2 = panelRow();
+            row2.addView(panelItem(dlg, "ux_ic_bm_share", "分享", new Runnable() {
+                public void run() { shareCurrentUrl(); }
+            }));
+            row2.addView(panelItem(dlg, "ux_ic_bm_bookmark_add", "添加书签", new Runnable() {
+                public void run() { toggleBookmark(); }
+            }));
+            row2.addView(panelItem(dlg, "ux_ic_bm_desktop", "电脑模式", new Runnable() {
+                public void run() { toggleUa(); }
+            }));
+            row2.addView(panelItem(dlg, "ux_ic_bm_settings", "设置", new Runnable() {
+                public void run() { showBrowserSettings(); }
+            }));
+            sheet.addView(row2, rowLp(6));
+
+            // Page dots (Via 风格)：单页时给一个实心点 + 右下角收起按钮，暗示这是可关闭的面板。
+            LinearLayout foot = new LinearLayout(activity);
+            foot.setOrientation(LinearLayout.HORIZONTAL);
+            foot.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            flp.topMargin = dp(14);
+            sheet.addView(foot, flp);
+
+            View spacer = new View(activity);
+            foot.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+
+            TextView dot = new TextView(activity);
+            dot.setText("\u2022");
+            dot.setTextSize(18f);
+            dot.setTextColor(textMain);
+            dot.setGravity(Gravity.CENTER);
+            foot.addView(dot, new LinearLayout.LayoutParams(dp(24), dp(24)));
+
+            View spacer2 = new View(activity);
+            foot.addView(spacer2, new LinearLayout.LayoutParams(0, 1, 1f));
+
+            TextView close = new TextView(activity);
+            close.setText("\u25BE");
+            close.setTextSize(16f);
+            close.setTextColor(textDim);
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(dp(14), 0, dp(4), 0);
+            close.setClickable(true);
+            close.setContentDescription("收起");
+            close.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    try {
+                        dlg.dismiss();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            foot.addView(close, new LinearLayout.LayoutParams(-2, dp(28)));
+
+            dlg.setContentView(sheet);
+            Window w = dlg.getWindow();
+            if (w != null) {
+                w.setGravity(Gravity.BOTTOM);
+                w.setLayout(WindowManager.LayoutParams.MATCH_PARENT,
+                        WindowManager.LayoutParams.WRAP_CONTENT);
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+            }
+            dlg.show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private LinearLayout panelRow() {
+        LinearLayout row = new LinearLayout(activity);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.TOP);
+        return row;
+    }
+
+    private LinearLayout.LayoutParams rowLp(int topMargin) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(topMargin);
+        return lp;
+    }
+
+    private View panelItem(final Dialog dlg, String iconName, String label,
+                           final Runnable action) {
+        LinearLayout item = new LinearLayout(activity);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER_HORIZONTAL);
+        item.setPadding(dp(2), dp(8), dp(2), dp(8));
+        item.setClickable(true);
+        item.setContentDescription(label);
+        item.setBackground(selectableBg());
+        item.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    dlg.dismiss();
+                } catch (Throwable ignored) {
+                }
+                try {
+                    action.run();
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+
+        ImageView iv = new ImageView(activity);
+        int res = resDrawable(iconName);
+        if (res != 0) {
+            iv.setImageResource(res);
+        }
+        iv.setColorFilter(textMain);
+        item.addView(iv, new LinearLayout.LayoutParams(dp(23), dp(23)));
+
+        TextView tv = new TextView(activity);
+        tv.setText(label);
+        tv.setTextSize(11f);
+        tv.setTextColor(textDim);
+        tv.setGravity(Gravity.CENTER);
+        tv.setSingleLine(true);
+        LinearLayout.LayoutParams tvlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tvlp.topMargin = dp(6);
+        item.addView(tv, tvlp);
+
+        item.setLayoutParams(new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        return item;
+    }
+
+    // ------------------------------------------------------------------ history / incognito / share
+
+    private android.content.SharedPreferences historyPrefs() {
+        return activity.getSharedPreferences("ux_browser_history", Context.MODE_PRIVATE);
+    }
+
+    private void recordHistory(String url, String title) {
+        if (incognito || url == null || url.isEmpty() || "about:blank".equals(url)
+                || !url.startsWith("http")) {
+            return;
+        }
+        try {
+            String entry = (title == null || title.trim().isEmpty() ? url : title.trim())
+                    + "\t" + url;
+            String[] old = loadHistory();
+            StringBuilder sb = new StringBuilder(entry).append('\n');
+            int kept = 0;
+            for (String line : old) {
+                if (line == null || line.trim().isEmpty() || line.equals(entry)) {
+                    continue;
+                }
+                if (kept >= 199) {
+                    break;
+                }
+                sb.append(line).append('\n');
+                kept++;
+            }
+            historyPrefs().edit().putString("items", sb.toString()).apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private String[] loadHistory() {
+        try {
+            String raw = historyPrefs().getString("items", "");
+            if (raw == null || raw.trim().isEmpty()) {
+                return new String[0];
+            }
+            java.util.ArrayList<String> out = new java.util.ArrayList<>();
+            for (String line : raw.split("\n")) {
+                if (!line.trim().isEmpty()) {
+                    out.add(line);
+                }
+            }
+            return out.toArray(new String[0]);
+        } catch (Throwable t) {
+            return new String[0];
+        }
+    }
+
+    private void showHistory() {
+        final String[] items = loadHistory();
+        if (items.length == 0) {
+            UxDialog.message(activity, "历史", "还没有浏览记录。\n开启无痕后不会记录历史。", null);
+            return;
+        }
+        String[] titles = new String[items.length];
+        final String[] urls = new String[items.length];
+        for (int i = 0; i < items.length; i++) {
+            int tab = items[i].indexOf('\t');
+            titles[i] = tab >= 0 ? items[i].substring(0, tab) : items[i];
+            urls[i] = tab >= 0 ? items[i].substring(tab + 1) : items[i];
+        }
+        UxDialog.list(activity, "历史", titles, urls, new UxDialog.RowClick() {
+            public void onClick(Dialog dlg, int index) {
+                if (session != null && index >= 0 && index < urls.length) {
+                    session.loadUri(urls[index]);
+                }
+            }
+        }, "关闭", "清空", new android.content.DialogInterface.OnClickListener() {
+            public void onClick(android.content.DialogInterface d, int which) {
+                historyPrefs().edit().remove("items").apply();
+            }
+        });
+    }
+
+    private void toggleIncognito() {
+        incognito = !incognito;
+        Toast.makeText(activity, incognito ? "已开启无痕：不记录浏览历史" : "已关闭无痕",
+                Toast.LENGTH_SHORT).show();
+    }
+
+    private void shareCurrentUrl() {
+        String url = currentUrl();
+        if (url == null || url.isEmpty() || "about:blank".equals(url)) {
+            Toast.makeText(activity, "当前没有可分享的网页", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            String title = currentTitle == null || currentTitle.isEmpty() ? url : currentTitle;
+            send.putExtra(Intent.EXTRA_SUBJECT, title);
+            send.putExtra(Intent.EXTRA_TEXT, title + "\n" + url);
+            activity.startActivity(Intent.createChooser(send, "分享网页"));
+        } catch (Throwable t) {
+            Toast.makeText(activity, "没有可用的分享应用", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void showBrowserSettings() {
+        UxDialog.Opts opts = new UxDialog.Opts();
+        opts.positive = "清除数据";
+        opts.negative = "关闭";
+        opts.onPositive = new android.content.DialogInterface.OnClickListener() {
+            public void onClick(android.content.DialogInterface d, int which) {
+                historyPrefs().edit().remove("items").apply();
+                Toast.makeText(activity, "已清除浏览历史", Toast.LENGTH_SHORT).show();
+            }
+        };
+        UxDialog.message(activity, "浏览器设置",
+                "当前 UA：" + (desktopUa ? "电脑版" : "手机版") + "（用菜单里的「电脑模式」切换）\n"
+                        + "清除数据会删除浏览历史，不影响书签。", opts);
     }
 
     /** System selectable-item ripple so menu rows feel native in both palettes. */

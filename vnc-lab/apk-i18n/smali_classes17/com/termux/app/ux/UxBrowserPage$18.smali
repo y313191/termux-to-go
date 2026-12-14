@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Lorg/mozilla/geckoview/GeckoSession$ContentDelegate;
+.implements Lorg/mozilla/geckoview/GeckoSession$NavigationDelegate;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->initGecko(Landroid/content/Context;)V
+    value = Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 727
+    .line 788
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,62 +35,50 @@
 
 
 # virtual methods
-.method public onCrash(Lorg/mozilla/geckoview/GeckoSession;)V
-    .locals 2
+.method public onNewSession(Lorg/mozilla/geckoview/GeckoSession;Ljava/lang/String;)Lorg/mozilla/geckoview/GeckoResult;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lorg/mozilla/geckoview/GeckoSession;",
+            "Ljava/lang/String;",
+            ")",
+            "Lorg/mozilla/geckoview/GeckoResult<",
+            "Lorg/mozilla/geckoview/GeckoSession;",
+            ">;"
+        }
+    .end annotation
 
-    .line 739
-    :try_start_0
+    .line 793
+    if-eqz p2, :cond_0
+
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const-string v0, "\u6d4f\u89c8\u5668\u5185\u6838\u5d29\u6e83\uff0c\u8bf7\u91cd\u8bd5"
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2100(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    if-eqz p1, :cond_0
 
-    .line 741
-    goto :goto_0
+    .line 794
+    nop
 
-    .line 740
-    :catchall_0
-    move-exception p1
-
-    .line 742
-    :goto_0
-    return-void
-.end method
-
-.method public onTitleChange(Lorg/mozilla/geckoview/GeckoSession;Ljava/lang/String;)V
-    .locals 0
-
-    .line 730
-    if-eqz p2, :cond_0
-
-    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
-
-    move-result p1
-
-    if-nez p1, :cond_0
-
-    .line 731
+    .line 795
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1302(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2100(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
 
-    .line 733
+    move-result-object p1
+
+    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$18$1;
+
+    invoke-direct {v0, p0, p2}, Lcom/termux/app/ux/UxBrowserPage$18$1;-><init>(Lcom/termux/app/ux/UxBrowserPage$18;Ljava/lang/String;)V
+
+    invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoView;->post(Ljava/lang/Runnable;)Z
+
+    .line 801
     :cond_0
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    const/4 p1, 0x0
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$200(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    .line 734
-    return-void
+    return-object p1
 .end method

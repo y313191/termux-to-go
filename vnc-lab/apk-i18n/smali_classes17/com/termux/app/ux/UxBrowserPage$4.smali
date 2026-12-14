@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 224
+    .line 239
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$4;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,35 +36,17 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .locals 1
 
-    .line 226
+    .line 241
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$4;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    move-result-object p1
+    const/4 v0, 0x7
 
-    if-eqz p1, :cond_0
+    invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->switchTo(I)V
 
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$4;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_0
-
-    .line 227
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$4;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->goBack()V
-
-    .line 229
-    :cond_0
+    .line 242
     return-void
 .end method

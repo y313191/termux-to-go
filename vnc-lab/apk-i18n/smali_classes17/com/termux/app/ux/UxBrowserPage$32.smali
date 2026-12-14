@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Lcom/termux/app/ux/UxDialog$RowClick;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showBookmarks()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showTabs()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1422
+    .line 1417
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$32;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,31 +35,30 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 1
+.method public onClick(Landroid/app/Dialog;I)V
+    .locals 0
 
-    .line 1425
+    .line 1419
+    if-ltz p2, :cond_0
+
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$32;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    const/4 p2, 0x0
-
-    new-array v0, p2, [Ljava/lang/String;
-
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$2600(Lcom/termux/app/ux/UxBrowserPage;[Ljava/lang/String;)V
-
-    .line 1426
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$32;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const-string v0, "\u5df2\u6e05\u7a7a\u4e66\u7b7e"
-
-    invoke-static {p1, v0, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2300(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    invoke-interface {p1}, Ljava/util/List;->size()I
 
-    .line 1427
+    move-result p1
+
+    if-ge p2, p1, :cond_0
+
+    .line 1420
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$32;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$3200(Lcom/termux/app/ux/UxBrowserPage;I)V
+
+    .line 1422
+    :cond_0
     return-void
 .end method

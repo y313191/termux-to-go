@@ -3250,6 +3250,14 @@
     <public type="drawable" name="ux_ic_external" id="0x7f070116" />
     <public type="drawable" name="ux_switch_track" id="0x7f070118" />
     <public type="drawable" name="ux_switch_thumb" id="0x7f070119" />
+    <public type="drawable" name="ux_ic_bm_bookmark" id="0x7f07011a" />
+    <public type="drawable" name="ux_ic_bm_history" id="0x7f07011b" />
+    <public type="drawable" name="ux_ic_bm_download" id="0x7f07011c" />
+    <public type="drawable" name="ux_ic_bm_incognito" id="0x7f07011d" />
+    <public type="drawable" name="ux_ic_bm_share" id="0x7f07011e" />
+    <public type="drawable" name="ux_ic_bm_bookmark_add" id="0x7f07011f" />
+    <public type="drawable" name="ux_ic_bm_desktop" id="0x7f070120" />
+    <public type="drawable" name="ux_ic_bm_settings" id="0x7f070121" />
     <public type="drawable" name="ic_generic_file" id="0x7f070117" />
     <public type="id" name="ALT" id="0x7f080000" />
     <public type="id" name="BOTTOM_END" id="0x7f080001" />
