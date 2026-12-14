@@ -3,12 +3,12 @@
 .source "UxVpnPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxVpnPage;->onConnectClick()V
+    value = Lcom/termux/app/ux/UxVpnPage;->renderProfiles(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxVpnPage;
 
+.field final synthetic val$target:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 659
+    .line 714
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$13;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$13;->val$target:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,14 +44,66 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 3
 
-    .line 662
+    .line 717
+    new-instance p1, Lcom/termux/app/ux/UxDialog$Opts;
+
+    invoke-direct {p1}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
+
+    .line 718
+    const-string v0, "\u5220\u9664"
+
+    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
+
+    .line 719
+    const-string v0, "\u53d6\u6d88"
+
+    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
+
+    .line 720
+    new-instance v0, Lcom/termux/app/ux/UxVpnPage$13$1;
+
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxVpnPage$13$1;-><init>(Lcom/termux/app/ux/UxVpnPage$13;)V
+
+    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
+
+    .line 731
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$13;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$700(Lcom/termux/app/ux/UxVpnPage;)V
+    iget-object v0, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 663
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u5220\u9664\u300c"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxVpnPage$13;->val$target:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "\u300d\uff1f"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "\u5220\u9664\u914d\u7f6e"
+
+    invoke-static {v0, v2, v1, p1}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
+
+    .line 732
     return-void
 .end method

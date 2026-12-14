@@ -20,17 +20,27 @@
 # instance fields
 .field private connectButton:Landroid/widget/TextView;
 
+.field private historyArrow:Landroid/widget/TextView;
+
 .field private historyList:Landroid/widget/LinearLayout;
+
+.field private historySection:Landroid/widget/LinearLayout;
+
+.field private historySummary:Landroid/widget/TextView;
 
 .field private inputDialog:Landroid/app/Dialog;
 
 .field private lastSignature:Ljava/lang/String;
 
+.field private logArrow:Landroid/widget/TextView;
+
 .field private logScroll:Landroid/widget/ScrollView;
 
-.field private logView:Landroid/widget/TextView;
+.field private logSection:Landroid/widget/LinearLayout;
 
-.field private prepareButton:Landroid/widget/TextView;
+.field private logSummary:Landroid/widget/TextView;
+
+.field private logView:Landroid/widget/TextView;
 
 .field private profileList:Landroid/widget/LinearLayout;
 
@@ -44,7 +54,11 @@
 
 .field private subtitleView:Landroid/widget/TextView;
 
-.field private trafficView:Landroid/widget/TextView;
+.field private trafficDown:Landroid/widget/TextView;
+
+.field private trafficRow:Landroid/widget/LinearLayout;
+
+.field private trafficUp:Landroid/widget/TextView;
 
 .field private final ui:Landroid/os/Handler;
 
@@ -92,7 +106,43 @@
     return-object p0
 .end method
 
-.method static synthetic access$1000(Lcom/termux/app/ux/UxVpnPage;)Landroid/app/Dialog;
+.method static synthetic access$1000(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/TextView;
+    .locals 0
+
+    .line 40
+    iget-object p0, p0, Lcom/termux/app/ux/UxVpnPage;->historyArrow:Landroid/widget/TextView;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1100(Lcom/termux/app/ux/UxVpnPage;)V
+    .locals 0
+
+    .line 40
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->askCredentialsIfNeeded()V
+
+    return-void
+.end method
+
+.method static synthetic access$1200(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+
+    .line 40
+    invoke-direct {p0, p1, p2, p3}, Lcom/termux/app/ux/UxVpnPage;->startVpn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1300(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+
+    .line 40
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxVpnPage;->importConfig(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$1400(Lcom/termux/app/ux/UxVpnPage;)Landroid/app/Dialog;
     .locals 0
 
     .line 40
@@ -105,7 +155,7 @@
     .locals 0
 
     .line 40
-    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->onConnectClick()V
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->askVpnPermission()V
 
     return-void
 .end method
@@ -114,7 +164,7 @@
     .locals 0
 
     .line 40
-    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->askVpnPermission()V
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->onConnectClick()V
 
     return-void
 .end method
@@ -146,65 +196,65 @@
     return-object p0
 .end method
 
-.method static synthetic access$700(Lcom/termux/app/ux/UxVpnPage;)V
+.method static synthetic access$700(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
     .locals 0
 
     .line 40
-    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->askCredentialsIfNeeded()V
+    iget-object p0, p0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
 
-    return-void
+    return-object p0
 .end method
 
-.method static synthetic access$800(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+.method static synthetic access$800(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/TextView;
     .locals 0
 
     .line 40
-    invoke-direct {p0, p1, p2, p3}, Lcom/termux/app/ux/UxVpnPage;->startVpn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    iget-object p0, p0, Lcom/termux/app/ux/UxVpnPage;->logArrow:Landroid/widget/TextView;
 
-    return-void
+    return-object p0
 .end method
 
-.method static synthetic access$900(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;Ljava/lang/String;)V
+.method static synthetic access$900(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
     .locals 0
 
     .line 40
-    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxVpnPage;->importConfig(Ljava/lang/String;Ljava/lang/String;)V
+    iget-object p0, p0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
 
-    return-void
+    return-object p0
 .end method
 
 .method private askCredentialsIfNeeded()V
     .locals 8
 
-    .line 698
+    .line 799
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 699
+    .line 800
     invoke-static {v1}, Lcom/termux/app/ux/UxVpnProfileStore;->active(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 698
+    .line 799
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxVpnProfileStore;->find(Landroid/content/Context;Ljava/lang/String;)Lcom/termux/app/ux/UxVpnProfileStore$Profile;
 
     move-result-object v0
 
-    .line 700
+    .line 801
     if-nez v0, :cond_0
 
-    .line 701
+    .line 802
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u914d\u7f6e\u4e0d\u5b58\u5728"
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 702
+    .line 803
     return-void
 
-    .line 704
+    .line 805
     :cond_0
     iget-object v0, v0, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->config:Ljava/lang/String;
 
@@ -212,7 +262,7 @@
 
     move-result-object v0
 
-    .line 705
+    .line 806
     invoke-virtual {v0}, Lcom/termux/app/ux/UxOvpnConfig;->needsUserPass()Z
 
     move-result v1
@@ -225,13 +275,13 @@
 
     if-nez v1, :cond_1
 
-    .line 706
+    .line 807
     invoke-direct {p0, v2, v2, v2}, Lcom/termux/app/ux/UxVpnPage;->startVpn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 707
+    .line 808
     return-void
 
-    .line 709
+    .line 810
     :cond_1
     new-instance v1, Landroid/widget/LinearLayout;
 
@@ -239,12 +289,12 @@
 
     invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 710
+    .line 811
     const/4 v3, 0x1
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 711
+    .line 812
     const/high16 v3, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -265,7 +315,7 @@
 
     invoke-virtual {v1, v4, v5, v3, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 712
+    .line 813
     invoke-virtual {v0}, Lcom/termux/app/ux/UxOvpnConfig;->needsUserPass()Z
 
     move-result v3
@@ -283,7 +333,7 @@
     :cond_2
     move-object v3, v2
 
-    .line 713
+    .line 814
     :goto_0
     invoke-virtual {v0}, Lcom/termux/app/ux/UxOvpnConfig;->needsUserPass()Z
 
@@ -302,7 +352,7 @@
     :cond_3
     move-object v5, v2
 
-    .line 714
+    .line 815
     :goto_1
     iget-boolean v0, v0, Lcom/termux/app/ux/UxOvpnConfig;->keyEncrypted:Z
 
@@ -314,69 +364,69 @@
 
     move-result-object v2
 
-    .line 715
+    .line 816
     :cond_4
     if-eqz v3, :cond_5
 
-    .line 716
+    .line 817
     invoke-direct {p0, v4, v3}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 718
+    .line 819
     :cond_5
     if-eqz v5, :cond_6
 
-    .line 719
+    .line 820
     invoke-direct {p0, v6, v5}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 721
+    .line 822
     :cond_6
     if-eqz v2, :cond_7
 
-    .line 722
+    .line 823
     invoke-direct {p0, v7, v2}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 724
+    .line 825
     :cond_7
-    new-instance v0, Lcom/termux/app/ux/UxVpnPage$14;
+    new-instance v0, Lcom/termux/app/ux/UxVpnPage$15;
 
-    invoke-direct {v0, p0, v3, v5, v2}, Lcom/termux/app/ux/UxVpnPage$14;-><init>(Lcom/termux/app/ux/UxVpnPage;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/EditText;)V
+    invoke-direct {v0, p0, v3, v5, v2}, Lcom/termux/app/ux/UxVpnPage$15;-><init>(Lcom/termux/app/ux/UxVpnPage;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/EditText;)V
 
     const-string v2, "\u8fde\u63a5\u51ed\u636e"
 
     invoke-direct {p0, v2, v1, v0}, Lcom/termux/app/ux/UxVpnPage;->showInputDialog(Ljava/lang/String;Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 732
+    .line 833
     return-void
 .end method
 
 .method private askVpnPermission()V
     .locals 1
 
-    .line 668
+    .line 769
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxVpnPage;->askVpnPermission(Ljava/lang/Runnable;)V
 
-    .line 669
+    .line 770
     return-void
 .end method
 
 .method private askVpnPermission(Ljava/lang/Runnable;)V
     .locals 3
 
-    .line 675
+    .line 776
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -386,23 +436,23 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 679
+    .line 780
     nop
 
-    .line 680
+    .line 781
     if-nez v0, :cond_1
 
-    .line 681
+    .line 782
     if-eqz p1, :cond_0
 
-    .line 682
+    .line 783
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 684
+    .line 785
     :cond_0
     return-void
 
-    .line 690
+    .line 791
     :cond_1
     :try_start_1
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -411,7 +461,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/termux/app/ux/UxShellActivity;->startActivityForResult(Landroid/content/Intent;I)V
 
-    .line 691
+    .line 792
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v0, "\u8bf7\u5141\u8bb8 VPN \u6388\u6743\uff0c\u7136\u540e\u56de\u5230\u6b64\u9875\u518d\u70b9\u4e00\u6b21\u8fde\u63a5"
@@ -420,14 +470,14 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 694
+    .line 795
     goto :goto_0
 
-    .line 692
+    .line 793
     :catchall_0
     move-exception p1
 
-    .line 693
+    .line 794
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -458,15 +508,15 @@
 
     invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 695
+    .line 796
     :goto_0
     return-void
 
-    .line 676
+    .line 777
     :catchall_1
     move-exception p1
 
-    .line 677
+    .line 778
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -497,14 +547,71 @@
 
     invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 678
+    .line 779
     return-void
+.end method
+
+.method private divider()Landroid/view/View;
+    .locals 4
+
+    .line 446
+    new-instance v0, Landroid/view/View;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v0, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 447
+    const v1, -0x1b1b19
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 448
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const v2, 0x3f19999a    # 0.6f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    const/4 v3, -0x1
+
+    invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 449
+    const/high16 v2, 0x41800000    # 16.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v3
+
+    iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 450
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 451
+    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 452
+    return-object v0
 .end method
 
 .method private dp(F)I
     .locals 1
 
-    .line 1032
+    .line 1133
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0, p1}, Lcom/termux/app/ux/UxTokens;->dp(Landroid/content/Context;F)I
@@ -517,32 +624,32 @@
 .method private field(Ljava/lang/String;)Landroid/widget/EditText;
     .locals 4
 
-    .line 950
+    .line 1051
     new-instance v0, Landroid/widget/EditText;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 951
+    .line 1052
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 952
+    .line 1053
     const/high16 p1, 0x41600000    # 14.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setTextSize(F)V
 
-    .line 953
+    .line 1054
     const p1, -0xf5f5f6
 
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setTextColor(I)V
 
-    .line 954
+    .line 1055
     const p1, -0x757576
 
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    .line 955
+    .line 1056
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxTokens;->field(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
@@ -551,7 +658,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 956
+    .line 1057
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -574,7 +681,7 @@
 
     invoke-virtual {v0, v1, v3, p1, v2}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    .line 957
+    .line 1058
     return-object v0
 .end method
 
@@ -911,32 +1018,72 @@
     return-void
 .end method
 
+.method private importAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    .locals 2
+
+    .line 483
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 484
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 485
+    const/high16 p1, 0x41600000    # 14.0f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 486
+    const p1, -0xf5f5f6
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 487
+    const/16 p1, 0x11
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 488
+    const/4 p1, 0x1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setClickable(Z)V
+
+    .line 489
+    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 490
+    return-object v0
+.end method
+
 .method private importConfig(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
-    .line 886
+    .line 987
     invoke-static {p2}, Lcom/termux/app/ux/UxOvpnConfig;->validate(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 887
+    .line 988
     if-eqz v0, :cond_0
 
-    .line 888
+    .line 989
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 889
+    .line 990
     return-void
 
-    .line 891
+    .line 992
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0, p1, p2}, Lcom/termux/app/ux/UxVpnProfileStore;->save(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 892
+    .line 993
     iget-object p2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -965,27 +1112,27 @@
 
     invoke-virtual {p2, p1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 893
+    .line 994
     invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->refreshState()V
 
-    .line 894
+    .line 995
     return-void
 .end method
 
 .method private importFromUri(Landroid/net/Uri;)V
     .locals 5
 
-    .line 796
+    .line 897
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnPage;->queryDisplayName(Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 797
+    .line 898
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 799
+    .line 900
     :try_start_0
     iget-object v2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -997,20 +1144,20 @@
 
     move-result-object p1
 
-    .line 800
+    .line 901
     if-nez p1, :cond_0
 
-    .line 801
+    .line 902
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v0, "\u65e0\u6cd5\u8bfb\u53d6\u6240\u9009\u6587\u4ef6"
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 802
+    .line 903
     return-void
 
-    .line 804
+    .line 905
     :cond_0
     new-instance v2, Ljava/io/BufferedReader;
 
@@ -1022,7 +1169,7 @@
 
     invoke-direct {v2, v3}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 806
+    .line 907
     :goto_0
     invoke-virtual {v2}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -1030,7 +1177,7 @@
 
     if-eqz p1, :cond_1
 
-    .line 807
+    .line 908
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
@@ -1041,16 +1188,16 @@
 
     goto :goto_0
 
-    .line 809
+    .line 910
     :cond_1
     invoke-virtual {v2}, Ljava/io/BufferedReader;->close()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 813
+    .line 914
     nop
 
-    .line 814
+    .line 915
     if-eqz v0, :cond_2
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -1063,7 +1210,7 @@
 
     if-eqz p1, :cond_3
 
-    .line 815
+    .line 916
     :cond_2
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -1095,7 +1242,7 @@
 
     move-result-object v0
 
-    .line 817
+    .line 918
     :cond_3
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1103,14 +1250,14 @@
 
     invoke-direct {p0, v0, p1}, Lcom/termux/app/ux/UxVpnPage;->importConfig(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 818
+    .line 919
     return-void
 
-    .line 810
+    .line 911
     :catchall_0
     move-exception p1
 
-    .line 811
+    .line 912
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1141,46 +1288,46 @@
 
     invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 812
+    .line 913
     return-void
 .end method
 
 .method private labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
     .locals 3
 
-    .line 961
+    .line 1062
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 962
+    .line 1063
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 963
+    .line 1064
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 964
+    .line 1065
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 965
+    .line 1066
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 966
+    .line 1067
     const p1, -0x757576
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 967
+    .line 1068
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x2
@@ -1189,14 +1336,14 @@
 
     invoke-virtual {v0, v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 968
+    .line 1069
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
 
     invoke-direct {p1, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 969
+    .line 1070
     const/high16 v1, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -1205,24 +1352,24 @@
 
     iput v1, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 970
+    .line 1071
     invoke-virtual {v0, p2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 971
+    .line 1072
     return-object v0
 .end method
 
 .method private onConnectClick()V
     .locals 4
 
-    .line 644
+    .line 745
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnState;->state(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 645
+    .line 746
     const-string v1, "on"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1241,7 +1388,7 @@
 
     goto :goto_0
 
-    .line 655
+    .line 756
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -1251,28 +1398,28 @@
 
     if-nez v0, :cond_1
 
-    .line 656
+    .line 757
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u8bf7\u5148\u5bfc\u5165\u5e76\u9009\u62e9\u4e00\u4e2a .ovpn \u914d\u7f6e"
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 657
+    .line 758
     return-void
 
-    .line 659
+    .line 760
     :cond_1
-    new-instance v0, Lcom/termux/app/ux/UxVpnPage$13;
+    new-instance v0, Lcom/termux/app/ux/UxVpnPage$14;
 
-    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxVpnPage$13;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxVpnPage$14;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxVpnPage;->askVpnPermission(Ljava/lang/Runnable;)V
 
-    .line 665
+    .line 766
     return-void
 
-    .line 646
+    .line 747
     :cond_2
     :goto_0
     new-instance v0, Landroid/content/Intent;
@@ -1283,14 +1430,14 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 647
+    .line 748
     const-string v1, "com.termux.app.ux.action.VPN_DISCONNECT"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
 
-    .line 649
+    .line 750
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -1298,14 +1445,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 652
+    .line 753
     goto :goto_1
 
-    .line 650
+    .line 751
     :catchall_0
     move-exception v0
 
-    .line 651
+    .line 752
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1336,7 +1483,7 @@
 
     invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 653
+    .line 754
     :goto_1
     return-void
 .end method
@@ -1344,34 +1491,34 @@
 .method private pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
     .locals 2
 
-    .line 911
+    .line 1012
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 912
+    .line 1013
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 913
+    .line 1014
     const/16 p1, 0x11
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 914
+    .line 1015
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 915
+    .line 1016
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 916
+    .line 1017
     const p1, -0xf5f5f6
 
     if-eqz p2, :cond_0
@@ -1386,10 +1533,10 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 917
+    .line 1018
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 918
+    .line 1019
     if-eqz p2, :cond_1
 
     goto :goto_1
@@ -1397,7 +1544,7 @@
     :cond_1
     const p1, -0x111112
 
-    .line 917
+    .line 1018
     :goto_1
     const/16 p2, 0x3e7
 
@@ -1407,28 +1554,28 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 919
+    .line 1020
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 920
+    .line 1021
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 921
+    .line 1022
     return-object v0
 .end method
 
 .method private queryDisplayName(Landroid/net/Uri;)Ljava/lang/String;
     .locals 8
 
-    .line 821
+    .line 922
     nop
 
-    .line 822
+    .line 923
     nop
 
-    .line 824
+    .line 925
     const/4 v1, 0x0
 
     :try_start_0
@@ -1458,7 +1605,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 826
+    .line 927
     if-eqz p1, :cond_0
 
     :try_start_1
@@ -1468,7 +1615,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 827
+    .line 928
     const/4 v0, 0x0
 
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
@@ -1481,248 +1628,248 @@
 
     goto :goto_0
 
-    .line 829
+    .line 930
     :catchall_0
     move-exception v0
 
     goto :goto_2
 
-    .line 831
+    .line 932
     :cond_0
     :goto_0
     if-eqz p1, :cond_1
 
-    .line 832
+    .line 933
     :goto_1
     invoke-interface {p1}, Landroid/database/Cursor;->close()V
 
     goto :goto_3
 
-    .line 829
+    .line 930
     :catchall_1
     move-exception v0
 
     move-object p1, v1
 
-    .line 831
+    .line 932
     :goto_2
     if-eqz p1, :cond_1
 
-    .line 832
+    .line 933
     goto :goto_1
 
-    .line 835
+    .line 936
     :cond_1
     :goto_3
     return-object v1
 .end method
 
 .method private refreshState()V
-    .locals 17
+    .locals 18
 
-    .line 382
+    .line 515
     move-object/from16 v1, p0
 
     const-string v0, "connecting"
 
+    const-string v2, "\u2191 "
+
     :try_start_0
-    iget-object v2, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-static {v2}, Lcom/termux/app/ux/UxVpnState;->state(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 383
     iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v3}, Lcom/termux/app/ux/UxVpnState;->message(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/termux/app/ux/UxVpnState;->state(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 384
+    .line 516
     iget-object v4, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v4}, Lcom/termux/app/ux/UxVpnState;->profile(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v4}, Lcom/termux/app/ux/UxVpnState;->message(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 385
-    new-instance v5, Ljava/lang/StringBuilder;
+    .line 517
+    iget-object v5, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "\u2191 "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v5}, Lcom/termux/app/ux/UxVpnState;->profile(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v5
 
-    iget-object v6, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    .line 518
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    invoke-static {v6}, Lcom/termux/app/ux/UxVpnState;->bytesOut(Landroid/content/Context;)J
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    move-result-wide v6
-
-    invoke-static {v6, v7}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v6
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, "   \u2193 "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    .line 386
-    invoke-static {v6}, Lcom/termux/app/ux/UxVpnState;->bytesIn(Landroid/content/Context;)J
-
-    move-result-wide v6
-
-    invoke-static {v6, v7}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 387
-    iget-object v6, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-static {v6}, Lcom/termux/app/ux/UxVpnState;->logs(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 388
     iget-object v7, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v7}, Landroid/net/VpnService;->prepare(Landroid/content/Context;)Landroid/content/Intent;
+    invoke-static {v7}, Lcom/termux/app/ux/UxVpnState;->bytesOut(Landroid/content/Context;)J
+
+    move-result-wide v7
+
+    invoke-static {v7, v8}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
 
     move-result-object v7
 
-    if-nez v7, :cond_0
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const/4 v7, 0x1
+    move-result-object v6
+
+    const-string v7, "   \u2193 "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    iget-object v7, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    .line 519
+    invoke-static {v7}, Lcom/termux/app/ux/UxVpnState;->bytesIn(Landroid/content/Context;)J
+
+    move-result-wide v7
+
+    invoke-static {v7, v8}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 520
+    iget-object v7, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v7}, Lcom/termux/app/ux/UxVpnState;->logs(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 521
+    iget-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v8}, Landroid/net/VpnService;->prepare(Landroid/content/Context;)Landroid/content/Intent;
+
+    move-result-object v8
+
+    if-nez v8, :cond_0
+
+    const/4 v8, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/4 v7, 0x0
+    const/4 v8, 0x0
 
-    .line 389
+    .line 522
     :goto_0
-    iget-object v10, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v11, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v10}, Lcom/termux/app/ux/UxVpnProfileStore;->all(Landroid/content/Context;)Ljava/util/List;
+    invoke-static {v11}, Lcom/termux/app/ux/UxVpnProfileStore;->all(Landroid/content/Context;)Ljava/util/List;
 
-    move-result-object v10
+    move-result-object v11
 
-    .line 393
-    new-instance v11, Ljava/lang/StringBuilder;
+    .line 526
+    new-instance v12, Ljava/lang/StringBuilder;
 
-    const/16 v12, 0x40
+    const/16 v13, 0x40
 
-    invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(I)V
+    invoke-direct {v12, v13}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 394
-    invoke-virtual {v11, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    const/16 v13, 0x7c
-
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
+    .line 527
     invoke-virtual {v12, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v12
+    move-result-object v13
 
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    const/16 v14, 0x7c
 
-    move-result-object v12
+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v12, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v13
 
-    move-result-object v12
+    invoke-virtual {v13, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 395
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    move-result-object v13
 
-    move-result-object v12
+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v12, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v13
 
-    move-result-object v12
+    invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    move-result-object v13
 
-    move-result-object v12
+    .line 528
+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    if-nez v6, :cond_1
+    move-result-object v13
 
-    const/4 v14, 0x0
+    invoke-virtual {v13, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    if-nez v7, :cond_1
+
+    const/4 v13, 0x0
 
     goto :goto_1
 
     :cond_1
-    invoke-virtual {v6}, Ljava/lang/String;->length()I
-
-    move-result v14
-
-    :goto_1
-    invoke-virtual {v12, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    .line 396
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    invoke-virtual {v12, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    invoke-interface {v10}, Ljava/util/List;->size()I
+    invoke-virtual {v7}, Ljava/lang/String;->length()I
 
     move-result v13
 
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    :goto_1
+    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 397
-    const/4 v12, 0x0
+    move-result-object v6
+
+    .line 529
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-interface {v11}, Ljava/util/List;->size()I
+
+    move-result v13
+
+    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    .line 530
+    const/4 v6, 0x0
 
     :goto_2
-    invoke-interface {v10}, Ljava/util/List;->size()I
+    invoke-interface {v11}, Ljava/util/List;->size()I
 
     move-result v13
 
     const/16 v14, 0x2c
 
-    if-ge v12, v13, :cond_2
+    if-ge v6, v13, :cond_2
 
-    .line 398
-    invoke-virtual {v11, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    .line 531
+    invoke-virtual {v12, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v13
 
-    invoke-interface {v10, v12}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v11, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v14
 
@@ -1732,23 +1879,23 @@
 
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 397
-    add-int/lit8 v12, v12, 0x1
+    .line 530
+    add-int/lit8 v6, v6, 0x1
 
     goto :goto_2
 
-    .line 400
+    .line 533
     :cond_2
-    iget-object v12, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v6, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v12}, Lcom/termux/app/ux/UxVpnHistory;->totals(Landroid/content/Context;)[J
+    invoke-static {v6}, Lcom/termux/app/ux/UxVpnHistory;->totals(Landroid/content/Context;)[J
 
-    move-result-object v12
+    move-result-object v6
 
-    .line 401
+    .line 534
     const/16 v13, 0x23
 
-    invoke-virtual {v11, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v13
 
@@ -1756,184 +1903,196 @@
 
     const/16 v16, 0x0
 
-    aget-wide v8, v12, v16
+    aget-wide v9, v6, v16
 
-    invoke-virtual {v13, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v13, v9, v10}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v8
+    move-result-object v9
 
-    invoke-virtual {v8, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object v8
+    move-result-object v9
 
     move v13, v15
 
-    aget-wide v14, v12, v13
+    aget-wide v14, v6, v13
 
-    invoke-virtual {v8, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v8
+    move-result-object v9
 
-    const/16 v9, 0x2c
+    const/16 v10, 0x2c
 
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object v8
+    move-result-object v9
 
-    const/4 v9, 0x2
+    const/4 v10, 0x2
 
-    aget-wide v14, v12, v9
+    aget-wide v14, v6, v10
 
-    invoke-virtual {v8, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    .line 402
-    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 535
+    invoke-virtual {v12}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v9
 
-    .line 403
-    iget-object v9, v1, Lcom/termux/app/ux/UxVpnPage;->lastSignature:Ljava/lang/String;
+    .line 536
+    iget-object v10, v1, Lcom/termux/app/ux/UxVpnPage;->lastSignature:Ljava/lang/String;
 
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
 
-    if-eqz v9, :cond_3
+    if-eqz v10, :cond_3
 
-    .line 404
+    .line 537
     return-void
 
-    .line 406
+    .line 539
     :cond_3
-    iput-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->lastSignature:Ljava/lang/String;
+    iput-object v9, v1, Lcom/termux/app/ux/UxVpnPage;->lastSignature:Ljava/lang/String;
 
-    .line 408
+    .line 541
     nop
 
-    .line 409
-    const-string v8, "\u672a\u8fde\u63a5"
+    .line 542
+    const-string v9, "\u672a\u8fde\u63a5"
 
-    .line 410
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 543
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    const v11, -0xf5f5f6
-
     const-string v12, "on"
 
-    if-eqz v9, :cond_4
+    const v14, -0xf5f5f6
 
-    .line 411
+    if-eqz v10, :cond_4
+
+    .line 544
     nop
 
-    .line 412
+    .line 545
     :try_start_1
-    const-string v8, "\u8fde\u63a5\u4e2d"
+    const-string v9, "\u8fde\u63a5\u4e2d"
+
+    move v10, v14
 
     goto :goto_3
 
-    .line 413
+    .line 546
     :cond_4
-    invoke-virtual {v12, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v12, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
 
-    if-eqz v9, :cond_5
+    if-eqz v10, :cond_5
 
-    .line 414
+    .line 547
     nop
 
-    .line 415
-    const-string v8, "\u5df2\u8fde\u63a5 \u00b7 \u5168\u5c40\u4ee3\u7406"
+    .line 548
+    const-string v9, "\u5df2\u8fde\u63a5"
+
+    move v10, v14
 
     goto :goto_3
 
-    .line 416
+    .line 549
     :cond_5
-    const-string v9, "error"
+    const-string v10, "error"
 
-    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
 
-    if-eqz v9, :cond_6
+    if-eqz v10, :cond_6
 
-    .line 417
+    .line 550
     nop
 
-    .line 418
-    const-string v8, "\u8fde\u63a5\u5931\u8d25"
+    .line 551
+    const-string v9, "\u8fde\u63a5\u5931\u8d25"
 
-    const v11, -0x94cb
+    const v10, -0x94cb
 
     goto :goto_3
 
-    .line 416
+    .line 549
     :cond_6
-    const v11, -0x757576
+    const v10, -0x757576
 
-    .line 420
+    .line 553
     :goto_3
-    iget-object v9, v1, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
+    iget-object v15, v1, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
 
-    if-eqz v7, :cond_7
+    move/from16 v17, v13
 
-    .line 421
-    const-string v14, "\u4ee3\u7406\u624b\u673a\u6240\u6709 App \u6d41\u91cf"
+    const-string v13, "\u9700\u8981\u7cfb\u7edf VPN \u6388\u6743\uff0c\u70b9\u6b64\u6388\u6743"
+
+    invoke-virtual {v15, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 554
+    iget-object v13, v1, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
+
+    const/16 v15, 0x8
+
+    if-eqz v8, :cond_7
+
+    move v8, v15
 
     goto :goto_4
 
-    .line 422
     :cond_7
-    const-string v14, "\u4ee3\u7406\u624b\u673a\u6240\u6709 App \u6d41\u91cf \u00b7 \u9700\u8981\u7cfb\u7edf VPN \u6388\u6743"
+    move/from16 v8, v16
 
-    .line 420
     :goto_4
-    invoke-virtual {v9, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v13, v8}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 423
-    iget-object v9, v1, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
+    .line 555
+    iget-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
 
-    iget-object v14, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v13, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v14, v11}, Lcom/termux/app/ux/UxTokens;->dot(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v13, v10}, Lcom/termux/app/ux/UxTokens;->dot(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v11
+    move-result-object v10
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 424
-    iget-object v9, v1, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
+    .line 556
+    iget-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
 
-    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 425
+    .line 557
     invoke-direct {v1}, Lcom/termux/app/ux/UxVpnPage;->renderHistory()V
 
-    .line 426
+    .line 558
     iget-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    invoke-interface {v10}, Ljava/util/List;->isEmpty()Z
+    invoke-interface {v11}, Ljava/util/List;->isEmpty()Z
 
     move-result v9
 
     if-eqz v9, :cond_8
 
-    .line 427
-    const-string v3, "\u5bfc\u5165 .ovpn \u914d\u7f6e\u540e\u70b9\u51fb\u8fde\u63a5"
+    .line 559
+    const-string v4, "\u5bfc\u5165 .ovpn \u914d\u7f6e\u540e\u70b9\u51fb\u8fde\u63a5"
 
     goto :goto_6
 
-    .line 428
+    .line 560
     :cond_8
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v10
 
@@ -1948,7 +2107,7 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v10, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v10
 
@@ -1967,7 +2126,217 @@
 
     move-result-object v9
 
-    invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 558
+    :goto_6
+    invoke-virtual {v8, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 562
+    invoke-virtual {v12, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_b
+
+    .line 563
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    goto :goto_7
+
+    :cond_a
+    move/from16 v0, v16
+
+    goto :goto_8
+
+    :cond_b
+    :goto_7
+    move/from16 v0, v17
+
+    .line 564
+    :goto_8
+    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->trafficUp:Landroid/widget/TextView;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "\u2191  "
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v8}, Lcom/termux/app/ux/UxVpnState;->bytesOut(Landroid/content/Context;)J
+
+    move-result-wide v8
+
+    invoke-static {v8, v9}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 565
+    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->trafficDown:Landroid/widget/TextView;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "\u2193  "
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v8, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v8}, Lcom/termux/app/ux/UxVpnState;->bytesIn(Landroid/content/Context;)J
+
+    move-result-wide v8
+
+    invoke-static {v8, v9}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 568
+    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_c
+
+    move/from16 v15, v16
+
+    :cond_c
+    invoke-virtual {v3, v15}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 570
+    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_d
+
+    const-string v4, "\u65ad\u5f00"
+
+    goto :goto_9
+
+    :cond_d
+    const-string v4, "\u8fde\u63a5"
+
+    :goto_9
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 571
+    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_e
+
+    move v4, v14
+
+    goto :goto_a
+
+    :cond_e
+    const/4 v4, -0x1
+
+    :goto_a
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 572
+    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    const/16 v4, 0x3e7
+
+    if-eqz v0, :cond_f
+
+    .line 573
+    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v0, v4}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v0
+
+    goto :goto_b
+
+    .line 574
+    :cond_f
+    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v0, v14, v4}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v0
+
+    .line 572
+    :goto_b
+    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 576
+    if-eqz v7, :cond_11
+
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    goto :goto_c
+
+    .line 580
+    :cond_10
+    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 581
+    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "\n"
+
+    invoke-virtual {v7, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v4
+
+    array-length v4, v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " \u884c"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
@@ -1975,234 +2344,157 @@
 
     move-result-object v3
 
-    .line 426
-    :goto_6
-    invoke-virtual {v8, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 429
-    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 432
-    iget-object v3, v1, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    .line 433
-    invoke-virtual {v12, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    const/16 v8, 0x8
-
-    if-nez v5, :cond_b
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_a
-
-    goto :goto_7
-
-    .line 434
-    :cond_a
-    move v5, v8
-
-    goto :goto_8
-
-    :cond_b
-    :goto_7
-    move/from16 v5, v16
-
-    .line 432
-    :goto_8
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 436
-    invoke-virtual {v12, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_d
-
-    .line 437
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_c
-
-    goto :goto_9
-
-    :cond_c
-    move/from16 v13, v16
-
-    goto :goto_a
-
-    :cond_d
-    :goto_9
-    nop
-
-    .line 438
-    :goto_a
-    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
-
-    if-eqz v13, :cond_e
-
-    const-string v2, "\u65ad\u5f00"
-
-    goto :goto_b
-
-    :cond_e
-    const-string v2, "\u8fde\u63a5"
-
-    :goto_b
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 439
-    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->prepareButton:Landroid/widget/TextView;
-
-    if-eqz v7, :cond_f
-
-    move v9, v8
-
-    goto :goto_c
-
-    :cond_f
-    move/from16 v9, v16
-
-    :goto_c
-    invoke-virtual {v0, v9}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 440
-    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->prepareButton:Landroid/widget/TextView;
-
-    if-eqz v7, :cond_10
-
-    const-string v2, "\u5df2\u6388\u6743"
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_d
 
-    :cond_10
-    const-string v2, "\u7cfb\u7edf\u6388\u6743"
-
-    :goto_d
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 442
-    if-eqz v6, :cond_12
-
-    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_11
-
-    goto :goto_e
-
-    .line 445
+    .line 577
     :cond_11
+    :goto_c
     iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const-string v3, "\u5c1a\u65e0\u65e5\u5fd7"
 
-    goto :goto_f
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 443
-    :cond_12
-    :goto_e
-    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    .line 578
+    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
 
-    const-string v2, "\u5c1a\u65e0\u65e5\u5fd7"
+    const-string v3, "\u6682\u65e0"
 
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 583
+    :goto_d
+    iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    aget-wide v3, v6, v17
+
+    invoke-static {v3, v4}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "  \u2193 "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    aget-wide v3, v6, v16
+
+    .line 584
+    invoke-static {v3, v4}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 583
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 447
-    :goto_f
+    .line 585
     iget-object v0, v1, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
 
-    new-instance v2, Lcom/termux/app/ux/UxVpnPage$9;
+    new-instance v2, Lcom/termux/app/ux/UxVpnPage$11;
 
-    invoke-direct {v2, v1}, Lcom/termux/app/ux/UxVpnPage$9;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+    invoke-direct {v2, v1}, Lcom/termux/app/ux/UxVpnPage$11;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
     invoke-virtual {v0, v2}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
 
-    .line 453
-    invoke-direct {v1, v4}, Lcom/termux/app/ux/UxVpnPage;->renderProfiles(Ljava/lang/String;)V
+    .line 591
+    invoke-direct {v1, v5}, Lcom/termux/app/ux/UxVpnPage;->renderProfiles(Ljava/lang/String;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 455
-    goto :goto_10
+    .line 593
+    goto :goto_e
 
-    .line 454
+    .line 592
     :catchall_0
     move-exception v0
 
-    .line 456
-    :goto_10
+    .line 594
+    :goto_e
     return-void
 .end method
 
 .method private renderHistory()V
     .locals 15
 
-    .line 460
+    .line 598
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_0
 
-    .line 461
+    .line 599
     return-void
 
-    .line 463
+    .line 601
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 464
+    .line 602
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnHistory;->totals(Landroid/content/Context;)[J
 
     move-result-object v0
 
-    .line 465
+    .line 603
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxVpnHistory;->recent(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v1
 
-    .line 467
+    .line 605
     new-instance v2, Lcom/termux/app/ux/UxVpnPage$LinearLine;
 
     invoke-direct {v2, p0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
-    .line 468
+    .line 606
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 469
+    .line 607
     const-string v4, "\u7d2f\u8ba1"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 470
+    .line 608
     const/high16 v4, 0x41400000    # 12.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 471
+    .line 609
     const v5, -0x757576
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 472
+    .line 610
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -2211,14 +2503,14 @@
 
     invoke-virtual {v2, v3, v6}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
 
-    .line 474
+    .line 612
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v6, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 475
+    .line 613
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -2251,7 +2543,7 @@
 
     aget-wide v10, v0, v9
 
-    .line 476
+    .line 614
     invoke-static {v10, v11}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
 
     move-result-object v10
@@ -2264,30 +2556,30 @@
 
     move-result-object v6
 
-    .line 475
+    .line 613
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 477
+    .line 615
     const/high16 v6, 0x41600000    # 14.0f
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 478
+    .line 616
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v6
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 479
+    .line 617
     const v6, -0xf5f5f6
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 480
+    .line 618
     invoke-static {v3}, Lcom/termux/app/ux/UxTokens;->tabular(Landroid/widget/TextView;)V
 
-    .line 481
+    .line 619
     const/high16 v6, 0x41200000    # 10.0f
 
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -2296,7 +2588,7 @@
 
     invoke-virtual {v3, v6, v9, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 482
+    .line 620
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v10, 0x3f800000    # 1.0f
@@ -2305,7 +2597,7 @@
 
     invoke-virtual {v2, v3, v6}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
 
-    .line 483
+    .line 621
     iget-object v3, p0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
@@ -2316,14 +2608,14 @@
 
     invoke-virtual {v3, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 485
+    .line 623
     new-instance v2, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 486
+    .line 624
     const/4 v3, 0x2
 
     aget-wide v11, v0, v3
@@ -2368,13 +2660,13 @@
     :goto_0
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 487
+    .line 625
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 488
+    .line 626
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 489
+    .line 627
     const/high16 v0, 0x40800000    # 4.0f
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -2383,7 +2675,7 @@
 
     invoke-virtual {v2, v9, v0, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 490
+    .line 628
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
@@ -2392,7 +2684,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 492
+    .line 630
     const/4 v0, 0x3
 
     invoke-interface {v1}, Ljava/util/List;->size()I
@@ -2403,27 +2695,27 @@
 
     move-result v0
 
-    .line 493
+    .line 631
     move v2, v9
 
     :goto_1
     if-ge v2, v0, :cond_2
 
-    .line 494
+    .line 632
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Lcom/termux/app/ux/UxVpnHistory$Session;
 
-    .line 495
+    .line 633
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v6, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 496
+    .line 634
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -2464,7 +2756,7 @@
 
     iget-wide v11, v3, Lcom/termux/app/ux/UxVpnHistory$Session;->out:J
 
-    .line 497
+    .line 635
     invoke-static {v11, v12}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
 
     move-result-object v11
@@ -2481,7 +2773,7 @@
 
     iget-wide v11, v3, Lcom/termux/app/ux/UxVpnHistory$Session;->in:J
 
-    .line 498
+    .line 636
     invoke-static {v11, v12}, Lcom/termux/app/ux/UxVpnState;->formatBytes(J)Ljava/lang/String;
 
     move-result-object v3
@@ -2494,29 +2786,29 @@
 
     move-result-object v3
 
-    .line 496
+    .line 634
     invoke-virtual {v5, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 499
+    .line 637
     invoke-virtual {v5, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 500
+    .line 638
     const v3, -0xe5e5e6
 
     invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 501
+    .line 639
     invoke-virtual {v5, v8}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 502
+    .line 640
     sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v5, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 503
+    .line 641
     invoke-static {v5}, Lcom/termux/app/ux/UxTokens;->tabular(Landroid/widget/TextView;)V
 
-    .line 504
+    .line 642
     const/high16 v3, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -2525,7 +2817,7 @@
 
     invoke-virtual {v5, v9, v3, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 505
+    .line 643
     iget-object v3, p0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
@@ -2534,12 +2826,12 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 493
+    .line 631
     add-int/lit8 v2, v2, 0x1
 
     goto/16 :goto_1
 
-    .line 507
+    .line 645
     :cond_2
     return-void
 .end method
@@ -2547,585 +2839,423 @@
 .method private renderProfiles(Ljava/lang/String;)V
     .locals 16
 
-    .line 510
+    .line 648
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 511
+    .line 649
     iget-object v1, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxVpnProfileStore;->all(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v1
 
-    .line 512
+    .line 650
     invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
 
     move-result v2
 
-    const/high16 v3, 0x41600000    # 14.0f
+    const v3, -0x757576
 
-    const/16 v4, 0x10
+    const/high16 v4, 0x41400000    # 12.0f
 
-    const/high16 v5, 0x40c00000    # 6.0f
+    const/4 v5, -0x1
 
-    const v6, -0xf5f5f6
+    const/high16 v6, 0x41800000    # 16.0f
 
-    const v7, -0x757576
-
-    const/4 v8, -0x1
-
-    const/4 v9, 0x1
-
-    const/high16 v10, 0x41400000    # 12.0f
-
-    const/4 v11, 0x0
-
-    const/4 v12, -0x2
+    const/4 v7, -0x2
 
     if-eqz v2, :cond_0
 
-    .line 513
-    new-instance v1, Landroid/widget/LinearLayout;
+    .line 651
+    new-instance v1, Landroid/widget/TextView;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 514
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 652
+    const-string v2, "\u8fd8\u6ca1\u6709\u914d\u7f6e\uff0c\u7528\u4e0b\u65b9\u6309\u94ae\u5bfc\u5165 .ovpn"
 
-    .line 515
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 516
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    .line 653
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-static {v2, v8, v4}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+    .line 654
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    move-result-object v2
+    .line 655
+    const/16 v2, 0x11
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 517
-    const/high16 v2, 0x41800000    # 16.0f
-
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v4
-
-    const/high16 v9, 0x41c00000    # 24.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    .line 656
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v2
 
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    const/high16 v3, 0x41c00000    # 24.0f
 
-    move-result v9
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    invoke-virtual {v1, v4, v13, v2, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    move-result v4
 
-    .line 519
-    new-instance v2, Landroid/widget/TextView;
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    iget-object v4, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    move-result v6
 
-    invoke-direct {v2, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 520
-    const-string v4, "\u8fd8\u6ca1\u6709\u914d\u7f6e"
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 521
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 522
-    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 523
-    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 524
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 526
-    new-instance v2, Landroid/widget/TextView;
-
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 527
-    const-string v3, "\u7528\u4e0b\u65b9\u6309\u94ae\u5bfc\u5165 .ovpn \u6587\u4ef6"
-
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 528
-    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 529
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 530
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v3
 
-    invoke-virtual {v2, v11, v3, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v1, v2, v4, v6, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 531
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 533
+    .line 657
     iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v8, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v5, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 534
+    .line 658
     return-void
 
-    .line 536
+    .line 660
     :cond_0
-    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    const/4 v2, 0x0
 
-    move-result-object v1
+    move v8, v2
 
     :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v1}, Ljava/util/List;->size()I
 
-    move-result v2
+    move-result v9
 
-    if-eqz v2, :cond_2
+    if-ge v8, v9, :cond_3
 
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 661
+    invoke-interface {v1, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v9
 
-    check-cast v2, Lcom/termux/app/ux/UxVpnProfileStore$Profile;
+    check-cast v9, Lcom/termux/app/ux/UxVpnProfileStore$Profile;
 
-    .line 537
-    iget-object v13, v2, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
+    .line 662
+    iget-object v10, v9, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
 
-    move-object/from16 v14, p1
+    move-object/from16 v11, p1
 
-    invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v13
+    move-result v10
 
-    .line 538
-    iget-object v15, v2, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
+    .line 663
+    iget-object v12, v9, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
 
-    .line 542
-    new-instance v7, Landroid/widget/LinearLayout;
+    .line 665
+    new-instance v13, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v14, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v7, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v13, v14}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 543
-    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 666
+    invoke-virtual {v13, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 544
-    invoke-static {v7}, Lcom/termux/app/ux/UxTokens;->applyCard(Landroid/view/View;)V
+    .line 667
+    const/16 v14, 0x10
 
-    .line 545
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-virtual {v13, v14}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    move-result v5
+    .line 668
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    move-result v14
+
+    const/high16 v15, 0x41500000    # 13.0f
+
+    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v3
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    const/high16 v6, 0x41200000    # 10.0f
 
-    move-result v9
-
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v6
 
-    invoke-virtual {v7, v5, v3, v9, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    .line 546
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    move-result v15
 
-    invoke-direct {v3, v8, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v13, v14, v3, v6, v15}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 547
-    const/high16 v5, 0x41000000    # 8.0f
+    .line 669
+    const/4 v3, 0x1
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    move-result v5
+    .line 670
+    new-instance v6, Lcom/termux/app/ux/UxVpnPage$12;
 
-    iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    invoke-direct {v6, v0, v12}, Lcom/termux/app/ux/UxVpnPage$12;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
 
-    .line 548
-    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
+    invoke-virtual {v13, v6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v5, v7, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 681
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
 
-    .line 550
-    new-instance v3, Landroid/widget/LinearLayout;
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    invoke-direct {v14, v5, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v6, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 551
-    invoke-virtual {v3, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 552
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 553
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v5, v8, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v7, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 555
-    new-instance v5, Landroid/widget/TextView;
-
-    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 556
-    iget-object v6, v2, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 557
-    const/high16 v6, 0x41880000    # 17.0f
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 558
-    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 559
-    const v6, -0xf5f5f6
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 560
-    const/4 v6, 0x1
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 561
-    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    .line 562
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v9, 0x3f800000    # 1.0f
-
-    invoke-direct {v6, v11, v12, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v3, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 564
-    const/high16 v5, 0x41d00000    # 26.0f
-
-    if-eqz v13, :cond_1
-
-    .line 565
+    .line 684
     new-instance v6, Landroid/widget/TextView;
 
-    iget-object v9, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v14, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v6, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 566
-    const-string v9, "\u5f53\u524d"
+    .line 685
+    iget-object v14, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-virtual {v6, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v15, -0xf5f5f6
 
-    .line 567
-    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-static {v14, v15}, Lcom/termux/app/ux/UxTokens;->dot(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
 
-    .line 568
-    const v9, -0xf5f5f6
+    move-result-object v14
 
-    invoke-virtual {v6, v9}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 569
-    const/16 v13, 0x11
+    .line 686
+    if-eqz v10, :cond_1
 
-    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 570
-    iget-object v13, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const v4, -0x111112
-
-    const/16 v9, 0x3e7
-
-    invoke-static {v13, v4, v9}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v4
-
-    invoke-virtual {v6, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 572
-    const/high16 v4, 0x41200000    # 10.0f
-
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v4
-
-    invoke-virtual {v6, v9, v11, v4, v11}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 573
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-direct {v4, v12, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 574
-    const/high16 v9, 0x40c00000    # 6.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    iput v13, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 575
-    invoke-virtual {v3, v6, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 576
-    const/high16 v9, 0x40c00000    # 6.0f
+    move v10, v2
 
     goto :goto_1
 
-    .line 577
     :cond_1
-    new-instance v4, Lcom/termux/app/ux/UxVpnPage$10;
+    const/4 v10, 0x4
 
-    invoke-direct {v4, v0, v15}, Lcom/termux/app/ux/UxVpnPage$10;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
-
-    const-string v6, "\u9009\u62e9"
-
-    invoke-direct {v0, v6, v11, v4}, Lcom/termux/app/ux/UxVpnPage;->pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 584
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v9, 0x42580000    # 54.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    invoke-direct {v6, v9, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 585
-    const/high16 v9, 0x40c00000    # 6.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    iput v13, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 586
-    invoke-virtual {v3, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 589
     :goto_1
-    new-instance v4, Lcom/termux/app/ux/UxVpnPage$11;
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    invoke-direct {v4, v0, v15}, Lcom/termux/app/ux/UxVpnPage$11;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
+    .line 687
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
-    const-string v6, "\u7f16\u8f91"
+    const/high16 v14, 0x40c00000    # 6.0f
 
-    const v13, -0x757576
+    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    invoke-direct {v0, v6, v13, v4}, Lcom/termux/app/ux/UxVpnPage;->textAction(Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    move-result v5
 
-    move-result-object v4
+    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    .line 600
+    move-result v14
+
+    invoke-direct {v10, v5, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 688
+    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v5
+
+    iput v5, v10, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 689
+    invoke-virtual {v13, v6, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 691
+    new-instance v5, Landroid/widget/LinearLayout;
+
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 692
+    invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 693
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    move-result v13
+    invoke-direct {v6, v2, v7, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-direct {v6, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v13, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 601
-    const/high16 v13, 0x40000000    # 2.0f
+    .line 695
+    new-instance v6, Landroid/widget/TextView;
 
-    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    move-result v9
+    invoke-direct {v6, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput v9, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    .line 696
+    iget-object v10, v9, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
 
-    .line 602
-    invoke-virtual {v3, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 604
-    new-instance v4, Lcom/termux/app/ux/UxVpnPage$12;
+    .line 697
+    const/high16 v10, 0x41800000    # 16.0f
 
-    invoke-direct {v4, v0, v15}, Lcom/termux/app/ux/UxVpnPage$12;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 698
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v14
+
+    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 699
+    invoke-virtual {v6, v15}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 700
+    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 701
+    sget-object v14, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 702
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v15, -0x1
+
+    invoke-direct {v14, v15, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v6, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 704
+    iget-object v6, v9, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->config:Ljava/lang/String;
+
+    invoke-static {v6}, Lcom/termux/app/ux/UxOvpnConfig;->parse(Ljava/lang/String;)Lcom/termux/app/ux/UxOvpnConfig;
+
+    move-result-object v6
+
+    .line 705
+    new-instance v9, Landroid/widget/TextView;
+
+    iget-object v14, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v9, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 706
+    invoke-virtual {v6}, Lcom/termux/app/ux/UxOvpnConfig;->serverSummary()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v9, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 707
+    invoke-virtual {v9, v4}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 708
+    const v6, -0x757576
+
+    invoke-virtual {v9, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 709
+    const/high16 v6, 0x40400000    # 3.0f
+
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v9, v2, v6, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 710
+    invoke-virtual {v9, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 711
+    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v9, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 712
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v15, -0x1
+
+    invoke-direct {v6, v15, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v9, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 714
+    new-instance v5, Lcom/termux/app/ux/UxVpnPage$13;
+
+    invoke-direct {v5, v0, v12}, Lcom/termux/app/ux/UxVpnPage$13;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
 
     const-string v6, "\u5220\u9664"
 
     const v9, -0x757576
 
-    invoke-direct {v0, v6, v9, v4}, Lcom/termux/app/ux/UxVpnPage;->textAction(Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    invoke-direct {v0, v6, v9, v5}, Lcom/termux/app/ux/UxVpnPage;->textAction(Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v5
 
-    .line 625
+    .line 734
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    const/high16 v12, 0x42380000    # 46.0f
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v12
+
+    invoke-direct {v6, v12, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v13, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 736
+    invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v5
 
-    invoke-direct {v6, v12, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    sub-int/2addr v5, v3
 
-    .line 626
-    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    if-ge v8, v5, :cond_2
 
-    move-result v5
+    .line 737
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
 
-    iput v5, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    invoke-direct {v0}, Lcom/termux/app/ux/UxVpnPage;->divider()Landroid/view/View;
 
-    .line 627
-    invoke-virtual {v3, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result-object v5
 
-    .line 629
-    iget-object v2, v2, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->config:Ljava/lang/String;
+    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {v2}, Lcom/termux/app/ux/UxOvpnConfig;->parse(Ljava/lang/String;)Lcom/termux/app/ux/UxOvpnConfig;
+    .line 660
+    :cond_2
+    add-int/lit8 v8, v8, 0x1
 
-    move-result-object v2
+    move v3, v9
 
-    .line 630
-    new-instance v3, Landroid/widget/TextView;
+    move v6, v10
 
-    iget-object v4, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 631
-    invoke-virtual {v2}, Lcom/termux/app/ux/UxOvpnConfig;->serverSummary()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 632
-    invoke-virtual {v3, v10}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 633
-    const v9, -0x757576
-
-    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 634
-    const/high16 v2, 0x40800000    # 4.0f
-
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v2
-
-    invoke-virtual {v3, v11, v2, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 635
-    const/4 v6, 0x1
-
-    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 636
-    sget-object v2, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    .line 637
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v2, v8, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v7, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 638
-    move v7, v9
-
-    const/high16 v3, 0x41600000    # 14.0f
-
-    const/16 v4, 0x10
-
-    const/high16 v5, 0x40c00000    # 6.0f
-
-    move v9, v6
-
-    const v6, -0xf5f5f6
+    move v5, v15
 
     goto/16 :goto_0
 
-    .line 639
-    :cond_2
+    .line 740
+    :cond_3
     return-void
 .end method
 
 .method private resDrawable(Ljava/lang/String;)I
     .locals 3
 
-    .line 1028
+    .line 1129
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -3147,42 +3277,96 @@
     return p1
 .end method
 
-.method private sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
-    .locals 4
+.method private rowArrow(Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 2
 
-    .line 939
+    .line 475
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 940
+    .line 476
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 941
-    const/high16 p1, 0x41400000    # 12.0f
+    .line 477
+    const/high16 p1, 0x41600000    # 14.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 942
+    .line 478
     const p1, -0x757576
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 943
+    .line 479
+    return-object v0
+.end method
+
+.method private rowTitle(Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 2
+
+    .line 467
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 468
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 469
+    const/high16 p1, 0x41600000    # 14.0f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 470
+    const p1, -0xf5f5f6
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 471
+    return-object v0
+.end method
+
+.method private sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 4
+
+    .line 1040
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 1041
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1042
+    const/high16 p1, 0x41400000    # 12.0f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 1043
+    const p1, -0x757576
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1044
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 944
+    .line 1045
     const p1, 0x3d75c28f    # 0.06f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 945
+    .line 1046
     const/high16 p1, 0x40800000    # 4.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3207,34 +3391,59 @@
 
     invoke-virtual {v0, v1, v2, p1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 946
+    .line 1047
+    return-object v0
+.end method
+
+.method private sectionParams(I)Landroid/widget/LinearLayout$LayoutParams;
+    .locals 3
+
+    .line 439
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x2
+
+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 440
+    int-to-float p1, p1
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result p1
+
+    iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 441
     return-object v0
 .end method
 
 .method private showEditProfile(Ljava/lang/String;)V
     .locals 6
 
-    .line 840
+    .line 941
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0, p1}, Lcom/termux/app/ux/UxVpnProfileStore;->find(Landroid/content/Context;Ljava/lang/String;)Lcom/termux/app/ux/UxVpnProfileStore$Profile;
 
     move-result-object p1
 
-    .line 841
+    .line 942
     if-nez p1, :cond_0
 
-    .line 842
+    .line 943
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v0, "\u914d\u7f6e\u5df2\u4e0d\u5b58\u5728"
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 843
+    .line 944
     return-void
 
-    .line 845
+    .line 946
     :cond_0
     new-instance v0, Landroid/widget/LinearLayout;
 
@@ -3242,12 +3451,12 @@
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 846
+    .line 947
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 847
+    .line 948
     const/high16 v2, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3268,22 +3477,22 @@
 
     invoke-virtual {v0, v3, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 849
+    .line 950
     const-string v2, "\u914d\u7f6e\u540d\u79f0"
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->field(Ljava/lang/String;)Landroid/widget/EditText;
 
     move-result-object v2
 
-    .line 850
+    .line 951
     invoke-virtual {v2, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 851
+    .line 952
     iget-object v1, p1, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
 
     invoke-virtual {v2, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 852
+    .line 953
     const-string v1, "\u540d\u79f0"
 
     invoke-direct {p0, v1, v2}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
@@ -3292,34 +3501,34 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 854
+    .line 955
     const-string v1, "\u5b8c\u6574 .ovpn \u5185\u5bb9"
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxVpnPage;->field(Ljava/lang/String;)Landroid/widget/EditText;
 
     move-result-object v1
 
-    .line 855
+    .line 956
     const v3, 0x20001
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 856
+    .line 957
     const/16 v3, 0x8
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setLines(I)V
 
-    .line 857
+    .line 958
     const v3, 0x800033
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setGravity(I)V
 
-    .line 858
+    .line 959
     iget-object v3, p1, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->config:Ljava/lang/String;
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 859
+    .line 960
     const-string v3, ".ovpn \u5185\u5bb9"
 
     invoke-direct {p0, v3, v1}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
@@ -3328,40 +3537,40 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 861
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$16;
+    .line 962
+    new-instance v3, Lcom/termux/app/ux/UxVpnPage$17;
 
-    invoke-direct {v3, p0, v2, p1, v1}, Lcom/termux/app/ux/UxVpnPage$16;-><init>(Lcom/termux/app/ux/UxVpnPage;Landroid/widget/EditText;Lcom/termux/app/ux/UxVpnProfileStore$Profile;Landroid/widget/EditText;)V
+    invoke-direct {v3, p0, v2, p1, v1}, Lcom/termux/app/ux/UxVpnPage$17;-><init>(Lcom/termux/app/ux/UxVpnPage;Landroid/widget/EditText;Lcom/termux/app/ux/UxVpnProfileStore$Profile;Landroid/widget/EditText;)V
 
     const-string p1, "\u7f16\u8f91\u914d\u7f6e"
 
     invoke-direct {p0, p1, v0, v3}, Lcom/termux/app/ux/UxVpnPage;->showInputDialog(Ljava/lang/String;Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 883
+    .line 984
     return-void
 .end method
 
 .method private showFileImport()V
     .locals 4
 
-    .line 783
+    .line 884
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.OPEN_DOCUMENT"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 784
+    .line 885
     const-string v1, "android.intent.category.OPENABLE"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 785
+    .line 886
     const-string v1, "*/*"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 789
+    .line 890
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -3371,14 +3580,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 792
+    .line 893
     goto :goto_0
 
-    .line 790
+    .line 891
     :catchall_0
     move-exception v0
 
-    .line 791
+    .line 892
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -3409,7 +3618,7 @@
 
     invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 793
+    .line 894
     :goto_0
     return-void
 .end method
@@ -3417,19 +3626,19 @@
 .method private showInputDialog(Ljava/lang/String;Landroid/view/View;Ljava/lang/Runnable;)V
     .locals 8
 
-    .line 975
+    .line 1076
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 976
+    .line 1077
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 977
+    .line 1078
     iget-object v2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->cardBg(Landroid/content/Context;)Landroid/graphics/drawable/LayerDrawable;
@@ -3438,7 +3647,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 978
+    .line 1079
     const/high16 v2, 0x41900000    # 18.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3449,7 +3658,7 @@
 
     move-result v4
 
-    .line 979
+    .line 1080
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v5
@@ -3458,40 +3667,40 @@
 
     move-result v2
 
-    .line 978
+    .line 1079
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 980
+    .line 1081
     new-instance v2, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 981
+    .line 1082
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 982
+    .line 1083
     const/high16 p1, 0x41880000    # 17.0f
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 983
+    .line 1084
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object p1
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 984
+    .line 1085
     const p1, -0xf5f5f6
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 985
+    .line 1086
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 986
+    .line 1087
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -3500,7 +3709,7 @@
 
     invoke-direct {p1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 987
+    .line 1088
     const/high16 v4, 0x41600000    # 14.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3509,25 +3718,25 @@
 
     iput v4, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 988
+    .line 1089
     invoke-virtual {v0, p2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 990
+    .line 1091
     new-instance p1, Lcom/termux/app/ux/UxVpnPage$LinearLine;
 
     invoke-direct {p1, p0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
-    .line 991
+    .line 1092
     const p2, 0x800015
 
     invoke-virtual {p1, p2}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setGravity(I)V
 
-    .line 992
+    .line 1093
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 993
+    .line 1094
     const/high16 v2, 0x41800000    # 16.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3536,13 +3745,13 @@
 
     iput v2, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 994
+    .line 1095
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 995
-    new-instance p2, Lcom/termux/app/ux/UxVpnPage$17;
+    .line 1096
+    new-instance p2, Lcom/termux/app/ux/UxVpnPage$18;
 
-    invoke-direct {p2, p0}, Lcom/termux/app/ux/UxVpnPage$17;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+    invoke-direct {p2, p0}, Lcom/termux/app/ux/UxVpnPage$18;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
     const-string v2, "\u53d6\u6d88"
 
@@ -3554,7 +3763,7 @@
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 1000
+    .line 1101
     const/high16 v4, 0x42800000    # 64.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3569,13 +3778,13 @@
 
     invoke-direct {v2, v5, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 995
+    .line 1096
     invoke-virtual {p1, p2, v2}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
 
-    .line 1001
-    new-instance p2, Lcom/termux/app/ux/UxVpnPage$18;
+    .line 1102
+    new-instance p2, Lcom/termux/app/ux/UxVpnPage$19;
 
-    invoke-direct {p2, p0, p3}, Lcom/termux/app/ux/UxVpnPage$18;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/Runnable;)V
+    invoke-direct {p2, p0, p3}, Lcom/termux/app/ux/UxVpnPage$19;-><init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/Runnable;)V
 
     const-string p3, "\u786e\u5b9a"
 
@@ -3583,7 +3792,7 @@
 
     move-result-object p2
 
-    .line 1008
+    .line 1109
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3596,7 +3805,7 @@
 
     invoke-direct {p3, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1009
+    .line 1110
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3605,10 +3814,10 @@
 
     iput v2, p3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1010
+    .line 1111
     invoke-virtual {p1, p2, p3}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
 
-    .line 1012
+    .line 1113
     new-instance p1, Landroid/app/Dialog;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -3617,32 +3826,32 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->inputDialog:Landroid/app/Dialog;
 
-    .line 1013
+    .line 1114
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->inputDialog:Landroid/app/Dialog;
 
     invoke-virtual {p1, v0}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 1014
+    .line 1115
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->inputDialog:Landroid/app/Dialog;
 
     invoke-virtual {p1, v1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
 
-    .line 1015
+    .line 1116
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->inputDialog:Landroid/app/Dialog;
 
     invoke-virtual {p1}, Landroid/app/Dialog;->show()V
 
-    .line 1018
+    .line 1119
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->inputDialog:Landroid/app/Dialog;
 
     invoke-virtual {p1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object p1
 
-    .line 1019
+    .line 1120
     if-eqz p1, :cond_0
 
-    .line 1020
+    .line 1121
     iget-object p2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p2}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -3663,10 +3872,10 @@
 
     float-to-int p2, p2
 
-    .line 1021
+    .line 1122
     invoke-virtual {p1, p2, v3}, Landroid/view/Window;->setLayout(II)V
 
-    .line 1023
+    .line 1124
     :cond_0
     return-void
 .end method
@@ -3674,19 +3883,19 @@
 .method private showPasteImport()V
     .locals 6
 
-    .line 757
+    .line 858
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 758
+    .line 859
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 759
+    .line 860
     const/high16 v2, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3707,17 +3916,17 @@
 
     invoke-virtual {v0, v3, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 760
+    .line 861
     const-string v2, "\u914d\u7f6e\u540d\u79f0"
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxVpnPage;->field(Ljava/lang/String;)Landroid/widget/EditText;
 
     move-result-object v2
 
-    .line 761
+    .line 862
     invoke-virtual {v2, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 762
+    .line 863
     const-string v1, "\u540d\u79f0"
 
     invoke-direct {p0, v1, v2}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
@@ -3726,29 +3935,29 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 763
+    .line 864
     const-string v1, "\u7c98\u8d34\u5b8c\u6574 .ovpn \u5185\u5bb9"
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxVpnPage;->field(Ljava/lang/String;)Landroid/widget/EditText;
 
     move-result-object v1
 
-    .line 764
+    .line 865
     const v3, 0x20001
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 765
+    .line 866
     const/16 v3, 0x8
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setLines(I)V
 
-    .line 766
+    .line 867
     const v3, 0x800033
 
     invoke-virtual {v1, v3}, Landroid/widget/EditText;->setGravity(I)V
 
-    .line 767
+    .line 868
     const-string v3, ".ovpn \u5185\u5bb9"
 
     invoke-direct {p0, v3, v1}, Lcom/termux/app/ux/UxVpnPage;->labeled(Ljava/lang/String;Landroid/widget/EditText;)Landroid/widget/LinearLayout;
@@ -3757,23 +3966,23 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 768
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$15;
+    .line 869
+    new-instance v3, Lcom/termux/app/ux/UxVpnPage$16;
 
-    invoke-direct {v3, p0, v1, v2}, Lcom/termux/app/ux/UxVpnPage$15;-><init>(Lcom/termux/app/ux/UxVpnPage;Landroid/widget/EditText;Landroid/widget/EditText;)V
+    invoke-direct {v3, p0, v1, v2}, Lcom/termux/app/ux/UxVpnPage$16;-><init>(Lcom/termux/app/ux/UxVpnPage;Landroid/widget/EditText;Landroid/widget/EditText;)V
 
     const-string v1, "\u5bfc\u5165\u914d\u7f6e"
 
     invoke-direct {p0, v1, v0, v3}, Lcom/termux/app/ux/UxVpnPage;->showInputDialog(Ljava/lang/String;Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 779
+    .line 880
     return-void
 .end method
 
 .method private startVpn(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 3
 
-    .line 736
+    .line 837
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -3785,44 +3994,44 @@
 
     const-string v1, "com.termux.app.ux.action.VPN_CONNECT"
 
-    .line 737
+    .line 838
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
 
-    .line 738
+    .line 839
     if-eqz p1, :cond_0
 
-    .line 739
+    .line 840
     const-string v1, "com.termux.app.ux.extra.VPN_USERNAME"
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 741
+    .line 842
     :cond_0
     if-eqz p2, :cond_1
 
-    .line 742
+    .line 843
     const-string p1, "com.termux.app.ux.extra.VPN_PASSWORD"
 
     invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 744
+    .line 845
     :cond_1
     if-eqz p3, :cond_2
 
-    .line 745
+    .line 846
     const-string p1, "com.termux.app.ux.extra.VPN_KEY_PASSWORD"
 
     invoke-virtual {v0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 747
+    .line 848
     :cond_2
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
 
-    .line 748
+    .line 849
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string p2, "\u6b63\u5728\u8fde\u63a5 OpenVPN\u2026"
@@ -3831,14 +4040,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 751
+    .line 852
     goto :goto_0
 
-    .line 749
+    .line 850
     :catchall_0
     move-exception p1
 
-    .line 750
+    .line 851
     iget-object p2, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -3869,7 +4078,7 @@
 
     invoke-virtual {p2, p1}, Lcom/termux/app/ux/UxShellActivity;->toast(Ljava/lang/String;)V
 
-    .line 752
+    .line 853
     :goto_0
     return-void
 .end method
@@ -3877,40 +4086,40 @@
 .method private textAction(Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/widget/TextView;
     .locals 2
 
-    .line 926
+    .line 1027
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 927
+    .line 1028
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 928
+    .line 1029
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 929
+    .line 1030
     const/16 p1, 0x11
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 930
+    .line 1031
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 931
+    .line 1032
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 932
+    .line 1033
     const/4 p1, 0x0
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackgroundColor(I)V
 
-    .line 933
+    .line 1034
     const/high16 p2, 0x41000000    # 8.0f
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
@@ -3923,10 +4132,69 @@
 
     invoke-virtual {v0, v1, p1, p2, p1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 934
+    .line 1035
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 935
+    .line 1036
+    return-object v0
+.end method
+
+.method private trafficCell(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/TextView;
+    .locals 2
+
+    .line 457
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 458
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, "  "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 459
+    const/high16 p1, 0x41980000    # 19.0f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 460
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 461
+    const p1, -0xe5e5e6
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 462
+    invoke-static {v0}, Lcom/termux/app/ux/UxTokens;->tabular(Landroid/widget/TextView;)V
+
+    .line 463
     return-object v0
 .end method
 
@@ -3935,14 +4203,14 @@
 .method public onBackPressed()Z
     .locals 2
 
-    .line 374
+    .line 507
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const/4 v1, 0x7
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->switchTo(I)V
 
-    .line 375
+    .line 508
     const/4 v0, 0x1
 
     return v0
@@ -3951,7 +4219,7 @@
 .method public onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
     .locals 16
 
-    .line 132
+    .line 139
     move-object/from16 v0, p0
 
     new-instance v1, Landroid/widget/FrameLayout;
@@ -3960,12 +4228,12 @@
 
     invoke-direct {v1, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 133
+    .line 140
     const v2, -0xa0a0b
 
     invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 134
+    .line 141
     new-instance v3, Landroid/view/ViewGroup$LayoutParams;
 
     const/4 v4, -0x1
@@ -3976,995 +4244,1414 @@
 
     invoke-virtual {v5, v1, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 135
+    .line 142
     iput-object v1, v0, Lcom/termux/app/ux/UxVpnPage;->root:Landroid/view/View;
 
-    .line 137
+    .line 144
     new-instance v3, Landroid/widget/ScrollView;
 
     iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v5}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 138
+    .line 145
     invoke-virtual {v3, v2}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
 
-    .line 139
+    .line 146
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v2, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v3, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 141
+    .line 148
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 142
+    .line 149
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 143
+    .line 150
     const/high16 v5, 0x41a00000    # 20.0f
 
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v6
 
-    const/high16 v7, 0x41600000    # 14.0f
-
-    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    move-result v5
+    move-result v7
 
-    const/high16 v9, 0x42100000    # 36.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-virtual {v1, v6, v8, v5, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 144
-    new-instance v5, Landroid/view/ViewGroup$LayoutParams;
-
-    const/4 v6, -0x2
-
-    invoke-direct {v5, v4, v6}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v1, v5}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 147
-    new-instance v3, Landroid/widget/LinearLayout;
-
-    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 148
-    const/4 v5, 0x0
-
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 149
-    const/16 v8, 0x10
-
-    invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 150
-    const/high16 v8, 0x41900000    # 18.0f
+    const/high16 v8, 0x42200000    # 40.0f
 
     invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    move-result v9
+    move-result v8
 
-    const/high16 v10, 0x40800000    # 4.0f
+    const/4 v9, 0x0
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-virtual {v1, v6, v9, v7, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 153
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v7, -0x2
+
+    invoke-direct {v6, v4, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v3, v1, v6}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 156
+    new-instance v3, Landroid/widget/LinearLayout;
+
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 157
+    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 158
+    const/16 v6, 0x10
+
+    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 159
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v10
 
-    invoke-virtual {v3, v5, v9, v5, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v3, v9, v10, v9, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 151
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    .line 160
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v9, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v10, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v1, v3, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v3, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 154
-    new-instance v9, Landroid/widget/ImageView;
+    .line 162
+    new-instance v10, Landroid/widget/ImageView;
+
+    iget-object v11, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v10, v11}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 163
+    const-string v11, "ux_ic_back"
+
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->resDrawable(Ljava/lang/String;)I
+
+    move-result v11
+
+    .line 164
+    if-eqz v11, :cond_0
+
+    .line 165
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    .line 167
+    :cond_0
+    const v11, -0xf5f5f6
+
+    invoke-virtual {v10, v11}, Landroid/widget/ImageView;->setColorFilter(I)V
+
+    .line 168
+    const/high16 v12, 0x41000000    # 8.0f
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v13
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v15
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v10, v13, v14, v15, v6}, Landroid/widget/ImageView;->setPadding(IIII)V
+
+    .line 169
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v6, v9}, Lcom/termux/app/ux/UxTokens;->pill(Landroid/content/Context;Z)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v6
+
+    invoke-virtual {v10, v6}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 170
+    invoke-virtual {v10, v2}, Landroid/widget/ImageView;->setClickable(Z)V
+
+    .line 171
+    const-string v6, "\u8fd4\u56de"
+
+    invoke-virtual {v10, v6}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 172
+    new-instance v6, Lcom/termux/app/ux/UxVpnPage$2;
+
+    invoke-direct {v6, v0}, Lcom/termux/app/ux/UxVpnPage$2;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    invoke-virtual {v10, v6}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 178
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v13, 0x42180000    # 38.0f
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v13
+
+    invoke-direct {v6, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 179
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v13
+
+    iput v13, v6, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 180
+    invoke-virtual {v3, v10, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 182
+    new-instance v6, Landroid/widget/TextView;
 
     iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v9, v10}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    .line 155
-    const-string v10, "ux_ic_back"
-
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->resDrawable(Ljava/lang/String;)I
-
-    move-result v10
-
-    .line 156
-    if-eqz v10, :cond_0
-
-    .line 157
-    invoke-virtual {v9, v10}, Landroid/widget/ImageView;->setImageResource(I)V
-
-    .line 159
-    :cond_0
-    const v10, -0xf5f5f6
-
-    invoke-virtual {v9, v10}, Landroid/widget/ImageView;->setColorFilter(I)V
-
-    .line 160
-    const/high16 v11, 0x41000000    # 8.0f
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v12
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v14
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v15
-
-    invoke-virtual {v9, v12, v13, v14, v15}, Landroid/widget/ImageView;->setPadding(IIII)V
-
-    .line 161
-    iget-object v12, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-static {v12, v5}, Lcom/termux/app/ux/UxTokens;->pill(Landroid/content/Context;Z)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v12
-
-    invoke-virtual {v9, v12}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 162
-    invoke-virtual {v9, v2}, Landroid/widget/ImageView;->setClickable(Z)V
-
-    .line 163
-    const-string v12, "\u8fd4\u56de"
-
-    invoke-virtual {v9, v12}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    .line 164
-    new-instance v12, Lcom/termux/app/ux/UxVpnPage$2;
-
-    invoke-direct {v12, v0}, Lcom/termux/app/ux/UxVpnPage$2;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    invoke-virtual {v9, v12}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 170
-    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v13, 0x42200000    # 40.0f
-
-    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v14
-
-    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v15
-
-    invoke-direct {v12, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 171
-    const/high16 v14, 0x41200000    # 10.0f
-
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v15
-
-    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
-
-    .line 172
-    invoke-virtual {v3, v9, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 174
-    new-instance v9, Landroid/widget/TextView;
-
-    iget-object v12, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v9, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 175
-    const-string v12, "OpenVpn Core"
-
-    invoke-virtual {v9, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 176
-    const/high16 v12, 0x41d00000    # 26.0f
-
-    invoke-virtual {v9, v12}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 177
-    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
-
-    move-result-object v15
-
-    invoke-virtual {v9, v15}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 178
-    invoke-virtual {v9, v10}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 179
-    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v13, 0x3f800000    # 1.0f
-
-    invoke-direct {v15, v5, v6, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v3, v9, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 181
-    new-instance v9, Landroid/widget/ImageView;
-
-    iget-object v15, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v9, v15}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    .line 182
-    const-string v15, "ux_ic_vpn"
-
-    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxVpnPage;->resDrawable(Ljava/lang/String;)I
-
-    move-result v15
+    invoke-direct {v6, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 183
-    if-eqz v15, :cond_1
+    const-string v10, "OpenVpn Core"
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 184
-    invoke-virtual {v9, v15}, Landroid/widget/ImageView;->setImageResource(I)V
+    const/high16 v10, 0x41d00000    # 26.0f
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 185
-    invoke-virtual {v9, v10}, Landroid/widget/ImageView;->setColorFilter(I)V
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v13
+
+    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 186
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 187
-    :cond_1
-    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    const/high16 v14, 0x3f800000    # 1.0f
 
-    move-result v13
+    invoke-direct {v13, v9, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v12
-
-    invoke-direct {v15, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v9, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 189
-    new-instance v3, Landroid/widget/TextView;
-
-    iget-object v9, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v3, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
-
-    .line 190
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
-
-    const-string v9, "\u4ee3\u7406\u624b\u673a\u6240\u6709 App \u6d41\u91cf \u00b7 \u9700\u8981\u7cfb\u7edf VPN \u6388\u6743"
-
-    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 191
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
-
-    const/high16 v9, 0x41400000    # 12.0f
-
-    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 192
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
-
-    const v12, -0x757576
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 193
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
-
-    const/high16 v13, 0x40a00000    # 5.0f
-
-    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    invoke-virtual {v3, v5, v13, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 194
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
-
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 197
-    new-instance v3, Landroid/widget/LinearLayout;
+    new-instance v6, Landroid/widget/ImageView;
 
     iget-object v13, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v3, v13}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v13}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 198
-    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 190
+    const-string v13, "ux_ic_vpn"
 
-    .line 199
-    invoke-static {v3}, Lcom/termux/app/ux/UxTokens;->applyCard(Landroid/view/View;)V
-
-    .line 200
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->resDrawable(Ljava/lang/String;)I
 
     move-result v13
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    .line 191
+    const v15, -0x757576
 
-    move-result v15
+    if-eqz v13, :cond_1
 
-    .line 201
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    .line 192
+    invoke-virtual {v6, v13}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    .line 193
+    invoke-virtual {v6, v15}, Landroid/widget/ImageView;->setColorFilter(I)V
+
+    .line 195
+    :cond_1
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v2
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v13, v10, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v9
+    invoke-virtual {v3, v6, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 200
-    invoke-virtual {v3, v13, v15, v2, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 202
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v2, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 203
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
-    iput v8, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 204
-    invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 206
-    new-instance v2, Lcom/termux/app/ux/UxVpnPage$LinearLine;
-
-    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    .line 207
-    new-instance v8, Landroid/widget/TextView;
-
-    iget-object v9, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v8, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
-
-    .line 208
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
-
-    iget-object v9, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-static {v9, v12}, Lcom/termux/app/ux/UxTokens;->dot(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 209
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
-
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v13
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v15
-
-    invoke-direct {v9, v13, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v8, v9}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
-
-    .line 210
-    new-instance v8, Landroid/widget/TextView;
-
-    iget-object v9, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v8, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    .line 211
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    const-string v9, "\u672a\u8fde\u63a5"
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 212
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    const/high16 v9, 0x41880000    # 17.0f
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 213
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 214
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 215
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-virtual {v8, v9, v5, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 216
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
-
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v9, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v2, v8, v9}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
-
-    .line 217
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v8, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 219
-    new-instance v2, Landroid/widget/TextView;
-
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
-
-    .line 220
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
-
-    const-string v8, "\u5bfc\u5165 .ovpn \u914d\u7f6e\u540e\u70b9\u51fb\u8fde\u63a5"
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 221
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 222
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 223
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
-    invoke-virtual {v2, v5, v8, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 224
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
-
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v8, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 226
-    new-instance v2, Landroid/widget/TextView;
-
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    .line 227
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    const-string v8, "\u2191 0 B   \u2193 0 B"
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 228
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    const/high16 v8, 0x41400000    # 12.0f
-
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 229
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 230
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->tabular(Landroid/widget/TextView;)V
-
-    .line 231
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
-    invoke-virtual {v2, v5, v8, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 232
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficView:Landroid/widget/TextView;
-
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v8, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 235
-    new-instance v2, Lcom/termux/app/ux/UxVpnPage$LinearLine;
-
-    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    .line 236
-    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v3
-
-    invoke-virtual {v2, v5, v3, v5, v5}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setPadding(IIII)V
-
-    .line 237
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$3;
-
-    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxVpnPage$3;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    const-string v8, "\u8fde\u63a5"
-
-    const/4 v9, 0x1
-
-    invoke-direct {v0, v8, v9, v3}, Lcom/termux/app/ux/UxVpnPage;->pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    iput-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
-
-    .line 243
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
-
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v9, 0x42200000    # 40.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v10
-
-    const/high16 v12, 0x3f800000    # 1.0f
-
-    invoke-direct {v8, v5, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v2, v3, v8}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
-
-    .line 245
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$4;
-
-    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxVpnPage$4;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    const-string v8, "\u7cfb\u7edf\u6388\u6743"
-
-    invoke-direct {v0, v8, v5, v3}, Lcom/termux/app/ux/UxVpnPage;->pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    iput-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->prepareButton:Landroid/widget/TextView;
-
-    .line 251
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
-    invoke-direct {v3, v5, v8, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 252
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
-    iput v8, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 253
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->prepareButton:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v8, v3}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
-
-    .line 254
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 257
-    const-string v2, "\u914d\u7f6e"
-
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxVpnPage;->sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 258
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
-
-    .line 259
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
-
-    const/4 v9, 0x1
-
-    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 260
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 262
-    new-instance v2, Lcom/termux/app/ux/UxVpnPage$LinearLine;
-
-    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    .line 263
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v3
-
-    invoke-virtual {v2, v5, v3, v5, v5}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setPadding(IIII)V
-
-    .line 264
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$5;
-
-    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxVpnPage$5;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    const-string v8, "\u7c98\u8d34\u5bfc\u5165"
-
-    invoke-direct {v0, v8, v5, v3}, Lcom/termux/app/ux/UxVpnPage;->pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    .line 270
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v9, 0x42180000    # 38.0f
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v10
-
-    const/high16 v12, 0x3f800000    # 1.0f
-
-    invoke-direct {v8, v5, v10, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v2, v3, v8}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
-
-    .line 271
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$6;
-
-    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxVpnPage$6;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
-
-    const-string v8, "\u6587\u4ef6\u5bfc\u5165"
-
-    invoke-direct {v0, v8, v5, v3}, Lcom/termux/app/ux/UxVpnPage;->pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    .line 277
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-direct {v8, v5, v9, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 278
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    iput v9, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 279
-    invoke-virtual {v2, v3, v8}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
-
-    .line 280
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 283
-    const-string v2, "\u5f15\u64ce\u65e5\u5fd7"
-
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxVpnPage;->sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 284
-    new-instance v2, Landroid/widget/ScrollView;
-
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v3}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
-
-    .line 285
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
-
-    const v3, -0x111112
-
-    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
-
-    .line 286
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
-
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const/16 v9, 0xa
-
-    invoke-static {v8, v3, v9}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 288
+    .line 198
     new-instance v2, Landroid/widget/TextView;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
 
-    .line 289
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    .line 199
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
 
-    const/high16 v8, 0x41400000    # 12.0f
+    const/high16 v3, 0x41400000    # 12.0f
 
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 290
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    .line 200
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
 
-    const v3, -0xe5e5e6
+    invoke-virtual {v2, v15}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 201
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
 
-    .line 291
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    const/high16 v6, 0x40000000    # 2.0f
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v3
-
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v9
-
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
     move-result v10
 
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-virtual {v2, v9, v10, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    move-result v8
+    .line 202
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
 
-    invoke-virtual {v2, v3, v9, v10, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/16 v10, 0x8
 
-    .line 292
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    const/high16 v3, 0x40000000    # 2.0f
+    .line 203
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
+
+    new-instance v13, Lcom/termux/app/ux/UxVpnPage$3;
+
+    invoke-direct {v13, v0}, Lcom/termux/app/ux/UxVpnPage$3;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    invoke-virtual {v2, v13}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 209
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->subtitleView:Landroid/widget/TextView;
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v13, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v2, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 212
+    new-instance v2, Lcom/termux/app/ux/UxVpnPage$LinearLine;
+
+    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    .line 213
+    const/high16 v13, 0x41f00000    # 30.0f
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v13
+
+    invoke-virtual {v2, v9, v13, v9, v9}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setPadding(IIII)V
+
+    .line 214
+    new-instance v13, Landroid/widget/TextView;
+
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v13, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v13, v0, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
+
+    .line 215
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
+
+    iget-object v13, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v13, v15}, Lcom/termux/app/ux/UxTokens;->dot(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v13
+
+    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 216
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateDot:Landroid/widget/TextView;
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v13, v14, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v6, v13}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
+
+    .line 218
+    new-instance v6, Landroid/widget/TextView;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v6, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
+
+    .line 219
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
+
+    const-string v10, "\u672a\u8fde\u63a5"
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 220
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
+
+    const/high16 v10, 0x41f00000    # 30.0f
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 221
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
+
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v10
+
+    invoke-virtual {v6, v10}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 222
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
+
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 223
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
 
     invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    move-result v3
+    move-result v10
 
-    int-to-float v3, v3
+    invoke-virtual {v6, v10, v9, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/high16 v12, 0x3f800000    # 1.0f
+    .line 224
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->stateLabel:Landroid/widget/TextView;
 
-    invoke-virtual {v2, v3, v12}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 293
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    invoke-direct {v10, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const-string v3, "\u5c1a\u65e0\u65e5\u5fd7"
+    invoke-virtual {v2, v6, v10}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 225
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 297
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+    invoke-direct {v6, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+    invoke-virtual {v1, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
+    .line 227
+    new-instance v2, Landroid/widget/TextView;
 
-    invoke-direct {v8, v4, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-virtual {v2, v3, v8}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v2, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 298
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    invoke-virtual {v2, v5}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
+    .line 228
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    .line 299
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+    const-string v6, "\u5bfc\u5165 .ovpn \u914d\u7f6e\u540e\u70b9\u51fb\u8fde\u63a5"
 
-    const/high16 v3, 0x40c00000    # 6.0f
+    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    .line 229
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    move-result v8
+    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    .line 230
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    move-result v3
+    invoke-virtual {v2, v15}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v2, v5, v8, v5, v3}, Landroid/widget/ScrollView;->setPadding(IIII)V
+    .line 231
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    .line 302
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    new-instance v3, Lcom/termux/app/ux/UxVpnPage$7;
+    move-result v5
 
-    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxVpnPage$7;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+    const/high16 v6, 0x40800000    # 4.0f
 
-    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
 
-    .line 334
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+    move-result v10
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v2, v5, v10, v9, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    const/high16 v8, 0x433e0000    # 190.0f
+    .line 232
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->stateMessage:Landroid/widget/TextView;
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result v8
+    invoke-direct {v5, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v3, v4, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 235
+    new-instance v2, Lcom/termux/app/ux/UxVpnPage$LinearLine;
 
-    .line 336
-    new-instance v2, Lcom/termux/app/ux/UxVpnPage$8;
+    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
-    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$8;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
 
-    const-string v3, "\u6e05\u7a7a\u65e5\u5fd7"
+    .line 236
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
 
-    invoke-direct {v0, v3, v5, v2}, Lcom/termux/app/ux/UxVpnPage;->pill(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    const/high16 v5, 0x41b00000    # 22.0f
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v5
+
+    invoke-virtual {v2, v9, v5, v9, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 237
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
+
+    const/16 v5, 0x8
+
+    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 238
+    const-string v2, "\u2191"
+
+    const-string v5, "0 B"
+
+    invoke-direct {v0, v2, v5}, Lcom/termux/app/ux/UxVpnPage;->trafficCell(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 343
-    new-instance v3, Landroid/widget/LinearLayout;
+    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficUp:Landroid/widget/TextView;
 
-    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    .line 239
+    const-string v2, "\u2193"
 
-    invoke-direct {v3, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const-string v5, "0 B"
 
-    .line 344
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-direct {v0, v2, v5}, Lcom/termux/app/ux/UxVpnPage;->trafficCell(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/TextView;
 
-    .line 345
-    const v5, 0x800005
+    move-result-object v2
 
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficDown:Landroid/widget/TextView;
 
-    .line 346
+    .line 240
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
+
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->trafficUp:Landroid/widget/TextView;
+
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    invoke-direct {v10, v9, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v2, v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 241
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
+
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->trafficDown:Landroid/widget/TextView;
+
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v10, v9, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v2, v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 242
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->trafficRow:Landroid/widget/LinearLayout;
+
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 347
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result v8
+    .line 245
+    new-instance v2, Landroid/widget/TextView;
 
-    iput v8, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 348
-    invoke-virtual {v1, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v2, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 349
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
 
-    const/high16 v8, 0x42080000    # 34.0f
+    .line 246
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    const-string v5, "\u8fde\u63a5"
 
-    move-result v8
+    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-direct {v5, v6, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 247
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/high16 v5, 0x41800000    # 16.0f
 
-    .line 352
-    const-string v2, "\u5386\u53f2\u6d41\u91cf"
+    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 248
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v10
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 249
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    const/16 v10, 0x11
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 250
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 251
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    const/16 v13, 0x3e7
+
+    invoke-static {v10, v11, v13}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v10
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 252
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setClickable(Z)V
+
+    .line 253
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    new-instance v10, Lcom/termux/app/ux/UxVpnPage$4;
+
+    invoke-direct {v10, v0}, Lcom/termux/app/ux/UxVpnPage$4;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 259
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v10, 0x42580000    # 54.0f
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v2, v4, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 260
+    const/high16 v10, 0x41d00000    # 26.0f
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    iput v10, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 261
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->connectButton:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v10, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 264
+    const-string v2, "\u914d\u7f6e"
 
     invoke-direct {v0, v2}, Lcom/termux/app/ux/UxVpnPage;->sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/16 v10, 0x22
 
-    .line 353
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->sectionParams(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v10
+
+    invoke-virtual {v1, v2, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 266
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v2, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 267
+    const/4 v10, 0x1
+
+    invoke-virtual {v2, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 268
+    invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->applyCard(Landroid/view/View;)V
+
+    .line 269
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v10, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v2, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 271
+    new-instance v10, Landroid/widget/LinearLayout;
+
+    iget-object v11, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v10, v11}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
+
+    .line 272
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
+
+    const/4 v11, 0x1
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 273
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->profileList:Landroid/widget/LinearLayout;
+
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v11, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 275
+    invoke-direct {v0}, Lcom/termux/app/ux/UxVpnPage;->divider()Landroid/view/View;
+
+    move-result-object v10
+
+    invoke-virtual {v2, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 276
+    new-instance v10, Lcom/termux/app/ux/UxVpnPage$LinearLine;
+
+    invoke-direct {v10, v0}, Lcom/termux/app/ux/UxVpnPage$LinearLine;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    .line 277
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v11
+
+    const/high16 v13, 0x41500000    # 13.0f
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v13
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    const/high16 v12, 0x41500000    # 13.0f
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v12
+
+    invoke-virtual {v10, v11, v13, v14, v12}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setPadding(IIII)V
+
+    .line 278
+    new-instance v11, Lcom/termux/app/ux/UxVpnPage$5;
+
+    invoke-direct {v11, v0}, Lcom/termux/app/ux/UxVpnPage$5;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    const-string v12, "\u7c98\u8d34\u5bfc\u5165"
+
+    invoke-direct {v0, v12, v11}, Lcom/termux/app/ux/UxVpnPage;->importAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v11
+
+    .line 284
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    invoke-direct {v12, v9, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v10, v11, v12}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
+
+    .line 285
+    new-instance v11, Lcom/termux/app/ux/UxVpnPage$6;
+
+    invoke-direct {v11, v0}, Lcom/termux/app/ux/UxVpnPage$6;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    const-string v12, "\u6587\u4ef6\u5bfc\u5165"
+
+    invoke-direct {v0, v12, v11}, Lcom/termux/app/ux/UxVpnPage;->importAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v11
+
+    .line 291
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v12, v9, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v10, v11, v12}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
+
+    .line 292
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v11, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 295
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v2, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 296
+    const/4 v10, 0x1
+
+    invoke-virtual {v2, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 297
+    invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->applyCard(Landroid/view/View;)V
+
+    .line 298
+    const/16 v10, 0xe
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->sectionParams(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v10
+
+    invoke-virtual {v1, v2, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 301
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v1, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 302
+    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 303
+    const/16 v10, 0x10
+
+    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 304
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    const/high16 v11, 0x41700000    # 15.0f
+
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v12
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v13
+
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    invoke-virtual {v1, v10, v12, v13, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 305
+    const/4 v10, 0x1
+
+    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->setClickable(Z)V
+
+    .line 306
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v10, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v1, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 308
+    const-string v10, "\u5f15\u64ce\u65e5\u5fd7"
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->rowTitle(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v10
+
+    .line 309
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v12, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v10, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 310
+    new-instance v10, Landroid/widget/TextView;
+
+    iget-object v12, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v10, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    .line 311
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    invoke-virtual {v10, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 312
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    invoke-virtual {v10, v15}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 313
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    const v12, 0x800005
+
+    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 314
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    const/high16 v13, 0x41200000    # 10.0f
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    const/high16 v11, 0x40c00000    # 6.0f
+
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v11
+
+    invoke-virtual {v10, v14, v9, v11, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 315
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSummary:Landroid/widget/TextView;
+
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    invoke-direct {v11, v9, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 316
+    const-string v10, "\u203a"
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->rowArrow(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v10
+
+    iput-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logArrow:Landroid/widget/TextView;
+
+    .line 317
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logArrow:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 319
+    new-instance v10, Landroid/widget/LinearLayout;
+
+    iget-object v11, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v10, v11}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    .line 320
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    const/4 v11, 0x1
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 321
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    const/16 v11, 0x8
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 322
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v5
+
+    invoke-virtual {v10, v11, v9, v14, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 323
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v10, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 325
+    new-instance v5, Landroid/widget/ScrollView;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v10}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    .line 326
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    const v11, -0x111112
+
+    const/16 v14, 0xa
+
+    invoke-static {v10, v11, v14}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v10
+
+    invoke-virtual {v5, v10}, Landroid/widget/ScrollView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 327
+    new-instance v5, Landroid/widget/TextView;
+
+    iget-object v10, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    .line 328
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 329
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    const v10, -0xe5e5e6
+
+    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 330
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v14
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v8
+
+    invoke-virtual {v5, v10, v11, v14, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 331
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    const/high16 v8, 0x40000000    # 2.0f
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v8
+
+    int-to-float v8, v8
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    invoke-virtual {v5, v8, v14}, Landroid/widget/TextView;->setLineSpacing(FF)V
+
+    .line 332
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    const-string v8, "\u5c1a\u65e0\u65e5\u5fd7"
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 335
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->logView:Landroid/widget/TextView;
+
+    new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v10, v4, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v8, v10}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 336
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    invoke-virtual {v5, v9}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
+
+    .line 337
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v8
+
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v5, v9, v8, v9, v6}, Landroid/widget/ScrollView;->setPadding(IIII)V
+
+    .line 338
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    new-instance v6, Lcom/termux/app/ux/UxVpnPage$7;
+
+    invoke-direct {v6, v0}, Lcom/termux/app/ux/UxVpnPage$7;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    invoke-virtual {v5, v6}, Landroid/widget/ScrollView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    .line 367
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->logScroll:Landroid/widget/ScrollView;
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v10, 0x43340000    # 180.0f
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v8, v4, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 369
+    new-instance v5, Lcom/termux/app/ux/UxVpnPage$8;
+
+    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxVpnPage$8;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    const-string v6, "\u6e05\u7a7a\u65e5\u5fd7"
+
+    invoke-direct {v0, v6, v5}, Lcom/termux/app/ux/UxVpnPage;->importAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    .line 376
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 377
+    invoke-virtual {v5, v15}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 378
+    new-instance v6, Landroid/widget/LinearLayout;
+
+    iget-object v8, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v6, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 379
+    invoke-virtual {v6, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 380
+    invoke-virtual {v6, v12}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 381
+    const/high16 v8, 0x41000000    # 8.0f
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v8
+
+    invoke-virtual {v6, v9, v8, v9, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 382
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v8, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v6, v5, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 383
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->logSection:Landroid/widget/LinearLayout;
+
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v8, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 385
+    new-instance v5, Lcom/termux/app/ux/UxVpnPage$9;
+
+    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxVpnPage$9;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
+
+    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 394
+    invoke-direct {v0}, Lcom/termux/app/ux/UxVpnPage;->divider()Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 397
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v1, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 398
+    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 399
+    const/16 v10, 0x10
+
+    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 400
+    const/high16 v5, 0x41800000    # 16.0f
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v6
+
+    const/high16 v8, 0x41700000    # 15.0f
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v5
+
+    invoke-virtual {v1, v6, v10, v11, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 401
+    const/4 v10, 0x1
+
+    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->setClickable(Z)V
+
+    .line 402
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v5, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 404
+    const-string v5, "\u5386\u53f2\u6d41\u91cf"
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->rowTitle(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    .line 405
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 406
+    new-instance v5, Landroid/widget/TextView;
+
+    iget-object v6, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    .line 407
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 408
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    invoke-virtual {v3, v15}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 409
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 410
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v5
+
+    const/high16 v6, 0x40c00000    # 6.0f
+
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v3, v5, v9, v6, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 411
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    invoke-static {v3}, Lcom/termux/app/ux/UxTokens;->tabular(Landroid/widget/TextView;)V
+
+    .line 412
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySummary:Landroid/widget/TextView;
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    invoke-direct {v5, v9, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 413
+    const-string v3, "\u203a"
+
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxVpnPage;->rowArrow(Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historyArrow:Landroid/widget/TextView;
+
+    .line 414
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historyArrow:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 416
+    new-instance v3, Landroid/widget/LinearLayout;
+
+    iget-object v5, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
+
+    .line 417
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
+
+    const/4 v10, 0x1
+
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 418
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
+
+    const/16 v5, 0x8
+
+    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 419
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
+
+    const/high16 v5, 0x41800000    # 16.0f
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v5
+
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+
+    move-result v8
+
+    invoke-virtual {v3, v6, v9, v5, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 420
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v5, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 422
     new-instance v2, Landroid/widget/LinearLayout;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -4973,88 +5660,69 @@
 
     iput-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
-    .line 354
+    .line 423
     iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
-    const/4 v9, 0x1
+    const/4 v10, 0x1
 
-    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v2, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 355
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
+    .line 424
+    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->historySection:Landroid/widget/LinearLayout;
 
-    invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->applyCard(Landroid/view/View;)V
+    iget-object v3, v0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
 
-    .line 356
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v5, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v3
+    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/high16 v8, 0x41400000    # 12.0f
+    .line 426
+    new-instance v2, Lcom/termux/app/ux/UxVpnPage$10;
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
+    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxVpnPage$10;-><init>(Lcom/termux/app/ux/UxVpnPage;)V
 
-    move-result v5
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v7
-
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxVpnPage;->dp(F)I
-
-    move-result v8
-
-    invoke-virtual {v2, v3, v5, v7, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 357
-    iget-object v2, v0, Lcom/termux/app/ux/UxVpnPage;->historyList:Landroid/widget/LinearLayout;
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 358
+    .line 434
     return-void
 .end method
 
 .method public onHide()V
     .locals 2
 
-    .line 369
+    .line 502
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->refresh:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 370
+    .line 503
     return-void
 .end method
 
 .method public onShow()V
     .locals 2
 
-    .line 362
+    .line 495
     invoke-direct {p0}, Lcom/termux/app/ux/UxVpnPage;->refreshState()V
 
-    .line 363
+    .line 496
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->refresh:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 364
+    .line 497
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage;->refresh:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 365
+    .line 498
     return-void
 .end method

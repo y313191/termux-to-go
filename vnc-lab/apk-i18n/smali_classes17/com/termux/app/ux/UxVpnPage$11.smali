@@ -3,12 +3,12 @@
 .source "UxVpnPage.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxVpnPage;->renderProfiles(Ljava/lang/String;)V
+    value = Lcom/termux/app/ux/UxVpnPage;->refreshState()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxVpnPage;
 
-.field final synthetic val$activeTarget:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
+.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 589
+    .line 585
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$11;->this$0:Lcom/termux/app/ux/UxVpnPage;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$11;->val$activeTarget:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,22 +35,20 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .locals 2
 
-    .line 592
-    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$11;->this$0:Lcom/termux/app/ux/UxVpnPage;
+    .line 588
+    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$11;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
-    iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$600(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/ScrollView;
 
-    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$11;->val$activeTarget:Ljava/lang/String;
+    move-result-object v0
 
-    new-instance v1, Lcom/termux/app/ux/UxVpnPage$11$1;
+    const/16 v1, 0x82
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxVpnPage$11$1;-><init>(Lcom/termux/app/ux/UxVpnPage$11;)V
+    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
 
-    invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxOvpnEditor;->open(Lcom/termux/app/ux/UxShellActivity;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 598
+    .line 589
     return-void
 .end method

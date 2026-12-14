@@ -569,11 +569,14 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
   `ux_ic_back` 的 40dp 圆形按钮（`UxTokens.pill(activity,false)` 底、contentDescription「返回」），
   点击 `activity.switchTo(UxTabNav.MORE_PAGE)`；同时保留 `onBackPressed()` 走同一路径。
   新建二级页时两处都要加，否则只能靠系统返回键。
-- **页面版式（2026-12-14 优化）**：配置条目改**两行**——首行文件名 + 操作，次行
-  `host:port · 协议 · tun` 独占整宽（原来三项挤一行，副标题被截成 `8.217.193.93:10...`）；
-  选中态是「当前」淡底 pill，未选中是「选择」pill，「删除」降为无底灰字，主次分明。
-  顶部副标题按授权状态切换（已授权只留「代理手机所有 App 流量」）；无配置时配置区给居中空状态卡片、
-  隐藏流量行、状态行显示「导入 .ovpn 配置后点击连接」；「清空日志」右对齐；日志行距 2dp。
+- **OpenVpn Core 页版式（2026-12-14 二次重做）**：整页只有 **2 张卡**，不再是「卡片汤」——
+  ① 状态 hero 直接铺在页面上（30sp 状态字 + 小圆点，副说明 12sp 缩进 20dp 对齐，连接时下方两列等宽
+  等宽流量 ↑/↓ 19sp tabular）；② 主按钮 54dp 全宽，**连接=实心黑、断开=描边**（`UxTokens.outline`），
+  状态一眼可辨；③ 配置卡内是分组列表：行内「圆点 + 名称 16sp + `host:port · 协议 · tun` + 删除」，
+  行间 1px `BORDER` 分割线左右缩进 16dp，行点击=编辑，底部一行「粘贴导入 / 文件导入」；④ 日志与历史
+  合成一张卡、各占一行折叠（右侧摘要 + `›`/`⌄` 箭头，`logSection`/`historySection` 默认 GONE），
+  日志默认收起后页面清爽很多。
+  排版原则：靠字号/字重/留白建立层次，不加渐变、阴影、彩色图标；分割线用 0.6dp，圆角沿用 16dp。
 - **刷新不能重建视图**：`refreshState()` 每秒跑一次，早期版本每 tick 都 `removeAllViews()` 重建列表，
   整页 relayout 导致点击的 DOWN/UP 落在不同布局上、**按钮点不动**。现在先算状态签名
   （state/message/profile/traffic/log 长度/authored/配置名），没变就直接 return。

@@ -3,12 +3,12 @@
 .source "UxVpnPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxVpnPage;->refreshState()V
+    value = Lcom/termux/app/ux/UxVpnPage;->onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
 
-    .line 447
+    .line 385
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,20 +35,68 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 450
+    .line 388
+    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$700(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getVisibility()I
+
+    move-result p1
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    move p1, v0
+
+    .line 389
+    :goto_0
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    invoke-static {v1}, Lcom/termux/app/ux/UxVpnPage;->access$700(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    if-eqz p1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    const/16 v0, 0x8
+
+    :goto_1
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 390
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$600(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/ScrollView;
+    invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$800(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/TextView;
 
     move-result-object v0
 
-    const/16 v1, 0x82
+    if-eqz p1, :cond_2
 
-    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
+    const-string p1, "\u2304"
 
-    .line 451
+    goto :goto_2
+
+    :cond_2
+    const-string p1, "\u203a"
+
+    :goto_2
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 391
     return-void
 .end method

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxVpnPage;->renderProfiles(Ljava/lang/String;)V
+    value = Lcom/termux/app/ux/UxVpnPage;->onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxVpnPage;
 
-.field final synthetic val$activeTarget:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
+.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 577
+    .line 426
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$10;->val$activeTarget:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,22 +36,67 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 2
 
-    .line 580
+    .line 429
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
-    iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$900(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
 
-    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$10;->val$activeTarget:Ljava/lang/String;
+    move-result-object p1
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxVpnProfileStore;->setActive(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getVisibility()I
 
-    .line 581
-    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
+    move-result p1
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$000(Lcom/termux/app/ux/UxVpnPage;)V
+    const/4 v0, 0x0
 
-    .line 582
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    move p1, v0
+
+    .line 430
+    :goto_0
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    invoke-static {v1}, Lcom/termux/app/ux/UxVpnPage;->access$900(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    if-eqz p1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    const/16 v0, 0x8
+
+    :goto_1
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 431
+    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$1000(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    if-eqz p1, :cond_2
+
+    const-string p1, "\u2304"
+
+    goto :goto_2
+
+    :cond_2
+    const-string p1, "\u203a"
+
+    :goto_2
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 432
     return-void
 .end method

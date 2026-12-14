@@ -117,13 +117,20 @@ public class UxVpnPage extends UxBasePage {
     private TextView stateDot;
     private TextView stateLabel;
     private TextView stateMessage;
-    private TextView trafficView;
+    private LinearLayout trafficRow;
+    private TextView trafficUp;
+    private TextView trafficDown;
     private TextView logView;
     private TextView connectButton;
-    private TextView prepareButton;
     private TextView subtitleView;
     private LinearLayout historyList;
     private ScrollView logScroll;
+    private LinearLayout logSection;
+    private TextView logSummary;
+    private TextView logArrow;
+    private LinearLayout historySection;
+    private TextView historySummary;
+    private TextView historyArrow;
     /** Signature of the last rendered state; skips redundant UI work each tick. */
     private String lastSignature;
 
@@ -140,17 +147,18 @@ public class UxVpnPage extends UxBasePage {
 
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(UxTokens.PAGE_PAD), dp(14), dp(UxTokens.PAGE_PAD), dp(36));
-        scroll.addView(body, new ViewGroup.LayoutParams(-1, -2));
+        body.setPadding(dp(UxTokens.PAGE_PAD), 0, dp(UxTokens.PAGE_PAD), dp(40));
+        // ScrollView is a FrameLayout: a bare ViewGroup.LayoutParams would be measured against
+        // the viewport instead of the content.
+        scroll.addView(body, new ScrollView.LayoutParams(-1, -2));
 
         // ---- header -------------------------------------------------------
         LinearLayout head = new LinearLayout(activity);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.setPadding(0, dp(18), 0, dp(4));
+        head.setPadding(0, dp(14), 0, 0);
         body.addView(head, new LinearLayout.LayoutParams(-1, -2));
 
-        // 返回按钮：与工具页/设置页一致，回「更多」
         ImageView back = new ImageView(activity);
         int bres = resDrawable("ux_ic_back");
         if (bres != 0) {
@@ -167,8 +175,8 @@ public class UxVpnPage extends UxBasePage {
                 activity.switchTo(UxTabNav.MORE_PAGE);
             }
         });
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(40), dp(40));
-        blp.rightMargin = dp(10);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(38), dp(38));
+        blp.rightMargin = dp(8);
         head.addView(back, blp);
 
         TextView title = new TextView(activity);
@@ -182,131 +190,156 @@ public class UxVpnPage extends UxBasePage {
         int ic = resDrawable("ux_ic_vpn");
         if (ic != 0) {
             icon.setImageResource(ic);
-            icon.setColorFilter(UxTokens.INK);
+            icon.setColorFilter(UxTokens.MUTED);
         }
-        head.addView(icon, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        head.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
 
+        // Only shown before permission is granted; doubles as the grant entry.
         subtitleView = new TextView(activity);
-        subtitleView.setText("代理手机所有 App 流量 · 需要系统 VPN 授权");
         subtitleView.setTextSize(UxTokens.FS_SMALL);
         subtitleView.setTextColor(UxTokens.MUTED);
-        subtitleView.setPadding(0, dp(5), 0, 0);
-        body.addView(subtitleView);
-
-        // ---- status card --------------------------------------------------
-        LinearLayout status = new LinearLayout(activity);
-        status.setOrientation(LinearLayout.VERTICAL);
-        UxTokens.applyCard(status);
-        status.setPadding(dp(UxTokens.CARD_PAD), dp(UxTokens.CARD_PAD),
-                dp(UxTokens.CARD_PAD), dp(UxTokens.CARD_PAD));
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
-        slp.topMargin = dp(18);
-        body.addView(status, slp);
-
-        LinearLine top = new LinearLine();
-        stateDot = new TextView(activity);
-        stateDot.setBackground(UxTokens.dot(activity, UxTokens.MUTED));
-        top.add(stateDot, new LinearLayout.LayoutParams(dp(8), dp(8)));
-        stateLabel = new TextView(activity);
-        stateLabel.setText("未连接");
-        stateLabel.setTextSize(UxTokens.FS_H2);
-        stateLabel.setTypeface(UxTokens.titleFace());
-        stateLabel.setTextColor(UxTokens.INK);
-        stateLabel.setPadding(dp(10), 0, 0, 0);
-        top.add(stateLabel, new LinearLayout.LayoutParams(-2, -2));
-        status.addView(top, new LinearLayout.LayoutParams(-1, -2));
-
-        stateMessage = new TextView(activity);
-        stateMessage.setText("导入 .ovpn 配置后点击连接");
-        stateMessage.setTextSize(UxTokens.FS_BODY);
-        stateMessage.setTextColor(UxTokens.MUTED);
-        stateMessage.setPadding(0, dp(8), 0, 0);
-        status.addView(stateMessage, new LinearLayout.LayoutParams(-1, -2));
-
-        trafficView = new TextView(activity);
-        trafficView.setText("↑ 0 B   ↓ 0 B");
-        trafficView.setTextSize(UxTokens.FS_SMALL);
-        trafficView.setTextColor(UxTokens.MUTED);
-        UxTokens.tabular(trafficView);
-        trafficView.setPadding(0, dp(8), 0, 0);
-        status.addView(trafficView, new LinearLayout.LayoutParams(-1, -2));
-
-        // ---- actions ------------------------------------------------------
-        LinearLine actions = new LinearLine();
-        actions.setPadding(0, dp(14), 0, 0);
-        connectButton = pill("连接", true, new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                onConnectClick();
-            }
-        });
-        actions.add(connectButton, new LinearLayout.LayoutParams(0, dp(40), 1f));
-
-        prepareButton = pill("系统授权", false, new View.OnClickListener() {
+        subtitleView.setPadding(0, dp(2), 0, 0);
+        subtitleView.setVisibility(View.GONE);
+        subtitleView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 askVpnPermission();
             }
         });
-        LinearLayout.LayoutParams pbp = new LinearLayout.LayoutParams(0, dp(40), 1f);
-        pbp.leftMargin = dp(8);
-        actions.add(prepareButton, pbp);
-        body.addView(actions, new LinearLayout.LayoutParams(-1, -2));
+        body.addView(subtitleView, new LinearLayout.LayoutParams(-1, -2));
 
-        // ---- profiles -----------------------------------------------------
-        body.addView(sectionLabel("配置"));
+        // ---- hero: state + live traffic ------------------------------------
+        LinearLine stateRow = new LinearLine();
+        stateRow.setPadding(0, dp(30), 0, 0);
+        stateDot = new TextView(activity);
+        stateDot.setBackground(UxTokens.dot(activity, UxTokens.MUTED));
+        stateRow.add(stateDot, new LinearLayout.LayoutParams(dp(8), dp(8)));
+
+        stateLabel = new TextView(activity);
+        stateLabel.setText("未连接");
+        stateLabel.setTextSize(30f);
+        stateLabel.setTypeface(UxTokens.titleFace());
+        stateLabel.setTextColor(UxTokens.INK);
+        stateLabel.setPadding(dp(12), 0, 0, 0);
+        stateRow.add(stateLabel, new LinearLayout.LayoutParams(-2, -2));
+        body.addView(stateRow, new LinearLayout.LayoutParams(-1, -2));
+
+        stateMessage = new TextView(activity);
+        stateMessage.setText("导入 .ovpn 配置后点击连接");
+        stateMessage.setTextSize(UxTokens.FS_BODY);
+        stateMessage.setTextColor(UxTokens.MUTED);
+        stateMessage.setPadding(dp(20), dp(4), 0, 0);
+        body.addView(stateMessage, new LinearLayout.LayoutParams(-1, -2));
+
+        // Two equal columns, tabular figures so digits do not jitter while traffic ticks.
+        trafficRow = new LinearLine();
+        trafficRow.setPadding(0, dp(22), 0, 0);
+        trafficRow.setVisibility(View.GONE);
+        trafficUp = trafficCell("↑", "0 B");
+        trafficDown = trafficCell("↓", "0 B");
+        trafficRow.addView(trafficUp, new LinearLayout.LayoutParams(0, -2, 1f));
+        trafficRow.addView(trafficDown, new LinearLayout.LayoutParams(0, -2, 1f));
+        body.addView(trafficRow, new LinearLayout.LayoutParams(-1, -2));
+
+        // ---- primary action ------------------------------------------------
+        connectButton = new TextView(activity);
+        connectButton.setText("连接");
+        connectButton.setTextSize(16f);
+        connectButton.setTypeface(UxTokens.titleFace());
+        connectButton.setGravity(Gravity.CENTER);
+        connectButton.setTextColor(UxTokens.ON_INK);
+        connectButton.setBackground(UxTokens.solid(activity, UxTokens.INK, UxTokens.RADIUS_PILL));
+        connectButton.setClickable(true);
+        connectButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onConnectClick();
+            }
+        });
+        LinearLayout.LayoutParams cbp = new LinearLayout.LayoutParams(-1, dp(54));
+        cbp.topMargin = dp(26);
+        body.addView(connectButton, cbp);
+
+        // ---- profiles ------------------------------------------------------
+        body.addView(sectionLabel("配置"), sectionParams(34));
+
+        LinearLayout profileCard = new LinearLayout(activity);
+        profileCard.setOrientation(LinearLayout.VERTICAL);
+        UxTokens.applyCard(profileCard);
+        body.addView(profileCard, new LinearLayout.LayoutParams(-1, -2));
+
         profileList = new LinearLayout(activity);
         profileList.setOrientation(LinearLayout.VERTICAL);
-        body.addView(profileList, new LinearLayout.LayoutParams(-1, -2));
+        profileCard.addView(profileList, new LinearLayout.LayoutParams(-1, -2));
 
+        profileCard.addView(divider());
         LinearLine importRow = new LinearLine();
-        importRow.setPadding(0, dp(10), 0, 0);
-        TextView paste = pill("粘贴导入", false, new View.OnClickListener() {
+        importRow.setPadding(dp(8), dp(13), dp(8), dp(13));
+        TextView paste = importAction("粘贴导入", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 showPasteImport();
             }
         });
-        importRow.add(paste, new LinearLayout.LayoutParams(0, dp(38), 1f));
-        TextView fromFile = pill("文件导入", false, new View.OnClickListener() {
+        importRow.add(paste, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView fromFile = importAction("文件导入", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 showFileImport();
             }
         });
-        LinearLayout.LayoutParams fbp = new LinearLayout.LayoutParams(0, dp(38), 1f);
-        fbp.leftMargin = dp(8);
-        importRow.add(fromFile, fbp);
-        body.addView(importRow, new LinearLayout.LayoutParams(-1, -2));
+        importRow.add(fromFile, new LinearLayout.LayoutParams(0, -2, 1f));
+        profileCard.addView(importRow, new LinearLayout.LayoutParams(-1, -2));
 
-        // ---- engine log ---------------------------------------------------
-        body.addView(sectionLabel("引擎日志"));
+        // ---- log + history, collapsed by default ---------------------------
+        LinearLayout tools = new LinearLayout(activity);
+        tools.setOrientation(LinearLayout.VERTICAL);
+        UxTokens.applyCard(tools);
+        body.addView(tools, sectionParams(14));
+
+        // engine log row
+        LinearLayout logHead = new LinearLayout(activity);
+        logHead.setOrientation(LinearLayout.HORIZONTAL);
+        logHead.setGravity(Gravity.CENTER_VERTICAL);
+        logHead.setPadding(dp(16), dp(15), dp(16), dp(15));
+        logHead.setClickable(true);
+        tools.addView(logHead, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView logTitle = rowTitle("引擎日志");
+        logHead.addView(logTitle, new LinearLayout.LayoutParams(-2, -2));
+        logSummary = new TextView(activity);
+        logSummary.setTextSize(UxTokens.FS_SMALL);
+        logSummary.setTextColor(UxTokens.MUTED);
+        logSummary.setGravity(Gravity.END);
+        logSummary.setPadding(dp(10), 0, dp(6), 0);
+        logHead.addView(logSummary, new LinearLayout.LayoutParams(0, -2, 1f));
+        logArrow = rowArrow("›");
+        logHead.addView(logArrow);
+
+        logSection = new LinearLayout(activity);
+        logSection.setOrientation(LinearLayout.VERTICAL);
+        logSection.setVisibility(View.GONE);
+        logSection.setPadding(dp(14), 0, dp(14), dp(14));
+        tools.addView(logSection, new LinearLayout.LayoutParams(-1, -2));
+
         logScroll = new ScrollView(activity);
-        logScroll.setBackgroundColor(UxTokens.SURFACE_2);
-        logScroll.setBackground(UxTokens.solid(activity, UxTokens.SURFACE_2,
-                UxTokens.RADIUS_CTL));
+        logScroll.setBackground(UxTokens.solid(activity, UxTokens.SURFACE_2, UxTokens.RADIUS_CTL));
         logView = new TextView(activity);
         logView.setTextSize(UxTokens.FS_SMALL);
         logView.setTextColor(UxTokens.INK_2);
         logView.setPadding(dp(12), dp(10), dp(12), dp(10));
         logView.setLineSpacing(dp(2), 1.0f);
         logView.setText("尚无日志");
-        // Must be FrameLayout.LayoutParams (ScrollView is a FrameLayout): a bare
-        // ViewGroup.LayoutParams(-1,-2) gets measured against the viewport and the log body is
-        // squashed to the box height, so long logs can be neither seen nor scrolled.
+        // FrameLayout.LayoutParams: ScrollView measures children against its own type; a plain
+        // ViewGroup.LayoutParams squashes the body to the box height and kills scrolling.
         logScroll.addView(logView, new FrameLayout.LayoutParams(-1, -2));
         logScroll.setClipToPadding(false);
-        logScroll.setPadding(0, dp(6), 0, dp(6));
-        // The page is itself inside a ScrollView: without this the outer one steals vertical
-        // drags and the log box cannot be scrolled at all. Only intercept while it overflows.
+        logScroll.setPadding(0, dp(4), 0, dp(4));
         logScroll.setOnTouchListener(new View.OnTouchListener() {
             private final float[] lastY = {0f};
 
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                // A gesture starting inside the log box belongs to the log box first, otherwise the
-                // outer page ScrollView eats it and the log can never scroll. Once the log hits an
-                // edge the outer page takes over again, so the page stays reachable.
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         lastY[0] = event.getY();
@@ -331,30 +364,130 @@ public class UxVpnPage extends UxBasePage {
                 return false;
             }
         });
-        body.addView(logScroll, new LinearLayout.LayoutParams(-1, dp(190)));
+        logSection.addView(logScroll, new LinearLayout.LayoutParams(-1, dp(180)));
 
-        TextView clear = pill("清空日志", false, new View.OnClickListener() {
+        TextView clear = importAction("清空日志", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 UxVpnState.clearLogs(activity);
                 refreshState();
             }
         });
-        LinearLayout logTools = new LinearLayout(activity);
-        logTools.setOrientation(LinearLayout.HORIZONTAL);
-        logTools.setGravity(Gravity.END);
-        LinearLayout.LayoutParams ltlp = new LinearLayout.LayoutParams(-1, -2);
-        ltlp.topMargin = dp(10);
-        body.addView(logTools, ltlp);
-        logTools.addView(clear, new LinearLayout.LayoutParams(-2, dp(34)));
+        clear.setTextSize(UxTokens.FS_SMALL);
+        clear.setTextColor(UxTokens.MUTED);
+        LinearLayout clearRow = new LinearLayout(activity);
+        clearRow.setOrientation(LinearLayout.HORIZONTAL);
+        clearRow.setGravity(Gravity.END);
+        clearRow.setPadding(0, dp(8), 0, 0);
+        clearRow.addView(clear, new LinearLayout.LayoutParams(-2, -2));
+        logSection.addView(clearRow, new LinearLayout.LayoutParams(-1, -2));
 
-        // ---- traffic history ----------------------------------------------
-        body.addView(sectionLabel("历史流量"));
+        logHead.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean open = logSection.getVisibility() != View.VISIBLE;
+                logSection.setVisibility(open ? View.VISIBLE : View.GONE);
+                logArrow.setText(open ? "⌄" : "›");
+            }
+        });
+
+        tools.addView(divider());
+
+        // traffic history row
+        LinearLayout histHead = new LinearLayout(activity);
+        histHead.setOrientation(LinearLayout.HORIZONTAL);
+        histHead.setGravity(Gravity.CENTER_VERTICAL);
+        histHead.setPadding(dp(16), dp(15), dp(16), dp(15));
+        histHead.setClickable(true);
+        tools.addView(histHead, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView histTitle = rowTitle("历史流量");
+        histHead.addView(histTitle, new LinearLayout.LayoutParams(-2, -2));
+        historySummary = new TextView(activity);
+        historySummary.setTextSize(UxTokens.FS_SMALL);
+        historySummary.setTextColor(UxTokens.MUTED);
+        historySummary.setGravity(Gravity.END);
+        historySummary.setPadding(dp(10), 0, dp(6), 0);
+        UxTokens.tabular(historySummary);
+        histHead.addView(historySummary, new LinearLayout.LayoutParams(0, -2, 1f));
+        historyArrow = rowArrow("›");
+        histHead.addView(historyArrow);
+
+        historySection = new LinearLayout(activity);
+        historySection.setOrientation(LinearLayout.VERTICAL);
+        historySection.setVisibility(View.GONE);
+        historySection.setPadding(dp(16), 0, dp(16), dp(14));
+        tools.addView(historySection, new LinearLayout.LayoutParams(-1, -2));
+
         historyList = new LinearLayout(activity);
         historyList.setOrientation(LinearLayout.VERTICAL);
-        UxTokens.applyCard(historyList);
-        historyList.setPadding(dp(14), dp(12), dp(14), dp(12));
-        body.addView(historyList, new LinearLayout.LayoutParams(-1, -2));
+        historySection.addView(historyList, new LinearLayout.LayoutParams(-1, -2));
+
+        histHead.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean open = historySection.getVisibility() != View.VISIBLE;
+                historySection.setVisibility(open ? View.VISIBLE : View.GONE);
+                historyArrow.setText(open ? "⌄" : "›");
+            }
+        });
+    }
+
+    // ---- small ui helpers -------------------------------------------------
+
+    private LinearLayout.LayoutParams sectionParams(int topMarginDp) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(topMarginDp);
+        return lp;
+    }
+
+    /** 1px separator, inset from both edges like a grouped list. */
+    private View divider() {
+        View v = new View(activity);
+        v.setBackgroundColor(UxTokens.BORDER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, dp(0.6f)));
+        lp.leftMargin = dp(16);
+        lp.rightMargin = dp(16);
+        v.setLayoutParams(lp);
+        return v;
+    }
+
+    /** One traffic column: small arrow, then the value in tabular figures. */
+    private TextView trafficCell(String arrow, String value) {
+        TextView t = new TextView(activity);
+        t.setText(arrow + "  " + value);
+        t.setTextSize(19f);
+        t.setTypeface(UxTokens.titleFace());
+        t.setTextColor(UxTokens.INK_2);
+        UxTokens.tabular(t);
+        return t;
+    }
+
+    private TextView rowTitle(String text) {
+        TextView t = new TextView(activity);
+        t.setText(text);
+        t.setTextSize(UxTokens.FS_BODY);
+        t.setTextColor(UxTokens.INK);
+        return t;
+    }
+
+    private TextView rowArrow(String text) {
+        TextView t = new TextView(activity);
+        t.setText(text);
+        t.setTextSize(UxTokens.FS_BODY);
+        t.setTextColor(UxTokens.MUTED);
+        return t;
+    }
+
+    private TextView importAction(String text, View.OnClickListener click) {
+        TextView t = new TextView(activity);
+        t.setText(text);
+        t.setTextSize(UxTokens.FS_BODY);
+        t.setTextColor(UxTokens.INK);
+        t.setGravity(Gravity.CENTER);
+        t.setClickable(true);
+        t.setOnClickListener(click);
+        return t;
     }
 
     @Override
@@ -412,38 +545,43 @@ public class UxVpnPage extends UxBasePage {
                 label = "连接中";
             } else if (UxVpnState.ON.equals(state)) {
                 dotColor = UxTokens.INK;
-                label = "已连接 · 全局代理";
+                label = "已连接";
             } else if (UxVpnState.ERROR.equals(state)) {
                 dotColor = UxTokens.DANGER;
                 label = "连接失败";
             }
-            subtitleView.setText(authorized
-                    ? "代理手机所有 App 流量"
-                    : "代理手机所有 App 流量 · 需要系统 VPN 授权");
+            subtitleView.setText("需要系统 VPN 授权，点此授权");
+            subtitleView.setVisibility(authorized ? View.GONE : View.VISIBLE);
             stateDot.setBackground(UxTokens.dot(activity, dotColor));
             stateLabel.setText(label);
             renderHistory();
             stateMessage.setText(profiles.isEmpty()
                     ? "导入 .ovpn 配置后点击连接"
                     : (profile.isEmpty() ? "" : profile + " · ") + message);
-            trafficView.setText(traffic);
-            // Live counters only make sense during a session; the history card keeps the past,
-            // so a paused tunnel must not leave stale numbers on screen.
-            trafficView.setVisibility(
-                    UxVpnState.ON.equals(state) || UxVpnState.CONNECTING.equals(state)
-                            ? View.VISIBLE : View.GONE);
 
             boolean connected = UxVpnState.ON.equals(state)
                     || UxVpnState.CONNECTING.equals(state);
+            trafficUp.setText("↑  " + UxVpnState.formatBytes(UxVpnState.bytesOut(activity)));
+            trafficDown.setText("↓  " + UxVpnState.formatBytes(UxVpnState.bytesIn(activity)));
+            // Live counters only make sense during a session; history keeps the past, so a paused
+            // tunnel must not leave stale numbers on screen.
+            trafficRow.setVisibility(connected ? View.VISIBLE : View.GONE);
+
             connectButton.setText(connected ? "断开" : "连接");
-            prepareButton.setVisibility(authorized ? View.GONE : View.VISIBLE);
-            prepareButton.setText(authorized ? "已授权" : "系统授权");
+            connectButton.setTextColor(connected ? UxTokens.INK : UxTokens.ON_INK);
+            connectButton.setBackground(connected
+                    ? UxTokens.outline(activity, UxTokens.RADIUS_PILL)
+                    : UxTokens.solid(activity, UxTokens.INK, UxTokens.RADIUS_PILL));
 
             if (logText == null || logText.isEmpty()) {
                 logView.setText("尚无日志");
+                logSummary.setText("暂无");
             } else {
                 logView.setText(logText);
+                logSummary.setText(logText.split("\n").length + " 行");
             }
+            historySummary.setText("↑ " + UxVpnState.formatBytes(hist[1])
+                    + "  ↓ " + UxVpnState.formatBytes(hist[0]));
             logScroll.post(new Runnable() {
                 @Override
                 public void run() {
@@ -510,86 +648,29 @@ public class UxVpnPage extends UxBasePage {
         profileList.removeAllViews();
         List<UxVpnProfileStore.Profile> profiles = UxVpnProfileStore.all(activity);
         if (profiles.isEmpty()) {
-            LinearLayout empty = new LinearLayout(activity);
-            empty.setOrientation(LinearLayout.VERTICAL);
-            empty.setGravity(Gravity.CENTER_HORIZONTAL);
-            empty.setBackground(UxTokens.solid(activity, UxTokens.SURFACE, UxTokens.RADIUS_CARD));
+            TextView empty = new TextView(activity);
+            empty.setText("还没有配置，用下方按钮导入 .ovpn");
+            empty.setTextSize(UxTokens.FS_SMALL);
+            empty.setTextColor(UxTokens.MUTED);
+            empty.setGravity(Gravity.CENTER);
             empty.setPadding(dp(16), dp(24), dp(16), dp(24));
-
-            TextView emptyTitle = new TextView(activity);
-            emptyTitle.setText("还没有配置");
-            emptyTitle.setTextSize(UxTokens.FS_BODY);
-            emptyTitle.setTypeface(UxTokens.titleFace());
-            emptyTitle.setTextColor(UxTokens.INK);
-            empty.addView(emptyTitle, new LinearLayout.LayoutParams(-2, -2));
-
-            TextView emptyHint = new TextView(activity);
-            emptyHint.setText("用下方按钮导入 .ovpn 文件");
-            emptyHint.setTextSize(UxTokens.FS_SMALL);
-            emptyHint.setTextColor(UxTokens.MUTED);
-            emptyHint.setPadding(0, dp(6), 0, 0);
-            empty.addView(emptyHint, new LinearLayout.LayoutParams(-2, -2));
-
             profileList.addView(empty, new LinearLayout.LayoutParams(-1, -2));
             return;
         }
-        for (final UxVpnProfileStore.Profile p : profiles) {
+        for (int i = 0; i < profiles.size(); i++) {
+            final UxVpnProfileStore.Profile p = profiles.get(i);
             final boolean isActive = p.name.equals(activeName);
-            final String activeTarget = p.name;
+            final String target = p.name;
 
-            // Two lines: name + actions on top, server summary on its own full-width line,
-            // so the summary is never squeezed into a vertical sliver.
-            LinearLayout card = new LinearLayout(activity);
-            card.setOrientation(LinearLayout.VERTICAL);
-            UxTokens.applyCard(card);
-            card.setPadding(dp(14), dp(12), dp(12), dp(12));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-            lp.bottomMargin = dp(8);
-            profileList.addView(card, lp);
-
-            LinearLayout top = new LinearLayout(activity);
-            top.setOrientation(LinearLayout.HORIZONTAL);
-            top.setGravity(Gravity.CENTER_VERTICAL);
-            card.addView(top, new LinearLayout.LayoutParams(-1, -2));
-
-            TextView name = new TextView(activity);
-            name.setText(p.name);
-            name.setTextSize(UxTokens.FS_H2);
-            name.setTypeface(UxTokens.titleFace());
-            name.setTextColor(UxTokens.INK);
-            name.setSingleLine(true);
-            name.setEllipsize(TextUtils.TruncateAt.END);
-            top.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
-
-            if (isActive) {
-                TextView badge = new TextView(activity);
-                badge.setText("当前");
-                badge.setTextSize(UxTokens.FS_SMALL);
-                badge.setTextColor(UxTokens.INK);
-                badge.setGravity(Gravity.CENTER);
-                badge.setBackground(UxTokens.solid(activity, UxTokens.SURFACE_2,
-                        UxTokens.RADIUS_PILL));
-                badge.setPadding(dp(10), 0, dp(10), 0);
-                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, dp(26));
-                blp.leftMargin = dp(6);
-                top.addView(badge, blp);
-            } else {
-                TextView pick = pill("选择", false, new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        UxVpnProfileStore.setActive(activity, activeTarget);
-                        refreshState();
-                    }
-                });
-                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(dp(54), dp(26));
-                plp.leftMargin = dp(6);
-                top.addView(pick, plp);
-            }
-
-            TextView edit = textAction("编辑", UxTokens.MUTED, new View.OnClickListener() {
+            LinearLayout row = new LinearLayout(activity);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(16), dp(13), dp(10), dp(13));
+            row.setClickable(true);
+            row.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    UxOvpnEditor.open(activity, activeTarget, new Runnable() {
+                    UxOvpnEditor.open(activity, target, new Runnable() {
                         @Override
                         public void run() {
                             refreshState();
@@ -597,9 +678,38 @@ public class UxVpnPage extends UxBasePage {
                     });
                 }
             });
-            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-2, dp(26));
-            elp.leftMargin = dp(2);
-            top.addView(edit, elp);
+            profileList.addView(row, new LinearLayout.LayoutParams(-1, -2));
+
+            // Active marker: a small filled dot, reserved space so names stay aligned.
+            TextView mark = new TextView(activity);
+            mark.setBackground(UxTokens.dot(activity, UxTokens.INK));
+            mark.setVisibility(isActive ? View.VISIBLE : View.INVISIBLE);
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(6), dp(6));
+            mlp.rightMargin = dp(12);
+            row.addView(mark, mlp);
+
+            LinearLayout col = new LinearLayout(activity);
+            col.setOrientation(LinearLayout.VERTICAL);
+            row.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+
+            TextView name = new TextView(activity);
+            name.setText(p.name);
+            name.setTextSize(16f);
+            name.setTypeface(UxTokens.titleFace());
+            name.setTextColor(UxTokens.INK);
+            name.setSingleLine(true);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            col.addView(name, new LinearLayout.LayoutParams(-1, -2));
+
+            UxOvpnConfig cfg = UxOvpnConfig.parse(p.config);
+            TextView desc = new TextView(activity);
+            desc.setText(cfg.serverSummary());
+            desc.setTextSize(UxTokens.FS_SMALL);
+            desc.setTextColor(UxTokens.MUTED);
+            desc.setPadding(0, dp(3), 0, 0);
+            desc.setSingleLine(true);
+            desc.setEllipsize(TextUtils.TruncateAt.END);
+            col.addView(desc, new LinearLayout.LayoutParams(-1, -2));
 
             TextView del = textAction("删除", UxTokens.MUTED, new View.OnClickListener() {
                 @Override
@@ -610,7 +720,7 @@ public class UxVpnPage extends UxBasePage {
                     opts.onPositive = new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface d, int which) {
-                            UxVpnProfileStore.remove(activity, activeTarget);
+                            UxVpnProfileStore.remove(activity, target);
                             if (UxVpnProfileStore.all(activity).isEmpty()) {
                                 UxVpnState.set(activity, UxVpnState.OFF,
                                         "导入 .ovpn 配置后点击连接", "");
@@ -618,23 +728,14 @@ public class UxVpnPage extends UxBasePage {
                             refreshState();
                         }
                     };
-                    UxDialog.message(activity, "删除配置", "删除「" + activeTarget + "」？",
-                            opts);
+                    UxDialog.message(activity, "删除配置", "删除「" + target + "」？", opts);
                 }
             });
-            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-2, dp(26));
-            dlp.leftMargin = dp(2);
-            top.addView(del, dlp);
+            row.addView(del, new LinearLayout.LayoutParams(dp(46), -2));
 
-            UxOvpnConfig cfg = UxOvpnConfig.parse(p.config);
-            TextView desc = new TextView(activity);
-            desc.setText(cfg.serverSummary());
-            desc.setTextSize(UxTokens.FS_SMALL);
-            desc.setTextColor(UxTokens.MUTED);
-            desc.setPadding(0, dp(4), 0, 0);
-            desc.setSingleLine(true);
-            desc.setEllipsize(TextUtils.TruncateAt.END);
-            card.addView(desc, new LinearLayout.LayoutParams(-1, -2));
+            if (i < profiles.size() - 1) {
+                profileList.addView(divider());
+            }
         }
     }
 
