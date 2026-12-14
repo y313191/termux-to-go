@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage$9;)V
     .locals 0
 
-    .line 439
+    .line 475
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9$1;->this$1:Lcom/termux/app/ux/UxVpnPage$9;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,9 +36,9 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 0
+    .locals 2
 
-    .line 442
+    .line 478
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9$1;->this$1:Lcom/termux/app/ux/UxVpnPage$9;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
@@ -51,13 +51,46 @@
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxVpnProfileStore;->remove(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 443
+    .line 479
+    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9$1;->this$1:Lcom/termux/app/ux/UxVpnPage$9;
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxVpnProfileStore;->all(Landroid/content/Context;)Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    .line 480
+    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9$1;->this$1:Lcom/termux/app/ux/UxVpnPage$9;
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    const-string p2, "\u5bfc\u5165 .ovpn \u914d\u7f6e\u540e\u70b9\u51fb\u8fde\u63a5"
+
+    const-string v0, ""
+
+    const-string v1, "off"
+
+    invoke-static {p1, v1, p2, v0}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 483
+    :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9$1;->this$1:Lcom/termux/app/ux/UxVpnPage$9;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$000(Lcom/termux/app/ux/UxVpnPage;)V
 
-    .line 444
+    .line 484
     return-void
 .end method

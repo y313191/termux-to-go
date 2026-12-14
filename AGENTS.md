@@ -534,6 +534,11 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **授权交互**：`VpnService.prepare()` 用 `startActivityForResult(prepare, REQ_VPN)` 让系统对话框正常停留
   （`startActivity` 启动的 `vpndialogs.ConfirmDialog` 在 MIUI 上约 40ms 就被自动 finish）；
   但**不依赖回调**：授权后提示「再点一次连接」，`prepare()` 返回 null 时直接连。
+- **页面版式（2026-12-14 优化）**：配置条目改**两行**——首行文件名 + 操作，次行
+  `host:port · 协议 · tun` 独占整宽（原来三项挤一行，副标题被截成 `8.217.193.93:10...`）；
+  选中态是「当前」淡底 pill，未选中是「选择」pill，「删除」降为无底灰字，主次分明。
+  顶部副标题按授权状态切换（已授权只留「代理手机所有 App 流量」）；无配置时配置区给居中空状态卡片、
+  隐藏流量行、状态行显示「导入 .ovpn 配置后点击连接」；「清空日志」右对齐；日志行距 2dp。
 - **刷新不能重建视图**：`refreshState()` 每秒跑一次，早期版本每 tick 都 `removeAllViews()` 重建列表，
   整页 relayout 导致点击的 DOWN/UP 落在不同布局上、**按钮点不动**。现在先算状态签名
   （state/message/profile/traffic/log 长度/authored/配置名），没变就直接 return。

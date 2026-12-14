@@ -22,25 +22,25 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
 
-    .line 665
+    .line 717
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$LinearLine;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
-    .line 666
+    .line 718
     iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 667
+    .line 719
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setOrientation(I)V
 
-    .line 668
+    .line 720
     const/16 p1, 0x10
 
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->setGravity(I)V
 
-    .line 669
+    .line 721
     return-void
 .end method
 
@@ -49,9 +49,9 @@
 .method add(Landroid/view/View;Landroid/widget/LinearLayout$LayoutParams;)V
     .locals 0
 
-    .line 672
+    .line 724
     invoke-virtual {p0, p1, p2}, Lcom/termux/app/ux/UxVpnPage$LinearLine;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 673
+    .line 725
     return-void
 .end method

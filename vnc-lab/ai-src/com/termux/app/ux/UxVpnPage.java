@@ -119,6 +119,7 @@ public class UxVpnPage extends UxBasePage {
     private TextView logView;
     private TextView connectButton;
     private TextView prepareButton;
+    private TextView subtitleView;
     private ScrollView logScroll;
     /** Signature of the last rendered state; skips redundant UI work each tick. */
     private String lastSignature;
@@ -160,12 +161,12 @@ public class UxVpnPage extends UxBasePage {
         }
         head.addView(icon, new LinearLayout.LayoutParams(dp(26), dp(26)));
 
-        TextView sub = new TextView(activity);
-        sub.setText("代理手机所有 App 流量 · 需要系统 VPN 授权");
-        sub.setTextSize(UxTokens.FS_SMALL);
-        sub.setTextColor(UxTokens.MUTED);
-        sub.setPadding(0, dp(5), 0, 0);
-        body.addView(sub);
+        subtitleView = new TextView(activity);
+        subtitleView.setText("代理手机所有 App 流量 · 需要系统 VPN 授权");
+        subtitleView.setTextSize(UxTokens.FS_SMALL);
+        subtitleView.setTextColor(UxTokens.MUTED);
+        subtitleView.setPadding(0, dp(5), 0, 0);
+        body.addView(subtitleView);
 
         // ---- status card --------------------------------------------------
         LinearLayout status = new LinearLayout(activity);
@@ -263,8 +264,11 @@ public class UxVpnPage extends UxBasePage {
         logView.setTextSize(UxTokens.FS_SMALL);
         logView.setTextColor(UxTokens.INK_2);
         logView.setPadding(dp(12), dp(10), dp(12), dp(10));
+        logView.setLineSpacing(dp(2), 1.0f);
         logView.setText("尚无日志");
         logScroll.addView(logView, new ViewGroup.LayoutParams(-1, -2));
+        logScroll.setClipToPadding(false);
+        logScroll.setPadding(0, dp(6), 0, dp(6));
         body.addView(logScroll, new LinearLayout.LayoutParams(-1, dp(190)));
 
         TextView clear = pill("清空日志", false, new View.OnClickListener() {
@@ -274,9 +278,13 @@ public class UxVpnPage extends UxBasePage {
                 refreshState();
             }
         });
-        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, dp(34));
-        clp.topMargin = dp(10);
-        body.addView(clear, clp);
+        LinearLayout logTools = new LinearLayout(activity);
+        logTools.setOrientation(LinearLayout.HORIZONTAL);
+        logTools.setGravity(Gravity.END);
+        LinearLayout.LayoutParams ltlp = new LinearLayout.LayoutParams(-1, -2);
+        ltlp.topMargin = dp(10);
+        body.addView(logTools, ltlp);
+        logTools.addView(clear, new LinearLayout.LayoutParams(-2, dp(34)));
 
         TextView note = new TextView(activity);
         note.setText("仅支持内联证书（<ca> / <cert> / <key> / <tls-crypt>）配置；外链证书与静态密钥不支持。");
@@ -344,10 +352,17 @@ public class UxVpnPage extends UxBasePage {
                 dotColor = UxTokens.DANGER;
                 label = "连接失败";
             }
+            subtitleView.setText(authorized
+                    ? "代理手机所有 App 流量"
+                    : "代理手机所有 App 流量 · 需要系统 VPN 授权");
             stateDot.setBackground(UxTokens.dot(activity, dotColor));
             stateLabel.setText(label);
-            stateMessage.setText((profile.isEmpty() ? "" : profile + " · ") + message);
+            stateMessage.setText(profiles.isEmpty()
+                    ? "导入 .ovpn 配置后点击连接"
+                    : (profile.isEmpty() ? "" : profile + " · ") + message);
             trafficView.setText(traffic);
+            // No profile means nothing can ever have been transferred; hide the stale counter.
+            trafficView.setVisibility(profiles.isEmpty() ? View.GONE : View.VISIBLE);
 
             boolean connected = UxVpnState.ON.equals(state)
                     || UxVpnState.CONNECTING.equals(state);
@@ -375,25 +390,48 @@ public class UxVpnPage extends UxBasePage {
         profileList.removeAllViews();
         List<UxVpnProfileStore.Profile> profiles = UxVpnProfileStore.all(activity);
         if (profiles.isEmpty()) {
-            TextView empty = new TextView(activity);
-            empty.setText("还没有配置，点击下方按钮导入 .ovpn。");
-            empty.setTextSize(UxTokens.FS_SMALL);
-            empty.setTextColor(UxTokens.MUTED);
-            empty.setPadding(0, dp(8), 0, dp(8));
-            profileList.addView(empty);
+            LinearLayout empty = new LinearLayout(activity);
+            empty.setOrientation(LinearLayout.VERTICAL);
+            empty.setGravity(Gravity.CENTER_HORIZONTAL);
+            empty.setBackground(UxTokens.solid(activity, UxTokens.SURFACE, UxTokens.RADIUS_CARD));
+            empty.setPadding(dp(16), dp(24), dp(16), dp(24));
+
+            TextView emptyTitle = new TextView(activity);
+            emptyTitle.setText("还没有配置");
+            emptyTitle.setTextSize(UxTokens.FS_BODY);
+            emptyTitle.setTypeface(UxTokens.titleFace());
+            emptyTitle.setTextColor(UxTokens.INK);
+            empty.addView(emptyTitle, new LinearLayout.LayoutParams(-2, -2));
+
+            TextView emptyHint = new TextView(activity);
+            emptyHint.setText("用下方按钮导入 .ovpn 文件");
+            emptyHint.setTextSize(UxTokens.FS_SMALL);
+            emptyHint.setTextColor(UxTokens.MUTED);
+            emptyHint.setPadding(0, dp(6), 0, 0);
+            empty.addView(emptyHint, new LinearLayout.LayoutParams(-2, -2));
+
+            profileList.addView(empty, new LinearLayout.LayoutParams(-1, -2));
             return;
         }
         for (final UxVpnProfileStore.Profile p : profiles) {
-            LinearLayout row = new LinearLayout(activity);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            UxTokens.applyCard(row);
-            row.setPadding(dp(14), dp(12), dp(12), dp(12));
+            final boolean isActive = p.name.equals(activeName);
+            final String activeTarget = p.name;
+
+            // Two lines: name + actions on top, server summary on its own full-width line,
+            // so the summary is never squeezed into a vertical sliver.
+            LinearLayout card = new LinearLayout(activity);
+            card.setOrientation(LinearLayout.VERTICAL);
+            UxTokens.applyCard(card);
+            card.setPadding(dp(14), dp(12), dp(12), dp(12));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = dp(8);
-            profileList.addView(row, lp);
+            profileList.addView(card, lp);
 
-            LinearLine mid = new LinearLine();
+            LinearLayout top = new LinearLayout(activity);
+            top.setOrientation(LinearLayout.HORIZONTAL);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            card.addView(top, new LinearLayout.LayoutParams(-1, -2));
+
             TextView name = new TextView(activity);
             name.setText(p.name);
             name.setTextSize(UxTokens.FS_H2);
@@ -401,36 +439,34 @@ public class UxVpnPage extends UxBasePage {
             name.setTextColor(UxTokens.INK);
             name.setSingleLine(true);
             name.setEllipsize(TextUtils.TruncateAt.END);
-            mid.add(name, new LinearLayout.LayoutParams(-2, -2));
+            top.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
 
-            UxOvpnConfig cfg = UxOvpnConfig.parse(p.config);
-            TextView desc = new TextView(activity);
-            desc.setText(cfg.serverSummary());
-            desc.setTextSize(UxTokens.FS_SMALL);
-            desc.setTextColor(UxTokens.MUTED);
-            desc.setPadding(0, dp(3), 0, 0);
-            desc.setSingleLine(true);
-            desc.setEllipsize(TextUtils.TruncateAt.END);
-            mid.add(desc, new LinearLayout.LayoutParams(-2, -2));
-            row.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
-
-            final String activeTarget = p.name;
-            boolean isActive = p.name.equals(activeName);
-            TextView pick = pill(isActive ? "已选" : "选择", !isActive, new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if (activeTarget.equals(UxVpnProfileStore.active(activity))) {
-                        return;
+            if (isActive) {
+                TextView badge = new TextView(activity);
+                badge.setText("当前");
+                badge.setTextSize(UxTokens.FS_SMALL);
+                badge.setTextColor(UxTokens.INK);
+                badge.setGravity(Gravity.CENTER);
+                badge.setBackground(UxTokens.solid(activity, UxTokens.SURFACE_2,
+                        UxTokens.RADIUS_PILL));
+                badge.setPadding(dp(10), 0, dp(10), 0);
+                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, dp(26));
+                blp.leftMargin = dp(6);
+                top.addView(badge, blp);
+            } else {
+                TextView pick = pill("选择", false, new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        UxVpnProfileStore.setActive(activity, activeTarget);
+                        refreshState();
                     }
-                    UxVpnProfileStore.setActive(activity, activeTarget);
-                    refreshState();
-                }
-            });
-            LinearLayout.LayoutParams pickLp = new LinearLayout.LayoutParams(dp(52), dp(30));
-            pickLp.rightMargin = dp(6);
-            row.addView(pick, pickLp);
+                });
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(dp(54), dp(26));
+                plp.leftMargin = dp(6);
+                top.addView(pick, plp);
+            }
 
-            TextView del = pill("删除", false, new View.OnClickListener() {
+            TextView del = textAction("删除", UxTokens.MUTED, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     UxDialog.Opts opts = new UxDialog.Opts();
@@ -440,6 +476,10 @@ public class UxVpnPage extends UxBasePage {
                         @Override
                         public void onClick(DialogInterface d, int which) {
                             UxVpnProfileStore.remove(activity, activeTarget);
+                            if (UxVpnProfileStore.all(activity).isEmpty()) {
+                                UxVpnState.set(activity, UxVpnState.OFF,
+                                        "导入 .ovpn 配置后点击连接", "");
+                            }
                             refreshState();
                         }
                     };
@@ -447,7 +487,19 @@ public class UxVpnPage extends UxBasePage {
                             opts);
                 }
             });
-            row.addView(del, new LinearLayout.LayoutParams(dp(52), dp(30)));
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-2, dp(26));
+            dlp.leftMargin = dp(2);
+            top.addView(del, dlp);
+
+            UxOvpnConfig cfg = UxOvpnConfig.parse(p.config);
+            TextView desc = new TextView(activity);
+            desc.setText(cfg.serverSummary());
+            desc.setTextSize(UxTokens.FS_SMALL);
+            desc.setTextColor(UxTokens.MUTED);
+            desc.setPadding(0, dp(4), 0, 0);
+            desc.setSingleLine(true);
+            desc.setEllipsize(TextUtils.TruncateAt.END);
+            card.addView(desc, new LinearLayout.LayoutParams(-1, -2));
         }
     }
 
@@ -683,6 +735,20 @@ public class UxVpnPage extends UxBasePage {
         t.setBackground(UxTokens.solid(activity,
                 ink ? UxTokens.INK : UxTokens.SURFACE_2, UxTokens.RADIUS_PILL));
         t.setClickable(true);
+        t.setOnClickListener(click);
+        return t;
+    }
+
+    /** Plain, background-free text button for secondary/destructive actions. */
+    private TextView textAction(String text, int color, View.OnClickListener click) {
+        TextView t = new TextView(activity);
+        t.setText(text);
+        t.setTextSize(UxTokens.FS_SMALL);
+        t.setGravity(Gravity.CENTER);
+        t.setTextColor(color);
+        t.setClickable(true);
+        t.setBackgroundColor(0x00000000);
+        t.setPadding(dp(8), 0, dp(8), 0);
         t.setOnClickListener(click);
         return t;
     }

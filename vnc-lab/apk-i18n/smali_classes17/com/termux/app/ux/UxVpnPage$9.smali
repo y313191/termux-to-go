@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 433
+    .line 469
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$9;->val$activeTarget:Ljava/lang/String;
@@ -47,29 +47,29 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 436
+    .line 472
     new-instance p1, Lcom/termux/app/ux/UxDialog$Opts;
 
     invoke-direct {p1}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
 
-    .line 437
+    .line 473
     const-string v0, "\u5220\u9664"
 
     iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
 
-    .line 438
+    .line 474
     const-string v0, "\u53d6\u6d88"
 
     iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
 
-    .line 439
+    .line 475
     new-instance v0, Lcom/termux/app/ux/UxVpnPage$9$1;
 
     invoke-direct {v0, p0}, Lcom/termux/app/ux/UxVpnPage$9$1;-><init>(Lcom/termux/app/ux/UxVpnPage$9;)V
 
     iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 446
+    .line 486
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -104,6 +104,6 @@
 
     invoke-static {v0, v2, v1, p1}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
 
-    .line 448
+    .line 488
     return-void
 .end method

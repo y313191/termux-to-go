@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 419
+    .line 457
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$8;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$8;->val$activeTarget:Ljava/lang/String;
@@ -47,28 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 422
-    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$8;->val$activeTarget:Ljava/lang/String;
-
-    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$8;->this$0:Lcom/termux/app/ux/UxVpnPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxVpnProfileStore;->active(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_0
-
-    .line 423
-    return-void
-
-    .line 425
-    :cond_0
+    .line 460
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$8;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxVpnPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -77,11 +56,11 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxVpnProfileStore;->setActive(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 426
+    .line 461
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$8;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$000(Lcom/termux/app/ux/UxVpnPage;)V
 
-    .line 427
+    .line 462
     return-void
 .end method

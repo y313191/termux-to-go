@@ -47,7 +47,7 @@ public class UxVpnService extends VpnService {
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent == null ? null : intent.getAction();
         if (ACTION_DISCONNECT.equals(action)) {
-            stopTunnel("已手动断开");
+            stopTunnel("已断开");
             return START_NOT_STICKY;
         }
         startTunnel(intent);

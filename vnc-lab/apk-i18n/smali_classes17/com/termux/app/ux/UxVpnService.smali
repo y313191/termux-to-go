@@ -1249,7 +1249,7 @@
     if-eqz p2, :cond_1
 
     .line 50
-    const-string p1, "\u5df2\u624b\u52a8\u65ad\u5f00"
+    const-string p1, "\u5df2\u65ad\u5f00"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnService;->stopTunnel(Ljava/lang/String;)V
 
