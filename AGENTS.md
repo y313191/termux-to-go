@@ -84,7 +84,8 @@
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
 | 工具 | **自动点击器**（单点/多点，点击+滑动）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*` |
 | 浏览 | **内嵌极简浏览器**（GeckoView 内核 + Via 式单行顶栏） | `UxBrowserPage`（ai-src → classes17）+ GeckoView（smali_classes18/19 + lib/ + assets） |
-| 更多 | **次要功能入口页**（工具/设置卡片列表），底部第 6 个 tab | `UxMorePage` + `UxTabNav`（tab↔page 映射） |
+| 更多 | **次要功能入口页**（工具/设置/OpenVPN 卡片列表），底部第 6 个 tab | `UxMorePage` + `UxTabNav`（tab↔page 映射） |
+| 更多 → OpenVPN | **全局代理**：导入 .ovpn → 连接/断开 → 真实引擎状态与日志；代理手机所有 App 流量 | `UxVpnPage` / `UxVpnService` / `UxOvpn3Client` + `libovpn3.so` + SWIG 绑定 |
 | 终端抽屉 | 左边缘拉手拉开，「AI 工具」+「服务面板」两组：**OpenCode 安装卡片**、**青龙面板卡片**（按需部署/启动/打开） | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxQinglong`、`UxQinglongIcon`、`UxSessionLauncher` |
 | 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI**（真流式 · 多轮 · 带附件） | `TextSelectionCursorController$1.smali` + `UxAskAi` + `assets/ux-ask-ai.sh` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
@@ -498,6 +499,28 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
   所以"点击清空/全选"必须用 **`setOnTouchListener` 的 ACTION_UP**，写在 `setOnClickListener` 里
   静默不触发、导致旧网址被拼接成 `github.comhttps://github.com/`。现方案：onTouch UP 时
   `setText("")` 清空，用户输入即全新地址。回填 URL 用 `!address.hasFocus()` 保护，不覆盖正在编辑。
+
+### 4.6.3 OpenVPN 全局代理（2026-12-14，阶段 A 最小闭环）
+
+- **入口**：更多页卡片「OpenVPN 全局代理」→ `activity.switchTo(8)`。`UxShellActivity`（smali_classes9，
+  手改类）的 `mPages` 已从 8 扩到 9，新增 `UxVpnPage` 在索引 8；底栏 tab 仍是 6 个，不动。
+- **链路**：`VpnService.prepare()` 授权 → `UxVpnService` 前台通知 → 子线程 `UxOvpn3Client.prepare()`
+  （真引擎 `eval_config`）→ `connect()` → 引擎回调 `socket_protect(fd)` / TUN builder →
+  `Builder.establish()` → `CONNECTED` 事件才置「已连接」；`stop()` / `onRevoke()` 断开。
+  **绝不造假的 connected 状态**。全局流量靠引擎 `redirect-gateway` + 我们照单添加 0.0.0.0/0 路由。
+- **来源与许可**：预编译 `libovpn3.so`（arm64-v8a，8.5MB）与 `net.openvpn.ovpn3` 的 42 个 SWIG 类
+  来自 `github.com/I-Lednev/my-openvpn` 同一次构建，**必须同源**，否则 JNI 签名不匹配会崩。
+  OpenVPN 3 Core 是 `MPL-2.0 OR AGPL-3.0` 双许可；个人自用不分发不触发 AGPL 的 conveying 义务，
+  一旦分发 APK 必须按 AGPL-3.0 提供对应源码与声明。
+- **不支持**：外链证书文件（`ca ca.crt`）、external PKI、静态密钥、DoH/DoT DNS、加密私钥以外的
+  key 密码弹窗（已支持）；导入时会给出明确错误，不假装能连。
+- **凭据**：账号/密码/私钥密码仅在连接时弹窗输入，经 Intent 传给 Service，只存活于本次会话内存，
+  **不写 SharedPreferences**。
+- **授权交互**：手改的 `UxShellActivity` 没有 onActivityResult 转发，系统 VPN 授权用
+  `startActivity(prepare)` 后提示用户「授权后回到此页再点一次连接」；这是每安装/重装一次的一次性步骤。
+- **构建**：`ai-src/net/openvpn/ovpn3/*.java` 与业务类一起 javac/d8，smali 落到 `classes17/net/openvpn/ovpn3/`，
+  每次构建先清空该目录防残留；`build-svc.sh` 有 so / JNI / 权限 / service / 页面注册校验。
+- **状态**：已构建通过（138M），**待真机验证**（设备当时离线，需要新的无线调试端口）。
 
 ### 4.7 终端抽屉 + 拉手
 

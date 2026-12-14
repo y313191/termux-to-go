@@ -25,7 +25,7 @@
 .method private dp(F)I
     .locals 1
 
-    .line 200
+    .line 208
     iget-object v0, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -52,24 +52,24 @@
 .method private entryCard(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     .locals 11
 
-    .line 105
+    .line 113
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 106
+    .line 114
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 107
+    .line 115
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 108
+    .line 116
     iget-object v2, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->cardBg(Landroid/content/Context;)Landroid/graphics/drawable/LayerDrawable;
@@ -78,7 +78,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 109
+    .line 117
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
@@ -89,7 +89,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setElevation(F)V
 
-    .line 110
+    .line 118
     const/high16 v3, 0x41800000    # 16.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
@@ -112,15 +112,15 @@
 
     invoke-virtual {v0, v4, v5, v7, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 111
+    .line 119
     const/4 v4, 0x1
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 112
+    .line 120
     invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 113
+    .line 121
     new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x1
@@ -129,7 +129,7 @@
 
     invoke-direct {p4, v5, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 114
+    .line 122
     const/high16 v5, 0x41000000    # 8.0f
 
     invoke-direct {p0, v5}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
@@ -138,17 +138,17 @@
 
     iput v8, p4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 115
+    .line 123
     invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 118
+    .line 126
     new-instance p4, Landroid/widget/ImageView;
 
     iget-object v8, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p4, v8}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 119
+    .line 127
     iget-object v8, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v8}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -157,31 +157,31 @@
 
     iget-object v9, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 120
+    .line 128
     invoke-virtual {v9}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v9
 
-    .line 119
+    .line 127
     const-string v10, "drawable"
 
     invoke-virtual {v8, p3, v10, v9}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p3
 
-    .line 121
+    .line 129
     if-eqz p3, :cond_0
 
-    .line 122
+    .line 130
     invoke-virtual {p4, p3}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 124
+    .line 132
     :cond_0
     iget p3, p0, Lcom/termux/app/ux/UxMorePage;->textMain:I
 
     invoke-virtual {p4, p3}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 125
+    .line 133
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v8, 0x41e00000    # 28.0f
@@ -196,84 +196,84 @@
 
     invoke-direct {p3, v9, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 126
+    .line 134
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
 
     move-result v6
 
     iput v6, p3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 127
+    .line 135
     invoke-virtual {v0, p4, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 129
+    .line 137
     new-instance p3, Landroid/widget/LinearLayout;
 
     iget-object p4, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p3, p4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 130
+    .line 138
     invoke-virtual {p3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 131
+    .line 139
     new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p4, v1, v7, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v0, p3, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 133
+    .line 141
     new-instance p4, Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p4, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 134
+    .line 142
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 135
+    .line 143
     const/high16 p1, 0x41880000    # 17.0f
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 136
+    .line 144
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object p1
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 137
+    .line 145
     iget p1, p0, Lcom/termux/app/ux/UxMorePage;->textMain:I
 
     invoke-virtual {p4, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 138
+    .line 146
     invoke-virtual {p3, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 140
+    .line 148
     new-instance p1, Landroid/widget/TextView;
 
     iget-object p4, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p1, p4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 141
+    .line 149
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 142
+    .line 150
     const/high16 p2, 0x41400000    # 12.0f
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 143
+    .line 151
     const p2, -0x757576
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 144
+    .line 152
     const/high16 p2, 0x40800000    # 4.0f
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
@@ -282,17 +282,17 @@
 
     invoke-virtual {p1, v1, p2, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 145
+    .line 153
     invoke-virtual {p3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 147
+    .line 155
     new-instance p1, Landroid/widget/ImageView;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p1, p2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 148
+    .line 156
     iget-object p2, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p2}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -301,31 +301,31 @@
 
     iget-object p3, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 149
+    .line 157
     invoke-virtual {p3}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object p3
 
-    .line 148
+    .line 156
     const-string p4, "ux_ic_forward"
 
     invoke-virtual {p2, p4, v10, p3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p2
 
-    .line 150
+    .line 158
     if-eqz p2, :cond_1
 
-    .line 151
+    .line 159
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 153
+    .line 161
     :cond_1
     iget p2, p0, Lcom/termux/app/ux/UxMorePage;->textDim:I
 
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 154
+    .line 162
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
@@ -338,24 +338,24 @@
 
     invoke-direct {p2, p3, p4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 155
+    .line 163
     invoke-direct {p0, v5}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
 
     move-result p3
 
     iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 156
+    .line 164
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 158
+    .line 166
     return-object v0
 .end method
 
 .method private resolveTheme()V
     .locals 2
 
-    .line 173
+    .line 181
     const-string v0, "uxBg"
 
     const v1, -0xa0a0b
@@ -366,7 +366,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxMorePage;->pageBg:I
 
-    .line 174
+    .line 182
     const-string v0, "uxText"
 
     const v1, -0xf5f5f6
@@ -377,7 +377,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxMorePage;->textMain:I
 
-    .line 175
+    .line 183
     const-string v0, "uxTextSecondary"
 
     const v1, -0x757576
@@ -388,46 +388,46 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxMorePage;->textDim:I
 
-    .line 176
+    .line 184
     return-void
 .end method
 
 .method private sectionLabel(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 4
 
-    .line 162
+    .line 170
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 163
+    .line 171
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 164
+    .line 172
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 165
+    .line 173
     const p1, -0x757576
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 166
+    .line 174
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 167
+    .line 175
     const p1, 0x3d75c28f    # 0.06f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 168
+    .line 176
     const/high16 p1, 0x40800000    # 4.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxMorePage;->dp(F)I
@@ -452,14 +452,14 @@
 
     invoke-virtual {v0, v1, v2, p1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 169
+    .line 177
     return-object v0
 .end method
 
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 180
+    .line 188
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -479,19 +479,19 @@
 
     move-result p1
 
-    .line 181
+    .line 189
     if-nez p1, :cond_0
 
-    .line 182
+    .line 190
     return p2
 
-    .line 184
+    .line 192
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 185
+    .line 193
     iget-object v1, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getTheme()Landroid/content/res/Resources$Theme;
@@ -506,7 +506,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 186
+    .line 194
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -519,18 +519,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 188
+    .line 196
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 190
+    .line 198
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 191
+    .line 199
     iget-object p1, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -547,15 +547,15 @@
 
     return p1
 
-    .line 195
+    .line 203
     :cond_2
     goto :goto_0
 
-    .line 194
+    .line 202
     :catchall_0
     move-exception p1
 
-    .line 196
+    .line 204
     :goto_0
     return p2
 .end method
@@ -565,14 +565,14 @@
 .method public onBackPressed()Z
     .locals 2
 
-    .line 100
+    .line 108
     iget-object v0, p0, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->switchTo(I)V
 
-    .line 101
+    .line 109
     const/4 v0, 0x1
 
     return v0
@@ -820,16 +820,33 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 90
+    .line 91
+    new-instance p1, Lcom/termux/app/ux/UxMorePage$3;
+
+    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxMorePage$3;-><init>(Lcom/termux/app/ux/UxMorePage;)V
+
+    const-string p2, "OpenVPN \u5168\u5c40\u4ee3\u7406"
+
+    const-string v1, "\u5bfc\u5165 .ovpn\uff0c\u4ee3\u7406\u624b\u673a\u6240\u6709 App \u6d41\u91cf"
+
+    const-string v2, "ux_ic_vpn"
+
+    invoke-direct {p0, p2, v1, v2, p1}, Lcom/termux/app/ux/UxMorePage;->entryCard(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 98
     return-void
 .end method
 
 .method public onShow()V
     .locals 0
 
-    .line 94
+    .line 102
     invoke-direct {p0}, Lcom/termux/app/ux/UxMorePage;->resolveTheme()V
 
-    .line 95
+    .line 103
     return-void
 .end method

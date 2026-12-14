@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
@@ -96,6 +97,12 @@
         </receiver>
         <receiver android:exported="false" android:name="com.termux.shared.activities.ReportActivity$ReportActivityBroadcastReceiver"/>
         <service android:exported="false" android:name="com.termux.app.TermuxService"/>
+    <service android:name="com.termux.app.ux.UxVpnService" android:exported="false" android:permission="android.permission.BIND_VPN_SERVICE" android:foregroundServiceType="specialUse">
+      <intent-filter>
+        <action android:name="android.net.VpnService"/>
+      </intent-filter>
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="vpn"/>
+    </service>
         <service android:exported="true" android:label="@string/ux_click_service_label" android:name="com.termux.app.ux.UxClickService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService"/>

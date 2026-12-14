@@ -1925,7 +1925,7 @@
     invoke-direct {p0}, Lcom/termux/app/ux/UxShellActivity;->ensureServiceConnected()V
 
     .line 93
-    const/16 v0, 0x8
+    const/16 v0, 0x9
 
     new-array v0, v0, [Lcom/termux/app/ux/UxPage;
 
@@ -1990,6 +1990,14 @@
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxMorePage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
 
     const/4 v2, 0x7
+
+    aput-object v1, v0, v2
+
+    new-instance v1, Lcom/termux/app/ux/UxVpnPage;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxVpnPage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
+
+    const/16 v2, 0x8
 
     aput-object v1, v0, v2
 

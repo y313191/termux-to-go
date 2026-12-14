@@ -87,6 +87,14 @@ public class UxMorePage extends UxBasePage {
                         activity.switchTo(5);
                     }
                 }));
+
+        content.addView(entryCard("OpenVPN 全局代理", "导入 .ovpn，代理手机所有 App 流量",
+                "ux_ic_vpn", new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        activity.switchTo(8);
+                    }
+                }));
     }
 
     @Override

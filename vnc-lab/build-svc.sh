@@ -162,6 +162,15 @@ DST=$L/apk-i18n/smali_classes17/com/termux/app/ux
 mkdir -p "$DST"
 cp -f "$BUILD/smali/smali/com/termux/app/ux/"*.smali "$DST/"
 
+# OpenVPN 3 的 SWIG JNI 绑定（net.openvpn.ovpn3）与业务类同源编译，但放在 classes17 的
+# 独立包路径下；每次先清空，避免删类后旧 smali 残留。so 必须和这些类来自同一次上游构建。
+VPNDST=$L/apk-i18n/smali_classes17/net/openvpn/ovpn3
+if [ -d "$VPNDST" ]; then /bin/rm -rf -- "$VPNDST"; fi
+mkdir -p "$VPNDST"
+cp -f "$BUILD/smali/smali/net/openvpn/ovpn3/"*.smali "$VPNDST/"
+[ -f "$VPNDST/ovpncliJNI.smali" ] || { echo "!! OpenVPN SWIG JNI smali 缺失"; exit 1; }
+[ -f "$L/apk-i18n/lib/arm64-v8a/libovpn3.so" ] || { echo "!! 缺 libovpn3.so（OpenVPN3 引擎）"; exit 1; }
+
 # 匿名内部类按编号命名，删功能后旧编号不会被 cp 覆盖，会带着已删逻辑残留进 dex。
 # 典型坑：青龙下线后 UxAutomationDrawer$3~$8 仍留在 classes17.dex 里。
 # 这里把「源码本次没编译出来的 UxAutomationDrawer$*.smali」统一清掉。
@@ -224,6 +233,19 @@ check "导航映射表" 'TAB_TO_PAGE' "$DST/UxTabNav.smali"
 check "导航点击入口" onTabClick "$DST/UxTabNav.smali"
 check "更多页面类" UxMorePage "$DST/UxMorePage.smali"
 check "返回按钮助手" UxBackNav "$DST/UxBackNav.smali"
+# OpenVPN 全局代理（更多页卡片入口，2026-12-14）
+check "VPN页面类" UxVpnPage "$DST/UxVpnPage.smali"
+check "VPN服务类" UxVpnService "$DST/UxVpnService.smali"
+check "VPN引擎封装" UxOvpn3Client "$DST/UxOvpn3Client.smali"
+check "VPN配置解析" UxOvpnConfig "$DST/UxOvpnConfig.smali"
+check "VPN状态存储" UxVpnState "$DST/UxVpnState.smali"
+check "VPN引擎socket保护" socket_protect "$DST/UxOvpn3Client.smali"
+check "VPN更多页入口" 'ux_ic_vpn' "$DST/UxMorePage.smali"
+check "VPN引擎JNI" ovpncliJNI "$VPNDST/ovpncliJNI.smali"
+grep -q 'BIND_VPN_SERVICE' "$L/apk-i18n/AndroidManifest.xml" \
+  || { echo "!! 校验失败: Manifest 缺 BIND_VPN_SERVICE"; exit 1; }
+grep -q 'com.termux.app.ux.UxVpnService' "$L/apk-i18n/AndroidManifest.xml" \
+  || { echo "!! 校验失败: Manifest 缺 UxVpnService 声明"; exit 1; }
 # 版本号格式校验：LOCAL_VERSION 必须是 rc0.118-v{M}.{MM} 格式（2026-12-14 改版）
 grep -qE 'rc0\.118-v[0-9]+\.[0-9]+' "$DST/UxUpdateVersion.smali" \
   || { echo "!! 校验失败: LOCAL_VERSION 未按 rc0.118-vX.XX 格式"; exit 1; }
@@ -272,9 +294,11 @@ SHELL9="$L/apk-i18n/smali_classes9/com/termux/app/ux/UxShellActivity.smali"
 check "壳-浏览器页实例" UxBrowserPage "$SHELL9"
 check "壳-浏览标签绑定" ux_tab_browse "$SHELL9"
 check "浏览标签布局" ux_tab_browse "$L/apk-i18n/res/layout/activity_ux_shell.xml"
-# 页面数组必须是 8 长度（7 个原页面 + 更多页），tab 数组 6 长度（5 主 + 更多）
-grep -q 'const/16 v0, 0x8' "$SHELL9" \
-  || { echo "!! 校验失败: UxShellActivity 页面数组长度未扩到 8（更多页会越界）"; exit 1; }
+# 页面数组必须是 9 长度（7 个原页面 + 更多页 + OpenVPN 页），tab 数组仍是 6 长度（5 主 + 更多）
+grep -q 'const/16 v0, 0x9' "$SHELL9" \
+  || { echo "!! 校验失败: UxShellActivity 页面数组长度未扩到 9（VPN 页会越界）"; exit 1; }
+grep -q 'Lcom/termux/app/ux/UxVpnPage;' "$SHELL9" \
+  || { echo "!! 校验失败: UxShellActivity 未注册 UxVpnPage 页面"; exit 1; }
 grep -q 'ux_ic_browse' "$L/apk-i18n/res/values/public.xml" \
   || { echo "!! 校验失败: public.xml 缺 ux_ic_browse id"; exit 1; }
 
