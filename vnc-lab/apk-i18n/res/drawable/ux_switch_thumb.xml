@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 开关滑块：纯白圆点，带极淡描边保证在浅灰轨道上也看得清。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#ffffffff" />
+            <stroke android:width="0.5dip" android:color="#22000000" />
+            <size android:width="22.0dip" android:height="22.0dip" />
+        </shape>
+    </item>
+</selector>

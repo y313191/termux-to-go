@@ -830,7 +830,7 @@
 .end method
 
 .method private static divider(Landroid/app/Activity;I)Landroid/view/View;
-    .locals 3
+    .locals 2
 
     .line 253
     new-instance v0, Landroid/view/View;
@@ -847,30 +847,22 @@
 
     invoke-static {p0, v1}, Lcom/termux/app/ux/UxEnvRebuildHelper;->dp(Landroid/app/Activity;I)I
 
-    move-result v2
+    move-result p0
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
-
-    move-result v1
-
-    const/4 v2, -0x1
-
-    invoke-direct {p1, v2, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 256
-    const/4 v1, 0x2
-
-    invoke-static {p0, v1}, Lcom/termux/app/ux/UxEnvRebuildHelper;->dp(Landroid/app/Activity;I)I
-
-    move-result v2
-
-    iput v2, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 257
-    invoke-static {p0, v1}, Lcom/termux/app/ux/UxEnvRebuildHelper;->dp(Landroid/app/Activity;I)I
+    invoke-static {v1, p0}, Ljava/lang/Math;->max(II)I
 
     move-result p0
 
+    const/4 v1, -0x1
+
+    invoke-direct {p1, v1, p0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 256
+    const/4 p0, 0x0
+
+    iput p0, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 257
     iput p0, p1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 258
@@ -1906,7 +1898,7 @@
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 216
-    const/16 v4, 0xa
+    const/16 v4, 0xc
 
     invoke-static {p0, v4}, Lcom/termux/app/ux/UxEnvRebuildHelper;->dp(Landroid/app/Activity;I)I
 

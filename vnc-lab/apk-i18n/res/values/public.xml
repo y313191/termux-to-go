@@ -3248,6 +3248,8 @@
     <public type="drawable" name="ux_term_panel_bg" id="0x7f070114" />
     <public type="drawable" name="ux_ic_browse" id="0x7f070115" />
     <public type="drawable" name="ux_ic_external" id="0x7f070116" />
+    <public type="drawable" name="ux_switch_track" id="0x7f070118" />
+    <public type="drawable" name="ux_switch_thumb" id="0x7f070119" />
     <public type="drawable" name="ic_generic_file" id="0x7f070117" />
     <public type="id" name="ALT" id="0x7f080000" />
     <public type="id" name="BOTTOM_END" id="0x7f080001" />

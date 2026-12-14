@@ -213,7 +213,7 @@ public final class UxEnvRebuildHelper {
         LinearLayout row = new LinearLayout(act);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(act, 10), 0, dp(act, 10));
+        row.setPadding(0, dp(act, 12), 0, dp(act, 12));
         row.setClickable(true);
         row.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(tint, 0x1F)), null, null));
         row.setOnClickListener(new View.OnClickListener() {
@@ -253,8 +253,8 @@ public final class UxEnvRebuildHelper {
         View v = new View(act);
         v.setBackgroundColor(color);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, dp(act, 1)));
-        lp.topMargin = dp(act, 2);
-        lp.bottomMargin = dp(act, 2);
+        lp.topMargin = 0;
+        lp.bottomMargin = 0;
         v.setLayoutParams(lp);
         return v;
     }

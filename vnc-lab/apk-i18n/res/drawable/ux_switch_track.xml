@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 单色开关轨道：开=墨黑，关=浅灰。系统 Switch 在 MIUI 上会被重绘成绿色胶囊，
+     指定自定义 track/thumb 后不受 ROM 主题影响。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="14.0dip" />
+            <solid android:color="#ff0a0a0a" />
+            <size android:width="48.0dip" android:height="28.0dip" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="14.0dip" />
+            <solid android:color="#ffe4e4e7" />
+            <size android:width="48.0dip" android:height="28.0dip" />
+        </shape>
+    </item>
+</selector>

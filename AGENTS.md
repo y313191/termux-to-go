@@ -565,6 +565,17 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
   MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
   会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
+- **设置页 UI 在 XML 里，不在 smali**：`UxSettingsPage`（smali_classes9）只做
+  `inflate(R.layout.ux_page_settings)` + `findViewById` 绑定 + 偏好读写；改版式直接改
+  `apk-i18n/res/layout/ux_page_settings.xml`，**不要试图重建那 752 行 smali**。
+  「外观」那张卡的 Switch 会被 `UxDarkModeHelper.install()` 换成「浅色」pill（深色已固定）。
+- **系统 Switch 必须自定义 thumb/track**：MIUI 会把 `android.widget.Switch` 强制重绘成绿色
+  Material 胶囊，改主题 `colorControlActivated` 也压不住。解法是给它
+  `android:thumb="@drawable/ux_switch_thumb"` + `android:track="@drawable/ux_switch_track"`
+  （黑/灰胶囊 + 白圆点），这样才和单色风格统一。
+- **新增 res 资源要给固定 ID**：apktool 重建时新增的 drawable/color 必须写进
+  `res/values/public.xml` 分配一个没被占用的 id（当时用了 `0x7f070118/0x7f070119`），
+  否则自动分配的 ID 可能与既有资源冲突。
 - **二级页必须带返回按钮**：从「更多」进入的页面（工具/设置/OpenVpn Core）标题行左侧统一放
   `ux_ic_back` 的 40dp 圆形按钮（`UxTokens.pill(activity,false)` 底、contentDescription「返回」），
   点击 `activity.switchTo(UxTabNav.MORE_PAGE)`；同时保留 `onBackPressed()` 走同一路径。
