@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
@@ -19,10 +20,12 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
+import android.widget.PopupWindow;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -84,6 +87,9 @@ public class UxBrowserPage extends UxBasePage {
     private ImageView more;
     private LinearLayout noticeBar;
     private TextView noticeText;
+    private FrameLayout contentWrap;
+    private View newTabView;
+    private LinearLayout bottomBar;
 
     private int pageBg;
     private int barBg;
@@ -154,11 +160,23 @@ public class UxBrowserPage extends UxBasePage {
         topBar.addView(address, addrLp);
 
         topBar.addView(reload, barIconLp());
-        topBar.addView(more, barIconLp());
         rootLayout.addView(topBar);
 
         // Address field: first tap selects all; later taps edit at the caret.
         address.setSelectAllOnFocus(true);
+        address.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    String url = currentUrl();
+                    if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
+                        address.setText(url);
+                        address.selectAll();
+                    }
+                } else {
+                    refreshAddressDisplay();
+                }
+            }
+        });
         address.setOnTouchListener(new View.OnTouchListener() {
             public boolean onTouch(View v, MotionEvent event) {
                 if (address == null) {
@@ -173,7 +191,13 @@ public class UxBrowserPage extends UxBasePage {
                 // bullet-proof. A later tap while already editing does nothing, so the caret lands
                 // where the user taps and the URL can still be edited character by character.
                 if (event.getAction() == MotionEvent.ACTION_UP && !addressHadFocusOnDown) {
-                    address.setText("");
+                    String url = currentUrl();
+                    if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
+                        address.setText(url);
+                        address.selectAll();
+                    } else {
+                        address.setText("");
+                    }
                 }
                 return false;
             }
@@ -274,9 +298,13 @@ public class UxBrowserPage extends UxBasePage {
         rootLayout.addView(divider, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
 
-        geckoView = new GeckoView(ctx);
-        geckoView.setLayoutParams(new LinearLayout.LayoutParams(
+        contentWrap = new FrameLayout(ctx);
+        rootLayout.addView(contentWrap, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        geckoView = new GeckoView(ctx);
+        geckoView.setLayoutParams(new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         // Keep MIUI's autofill framework away from the engine. Its "miui.autofill" service returns
         // code -1 on this ROM and Gecko then dereferences the null session and SIGSEGVs on any
         // page with a form. Excluding the whole subtree from autofill stops the system from ever
@@ -285,9 +313,22 @@ public class UxBrowserPage extends UxBasePage {
             geckoView.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
         } catch (Throwable ignored) {
         }
-        rootLayout.addView(geckoView);
+        contentWrap.addView(geckoView);
+        try {
+            geckoView.setBackgroundColor(pageBg);
+        } catch (Throwable ignored) {
+        }
 
         initGecko(ctx);
+
+        // Native "new tab" surface: shown while the session is on about:blank, so the first
+        // screen is a search box + bookmarks instead of a blank white page.
+        newTabView = buildNewTabPage(ctx);
+        FrameLayout.LayoutParams ntlp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        contentWrap.addView(newTabView, ntlp);
+
+        buildBottomBar(ctx);
 
         root = rootLayout;
         if (container != null) {
@@ -296,6 +337,258 @@ public class UxBrowserPage extends UxBasePage {
     }
 
     // ------------------------------------------------------------------ gecko setup
+
+    // ------------------------------------------------------------------ chrome
+
+    /** Bottom bar: the four actions worth one thumb-reach. */
+    private void buildBottomBar(Context ctx) {
+        View line = new View(ctx);
+        line.setBackgroundColor(stroke);
+        rootLayout.addView(line, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(1))));
+
+        bottomBar = new LinearLayout(ctx);
+        bottomBar.setOrientation(LinearLayout.HORIZONTAL);
+        bottomBar.setGravity(Gravity.CENTER_VERTICAL);
+        bottomBar.setBackgroundColor(barBg);
+        rootLayout.addView(bottomBar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
+
+        bottomBar.addView(barGlyph("\u2302", "主页", new View.OnClickListener() {
+            public void onClick(View v) {
+                if (session != null) {
+                    session.loadUri(HOME_URL);
+                }
+            }
+        }), barGlyphLp());
+        bottomBar.addView(barGlyph("\u2606", "书签", new View.OnClickListener() {
+            public void onClick(View v) {
+                showBookmarks();
+            }
+        }), barGlyphLp());
+        bottomBar.addView(barGlyph("\u2193", "下载", new View.OnClickListener() {
+            public void onClick(View v) {
+                showDownloads();
+            }
+        }), barGlyphLp());
+        bottomBar.addView(barGlyph("\u22ef", "菜单", new View.OnClickListener() {
+            public void onClick(View v) {
+                showMoreMenu(v);
+            }
+        }), barGlyphLp());
+    }
+
+    private LinearLayout.LayoutParams barGlyphLp() {
+        return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+    }
+
+    private View barGlyph(String glyph, String label, View.OnClickListener click) {
+        LinearLayout wrap = new LinearLayout(activity);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        wrap.setGravity(Gravity.CENTER);
+        wrap.setClickable(true);
+        wrap.setContentDescription(label);
+        wrap.setOnClickListener(click);
+
+        TextView g = new TextView(activity);
+        g.setText(glyph);
+        g.setTextSize(17f);
+        g.setTextColor(textMain);
+        g.setGravity(Gravity.CENTER);
+        wrap.addView(g, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView l = new TextView(activity);
+        l.setText(label);
+        l.setTextSize(9.5f);
+        l.setTextColor(textDim);
+        l.setGravity(Gravity.CENTER);
+        l.setPadding(0, dp(1), 0, 0);
+        wrap.addView(l, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return wrap;
+    }
+
+    /** First screen: wordmark, a search field that hands focus to the address bar, bookmarks. */
+    private View buildNewTabPage(Context ctx) {
+        ScrollView sv = new ScrollView(ctx);
+        sv.setBackgroundColor(pageBg);
+        sv.setFillViewport(true);
+
+        LinearLayout col = new LinearLayout(ctx);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(22), dp(46), dp(22), dp(28));
+        sv.addView(col, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView title = new TextView(ctx);
+        title.setText("浏览");
+        title.setTextSize(28f);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setTextColor(textMain);
+        col.addView(title);
+
+        TextView sub = new TextView(ctx);
+        sub.setText("搜索或输入网址，或从下方书签开始");
+        sub.setTextSize(12f);
+        sub.setTextColor(textDim);
+        sub.setPadding(0, dp(4), 0, 0);
+        col.addView(sub);
+
+        TextView search = new TextView(ctx);
+        search.setText("搜索或输入网址");
+        search.setTextSize(13.5f);
+        search.setTextColor(textDim);
+        search.setPadding(dp(16), dp(12), dp(16), dp(12));
+        search.setBackground(pillBg());
+        search.setClickable(true);
+        search.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (address != null) {
+                    address.requestFocus();
+                }
+            }
+        });
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.topMargin = dp(20);
+        col.addView(search, slp);
+
+        String[] marks = loadBookmarks();
+        if (marks.length > 0) {
+            TextView label = new TextView(ctx);
+            label.setText("书签");
+            label.setTextSize(12f);
+            label.setTextColor(textDim);
+            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            llp.topMargin = dp(28);
+            col.addView(label, llp);
+
+            LinearLayout grid = new LinearLayout(ctx);
+            grid.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            glp.topMargin = dp(10);
+            col.addView(grid, glp);
+
+            LinearLayout row = null;
+            int count = Math.min(marks.length, 8);
+            for (int i = 0; i < count; i++) {
+                if (i % 4 == 0) {
+                    row = new LinearLayout(ctx);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    rlp.topMargin = i == 0 ? 0 : dp(14);
+                    grid.addView(row, rlp);
+                }
+                String entry = marks[i];
+                int tab = entry.indexOf('\t');
+                String t = tab >= 0 ? entry.substring(0, tab) : entry;
+                String u = tab >= 0 ? entry.substring(tab + 1) : entry;
+                row.addView(bookmarkTile(t, u), new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            // keep the last row's cells aligned with the ones above
+            int fill = count % 4;
+            if (fill != 0) {
+                for (int k = fill; k < 4; k++) {
+                    row.addView(new View(ctx), new LinearLayout.LayoutParams(0, 1, 1f));
+                }
+            }
+        }
+        return sv;
+    }
+
+    private View bookmarkTile(String title, final String url) {
+        LinearLayout box = new LinearLayout(activity);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setPadding(dp(4), 0, dp(4), 0);
+        box.setClickable(true);
+        box.setContentDescription(title);
+        box.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (session != null) {
+                    session.loadUri(url);
+                }
+            }
+        });
+
+        TextView tile = new TextView(activity);
+        String glyph = title == null || title.trim().isEmpty() ? "?" : title.trim().substring(0, 1);
+        tile.setText(glyph.toUpperCase());
+        tile.setTextSize(17f);
+        tile.setGravity(Gravity.CENTER);
+        tile.setTextColor(textMain);
+        tile.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(UxTokens.SURFACE_2);
+        bg.setCornerRadius(dp(14));
+        tile.setBackground(bg);
+        box.addView(tile, new LinearLayout.LayoutParams(dp(54), dp(54)));
+
+        TextView name = new TextView(activity);
+        name.setText(hostOf(url));
+        name.setTextSize(10f);
+        name.setTextColor(textDim);
+        name.setGravity(Gravity.CENTER);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        nlp.topMargin = dp(5);
+        box.addView(name, nlp);
+        return box;
+    }
+
+    private static String hostOf(String url) {
+        try {
+            String h = url;
+            int i = h.indexOf("://");
+            if (i >= 0) {
+                h = h.substring(i + 3);
+            }
+            int slash = h.indexOf('/');
+            if (slash >= 0) {
+                h = h.substring(0, slash);
+            }
+            if (h.startsWith("www.")) {
+                h = h.substring(4);
+            }
+            return h;
+        } catch (Throwable t) {
+            return url;
+        }
+    }
+
+    /** Shows the wordmark page only while the session sits on about:blank. */
+    private void updateNewTabVisibility() {
+        if (newTabView == null) {
+            return;
+        }
+        String url = currentUrl();
+        boolean blank = url == null || url.isEmpty() || "about:blank".equals(url);
+        newTabView.setVisibility(blank ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * Address field shows the page title while idle and the raw URL while focused, so the bar
+     * reads like a title bar but still edits the URL.
+     */
+    private void refreshAddressDisplay() {
+        if (address == null || address.hasFocus()) {
+            return;
+        }
+        String url = currentUrl();
+        if (url == null || url.isEmpty() || "about:blank".equals(url)) {
+            address.setText("");
+            return;
+        }
+        String label = currentTitle == null || currentTitle.trim().isEmpty() ? url : currentTitle.trim();
+        address.setText(label);
+    }
 
     private void initGecko(Context ctx) {
         try {
@@ -348,6 +641,7 @@ public class UxBrowserPage extends UxBasePage {
             session.setProgressDelegate(new GeckoSession.ProgressDelegate() {
                 @Override
                 public void onPageStart(GeckoSession s, String url) {
+                    currentTitle = "";
                     setLoading(true);
                 }
 
@@ -367,8 +661,10 @@ public class UxBrowserPage extends UxBasePage {
                 public void onLocationChange(GeckoSession s, String url,
                                              java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms,
                                              Boolean isSameDocument) {
-                    if (address != null && !address.hasFocus() && url != null) {
-                        address.setText(url);
+                    refreshAddressDisplay();
+                    updateNewTabVisibility();
+                    if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
+                        addressHadFocusOnDown = false;
                     }
                 }
 
@@ -405,12 +701,36 @@ public class UxBrowserPage extends UxBasePage {
                 }
             });
 
+            session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
+                @Override
+                public org.mozilla.geckoview.GeckoResult<GeckoSession> onNewSession(
+                        final GeckoSession s, String uri) {
+                    // window.open / target=_blank used to be dropped silently. Without a tab
+                    // strip, the honest fallback is to open it in the current tab.
+                    if (uri != null && geckoView != null) {
+                        final String target = uri;
+                        geckoView.post(new Runnable() {
+                            public void run() {
+                                try {
+                                    if (session != null) {
+                                        session.loadUri(target);
+                                    }
+                                } catch (Throwable ignored) {
+                                }
+                            }
+                        });
+                    }
+                    return null;
+                }
+            });
+
             session.setContentDelegate(new GeckoSession.ContentDelegate() {
                 @Override
                 public void onTitleChange(GeckoSession s, String title) {
                     if (title != null && !title.isEmpty()) {
                         currentTitle = title;
                     }
+                    refreshAddressDisplay();
                 }
 
                 @Override
@@ -559,10 +879,12 @@ public class UxBrowserPage extends UxBasePage {
             } catch (Throwable ignored) {
             }
         }
+        setBottomBarVisible(false);
     }
 
     @Override
     public void onHide() {
+        setBottomBarVisible(true);
         hideKeyboard();
         try {
             if (session != null) {
@@ -578,7 +900,38 @@ public class UxBrowserPage extends UxBasePage {
             session.goBack();
             return true;
         }
-        return false;
+        activity.switchTo(UxTabNav.MORE_PAGE);
+        return true;
+    }
+
+    /**
+     * The browser is a full-bleed surface: while it is on screen the app tab bar is hidden so the
+     * page has the whole height. Also hides the hairline that sits above the bar.
+     */
+    private void setBottomBarVisible(boolean visible) {
+        try {
+            int id = activity.getResources().getIdentifier("ux_bottom_bar", "id",
+                    activity.getPackageName());
+            if (id == 0) {
+                return;
+            }
+            View bar = activity.findViewById(id);
+            if (bar == null) {
+                return;
+            }
+            bar.setVisibility(visible ? View.VISIBLE : View.GONE);
+            if (bar.getParent() instanceof ViewGroup) {
+                ViewGroup parent = (ViewGroup) bar.getParent();
+                int idx = parent.indexOfChild(bar);
+                if (idx > 0) {
+                    View divider = parent.getChildAt(idx - 1);
+                    if (divider != null) {
+                        divider.setVisibility(visible ? View.VISIBLE : View.GONE);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     @Override
@@ -780,56 +1133,144 @@ public class UxBrowserPage extends UxBasePage {
         return bg;
     }
 
+    /**
+     * Overflow menu as a self-drawn card instead of the platform PopupMenu: the stock one ignores
+     * our palette on MIUI and looks nothing like the rest of the app.
+     */
     private void showMoreMenu(View anchor) {
         try {
-            PopupMenu pm = new PopupMenu(activity, anchor);
-            pm.getMenu().add(0, 1, 0, "主页");
-            // 4 = toggle bookmark (label switches between 添加书签 / 移除书签)
-            String bmLabel = isBookmarked(currentUrl()) ? "移除书签" : "添加书签";
-            pm.getMenu().add(0, 4, 1, bmLabel);
-            pm.getMenu().add(0, 5, 2, "书签");
-            pm.getMenu().add(0, 6, 3, "下载管理");
-            pm.getMenu().add(0, 7, 4, "下载当前链接");
-            pm.getMenu().add(0, 8, 5, desktopUa ? "切到手机版 (UA)" : "切到电脑版 (UA)");
-            pm.getMenu().add(0, 2, 6, "用系统浏览器打开");
-            pm.getMenu().add(0, 3, 7, "复制当前网址");
-            pm.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-                public boolean onMenuItemClick(MenuItem item) {
-                    switch (item.getItemId()) {
-                        case 1:
-                            if (session != null) {
-                                session.loadUri(HOME_URL);
-                            }
-                            return true;
-                        case 2:
-                            openInSystemBrowser(currentUrl());
-                            return true;
-                        case 3:
-                            copyCurrentUrl();
-                            return true;
-                        case 4:
-                            toggleBookmark();
-                            return true;
-                        case 5:
-                            showBookmarks();
-                            return true;
-                        case 6:
-                            showDownloads();
-                            return true;
-                        case 7:
-                            downloadCurrentLink();
-                            return true;
-                        case 8:
-                            toggleUa();
-                            return true;
-                        default:
-                            return false;
+            final PopupWindow pw = new PopupWindow(activity);
+            LinearLayout box = new LinearLayout(activity);
+            box.setOrientation(LinearLayout.VERTICAL);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(UxTokens.SURFACE);
+            bg.setCornerRadius(dp(14));
+            bg.setStroke(Math.max(1, dp(1)), UxTokens.BORDER);
+            box.setBackground(bg);
+            box.setPadding(0, dp(6), 0, dp(6));
+
+            final String bmLabel = isBookmarked(currentUrl()) ? "移除书签" : "添加书签";
+
+            menuRow(box, pw, "主页", new Runnable() {
+                public void run() {
+                    if (session != null) {
+                        session.loadUri(HOME_URL);
                     }
                 }
             });
-            pm.show();
+            menuRow(box, pw, bmLabel, new Runnable() {
+                public void run() {
+                    toggleBookmark();
+                }
+            });
+            menuDivider(box);
+            menuRow(box, pw, "书签", new Runnable() {
+                public void run() {
+                    showBookmarks();
+                }
+            });
+            menuRow(box, pw, "下载管理", new Runnable() {
+                public void run() {
+                    showDownloads();
+                }
+            });
+            menuRow(box, pw, "下载当前链接", new Runnable() {
+                public void run() {
+                    downloadCurrentLink();
+                }
+            });
+            menuDivider(box);
+            menuRow(box, pw, desktopUa ? "切到手机版" : "切到电脑版", new Runnable() {
+                public void run() {
+                    toggleUa();
+                }
+            });
+            menuRow(box, pw, "用系统浏览器打开", new Runnable() {
+                public void run() {
+                    openInSystemBrowser(currentUrl());
+                }
+            });
+            menuRow(box, pw, "复制当前网址", new Runnable() {
+                public void run() {
+                    copyCurrentUrl();
+                }
+            });
+
+            int width = dp(198);
+            pw.setContentView(box);
+            pw.setWidth(width);
+            pw.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
+            pw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+            pw.setOutsideTouchable(true);
+            pw.setFocusable(true);
+            pw.setElevation(dp(10));
+            pw.setAnimationStyle(0);
+
+            // 菜单挂在底栏按钮上，向下展开会出屏；showAsDropDown 的负偏移会被系统钳制，
+            // 所以自己算屏幕坐标：底边贴按钮顶部 8dp，右侧留 12dp。
+            box.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int h = box.getMeasuredHeight();
+            int[] loc = new int[2];
+            anchor.getLocationOnScreen(loc);
+            int screenW = activity.getResources().getDisplayMetrics().widthPixels;
+            int x = Math.max(dp(12), screenW - width - dp(12));
+            int y = Math.max(dp(8), loc[1] - h - dp(8));
+            pw.showAtLocation(anchor.getRootView(), Gravity.NO_GRAVITY, x, y);
         } catch (Throwable ignored) {
         }
+    }
+
+    private void menuRow(LinearLayout parent, final PopupWindow pw, String label,
+                         final Runnable action) {
+        TextView t = new TextView(activity);
+        t.setText(label);
+        t.setTextSize(14f);
+        t.setTextColor(UxTokens.INK);
+        t.setPadding(dp(18), dp(11), dp(18), dp(11));
+        t.setClickable(true);
+        t.setBackground(selectableBg());
+        t.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    pw.dismiss();
+                } catch (Throwable ignored) {
+                }
+                if (action != null) {
+                    try {
+                        action.run();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        });
+        parent.addView(t, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private void menuDivider(LinearLayout parent) {
+        View v = new View(activity);
+        v.setBackgroundColor(UxTokens.BORDER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(1)));
+        lp.topMargin = dp(5);
+        lp.bottomMargin = dp(5);
+        lp.leftMargin = dp(14);
+        lp.rightMargin = dp(14);
+        parent.addView(v, lp);
+    }
+
+    /** System selectable-item ripple so menu rows feel native in both palettes. */
+    private Drawable selectableBg() {
+        try {
+            TypedValue tv = new TypedValue();
+            if (activity.getTheme().resolveAttribute(
+                    android.R.attr.selectableItemBackground, tv, true) && tv.resourceId != 0) {
+                return activity.getResources().getDrawable(tv.resourceId, activity.getTheme());
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ user agent

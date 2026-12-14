@@ -72,6 +72,14 @@ public class UxMorePage extends UxBasePage {
 
         content.addView(sectionLabel("常用"));
 
+        content.addView(entryCard("浏览器", "内置浏览器，支持书签、下载与 UA 切换",
+                "ux_ic_browse", new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        activity.switchTo(6);
+                    }
+                }));
+
         content.addView(entryCard("工具", "自动点击器、跳开屏广告等小工具",
                 "ux_ic_tools", new View.OnClickListener() {
                     @Override

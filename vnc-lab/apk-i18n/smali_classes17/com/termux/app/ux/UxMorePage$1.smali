@@ -43,7 +43,7 @@
 
     iget-object p1, p1, Lcom/termux/app/ux/UxMorePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    const/4 v0, 0x4
+    const/4 v0, 0x6
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->switchTo(I)V
 

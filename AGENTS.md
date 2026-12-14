@@ -565,6 +565,18 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
   MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
   会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
+- **内嵌浏览器（UxBrowserPage，GeckoView）**：底部 tab 已从 6 个减到 5 个，「浏览」收进「更多」页
+  第一张卡片（`switchTo(6)`）。**删 tab 不要动 smali**：把 `activity_ux_shell.xml` 里
+  `ux_tab_browse` 设成 `android:visibility="gone"` 即可，`UxTabNav.TAB_TO_PAGE` 的 6 项映射保持不变。
+  浏览器页要全屏：`onShow()` 把 `ux_bottom_bar` 连同它上面那条 1dp 分割线一起 `GONE`（页面容器是
+  weight=1，会自动铺满），`onHide()` 恢复。
+  结构：顶栏（后退/前进/地址栏/刷新）+ 原生新标签页（大字标题 + 搜索框 + 书签网格）+ 底栏四操作
+  （主页/书签/下载/菜单）。地址栏**失焦显示页面标题、聚焦显示真实 URL**（`refreshAddressDisplay()`）。
+  溢出菜单不再用系统 `PopupMenu`（MIUI 下不跟随配色），改成自绘 `PopupWindow` 卡片；菜单挂在底栏
+  按钮上时 `showAsDropDown` 的负偏移会被钳制，必须自己 `getLocationOnScreen` 算坐标再 `showAtLocation`。
+  `target=_blank` 之前完全没处理（点了没反应），已在 `onNewSession` 里回落到当前标签加载。
+  这版 GeckoView 的 `GeckoSessionSettings` **没有配色 API**（只有 UA/JS/viewport），所以网页内容
+  无法跟随深色，只有应用自己的 chrome 跟随。
 - **深色模式（2026-12-14 打通）**：链路是 偏好(`follow_system_dark`/`force_dark`)
   → `UxDarkModeHelper.nightMode()` → `AppCompatDelegate.setDefaultNightMode()` **+** `UxTokens.applyNight()`。
   `UxShellActivity.onCreate` 第一行就调 `applyNightModePreference`，早于任何 View 创建，所以颜色一定生效。

@@ -20,7 +20,7 @@
             <ImageView android:id="@id/ux_tab_services_icon" android:src="@drawable/ux_ic_services" android:contentDescription="@string/ux_tab_services" style="@style/UxBottomTabIcon" />
             <TextView android:id="@id/ux_tab_services_label" android:text="@string/ux_tab_services" style="@style/UxBottomTabLabel" />
         </LinearLayout>
-        <LinearLayout android:id="@id/ux_tab_browse" style="@style/UxBottomTab">
+        <LinearLayout android:id="@id/ux_tab_browse" android:visibility="gone" style="@style/UxBottomTab">
             <ImageView android:id="@id/ux_tab_browse_icon" android:src="@drawable/ux_ic_browse" android:contentDescription="@string/ux_tab_browse" style="@style/UxBottomTabIcon" />
             <TextView android:id="@id/ux_tab_browse_label" android:text="@string/ux_tab_browse" style="@style/UxBottomTabLabel" />
         </LinearLayout>

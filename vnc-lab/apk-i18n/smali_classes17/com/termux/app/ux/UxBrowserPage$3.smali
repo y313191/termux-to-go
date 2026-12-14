@@ -3,7 +3,7 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/widget/TextView$OnEditorActionListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 200
+    .line 205
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$3;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,36 +35,42 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .locals 0
 
-    .line 202
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$3;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 207
+    const/4 p1, 0x2
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$300(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    if-eq p2, p1, :cond_1
 
-    move-result-object p1
+    if-eqz p3, :cond_0
 
-    if-eqz p1, :cond_0
-
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$3;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Z
+    .line 208
+    invoke-virtual {p3}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result p1
 
-    if-eqz p1, :cond_0
+    const/16 p2, 0x42
 
-    .line 203
+    if-ne p1, p2, :cond_0
+
+    goto :goto_0
+
+    .line 212
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
+
+    .line 209
+    :cond_1
+    :goto_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$3;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$300(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    move-result-object p1
+    .line 210
+    const/4 p1, 0x1
 
-    invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->goBack()V
-
-    .line 205
-    :cond_0
-    return-void
+    return p1
 .end method
