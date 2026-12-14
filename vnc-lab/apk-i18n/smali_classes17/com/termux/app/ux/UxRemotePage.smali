@@ -139,7 +139,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
     .line 88
-    const v2, -0xf5f5f6
+    sget v2, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -167,7 +167,7 @@
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 95
-    const p1, -0x757576
+    sget p1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -255,7 +255,7 @@
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 110
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 v3, 0x3e7
 
@@ -475,12 +475,12 @@
     :goto_1
     if-eqz v3, :cond_2
 
-    const/4 v4, -0x1
+    sget v4, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     goto :goto_2
 
     :cond_2
-    const v4, -0x757576
+    sget v4, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_2
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
@@ -508,7 +508,7 @@
     .line 163
     iget-object v4, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    const v5, -0xf5f5f6
+    sget v5, Lcom/termux/app/ux/UxTokens;->INK:I
 
     const/16 v6, 0x3e7
 
@@ -576,7 +576,7 @@
 .end method
 
 .method private resolveTheme()V
-    .locals 3
+    .locals 2
 
     .line 245
     iget-object v0, p0, Lcom/termux/app/ux/UxRemotePage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -594,7 +594,7 @@
     .line 247
     const-string v0, "uxBg"
 
-    const v1, -0xa0a0b
+    sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 
@@ -605,7 +605,7 @@
     .line 248
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 
@@ -616,7 +616,7 @@
     .line 249
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 
@@ -627,7 +627,7 @@
     .line 250
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 
@@ -638,9 +638,9 @@
     .line 251
     const-string v0, "uxTextSecondary"
 
-    const v2, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -649,9 +649,9 @@
     .line 252
     const-string v0, "uxInputBg"
 
-    const v2, -0x111112
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -659,6 +659,8 @@
 
     .line 253
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxRemotePage;->themeColor(Ljava/lang/String;I)I
 

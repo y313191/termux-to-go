@@ -564,7 +564,7 @@
     .line 160
     iget-object v2, v0, Lcom/termux/app/ux/UxUpdateCard;->progressBar:Landroid/widget/ProgressBar;
 
-    const v3, -0xf5f5f6
+    sget v3, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
@@ -575,9 +575,9 @@
     .line 161
     iget-object v2, v0, Lcom/termux/app/ux/UxUpdateCard;->progressBar:Landroid/widget/ProgressBar;
 
-    .line 162
-    const v3, -0x111112
+    sget v3, Lcom/termux/app/ux/UxTokens;->TRACK:I
 
+    .line 162
     invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v3
@@ -784,7 +784,7 @@
     .locals 1
 
     .line 297
-    const v0, -0xf5f5f6
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
 
     return v0
 .end method
@@ -793,7 +793,7 @@
     .locals 1
 
     .line 301
-    const/4 v0, -0x1
+    sget v0, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     return v0
 .end method
@@ -2073,7 +2073,7 @@
     .locals 1
 
     .line 293
-    const v0, -0x757576
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     return v0
 .end method
@@ -2082,7 +2082,7 @@
     .locals 1
 
     .line 289
-    const v0, -0xf5f5f6
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
 
     return v0
 .end method

@@ -8,31 +8,31 @@
 
 .field private static final ENGINE_FRP:I = 0x1
 
-.field private static final F_ACCENT:I = -0xf5f5f6
+.field private static final F_ACCENT:I
 
-.field private static final F_CARD_DARK:I = -0x1
+.field private static final F_CARD_DARK:I
 
-.field private static final F_CARD_LIGHT:I = -0x1
+.field private static final F_CARD_LIGHT:I
 
-.field private static final F_DIM_DARK:I = -0x757576
+.field private static final F_DIM_DARK:I
 
-.field private static final F_DIM_LIGHT:I = -0x757576
+.field private static final F_DIM_LIGHT:I
 
 .field private static final F_ERR_DARK:I = -0x94cb
 
 .field private static final F_ERR_LIGHT:I = -0x94cb
 
-.field private static final F_PAGE_DARK:I = -0xa0a0b
+.field private static final F_PAGE_DARK:I
 
-.field private static final F_PAGE_LIGHT:I = -0xa0a0b
+.field private static final F_PAGE_LIGHT:I
 
-.field private static final F_STROKE_DARK:I = -0x1b1b19
+.field private static final F_STROKE_DARK:I
 
-.field private static final F_STROKE_LIGHT:I = -0x1b1b19
+.field private static final F_STROKE_LIGHT:I
 
-.field private static final F_TEXT_DARK:I = -0xf5f5f6
+.field private static final F_TEXT_DARK:I
 
-.field private static final F_TEXT_LIGHT:I = -0xf5f5f6
+.field private static final F_TEXT_LIGHT:I
 
 .field private static final PREFS:Ljava/lang/String; = "filesvc"
 
@@ -94,6 +94,61 @@
 # direct methods
 .method static constructor <clinit>()V
     .locals 2
+
+    .line 37
+    sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_PAGE_DARK:I
+
+    .line 38
+    sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_PAGE_LIGHT:I
+
+    .line 39
+    sget v0, Lcom/termux/app/ux/UxTokens;->SURFACE:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_CARD_DARK:I
+
+    .line 40
+    sget v0, Lcom/termux/app/ux/UxTokens;->SURFACE:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_CARD_LIGHT:I
+
+    .line 41
+    sget v0, Lcom/termux/app/ux/UxTokens;->BORDER:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_STROKE_DARK:I
+
+    .line 42
+    sget v0, Lcom/termux/app/ux/UxTokens;->BORDER:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_STROKE_LIGHT:I
+
+    .line 43
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_TEXT_DARK:I
+
+    .line 44
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_TEXT_LIGHT:I
+
+    .line 45
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_DIM_DARK:I
+
+    .line 46
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_DIM_LIGHT:I
+
+    .line 47
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/ServicePanelView;->F_ACCENT:I
 
     .line 70
     new-instance v0, Landroid/os/Handler;
@@ -1502,7 +1557,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 382
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2208,12 +2263,12 @@
     :cond_0
     if-eqz p2, :cond_1
 
-    const v0, -0xf5f5f6
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
 
     goto :goto_0
 
     :cond_1
-    const v0, -0x757576
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_0
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
@@ -2249,7 +2304,7 @@
 
     move-result p2
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-virtual {v0, p2, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
@@ -4356,8 +4411,18 @@
     iput-boolean v0, p0, Lcom/termux/app/ux/ServicePanelView;->dark:Z
 
     .line 131
-    const v0, -0xa0a0b
+    iget-boolean v0, p0, Lcom/termux/app/ux/ServicePanelView;->dark:Z
 
+    if-eqz v0, :cond_0
+
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_PAGE_DARK:I
+
+    goto :goto_0
+
+    :cond_0
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_PAGE_LIGHT:I
+
+    :goto_0
     const-string v1, "uxBg"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
@@ -4367,8 +4432,18 @@
     iput v0, p0, Lcom/termux/app/ux/ServicePanelView;->pageBg:I
 
     .line 132
-    const/4 v0, -0x1
+    iget-boolean v0, p0, Lcom/termux/app/ux/ServicePanelView;->dark:Z
 
+    if-eqz v0, :cond_1
+
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_CARD_DARK:I
+
+    goto :goto_1
+
+    :cond_1
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_CARD_LIGHT:I
+
+    :goto_1
     const-string v1, "uxSurface"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
@@ -4378,8 +4453,18 @@
     iput v0, p0, Lcom/termux/app/ux/ServicePanelView;->cardBg:I
 
     .line 133
-    const v0, -0x1b1b19
+    iget-boolean v0, p0, Lcom/termux/app/ux/ServicePanelView;->dark:Z
 
+    if-eqz v0, :cond_2
+
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_STROKE_DARK:I
+
+    goto :goto_2
+
+    :cond_2
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_STROKE_LIGHT:I
+
+    :goto_2
     const-string v1, "uxDivider"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
@@ -4389,22 +4474,42 @@
     iput v0, p0, Lcom/termux/app/ux/ServicePanelView;->stroke:I
 
     .line 134
-    const-string v0, "uxText"
+    iget-boolean v0, p0, Lcom/termux/app/ux/ServicePanelView;->dark:Z
 
-    const v1, -0xf5f5f6
+    if-eqz v0, :cond_3
 
-    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_TEXT_DARK:I
+
+    goto :goto_3
+
+    :cond_3
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_TEXT_LIGHT:I
+
+    :goto_3
+    const-string v1, "uxText"
+
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Lcom/termux/app/ux/ServicePanelView;->textMain:I
 
     .line 135
-    const v0, -0x757576
+    iget-boolean v0, p0, Lcom/termux/app/ux/ServicePanelView;->dark:Z
 
-    const-string v2, "uxTextSecondary"
+    if-eqz v0, :cond_4
 
-    invoke-direct {p0, v2, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_DIM_DARK:I
+
+    goto :goto_4
+
+    :cond_4
+    sget v0, Lcom/termux/app/ux/ServicePanelView;->F_DIM_LIGHT:I
+
+    :goto_4
+    const-string v1, "uxTextSecondary"
+
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -4412,6 +4517,8 @@
 
     .line 136
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/ServicePanelView;->F_ACCENT:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
 
@@ -4422,9 +4529,9 @@
     .line 137
     const v0, -0x94cb
 
-    const-string v2, "uxDanger"
+    const-string v1, "uxDanger"
 
-    invoke-direct {p0, v2, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/ServicePanelView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -4433,7 +4540,9 @@
     .line 138
     iget v0, p0, Lcom/termux/app/ux/ServicePanelView;->accent:I
 
-    if-ne v0, v1, :cond_1
+    sget v1, Lcom/termux/app/ux/ServicePanelView;->F_ACCENT:I
+
+    if-ne v0, v1, :cond_6
 
     .line 140
     :try_start_0
@@ -4458,7 +4567,7 @@
     move-result v0
 
     .line 141
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_5
 
     .line 142
     iget-object v1, p0, Lcom/termux/app/ux/ServicePanelView;->act:Landroid/app/Activity;
@@ -4476,16 +4585,16 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 145
-    :cond_0
-    goto :goto_0
+    :cond_5
+    goto :goto_5
 
     .line 144
     :catchall_0
     move-exception v0
 
     .line 147
-    :cond_1
-    :goto_0
+    :cond_6
+    :goto_5
     return-void
 .end method
 
@@ -4665,12 +4774,12 @@
 
     if-eqz v7, :cond_2
 
-    const v7, -0xf5f5f6
+    sget v7, Lcom/termux/app/ux/UxTokens;->INK:I
 
     goto :goto_3
 
     :cond_2
-    const v7, -0x757576
+    sget v7, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_3
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTextColor(I)V
@@ -4824,12 +4933,12 @@
 
     if-eqz p1, :cond_0
 
-    const/4 p1, -0x1
+    sget p1, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     goto :goto_0
 
     :cond_0
-    const p1, -0x757576
+    sget p1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_0
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setTextColor(I)V
@@ -5354,7 +5463,7 @@
     .line 851
     iget-object v1, p0, Lcom/termux/app/ux/ServicePanelView;->act:Landroid/app/Activity;
 
-    const v2, -0xf5f5f6
+    sget v2, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-static {v1, v2, v0}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
@@ -5363,7 +5472,7 @@
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 852
-    const/4 v0, -0x1
+    sget v0, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -5380,7 +5489,7 @@
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 855
-    const v0, -0x757576
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -5522,80 +5631,74 @@
 .end method
 
 .method private tintSwitch(Landroid/widget/Switch;)V
-    .locals 6
+    .locals 8
 
     .line 316
-    nop
+    :try_start_0
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
 
     .line 317
-    nop
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     .line 318
     nop
 
     .line 319
-    nop
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     .line 320
-    :try_start_0
-    new-instance v0, Landroid/content/res/ColorStateList;
+    new-instance v3, Landroid/content/res/ColorStateList;
 
-    const v1, 0x10100a0
+    const v4, 0x10100a0
 
-    filled-new-array {v1}, [I
+    filled-new-array {v4}, [I
 
-    move-result-object v2
+    move-result-object v5
 
-    const v3, -0x10100a0
+    const v6, -0x10100a0
 
-    filled-new-array {v3}, [I
+    filled-new-array {v6}, [I
 
-    move-result-object v4
+    move-result-object v7
 
-    filled-new-array {v2, v4}, [[I
+    filled-new-array {v5, v7}, [[I
 
-    move-result-object v2
+    move-result-object v5
 
-    const v4, -0xf5f5f6
+    filled-new-array {v0, v1}, [I
 
-    const/4 v5, -0x1
+    move-result-object v0
 
-    filled-new-array {v4, v5}, [I
-
-    move-result-object v4
-
-    invoke-direct {v0, v2, v4}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+    invoke-direct {v3, v5, v0}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
 
     .line 323
-    new-instance v2, Landroid/content/res/ColorStateList;
+    new-instance v0, Landroid/content/res/ColorStateList;
 
-    filled-new-array {v1}, [I
-
-    move-result-object v1
-
-    filled-new-array {v3}, [I
-
-    move-result-object v3
-
-    filled-new-array {v1, v3}, [[I
+    filled-new-array {v4}, [I
 
     move-result-object v1
 
-    const v3, -0x424243
+    filled-new-array {v6}, [I
 
-    const v4, -0x111112
+    move-result-object v4
 
-    filled-new-array {v3, v4}, [I
+    filled-new-array {v1, v4}, [[I
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-direct {v2, v1, v3}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
+    const v4, -0x424243
+
+    filled-new-array {v4, v2}, [I
+
+    move-result-object v2
+
+    invoke-direct {v0, v1, v2}, Landroid/content/res/ColorStateList;-><init>([[I[I)V
 
     .line 326
-    invoke-virtual {p1, v0}, Landroid/widget/Switch;->setThumbTintList(Landroid/content/res/ColorStateList;)V
+    invoke-virtual {p1, v3}, Landroid/widget/Switch;->setThumbTintList(Landroid/content/res/ColorStateList;)V
 
     .line 327
-    invoke-virtual {p1, v2}, Landroid/widget/Switch;->setTrackTintList(Landroid/content/res/ColorStateList;)V
+    invoke-virtual {p1, v0}, Landroid/widget/Switch;->setTrackTintList(Landroid/content/res/ColorStateList;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

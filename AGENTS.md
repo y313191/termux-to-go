@@ -565,6 +565,21 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
   MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
   会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
+- **深色模式（2026-12-14 打通）**：链路是 偏好(`follow_system_dark`/`force_dark`)
+  → `UxDarkModeHelper.nightMode()` → `AppCompatDelegate.setDefaultNightMode()` **+** `UxTokens.applyNight()`。
+  `UxShellActivity.onCreate` 第一行就调 `applyNightModePreference`，早于任何 View 创建，所以颜色一定生效。
+  关键点：
+  1. `UxTokens` 的颜色字段从 `final` 常量改成**可变静态字段**（编译期内联会锁死颜色，必须去掉），
+     492 处调用点无需改动。
+  2. XML 侧靠 `values-night/`：`styles.xml` 里 `Theme.TermuxShell` 已覆盖为深色，
+     `colors.xml` 的 `ux_*_dark` 原来被填成了浅色副本，已改成真深色；`values-night/colors.xml`
+     的 `ux_accent` 也要改成亮色，否则深底上的主按钮/焦点框会消失。
+  3. 自定义 drawable（如开关的 `ux_switch_track/thumb`）**必须用主题属性**（`?uxText` / `?uxDivider` /
+     `?uxBg`），写死 hex 会导致深色下轨道贴在深卡片上看不见。
+  4. manifest 给 UxShellActivity 声明了 `uiMode` 的 configChanges，所以 `setDefaultNightMode` **不会**
+     自动重建，切完必须显式 `recreate()`（`UxDarkModeHelper.apply()` 已封装）。
+  5. 跟随系统时由 `mLastUiModeDark` 比较后 recreate，已内置。
+  **未适配**：`UxClickOverlay` / 悬浮控制面板仍为浅色硬编码（独立浮层，可接受；如需统一再改）。
 - **设置页 UI 在 XML 里，不在 smali**：`UxSettingsPage`（smali_classes9）只做
   `inflate(R.layout.ux_page_settings)` + `findViewById` 绑定 + 偏好读写；改版式直接改
   `apk-i18n/res/layout/ux_page_settings.xml`，**不要试图重建那 752 行 smali**。

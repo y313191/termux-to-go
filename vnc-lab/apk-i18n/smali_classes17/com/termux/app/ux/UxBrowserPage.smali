@@ -2084,12 +2084,12 @@
 .end method
 
 .method private resolveTheme()V
-    .locals 3
+    .locals 2
 
     .line 1096
     const-string v0, "uxBg"
 
-    const v1, -0xa0a0b
+    sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
 
@@ -2100,7 +2100,7 @@
     .line 1097
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
 
@@ -2111,7 +2111,7 @@
     .line 1098
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
 
@@ -2122,7 +2122,7 @@
     .line 1099
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
 
@@ -2133,9 +2133,9 @@
     .line 1100
     const-string v0, "uxTextSecondary"
 
-    const v2, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -2143,6 +2143,8 @@
 
     .line 1101
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->themeColor(Ljava/lang/String;I)I
 

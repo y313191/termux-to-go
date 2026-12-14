@@ -222,65 +222,67 @@
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 202
-    nop
+    sget v1, Lcom/termux/app/ux/UxTokens;->TRACK:I
 
     .line 204
-    new-instance v1, Lcom/termux/app/ux/HomeDashboardView$Ring;
+    new-instance v2, Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/HomeDashboardView;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-direct {v1, v2}, Lcom/termux/app/ux/HomeDashboardView$Ring;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v3}, Lcom/termux/app/ux/HomeDashboardView$Ring;-><init>(Landroid/content/Context;)V
 
-    iput-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->storageRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
+    iput-object v2, p0, Lcom/termux/app/ux/HomeDashboardView;->storageRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     .line 205
-    iget-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->storageRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
+    iget-object v2, p0, Lcom/termux/app/ux/HomeDashboardView;->storageRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
-    iget v2, p0, Lcom/termux/app/ux/HomeDashboardView;->textMain:I
+    sget v3, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    const v3, -0xf5f5f6
+    iget v4, p0, Lcom/termux/app/ux/HomeDashboardView;->textMain:I
 
-    const v4, -0x111112
-
-    invoke-virtual {v1, v3, v4, v2}, Lcom/termux/app/ux/HomeDashboardView$Ring;->setColors(III)V
+    invoke-virtual {v2, v3, v1, v4}, Lcom/termux/app/ux/HomeDashboardView$Ring;->setColors(III)V
 
     .line 206
-    new-instance v1, Lcom/termux/app/ux/HomeDashboardView$Ring;
+    new-instance v2, Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/HomeDashboardView;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-direct {v1, v2}, Lcom/termux/app/ux/HomeDashboardView$Ring;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v3}, Lcom/termux/app/ux/HomeDashboardView$Ring;-><init>(Landroid/content/Context;)V
 
-    iput-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->memRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
+    iput-object v2, p0, Lcom/termux/app/ux/HomeDashboardView;->memRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     .line 207
-    iget-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->memRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
+    iget-object v2, p0, Lcom/termux/app/ux/HomeDashboardView;->memRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
-    iget v2, p0, Lcom/termux/app/ux/HomeDashboardView;->textMain:I
+    sget v3, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    invoke-virtual {v1, v3, v4, v2}, Lcom/termux/app/ux/HomeDashboardView$Ring;->setColors(III)V
+    iget v4, p0, Lcom/termux/app/ux/HomeDashboardView;->textMain:I
+
+    invoke-virtual {v2, v3, v1, v4}, Lcom/termux/app/ux/HomeDashboardView$Ring;->setColors(III)V
 
     .line 208
-    new-instance v1, Lcom/termux/app/ux/HomeDashboardView$Ring;
+    new-instance v2, Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     invoke-virtual {p0}, Lcom/termux/app/ux/HomeDashboardView;->getContext()Landroid/content/Context;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-direct {v1, v2}, Lcom/termux/app/ux/HomeDashboardView$Ring;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v3}, Lcom/termux/app/ux/HomeDashboardView$Ring;-><init>(Landroid/content/Context;)V
 
-    iput-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->cpuRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
+    iput-object v2, p0, Lcom/termux/app/ux/HomeDashboardView;->cpuRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     .line 209
-    iget-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->cpuRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
+    iget-object v2, p0, Lcom/termux/app/ux/HomeDashboardView;->cpuRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
-    iget v2, p0, Lcom/termux/app/ux/HomeDashboardView;->textMain:I
+    sget v3, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    invoke-virtual {v1, v3, v4, v2}, Lcom/termux/app/ux/HomeDashboardView$Ring;->setColors(III)V
+    iget v4, p0, Lcom/termux/app/ux/HomeDashboardView;->textMain:I
+
+    invoke-virtual {v2, v3, v1, v4}, Lcom/termux/app/ux/HomeDashboardView$Ring;->setColors(III)V
 
     .line 211
     iget-object v1, p0, Lcom/termux/app/ux/HomeDashboardView;->storageRing:Lcom/termux/app/ux/HomeDashboardView$Ring;
@@ -385,7 +387,7 @@
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 226
-    const p3, -0x757576
+    sget p3, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2379,7 +2381,7 @@
     .line 182
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/HomeDashboardView;->themeColor(Ljava/lang/String;I)I
 
@@ -2390,7 +2392,7 @@
     .line 183
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/HomeDashboardView;->themeColor(Ljava/lang/String;I)I
 
@@ -2401,7 +2403,7 @@
     .line 184
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/HomeDashboardView;->themeColor(Ljava/lang/String;I)I
 
@@ -2412,7 +2414,7 @@
     .line 185
     const-string v0, "uxTextSecondary"
 
-    const v1, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/HomeDashboardView;->themeColor(Ljava/lang/String;I)I
 

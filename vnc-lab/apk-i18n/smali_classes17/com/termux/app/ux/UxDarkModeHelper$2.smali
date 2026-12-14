@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 235
+    .line 257
     iput-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$act:Landroid/app/Activity;
 
     iput p2, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$which:I
@@ -55,14 +55,14 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 237
+    .line 259
     iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$act:Landroid/app/Activity;
 
     iget v0, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$which:I
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxDarkModeHelper;->access$500(Landroid/content/Context;I)V
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxDarkModeHelper;->access$200(Landroid/content/Context;I)V
 
-    .line 239
+    .line 261
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$pw:Landroid/widget/PopupWindow;
 
@@ -70,25 +70,25 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 241
+    .line 263
     goto :goto_0
 
-    .line 240
+    .line 262
     :catchall_0
     move-exception p1
 
-    .line 242
+    .line 264
     :goto_0
     iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$after:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_0
 
-    .line 243
+    .line 265
     iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$2;->val$after:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 245
+    .line 267
     :cond_0
     return-void
 .end method

@@ -940,58 +940,58 @@
     .line 328
     iget-object v2, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
-    const v3, -0xf5f5f6
+    sget v3, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 329
     iget-object v2, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
-    const/16 v7, 0x11
+    const/16 v3, 0x11
 
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 330
     iget-object v2, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
-    iget-object v7, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v3, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const/16 v8, 0x3e7
+    const/16 v7, 0x3e7
 
-    invoke-static {v7, v8}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v3, v7}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v7
+    move-result-object v3
 
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 331
     iget-object v2, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
     invoke-direct {v0, v12}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v7
+    move-result v3
 
     invoke-direct {v0, v12}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v8
+    move-result v7
 
-    invoke-virtual {v2, v4, v7, v4, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v2, v4, v3, v4, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 332
     iget-object v2, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
-    const/16 v7, 0x8
+    const/16 v3, 0x8
 
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
     .line 333
     iget-object v2, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
-    new-instance v7, Lcom/termux/app/ux/UxAutoClickerPanel$6;
+    new-instance v3, Lcom/termux/app/ux/UxAutoClickerPanel$6;
 
-    invoke-direct {v7, v0}, Lcom/termux/app/ux/UxAutoClickerPanel$6;-><init>(Lcom/termux/app/ux/UxAutoClickerPanel;)V
+    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxAutoClickerPanel$6;-><init>(Lcom/termux/app/ux/UxAutoClickerPanel;)V
 
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 343
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -1001,187 +1001,189 @@
     .line 344
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v7
+    move-result v3
 
-    iput v7, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 345
-    iget-object v7, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
+    iget-object v3, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->stopBtn:Landroid/widget/TextView;
 
-    invoke-virtual {v1, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 348
     new-instance v2, Landroid/view/View;
 
-    iget-object v7, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v3, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v2, v7}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     .line 349
-    iget v7, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
+    iget v3, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
 
-    const/16 v8, 0x24
+    const/16 v7, 0x24
 
-    invoke-direct {v0, v7, v8}, Lcom/termux/app/ux/UxAutoClickerPanel;->withAlpha(II)I
+    invoke-direct {v0, v3, v7}, Lcom/termux/app/ux/UxAutoClickerPanel;->withAlpha(II)I
 
-    move-result v7
+    move-result v3
 
-    invoke-virtual {v2, v7}, Landroid/view/View;->setBackgroundColor(I)V
+    invoke-virtual {v2, v3}, Landroid/view/View;->setBackgroundColor(I)V
 
     .line 350
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v7, 0x3f800000    # 1.0f
 
-    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
+    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v10
+    move-result v8
 
-    const/4 v8, 0x1
+    const/4 v7, 0x1
 
-    invoke-static {v8, v10}, Ljava/lang/Math;->max(II)I
+    invoke-static {v7, v8}, Ljava/lang/Math;->max(II)I
 
-    move-result v10
+    move-result v8
 
-    invoke-direct {v7, v13, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v13, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 351
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
     move-result v6
 
-    iput v6, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 352
-    invoke-virtual {v1, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 354
     new-instance v2, Landroid/widget/LinearLayout;
 
-    iget-object v6, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v3, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v2, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 355
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 356
-    const/16 v6, 0x10
+    const/16 v3, 0x10
 
-    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 357
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v13, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v13, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 358
     invoke-direct {v0, v12}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v7
+    move-result v6
 
-    iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 359
-    invoke-virtual {v1, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 361
-    new-instance v6, Landroid/widget/TextView;
+    new-instance v3, Landroid/widget/TextView;
+
+    iget-object v6, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v3, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 362
+    const-string v6, "\u957f\u6309\u62d6\u52a8 \u00b7 \u70b9\u6309\u5c55\u5f00\u83dc\u5355"
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 363
+    const/high16 v6, 0x41380000    # 11.5f
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 364
+    iget v7, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
+
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 365
+    const/4 v7, 0x1
+
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 366
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-direct {v7, v4, v9, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v2, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 368
+    new-instance v3, Landroid/widget/TextView;
 
     iget-object v7, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 362
-    const-string v7, "\u957f\u6309\u62d6\u52a8 \u00b7 \u70b9\u6309\u5c55\u5f00\u83dc\u5355"
-
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 363
-    const/high16 v7, 0x41380000    # 11.5f
-
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 364
-    iget v8, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
-
-    invoke-virtual {v6, v8}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 365
-    const/4 v8, 0x1
-
-    invoke-virtual {v6, v8}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 366
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    invoke-direct {v8, v4, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v2, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 368
-    new-instance v6, Landroid/widget/TextView;
-
-    iget-object v8, v0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v6, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 369
-    const-string v8, "\u4f7f\u7528\u8bf4\u660e"
+    const-string v7, "\u4f7f\u7528\u8bf4\u660e"
 
-    invoke-virtual {v6, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 370
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 371
     invoke-static {v11, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 372
-    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    sget v6, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 373
-    const v3, 0x800015
+    const v6, 0x800015
 
-    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 374
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v3
+    move-result v5
 
-    const/high16 v5, 0x40800000    # 4.0f
+    const/high16 v6, 0x40800000    # 4.0f
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
     move-result v7
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
-    move-result v5
+    move-result v6
 
-    invoke-virtual {v6, v3, v7, v4, v5}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v3, v5, v7, v4, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 375
-    const-string v3, "\u6253\u5f00\u4f7f\u7528\u8bf4\u660e"
+    const-string v4, "\u6253\u5f00\u4f7f\u7528\u8bf4\u660e"
 
-    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 376
-    new-instance v3, Lcom/termux/app/ux/UxAutoClickerPanel$7;
+    new-instance v4, Lcom/termux/app/ux/UxAutoClickerPanel$7;
 
-    invoke-direct {v3, v0}, Lcom/termux/app/ux/UxAutoClickerPanel$7;-><init>(Lcom/termux/app/ux/UxAutoClickerPanel;)V
+    invoke-direct {v4, v0}, Lcom/termux/app/ux/UxAutoClickerPanel$7;-><init>(Lcom/termux/app/ux/UxAutoClickerPanel;)V
 
-    invoke-virtual {v6, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 382
-    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 383
     return-object v1
@@ -1607,7 +1609,7 @@
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     .line 397
-    const v3, -0x111112
+    sget v3, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
@@ -1633,7 +1635,7 @@
 
     move-result v3
 
-    const v4, -0x1b1b19
+    sget v4, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
@@ -2026,9 +2028,7 @@
     :goto_0
     iget-object v5, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->statusDot:Landroid/widget/TextView;
 
-    const v6, -0x757576
-
-    const v7, -0x94cb
+    const v6, -0x94cb
 
     if-eqz v5, :cond_2
 
@@ -2037,15 +2037,15 @@
 
     if-eqz v4, :cond_1
 
-    move v8, v7
+    move v7, v6
 
     goto :goto_1
 
     :cond_1
-    move v8, v6
+    sget v7, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_1
-    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 705
     :cond_2
@@ -2118,10 +2118,15 @@
 
     if-eqz v0, :cond_8
 
-    move v6, v7
+    move v7, v6
+
+    goto :goto_4
 
     :cond_8
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    sget v7, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    :goto_4
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 717
     :cond_9
@@ -2134,15 +2139,15 @@
 
     if-eqz v0, :cond_a
 
-    const-string v6, "\u60ac\u6d6e\u7a97\u6743\u9650\u5df2\u5f00\u542f"
+    const-string v7, "\u60ac\u6d6e\u7a97\u6743\u9650\u5df2\u5f00\u542f"
 
-    goto :goto_4
+    goto :goto_5
 
     :cond_a
-    const-string v6, "\u7f3a\u5c11\u60ac\u6d6e\u7a97\u6743\u9650"
+    const-string v7, "\u7f3a\u5c11\u60ac\u6d6e\u7a97\u6743\u9650"
 
-    :goto_4
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :goto_5
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 720
     :cond_b
@@ -2156,20 +2161,20 @@
     .line 722
     iget-object v4, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->content:Landroid/widget/LinearLayout;
 
-    const-string v6, "ux_click_overlay_btn"
+    const-string v7, "ux_click_overlay_btn"
 
-    invoke-virtual {v4, v6}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v4
 
-    goto :goto_5
+    goto :goto_6
 
     .line 721
     :cond_c
     const/4 v4, 0x0
 
     .line 724
-    :goto_5
+    :goto_6
     if-eqz v4, :cond_e
 
     .line 725
@@ -2177,12 +2182,12 @@
 
     move v0, v5
 
-    goto :goto_6
+    goto :goto_7
 
     :cond_d
     move v0, v3
 
-    :goto_6
+    :goto_7
     invoke-virtual {v4, v0}, Landroid/view/View;->setVisibility(I)V
 
     .line 730
@@ -2197,13 +2202,13 @@
 
     move v0, v2
 
-    goto :goto_7
+    goto :goto_8
 
     :cond_f
     move v0, v3
 
     .line 731
-    :goto_7
+    :goto_8
     if-eqz v1, :cond_10
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxClickService;->isRunning()Z
@@ -2212,18 +2217,18 @@
 
     if-eqz v4, :cond_10
 
-    goto :goto_8
+    goto :goto_9
 
     :cond_10
     move v2, v3
 
     .line 732
-    :goto_8
+    :goto_9
     if-nez v1, :cond_11
 
     move v1, v3
 
-    goto :goto_9
+    goto :goto_a
 
     :cond_11
     invoke-virtual {v1}, Lcom/termux/app/ux/UxClickService;->getMode()I
@@ -2231,7 +2236,7 @@
     move-result v1
 
     .line 733
-    :goto_9
+    :goto_a
     iget-object v4, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->startBtn:Landroid/widget/TextView;
 
     if-eqz v4, :cond_15
@@ -2241,57 +2246,57 @@
 
     if-eqz v0, :cond_12
 
-    const-string v6, "\u5173\u95ed"
+    const-string v7, "\u5173\u95ed"
 
-    goto :goto_a
+    goto :goto_b
 
     :cond_12
-    const-string v6, "\u542f\u52a8"
+    const-string v7, "\u542f\u52a8"
 
-    :goto_a
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :goto_b
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 737
     iget-object v4, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->startBtn:Landroid/widget/TextView;
 
     if-eqz v0, :cond_13
 
-    iget v6, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textMain:I
+    iget v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textMain:I
 
     const/16 v8, 0x14
 
-    invoke-direct {p0, v6, v8}, Lcom/termux/app/ux/UxAutoClickerPanel;->withAlpha(II)I
+    invoke-direct {p0, v7, v8}, Lcom/termux/app/ux/UxAutoClickerPanel;->withAlpha(II)I
 
-    move-result v6
+    move-result v7
 
-    goto :goto_b
+    goto :goto_c
 
     :cond_13
-    iget v6, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->accent:I
+    iget v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->accent:I
 
-    :goto_b
+    :goto_c
     const/high16 v8, 0x41600000    # 14.0f
 
-    invoke-direct {p0, v6, v8, v3}, Lcom/termux/app/ux/UxAutoClickerPanel;->round(IFI)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {p0, v7, v8, v3}, Lcom/termux/app/ux/UxAutoClickerPanel;->round(IFI)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v6
+    move-result-object v7
 
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 738
     iget-object v4, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->startBtn:Landroid/widget/TextView;
 
     if-eqz v0, :cond_14
 
-    iget v6, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textMain:I
+    iget v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textMain:I
 
-    goto :goto_c
+    goto :goto_d
 
     :cond_14
-    const/4 v6, -0x1
+    const/4 v7, -0x1
 
-    :goto_c
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    :goto_d
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 742
     :cond_15
@@ -2304,12 +2309,12 @@
 
     if-eqz v2, :cond_16
 
-    goto :goto_d
+    goto :goto_e
 
     :cond_16
     move v3, v5
 
-    :goto_d
+    :goto_e
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
     .line 745
@@ -2328,7 +2333,7 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_f
+    goto :goto_10
 
     .line 748
     :cond_18
@@ -2342,16 +2347,16 @@
     .line 750
     const-string v1, "\u8fd0\u884c\u4e2d \u00b7 \u5355\u70b9\u6a21\u5f0f"
 
-    goto :goto_e
+    goto :goto_f
 
     :cond_19
     const-string v1, "\u8fd0\u884c\u4e2d \u00b7 \u591a\u70b9\u6a21\u5f0f"
 
     .line 749
-    :goto_e
+    :goto_f
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_f
+    goto :goto_10
 
     .line 752
     :cond_1a
@@ -2362,19 +2367,19 @@
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 754
-    :goto_f
+    :goto_10
     iget-object v1, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->overlayState:Landroid/widget/TextView;
 
     if-eqz v2, :cond_1b
 
-    move v3, v7
+    move v3, v6
 
-    goto :goto_10
+    goto :goto_11
 
     :cond_1b
     iget v3, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
 
-    :goto_10
+    :goto_11
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 756
@@ -2388,15 +2393,15 @@
 
     if-eqz v2, :cond_1d
 
-    goto :goto_11
+    goto :goto_12
 
     .line 758
     :cond_1d
     if-eqz v0, :cond_1e
 
-    iget v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->accent:I
+    iget v6, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->accent:I
 
-    goto :goto_11
+    goto :goto_12
 
     :cond_1e
     iget v0, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
@@ -2405,11 +2410,11 @@
 
     invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxAutoClickerPanel;->withAlpha(II)I
 
-    move-result v7
+    move-result v6
 
     .line 757
-    :goto_11
-    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    :goto_12
+    invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 760
     :cond_1f
@@ -2495,7 +2500,7 @@
 .end method
 
 .method private resolveTheme()V
-    .locals 3
+    .locals 2
 
     .line 777
     iget-object v0, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
@@ -2513,7 +2518,7 @@
     .line 779
     const-string v0, "uxBg"
 
-    const v1, -0xa0a0b
+    sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2524,7 +2529,7 @@
     .line 780
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2535,7 +2540,7 @@
     .line 781
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2546,7 +2551,7 @@
     .line 782
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2557,9 +2562,9 @@
     .line 783
     const-string v0, "uxTextSecondary"
 
-    const v2, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -2567,6 +2572,8 @@
 
     .line 784
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutoClickerPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2622,7 +2629,7 @@
 .end method
 
 .method private scriptCard(Lcom/termux/app/ux/UxClickStore$Script;Z)Landroid/view/View;
-    .locals 12
+    .locals 11
 
     .line 623
     new-instance v0, Landroid/widget/LinearLayout;
@@ -2680,18 +2687,18 @@
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 628
-    const/high16 v5, 0x41000000    # 8.0f
+    const/high16 v3, 0x41000000    # 8.0f
 
-    const/4 v6, 0x0
+    const/4 v5, 0x0
 
     if-eqz p2, :cond_0
 
-    move p2, v6
+    move p2, v5
 
     goto :goto_0
 
     :cond_0
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
     move-result p2
 
@@ -2709,7 +2716,7 @@
     invoke-direct {p2, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 632
-    invoke-virtual {p2, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {p2, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 633
     const/16 v2, 0x10
@@ -2720,206 +2727,206 @@
     invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 636
-    new-instance v7, Landroid/widget/LinearLayout;
+    new-instance v6, Landroid/widget/LinearLayout;
 
-    iget-object v8, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v7, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 637
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 638
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v7, 0x3f800000    # 1.0f
 
-    invoke-direct {v1, v6, v4, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v1, v5, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {p2, v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p2, v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 640
     new-instance v1, Landroid/widget/TextView;
 
-    iget-object v8, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v1, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 641
-    iget-object v8, p1, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
+    iget-object v7, p1, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
 
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 642
-    const/high16 v8, 0x41680000    # 14.5f
+    const/high16 v7, 0x41680000    # 14.5f
 
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 643
-    iget v8, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textMain:I
+    iget v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textMain:I
 
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 644
-    const-string v8, "sans-serif-medium"
+    const-string v7, "sans-serif-medium"
 
-    invoke-static {v8, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v7, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object v8
+    move-result-object v7
 
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 645
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 647
     new-instance v1, Landroid/widget/TextView;
 
-    iget-object v8, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v1, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 648
     invoke-virtual {p1}, Lcom/termux/app/ux/UxClickStore$Script;->swipes()I
 
-    move-result v8
+    move-result v7
 
     .line 649
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v9, p1, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
+
+    invoke-interface {v9}, Ljava/util/List;->size()I
+
+    move-result v9
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, " \u6b65"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    if-lez v7, :cond_1
+
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v10, p1, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
-
-    invoke-interface {v10}, Ljava/util/List;->size()I
-
-    move-result v10
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    const-string v10, " \u6b65"
+    const-string v10, "\uff08\u542b "
 
     invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v9
 
-    if-lez v8, :cond_1
+    invoke-virtual {v9, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    new-instance v10, Ljava/lang/StringBuilder;
+    move-result-object v7
 
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v9, " \u6ed1\u52a8\uff09"
 
-    const-string v11, "\uff08\u542b "
+    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v7
 
-    move-result-object v10
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    const-string v10, " \u6ed1\u52a8\uff09"
-
-    invoke-virtual {v8, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v8
+    move-result-object v7
 
     goto :goto_1
 
     :cond_1
-    const-string v8, ""
+    const-string v7, ""
 
     :goto_1
-    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v8
+    move-result-object v7
 
-    const-string v9, " \u00b7 \u6bcf\u8f6e\u7ea6 "
+    const-string v8, " \u00b7 \u6bcf\u8f6e\u7ea6 "
 
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v8
+    move-result-object v7
 
     .line 650
     invoke-virtual {p1}, Lcom/termux/app/ux/UxClickStore$Script;->duration()I
 
-    move-result v9
-
-    invoke-direct {p0, v9}, Lcom/termux/app/ux/UxAutoClickerPanel;->seconds(I)Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 649
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 651
-    const/high16 v8, 0x41380000    # 11.5f
-
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 652
-    iget v8, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
-
-    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 653
-    const/high16 v8, 0x40000000    # 2.0f
-
-    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
-
     move-result v8
 
-    invoke-virtual {v1, v6, v8, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxAutoClickerPanel;->seconds(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 649
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 651
+    const/high16 v7, 0x41380000    # 11.5f
+
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 652
+    iget v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->textDim:I
+
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 653
+    const/high16 v7, 0x40000000    # 2.0f
+
+    invoke-direct {p0, v7}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
+
+    move-result v7
+
+    invoke-virtual {v1, v5, v7, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 654
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 656
     new-instance v1, Landroid/widget/LinearLayout;
 
-    iget-object v7, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v6, p0, Lcom/termux/app/ux/UxAutoClickerPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v1, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 657
-    invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 658
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 659
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
+    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxAutoClickerPanel;->dp(F)I
 
     move-result v2
 
-    invoke-virtual {v1, v2, v6, v6, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v1, v2, v5, v5, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 660
     invoke-virtual {p2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 662
-    const-string p2, "\u4e00 \u6b21"
+    sget p2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    const v5, -0xf5f5f6
+    const-string v3, "\u4e00 \u6b21"
 
-    invoke-direct {p0, p2, v2, v5}, Lcom/termux/app/ux/UxAutoClickerPanel;->pill(Ljava/lang/String;II)Landroid/widget/TextView;
+    invoke-direct {p0, v3, p2, v2}, Lcom/termux/app/ux/UxAutoClickerPanel;->pill(Ljava/lang/String;II)Landroid/widget/TextView;
 
     move-result-object p2
 
@@ -2934,9 +2941,13 @@
     invoke-virtual {v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 671
-    const-string p2, "\u5faa \u73af"
+    sget p2, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    invoke-direct {p0, p2, v5, v3}, Lcom/termux/app/ux/UxAutoClickerPanel;->pill(Ljava/lang/String;II)Landroid/widget/TextView;
+    sget v2, Lcom/termux/app/ux/UxTokens;->ON_INK:I
+
+    const-string v3, "\u5faa \u73af"
+
+    invoke-direct {p0, v3, p2, v2}, Lcom/termux/app/ux/UxAutoClickerPanel;->pill(Ljava/lang/String;II)Landroid/widget/TextView;
 
     move-result-object p2
 

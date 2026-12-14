@@ -1422,20 +1422,20 @@
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 136
-    const v12, -0x757576
+    sget v12, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {v10, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 137
-    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v14, -0x1
+    const/4 v13, -0x1
 
-    const/4 v15, -0x2
+    const/4 v14, -0x2
 
-    invoke-direct {v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v7, v10, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v10, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 140
     new-instance v10, Landroid/widget/TextView;
@@ -1445,58 +1445,58 @@
     .line 141
     invoke-static/range {p2 .. p2}, Lcom/termux/app/ux/UxAskAi;->excerpt(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v13
+    move-result-object v12
 
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 142
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 143
-    const v13, -0xe5e5e6
+    sget v12, Lcom/termux/app/ux/UxTokens;->INK_2:I
 
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 144
-    const/high16 v5, 0x3f800000    # 1.0f
+    const/high16 v12, 0x3f800000    # 1.0f
 
-    invoke-virtual {v10, v5}, Landroid/widget/TextView;->setAlpha(F)V
+    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setAlpha(F)V
 
     .line 145
-    const/4 v5, 0x2
+    const/4 v12, 0x2
 
-    invoke-virtual {v10, v5}, Landroid/widget/TextView;->setMaxLines(I)V
+    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setMaxLines(I)V
 
     .line 146
-    sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    sget-object v15, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {v10, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {v10, v15}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 147
     invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
+    move-result v15
+
+    const/16 v5, 0x8
+
+    invoke-static {v2, v5}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
     move-result v3
-
-    const/16 v6, 0x8
-
-    invoke-static {v2, v6}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v4
 
     invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v9
+    move-result v6
 
-    invoke-static {v2, v6}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v5}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v0
+    move-result v4
 
-    invoke-virtual {v10, v3, v4, v9, v0}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v10, v15, v3, v6, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 148
-    const v0, -0x111112
+    sget v3, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
-    invoke-static {v2, v0, v8}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v2, v3, v8}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v3
 
@@ -1506,10 +1506,10 @@
     .line 150
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 151
-    invoke-static {v2, v6}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v5}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
     move-result v4
 
@@ -1521,7 +1521,7 @@
     .line 154
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 155
     invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
@@ -1547,7 +1547,9 @@
     invoke-virtual {v3, v11}, Landroid/widget/CheckBox;->setTextSize(F)V
 
     .line 161
-    invoke-virtual {v3, v13}, Landroid/widget/CheckBox;->setTextColor(I)V
+    sget v4, Lcom/termux/app/ux/UxTokens;->INK_2:I
+
+    invoke-virtual {v3, v4}, Landroid/widget/CheckBox;->setTextColor(I)V
 
     .line 162
     invoke-static/range {p1 .. p1}, Lcom/termux/app/ux/UxAskAi;->continueLast(Landroid/content/Context;)Z
@@ -1559,14 +1561,14 @@
     .line 163
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v4, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v4, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 164
-    invoke-static {v2, v5}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v12}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v5
+    move-result v6
 
-    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v6, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 165
     invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -1577,301 +1579,303 @@
     invoke-direct {v4, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 168
-    const-string v5, "\u9644\u52a0\u6587\u4ef6\uff08\u53ef\u9009\uff0c\u6bcf\u884c\u4e00\u4e2a\u8def\u5f84\uff09"
+    const-string v6, "\u9644\u52a0\u6587\u4ef6\uff08\u53ef\u9009\uff0c\u6bcf\u884c\u4e00\u4e2a\u8def\u5f84\uff09"
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 169
     invoke-virtual {v4, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 170
-    invoke-virtual {v4, v12}, Landroid/widget/TextView;->setTextColor(I)V
+    sget v6, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 171
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v6, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 172
     invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v9
+    move-result v10
 
-    iput v9, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v10, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 173
-    invoke-virtual {v7, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 175
-    new-instance v4, Landroid/widget/EditText;
+    new-instance v6, Landroid/widget/EditText;
 
-    invoke-direct {v4, v2}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v2}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
     .line 176
-    const/high16 v5, 0x41600000    # 14.0f
-
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setTextSize(F)V
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setTextSize(F)V
 
     .line 177
-    const v5, -0xf5f5f6
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setTextColor(I)V
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setTextColor(I)V
 
     .line 178
-    invoke-virtual {v4, v12}, Landroid/widget/EditText;->setHintTextColor(I)V
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setHintTextColor(I)V
 
     .line 179
-    const-string v9, "/sdcard/Download/a.txt"
+    const-string v0, "/sdcard/Download/a.txt"
 
-    invoke-virtual {v4, v9}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
     .line 180
-    const v9, 0x20001
+    const v0, 0x20001
 
-    invoke-virtual {v4, v9}, Landroid/widget/EditText;->setInputType(I)V
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setInputType(I)V
 
     .line 182
-    const/4 v9, 0x1
-
-    invoke-virtual {v4, v9}, Landroid/widget/EditText;->setMinLines(I)V
+    invoke-virtual {v6, v9}, Landroid/widget/EditText;->setMinLines(I)V
 
     .line 183
-    const/4 v9, 0x3
+    const/4 v0, 0x3
 
-    invoke-virtual {v4, v9}, Landroid/widget/EditText;->setMaxLines(I)V
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setMaxLines(I)V
 
     .line 184
     invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->field(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
 
-    move-result-object v9
+    move-result-object v0
 
-    invoke-virtual {v4, v9}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v6, v0}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 185
-    const/16 v9, 0xc
+    const/16 v0, 0xc
 
-    invoke-static {v2, v9}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v0}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
+    move-result v4
+
+    invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
+    move-result v9
+
+    invoke-static {v2, v0}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
     move-result v10
 
     invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v13
+    move-result v0
 
-    invoke-static {v2, v9}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v6
-
-    invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v8
-
-    invoke-virtual {v4, v10, v13, v6, v8}, Landroid/widget/EditText;->setPadding(IIII)V
+    invoke-virtual {v6, v4, v9, v10, v0}, Landroid/widget/EditText;->setPadding(IIII)V
 
     .line 186
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 187
-    const/4 v8, 0x5
+    const/4 v4, 0x5
+
+    invoke-static {v2, v4}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
+    move-result v4
+
+    iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 188
+    invoke-virtual {v7, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 190
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-direct {v0, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 191
+    const-string v4, "\u5e38\u7528\u95ee\u6cd5"
+
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 192
+    invoke-virtual {v0, v11}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 193
+    sget v4, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 194
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v4, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 195
+    const/16 v8, 0xc
 
     invoke-static {v2, v8}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v8
+    move-result v9
 
-    iput v8, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 188
-    invoke-virtual {v7, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 190
-    new-instance v6, Landroid/widget/TextView;
-
-    invoke-direct {v6, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 191
-    const-string v8, "\u5e38\u7528\u95ee\u6cd5"
-
-    invoke-virtual {v6, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 192
-    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 193
-    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 194
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v8, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 195
-    const/16 v9, 0xc
-
-    invoke-static {v2, v9}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v10
-
-    iput v10, v8, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v9, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 196
-    invoke-virtual {v7, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 198
-    new-instance v6, Landroid/widget/LinearLayout;
+    new-instance v0, Landroid/widget/LinearLayout;
 
-    invoke-direct {v6, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 199
-    const/4 v8, 0x0
+    const/4 v4, 0x0
 
-    invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 200
-    sget-object v8, Lcom/termux/app/ux/UxAskAi;->PRESETS:[[Ljava/lang/String;
+    sget-object v4, Lcom/termux/app/ux/UxAskAi;->PRESETS:[[Ljava/lang/String;
 
-    array-length v9, v8
+    array-length v8, v4
 
-    const/4 v10, 0x0
+    const/4 v9, 0x0
 
     :goto_0
-    if-ge v10, v9, :cond_0
+    if-ge v9, v8, :cond_0
 
-    aget-object v12, v8, v10
+    aget-object v10, v4, v9
 
     .line 201
-    new-instance v13, Landroid/widget/TextView;
+    new-instance v12, Landroid/widget/TextView;
 
-    invoke-direct {v13, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v12, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 202
     const/16 v16, 0x0
 
-    aget-object v14, v12, v16
+    aget-object v15, v10, v16
 
-    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 203
-    invoke-virtual {v13, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v12, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 204
-    invoke-virtual {v13, v5}, Landroid/widget/TextView;->setTextColor(I)V
+    sget v15, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 205
-    const/16 v14, 0x11
+    const/16 v15, 0x11
 
-    invoke-virtual {v13, v14}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 206
-    const/16 v14, 0xc
+    const/16 v15, 0xc
 
-    invoke-static {v2, v14}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v5
-
-    const/4 v11, 0x7
-
-    invoke-static {v2, v11}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v15
-
-    invoke-static {v2, v14}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
-
-    move-result v0
-
-    invoke-static {v2, v11}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v15}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
     move-result v11
 
-    invoke-virtual {v13, v5, v15, v0, v11}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/4 v13, 0x7
+
+    invoke-static {v2, v13}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
+    move-result v5
+
+    invoke-static {v2, v15}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
+    move-result v14
+
+    invoke-static {v2, v13}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+
+    move-result v13
+
+    invoke-virtual {v12, v11, v5, v14, v13}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 207
-    const/16 v0, 0x3e7
+    sget v5, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
-    const v5, -0x111112
+    const/16 v11, 0x3e7
 
-    invoke-static {v2, v5, v0}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v2, v5, v11}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v0
+    move-result-object v5
 
-    invoke-virtual {v13, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v12, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 208
-    new-instance v0, Lcom/termux/app/ux/UxAskAi$1;
+    new-instance v5, Lcom/termux/app/ux/UxAskAi$1;
 
-    invoke-direct {v0, v1, v12}, Lcom/termux/app/ux/UxAskAi$1;-><init>(Landroid/widget/EditText;[Ljava/lang/String;)V
+    invoke-direct {v5, v1, v10}, Lcom/termux/app/ux/UxAskAi$1;-><init>(Landroid/widget/EditText;[Ljava/lang/String;)V
 
-    invoke-virtual {v13, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v12, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 214
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v11, -0x2
+    const/4 v10, -0x2
 
-    invoke-direct {v0, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v10, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 216
-    const/16 v11, 0x8
+    const/16 v10, 0x8
 
-    invoke-static {v2, v11}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v10}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v12
+    move-result v11
 
-    iput v12, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v11, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 217
-    invoke-virtual {v6, v13, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v12, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 200
-    add-int/lit8 v10, v10, 0x1
+    add-int/lit8 v9, v9, 0x1
 
-    move v0, v5
-
-    const v5, -0xf5f5f6
+    move v5, v10
 
     const/high16 v11, 0x41400000    # 12.0f
 
-    const/4 v14, -0x1
+    const/4 v13, -0x1
 
-    const/4 v15, -0x2
+    const/4 v14, -0x2
 
     goto :goto_0
 
     .line 219
     :cond_0
-    new-instance v0, Landroid/widget/HorizontalScrollView;
+    new-instance v4, Landroid/widget/HorizontalScrollView;
 
-    invoke-direct {v0, v2}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v2}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
 
     .line 220
-    const/4 v8, 0x0
+    const/4 v5, 0x0
 
-    invoke-virtual {v0, v8}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
+    invoke-virtual {v4, v5}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
     .line 221
-    invoke-virtual {v0, v6}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
+    invoke-virtual {v4, v0}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
     .line 222
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v6, -0x1
+    const/4 v5, -0x1
 
-    const/4 v11, -0x2
+    const/4 v10, -0x2
 
-    invoke-direct {v5, v6, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v5, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 223
-    const/4 v6, 0x6
+    const/4 v5, 0x6
 
-    invoke-static {v2, v6}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v5}, Lcom/termux/app/ux/UxAskAi;->dp(Landroid/content/Context;I)I
 
-    move-result v6
+    move-result v5
 
-    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v5, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 224
-    invoke-virtual {v7, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 227
     new-instance v0, Landroid/widget/ScrollView;
@@ -1882,31 +1886,29 @@
     invoke-virtual {v0, v7}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
     .line 230
-    new-instance v5, Landroid/app/AlertDialog$Builder;
+    new-instance v4, Landroid/app/AlertDialog$Builder;
 
-    invoke-direct {v5, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 231
-    const-string v6, "\u95ee AI"
+    const-string v5, "\u95ee AI"
 
-    invoke-virtual {v5, v6}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    move-result-object v5
+    move-result-object v4
 
     .line 232
-    invoke-virtual {v5, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v4, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v7
 
     new-instance v0, Lcom/termux/app/ux/UxAskAi$2;
 
+    move-object/from16 v4, p2
+
     move-object v5, v3
 
-    move-object v6, v4
-
     move-object/from16 v3, p1
-
-    move-object/from16 v4, p2
 
     invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxAskAi$2;-><init>(Landroid/widget/EditText;Lcom/termux/app/TermuxActivity;Landroid/content/Context;Ljava/lang/String;Landroid/widget/CheckBox;Landroid/widget/EditText;)V
 

@@ -886,12 +886,12 @@
 
     if-eqz v0, :cond_3
 
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     goto :goto_2
 
     :cond_3
-    const v2, -0xf5f5f6
+    sget v2, Lcom/termux/app/ux/UxTokens;->INK:I
 
     :goto_2
     const/high16 v3, 0x42c60000    # 99.0f
@@ -929,7 +929,7 @@
 .end method
 
 .method private resolveTheme()V
-    .locals 3
+    .locals 2
 
     .line 317
     invoke-virtual {p0}, Lcom/termux/app/ux/UxAutomationDrawer;->getResources()Landroid/content/res/Resources;
@@ -945,7 +945,7 @@
     .line 319
     const-string v0, "termuxActivityDrawerImageTint"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->themeColor(Ljava/lang/String;I)I
 
@@ -956,9 +956,9 @@
     .line 320
     const-string v0, "uxTextSecondary"
 
-    const v2, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxAutomationDrawer;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -966,6 +966,8 @@
 
     .line 321
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->themeColor(Ljava/lang/String;I)I
 
@@ -976,7 +978,7 @@
     .line 322
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->themeColor(Ljava/lang/String;I)I
 
@@ -987,7 +989,7 @@
     .line 323
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAutomationDrawer;->themeColor(Ljava/lang/String;I)I
 

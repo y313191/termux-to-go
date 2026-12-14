@@ -4,11 +4,11 @@
 
 
 # static fields
-.field private static final COLOR_BG:I = -0xf5f5f6
+.field private static final COLOR_BG:I
 
-.field private static final COLOR_FRAME:I = -0x1
+.field private static final COLOR_FRAME:I
 
-.field private static final COLOR_INNER:I = -0x757576
+.field private static final COLOR_INNER:I
 
 
 # instance fields
@@ -22,6 +22,27 @@
 
 
 # direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 20
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/UxOpenCodeIcon;->COLOR_BG:I
+
+    .line 21
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    sput v0, Lcom/termux/app/ux/UxOpenCodeIcon;->COLOR_INNER:I
+
+    .line 22
+    sget v0, Lcom/termux/app/ux/UxTokens;->ON_INK:I
+
+    sput v0, Lcom/termux/app/ux/UxOpenCodeIcon;->COLOR_FRAME:I
+
+    return-void
+.end method
+
 .method public constructor <init>(Landroid/content/Context;)V
     .locals 1
 
@@ -166,7 +187,7 @@
     .line 54
     iget-object v2, v0, Lcom/termux/app/ux/UxOpenCodeIcon;->paint:Landroid/graphics/Paint;
 
-    const v3, -0xf5f5f6
+    sget v3, Lcom/termux/app/ux/UxOpenCodeIcon;->COLOR_BG:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
@@ -180,7 +201,7 @@
     .line 58
     iget-object v2, v0, Lcom/termux/app/ux/UxOpenCodeIcon;->paint:Landroid/graphics/Paint;
 
-    const v3, -0x757576
+    sget v3, Lcom/termux/app/ux/UxOpenCodeIcon;->COLOR_INNER:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
@@ -278,7 +299,7 @@
     .line 66
     iget-object v2, v0, Lcom/termux/app/ux/UxOpenCodeIcon;->paint:Landroid/graphics/Paint;
 
-    const/4 v3, -0x1
+    sget v3, Lcom/termux/app/ux/UxOpenCodeIcon;->COLOR_FRAME:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 

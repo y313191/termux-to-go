@@ -22,28 +22,66 @@ public final class UxTokens {
     // ---------------------------------------------------------------- colour
 
     /** Page background. */
-    public static final int BG = 0xFFF5F5F5;
+    public static int BG = 0xFFF5F5F5;
     /** Card / panel surface. */
-    public static final int SURFACE = 0xFFFFFFFF;
+    public static int SURFACE = 0xFFFFFFFF;
     /** Secondary block, skeleton, chart fill. */
-    public static final int SURFACE_2 = 0xFFEEEEEE;
+    public static int SURFACE_2 = 0xFFEEEEEE;
     /** Hairline borders and dividers. */
-    public static final int BORDER = 0xFFE4E4E7;
+    public static int BORDER = 0xFFE4E4E7;
     /** Primary text and the black block fill. */
-    public static final int INK = 0xFF0A0A0A;
+    public static int INK = 0xFF0A0A0A;
     /** Secondary dark block. */
-    public static final int INK_2 = 0xFF1A1A1A;
+    public static int INK_2 = 0xFF1A1A1A;
     /** Muted text, axes, placeholders. */
-    public static final int MUTED = 0xFF8A8A8A;
+    public static int MUTED = 0xFF8A8A8A;
     /** On-ink text. */
-    public static final int ON_INK = 0xFFFFFFFF;
+    public static int ON_INK = 0xFFFFFFFF;
     /** The only chromatic colour: live dots, errors, unsaved marks (<1% area). */
     public static final int DANGER = 0xFFFF6B35;
 
+    private static boolean night;
+
+    /** True when the dark palette is active. */
+    public static boolean isNight() {
+        return night;
+    }
+
+    /**
+     * Swaps the whole palette. Must run before any page or view is created; call sites are
+     * {@code UxDarkModeHelper.nightMode()}, which {@code UxShellActivity.onCreate} invokes first.
+     */
+    public static void applyNight(boolean dark) {
+        night = dark;
+        if (dark) {
+            BG = 0xFF0F0F10;
+            SURFACE = 0xFF1A1A1C;
+            SURFACE_2 = 0xFF26262A;
+            BORDER = 0xFF2E2E32;
+            INK = 0xFFF1F1F2;
+            INK_2 = 0xFFDCDCDE;
+            MUTED = 0xFF9A9A9F;
+            ON_INK = 0xFF0F0F10;
+            PRESS = 0xFF222226;
+            TRACK = 0xFF26262A;
+        } else {
+            BG = 0xFFF5F5F5;
+            SURFACE = 0xFFFFFFFF;
+            SURFACE_2 = 0xFFEEEEEE;
+            BORDER = 0xFFE4E4E7;
+            INK = 0xFF0A0A0A;
+            INK_2 = 0xFF1A1A1A;
+            MUTED = 0xFF8A8A8A;
+            ON_INK = 0xFFFFFFFF;
+            PRESS = 0xFFF0F0F0;
+            TRACK = 0xFFEEEEEE;
+        }
+    }
+
     /** Pressed / hovered fill for outline controls. */
-    public static final int PRESS = 0xFFF0F0F0;
+    public static int PRESS = 0xFFF0F0F0;
     /** Track behind progress bars and rings. */
-    public static final int TRACK = 0xFFEEEEEE;
+    public static int TRACK = 0xFFEEEEEE;
 
     // --------------------------------------------------------------- metrics
 

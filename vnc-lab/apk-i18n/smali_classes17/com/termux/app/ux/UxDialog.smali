@@ -255,7 +255,7 @@
     .line 144
     const-string v9, "uxText"
 
-    const v10, -0xf5f5f6
+    sget v10, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-static {v0, v9, v10}, Lcom/termux/app/ux/UxDialog;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -264,7 +264,7 @@
     .line 145
     const-string v10, "uxTextSecondary"
 
-    const v11, -0x757576
+    sget v11, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-static {v0, v10, v11}, Lcom/termux/app/ux/UxDialog;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -750,7 +750,7 @@
     .line 59
     const-string v3, "uxText"
 
-    const v4, -0xf5f5f6
+    sget v4, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-static {p0, v3, v4}, Lcom/termux/app/ux/UxDialog;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -759,7 +759,7 @@
     .line 60
     const-string v4, "uxTextSecondary"
 
-    const v5, -0x757576
+    sget v5, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-static {p0, v4, v5}, Lcom/termux/app/ux/UxDialog;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -984,7 +984,7 @@
     .line 289
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-static {p0, v0, v1}, Lcom/termux/app/ux/UxDialog;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -1077,7 +1077,7 @@
     .line 304
     const-string p1, "uxBg"
 
-    const v0, -0xa0a0b
+    sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-static {p0, p1, v0}, Lcom/termux/app/ux/UxDialog;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 

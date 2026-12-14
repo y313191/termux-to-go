@@ -3,6 +3,7 @@ package com.termux.app.ux;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
@@ -76,15 +77,38 @@ public final class UxDarkModeHelper {
                 .apply();
     }
 
+    /** True when the user explicitly pinned dark. */
     public static boolean forceDark(Context c) {
-        // The monochrome redesign is light-only: a dark variant would break the
-        // single palette, so the flag is pinned regardless of what was stored.
-        return false;
+        return pick(c) == PICK_DARK;
     }
 
-    /** Night mode to hand to AppCompatDelegate (always light). */
+    /**
+     * Night mode for AppCompatDelegate. Also refreshes the {@link UxTokens} palette, because the
+     * page code paints with those values instead of reading theme attributes. Called first thing
+     * in {@code UxShellActivity.onCreate}, so it always lands before any view is built.
+     */
     public static int nightMode(Context c) {
-        return MODE_NIGHT_NO;
+        int chosen = pick(c);
+        int mode = chosen == PICK_DARK ? MODE_NIGHT_YES
+                : (chosen == PICK_LIGHT ? MODE_NIGHT_NO : MODE_NIGHT_FOLLOW_SYSTEM);
+        UxTokens.applyNight(resolveDark(c, mode));
+        return mode;
+    }
+
+    /** Whether the given AppCompat night mode results in a dark UI right now. */
+    private static boolean resolveDark(Context c, int mode) {
+        if (mode == MODE_NIGHT_YES) {
+            return true;
+        }
+        if (mode == MODE_NIGHT_NO) {
+            return false;
+        }
+        try {
+            int ui = c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return ui == Configuration.UI_MODE_NIGHT_YES;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** Called at the end of UxSettingsPage.onCreate. */
@@ -136,7 +160,7 @@ public final class UxDarkModeHelper {
         style(act, title, "UxCardTitle", 17, textMain);
 
         final TextView desc = new TextView(act);
-        desc.setText("浅色（固定）· 中性灰阶，无深色变体");
+        desc.setText(DESCS[pick(act)]);
         style(act, desc, "UxCardBody", 12, textDim);
 
         texts.addView(title, new LinearLayout.LayoutParams(-1, -2));
@@ -147,13 +171,24 @@ public final class UxDarkModeHelper {
         pill.setTextSize(12);
         pill.setGravity(Gravity.CENTER);
         pill.setTextColor(UxTokens.ON_INK);
-        pill.setText("浅色");
+        pill.setText(pillText(act));
         pill.setTypeface(UxTokens.titleFace());
         pill.setPadding(dp(act, 14), dp(act, 7), dp(act, 14), dp(act, 7));
         GradientDrawable pillBg = new GradientDrawable();
         pillBg.setCornerRadius(dp(act, 999));
         pillBg.setColor(UxTokens.INK);
         pill.setBackground(pillBg);
+
+        pill.setClickable(true);
+        pill.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                showMenu(act, pill, new Runnable() {
+                    public void run() {
+                        apply(act);
+                    }
+                });
+            }
+        });
 
         LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(-2, -2);
         pillLp.leftMargin = dp(act, 10);

@@ -109,40 +109,44 @@
     iput-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
 
     .line 200
-    const p1, -0xa0a0b
+    sget p1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cBg:I
 
     .line 201
-    const/4 p1, -0x1
+    sget p1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cCard:I
 
     .line 202
-    const p1, -0x1b1b19
+    sget p1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cStroke:I
 
     .line 203
-    const p1, -0xf5f5f6
+    sget p1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cText:I
 
     .line 204
-    const v0, -0x757576
+    sget p1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    iput v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
+    iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
     .line 205
-    const-string v0, "uxAccent"
+    const-string p1, "uxAccent"
 
-    invoke-direct {p0, v0, p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->themeColor(Ljava/lang/String;I)I
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
 
-    move-result v0
+    invoke-direct {p0, p1, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->themeColor(Ljava/lang/String;I)I
 
-    iput v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
+    move-result p1
+
+    iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
     .line 206
+    sget p1, Lcom/termux/app/ux/UxTokens;->INK:I
+
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cOk:I
 
     .line 208
@@ -982,7 +986,7 @@
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     .line 274
-    const v5, -0x111112
+    sget v5, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     invoke-virtual {v3, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
@@ -1600,7 +1604,7 @@
     invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     .line 371
-    const v5, -0xf5f5f6
+    sget v5, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 

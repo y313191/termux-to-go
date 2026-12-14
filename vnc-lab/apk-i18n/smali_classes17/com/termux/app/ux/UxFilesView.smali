@@ -15,31 +15,31 @@
 
 
 # static fields
-.field private static final F_ACCENT:I = -0xf5f5f6
+.field private static final F_ACCENT:I
 
-.field private static final F_CARD_DARK:I = -0x1
+.field private static final F_CARD_DARK:I
 
-.field private static final F_CARD_LIGHT:I = -0x1
+.field private static final F_CARD_LIGHT:I
 
-.field private static final F_DIM_DARK:I = -0x757576
+.field private static final F_DIM_DARK:I
 
-.field private static final F_DIM_LIGHT:I = -0x757576
+.field private static final F_DIM_LIGHT:I
 
-.field private static final F_INPUT_DARK:I = -0x111112
+.field private static final F_INPUT_DARK:I
 
-.field private static final F_INPUT_LIGHT:I = -0x111112
+.field private static final F_INPUT_LIGHT:I
 
-.field private static final F_PAGE_DARK:I = -0xa0a0b
+.field private static final F_PAGE_DARK:I
 
-.field private static final F_PAGE_LIGHT:I = -0xa0a0b
+.field private static final F_PAGE_LIGHT:I
 
-.field private static final F_STROKE_DARK:I = -0x1b1b19
+.field private static final F_STROKE_DARK:I
 
-.field private static final F_STROKE_LIGHT:I = -0x1b1b19
+.field private static final F_STROKE_LIGHT:I
 
-.field private static final F_TEXT_DARK:I = -0xf5f5f6
+.field private static final F_TEXT_DARK:I
 
-.field private static final F_TEXT_LIGHT:I = -0xf5f5f6
+.field private static final F_TEXT_LIGHT:I
 
 .field private static final K_ASC:Ljava/lang/String; = "sort_asc"
 
@@ -215,6 +215,77 @@
 
 
 # direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 75
+    sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_PAGE_DARK:I
+
+    .line 76
+    sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_PAGE_LIGHT:I
+
+    .line 77
+    sget v0, Lcom/termux/app/ux/UxTokens;->SURFACE:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_CARD_DARK:I
+
+    .line 78
+    sget v0, Lcom/termux/app/ux/UxTokens;->SURFACE:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_CARD_LIGHT:I
+
+    .line 79
+    sget v0, Lcom/termux/app/ux/UxTokens;->BORDER:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_STROKE_DARK:I
+
+    .line 80
+    sget v0, Lcom/termux/app/ux/UxTokens;->BORDER:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_STROKE_LIGHT:I
+
+    .line 81
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_TEXT_DARK:I
+
+    .line 82
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_TEXT_LIGHT:I
+
+    .line 83
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_DIM_DARK:I
+
+    .line 84
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_DIM_LIGHT:I
+
+    .line 85
+    sget v0, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_INPUT_DARK:I
+
+    .line 86
+    sget v0, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_INPUT_LIGHT:I
+
+    .line 87
+    sget v0, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    sput v0, Lcom/termux/app/ux/UxFilesView;->F_ACCENT:I
+
+    return-void
+.end method
+
 .method public constructor <init>(Lcom/termux/app/ux/UxShellActivity;)V
     .locals 5
 
@@ -1495,9 +1566,9 @@
     .line 623
     iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
 
-    const/4 v10, -0x1
+    sget v2, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
-    invoke-virtual {v1, v10}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 624
     iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
@@ -1554,9 +1625,9 @@
 
     iget-object v4, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    .line 629
-    const v5, -0xf5f5f6
+    sget v5, Lcom/termux/app/ux/UxTokens;->INK:I
 
+    .line 629
     const/16 v6, 0x3e7
 
     invoke-static {v4, v5, v6}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
@@ -1610,7 +1681,9 @@
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v2, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v3, -0x1
+
+    invoke-direct {v2, v3, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -1702,7 +1775,7 @@
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
     .line 435
-    const v6, -0xf5f5f6
+    sget v6, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2162,15 +2235,15 @@
     invoke-virtual {v0, v2, v1, v4, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 706
-    const v2, -0x1b1b19
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
-    const/4 v4, -0x1
+    sget v4, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     const/16 v5, 0x3e7
 
     const/4 v6, 0x1
 
-    invoke-direct {p0, v4, v5, v6, v2}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {p0, v2, v5, v6, v4}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v2
 
@@ -2498,7 +2571,7 @@
     .line 652
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
 
-    const v2, -0xf5f5f6
+    sget v2, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2755,7 +2828,7 @@
     .line 501
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 v3, 0x3e7
 
@@ -3355,7 +3428,7 @@
     .line 834
     iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     const/16 v3, 0x3e7
 
@@ -5674,12 +5747,12 @@
 
     if-eqz p1, :cond_0
 
-    const p1, -0xf5f5f6
+    sget p1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     goto :goto_0
 
     :cond_0
-    const p1, -0x757576
+    sget p1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_0
     return p1
@@ -6738,19 +6811,17 @@
     :goto_1
     aget-object v3, p1, v1
 
-    const v4, -0xf5f5f6
-
     if-eqz v2, :cond_1
 
-    const/4 v5, -0x1
+    sget v4, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     goto :goto_2
 
     :cond_1
-    move v5, v4
+    sget v4, Lcom/termux/app/ux/UxTokens;->INK:I
 
     :goto_2
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1906
     aget-object v3, p1, v1
@@ -6759,17 +6830,17 @@
 
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
-    move-result-object v5
+    move-result-object v4
 
     goto :goto_3
 
     :cond_2
     invoke-static {}, Lcom/termux/app/ux/UxTokens;->bodyFace()Landroid/graphics/Typeface;
 
-    move-result-object v5
+    move-result-object v4
 
     :goto_3
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 1907
     const/16 v3, 0x3e7
@@ -6777,9 +6848,11 @@
     if-eqz v2, :cond_3
 
     .line 1908
-    iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    invoke-static {v5, v4, v3}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+    sget v5, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    invoke-static {v4, v5, v3}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v3
 
@@ -6789,7 +6862,7 @@
     :cond_3
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    const v5, -0x111112
+    sget v5, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     invoke-static {v4, v5, v3}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
@@ -7703,12 +7776,12 @@
     .line 886
     if-eqz v4, :cond_9
 
-    const v5, -0xf5f5f6
+    sget v5, Lcom/termux/app/ux/UxTokens;->INK:I
 
     goto :goto_5
 
     :cond_9
-    const v5, -0x757576
+    sget v5, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_5
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setTextColor(I)V
@@ -7878,12 +7951,12 @@
     :goto_2
     if-eqz v5, :cond_3
 
-    const/4 v6, -0x1
+    sget v6, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     goto :goto_3
 
     :cond_3
-    const v6, -0x757576
+    sget v6, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_3
     invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
@@ -7911,7 +7984,7 @@
     .line 539
     iget-object v6, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    const v7, -0xf5f5f6
+    sget v7, Lcom/termux/app/ux/UxTokens;->INK:I
 
     const/16 v8, 0x3e7
 
@@ -8016,8 +8089,18 @@
     iput-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
     .line 294
-    const v0, -0xa0a0b
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
+    if-eqz v0, :cond_0
+
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_PAGE_DARK:I
+
+    goto :goto_0
+
+    :cond_0
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_PAGE_LIGHT:I
+
+    :goto_0
     const-string v1, "uxBg"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
@@ -8027,8 +8110,18 @@
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->pageBg:I
 
     .line 295
-    const/4 v0, -0x1
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
+    if-eqz v0, :cond_1
+
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_CARD_DARK:I
+
+    goto :goto_1
+
+    :cond_1
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_CARD_LIGHT:I
+
+    :goto_1
     const-string v1, "uxSurface"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
@@ -8038,8 +8131,18 @@
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
 
     .line 296
-    const v0, -0x1b1b19
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
+    if-eqz v0, :cond_2
+
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_STROKE_DARK:I
+
+    goto :goto_2
+
+    :cond_2
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_STROKE_LIGHT:I
+
+    :goto_2
     const-string v1, "uxDivider"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
@@ -8049,33 +8152,63 @@
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
 
     .line 297
-    const-string v0, "uxText"
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
-    const v1, -0xf5f5f6
+    if-eqz v0, :cond_3
 
-    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_TEXT_DARK:I
+
+    goto :goto_3
+
+    :cond_3
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_TEXT_LIGHT:I
+
+    :goto_3
+    const-string v1, "uxText"
+
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
 
     .line 298
-    const v0, -0x757576
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
-    const-string v2, "uxTextSecondary"
+    if-eqz v0, :cond_4
 
-    invoke-direct {p0, v2, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_DIM_DARK:I
+
+    goto :goto_4
+
+    :cond_4
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_DIM_LIGHT:I
+
+    :goto_4
+    const-string v1, "uxTextSecondary"
+
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
     .line 299
-    const v0, -0x111112
+    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
-    const-string v2, "uxInputBg"
+    if-eqz v0, :cond_5
 
-    invoke-direct {p0, v2, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_INPUT_DARK:I
+
+    goto :goto_5
+
+    :cond_5
+    sget v0, Lcom/termux/app/ux/UxFilesView;->F_INPUT_LIGHT:I
+
+    :goto_5
+    const-string v1, "uxInputBg"
+
+    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -8083,6 +8216,8 @@
 
     .line 300
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxFilesView;->F_ACCENT:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
@@ -8093,7 +8228,9 @@
     .line 301
     iget v0, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
 
-    if-ne v0, v1, :cond_1
+    sget v1, Lcom/termux/app/ux/UxFilesView;->F_ACCENT:I
+
+    if-ne v0, v1, :cond_7
 
     .line 303
     :try_start_0
@@ -8118,7 +8255,7 @@
     move-result v0
 
     .line 304
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_6
 
     .line 305
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -8136,16 +8273,16 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 308
-    :cond_0
-    goto :goto_0
+    :cond_6
+    goto :goto_6
 
     .line 307
     :catchall_0
     move-exception v0
 
     .line 310
-    :cond_1
-    :goto_0
+    :cond_7
+    :goto_6
     return-void
 .end method
 
@@ -8233,7 +8370,7 @@
 .end method
 
 .method private roundIcon(Landroid/view/View;Landroid/view/View$OnClickListener;)Landroid/view/View;
-    .locals 7
+    .locals 6
 
     .line 478
     new-instance v0, Landroid/widget/FrameLayout;
@@ -8243,15 +8380,15 @@
     invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     .line 479
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
-    const/4 v2, -0x1
+    sget v2, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     const/16 v3, 0xa
 
     const/4 v4, 0x1
 
-    invoke-direct {p0, v2, v3, v4, v1}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {p0, v1, v3, v4, v2}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v1
 
@@ -8259,19 +8396,19 @@
     nop
 
     .line 481
-    new-instance v3, Landroid/graphics/drawable/RippleDrawable;
+    new-instance v2, Landroid/graphics/drawable/RippleDrawable;
 
-    const/high16 v5, 0x14000000
+    const/high16 v3, 0x14000000
 
-    invoke-static {v5}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    move-result-object v5
+    move-result-object v3
 
-    const/4 v6, 0x0
+    const/4 v5, 0x0
 
-    invoke-direct {v3, v5, v1, v6}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v2, v3, v1, v5}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {v0, v3}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 482
     const/high16 v1, 0x3f800000    # 1.0f
@@ -8286,6 +8423,8 @@
 
     .line 483
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v2, -0x1
 
     invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
@@ -8477,7 +8616,7 @@
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 690
-    const p1, -0xf5f5f6
+    sget p1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 

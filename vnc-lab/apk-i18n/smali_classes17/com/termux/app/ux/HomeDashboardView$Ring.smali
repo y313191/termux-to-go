@@ -74,7 +74,7 @@
     iput-object p1, p0, Lcom/termux/app/ux/HomeDashboardView$Ring;->oval:Landroid/graphics/RectF;
 
     .line 601
-    const p1, -0xf5f5f6
+    sget p1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     iput p1, p0, Lcom/termux/app/ux/HomeDashboardView$Ring;->color:I
 

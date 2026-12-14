@@ -1088,7 +1088,7 @@
     invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 227
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 v3, 0x3e7
 
@@ -1332,7 +1332,7 @@
     .line 263
     iget v2, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
 
-    const v3, -0xf5f5f6
+    sget v3, Lcom/termux/app/ux/UxTokens;->INK:I
 
     const-string v4, "\u53d6\u6d88"
 
@@ -1684,7 +1684,7 @@
     invoke-virtual {v0, p2}, Landroid/widget/EditText;->setInputType(I)V
 
     .line 788
-    const p1, -0x111112
+    sget p1, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 p2, 0xa
 
@@ -1859,7 +1859,7 @@
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 437
-    const v5, -0x111112
+    sget v5, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 v6, 0xa
 
@@ -3147,7 +3147,7 @@
     .line 836
     iget-object p3, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const p4, -0xf5f5f6
+    sget p4, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-static {p3, p4, p1}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
@@ -3522,12 +3522,12 @@
     :cond_0
     if-eqz p2, :cond_1
 
-    const/4 v0, -0x1
+    sget v0, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     goto :goto_0
 
     :cond_1
-    const v0, -0x757576
+    sget v0, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_0
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
@@ -3555,7 +3555,7 @@
     .line 334
     iget-object v0, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     const/16 v2, 0x3e7
 
@@ -3726,7 +3726,7 @@
 .end method
 
 .method private resolveTheme()V
-    .locals 3
+    .locals 2
 
     .line 746
     iget-object v0, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
@@ -3744,7 +3744,7 @@
     .line 748
     const-string v0, "uxBg"
 
-    const v1, -0xa0a0b
+    sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
@@ -3755,7 +3755,7 @@
     .line 749
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
@@ -3766,7 +3766,7 @@
     .line 750
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
@@ -3777,7 +3777,7 @@
     .line 751
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
@@ -3788,9 +3788,9 @@
     .line 752
     const-string v0, "uxTextSecondary"
 
-    const v2, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -3799,9 +3799,9 @@
     .line 753
     const-string v0, "uxInputBg"
 
-    const v2, -0x111112
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -3809,6 +3809,8 @@
 
     .line 754
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 

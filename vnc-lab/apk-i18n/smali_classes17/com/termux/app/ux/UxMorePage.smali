@@ -269,7 +269,7 @@
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 151
-    const p2, -0x757576
+    sget p2, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -358,7 +358,7 @@
     .line 181
     const-string v0, "uxBg"
 
-    const v1, -0xa0a0b
+    sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxMorePage;->themeColor(Ljava/lang/String;I)I
 
@@ -369,7 +369,7 @@
     .line 182
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxMorePage;->themeColor(Ljava/lang/String;I)I
 
@@ -380,7 +380,7 @@
     .line 183
     const-string v0, "uxTextSecondary"
 
-    const v1, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxMorePage;->themeColor(Ljava/lang/String;I)I
 
@@ -411,7 +411,7 @@
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 173
-    const p1, -0x757576
+    sget p1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -758,7 +758,7 @@
     invoke-virtual {p2, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 68
-    const v1, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-virtual {p2, v1}, Landroid/widget/TextView;->setTextColor(I)V
 

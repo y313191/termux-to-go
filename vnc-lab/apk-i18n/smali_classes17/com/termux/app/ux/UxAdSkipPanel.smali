@@ -239,7 +239,7 @@
     .line 638
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const v2, -0xf5f5f6
+    sget v2, Lcom/termux/app/ux/UxTokens;->INK:I
 
     const/16 v3, 0x3e7
 
@@ -1103,7 +1103,7 @@
     .line 301
     iget-object v6, p0, Lcom/termux/app/ux/UxAdSkipPanel;->countVal:Landroid/widget/TextView;
 
-    const v9, -0xf5f5f6
+    sget v9, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v6, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -1269,7 +1269,7 @@
     .line 334
     iget-object v3, p0, Lcom/termux/app/ux/UxAdSkipPanel;->lastTimeVal:Landroid/widget/TextView;
 
-    const v4, -0x111112
+    sget v4, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 v6, 0xa
 
@@ -1951,7 +1951,7 @@
     goto :goto_0
 
     :cond_0
-    const v2, -0x757576
+    sget v2, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     :goto_0
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
@@ -2036,31 +2036,29 @@
     .line 526
     iget-object v1, p0, Lcom/termux/app/ux/UxAdSkipPanel;->switchBtn:Landroid/widget/TextView;
 
-    const v5, -0xf5f5f6
-
     if-eqz v0, :cond_5
 
-    move v6, v5
+    sget v5, Lcom/termux/app/ux/UxTokens;->INK:I
 
     goto :goto_5
 
     :cond_5
-    const/4 v6, -0x1
+    sget v5, Lcom/termux/app/ux/UxTokens;->ON_INK:I
 
     :goto_5
-    invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 527
     iget-object v1, p0, Lcom/termux/app/ux/UxAdSkipPanel;->switchBtn:Landroid/widget/TextView;
 
-    const/16 v6, 0x3e7
+    const/16 v5, 0x3e7
 
     if-eqz v0, :cond_6
 
     .line 528
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v0, v6}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v0, v5}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
@@ -2070,7 +2068,9 @@
     :cond_6
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipPanel;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-static {v0, v5, v6}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+    sget v6, Lcom/termux/app/ux/UxTokens;->INK:I
+
+    invoke-static {v0, v6, v5}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
@@ -2384,7 +2384,7 @@
 .end method
 
 .method private resolveTheme()V
-    .locals 3
+    .locals 2
 
     .line 578
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipPanel;->act:Lcom/termux/app/ux/UxShellActivity;
@@ -2402,7 +2402,7 @@
     .line 580
     const-string v0, "uxBg"
 
-    const v1, -0xa0a0b
+    sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2413,7 +2413,7 @@
     .line 581
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2424,7 +2424,7 @@
     .line 582
     const-string v0, "uxDivider"
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2435,7 +2435,7 @@
     .line 583
     const-string v0, "uxText"
 
-    const v1, -0xf5f5f6
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2446,9 +2446,9 @@
     .line 584
     const-string v0, "uxTextSecondary"
 
-    const v2, -0x757576
+    sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
-    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -2456,6 +2456,8 @@
 
     .line 585
     const-string v0, "colorPrimary"
+
+    sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxAdSkipPanel;->themeColor(Ljava/lang/String;I)I
 
@@ -2533,7 +2535,7 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 377
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     const/16 v3, 0xa
 
@@ -2660,7 +2662,7 @@
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 400
-    const p3, -0xf5f5f6
+    sget p3, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
 

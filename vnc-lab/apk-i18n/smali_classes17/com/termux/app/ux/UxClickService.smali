@@ -1061,7 +1061,7 @@
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 789
-    const v2, -0x111112
+    sget v2, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 

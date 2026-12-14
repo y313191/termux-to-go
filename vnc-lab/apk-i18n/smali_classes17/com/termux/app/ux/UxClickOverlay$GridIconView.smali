@@ -76,7 +76,7 @@
 
     move-result v0
 
-    const v1, -0x1b1b19
+    sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-virtual {p2, v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
@@ -196,7 +196,7 @@
     add-float v13, v11, v6
 
     .line 888
-    const v14, -0xe5e5e6
+    sget v14, Lcom/termux/app/ux/UxTokens;->INK_2:I
 
     move-object/from16 v8, p0
 
@@ -213,7 +213,7 @@
 
     add-float v12, v10, v6
 
-    const v14, -0xf5f5f6
+    sget v14, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-direct/range {v8 .. v15}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tile(Landroid/graphics/Canvas;FFFFIF)V
 
@@ -235,7 +235,7 @@
     invoke-direct/range {v8 .. v15}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tile(Landroid/graphics/Canvas;FFFFIF)V
 
     .line 891
-    const v14, -0xf5f5f6
+    sget v14, Lcom/termux/app/ux/UxTokens;->INK:I
 
     move v10, v2
 

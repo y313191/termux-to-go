@@ -702,7 +702,7 @@
     .line 199
     const-string v0, "uxSurface"
 
-    const/4 v1, -0x1
+    sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
 
@@ -711,7 +711,7 @@
     .line 200
     const-string v1, "uxDivider"
 
-    const v2, -0x1b1b19
+    sget v2, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-direct {p0, v1, v2}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
 
@@ -720,7 +720,7 @@
     .line 201
     const-string v2, "uxTextSecondary"
 
-    const v3, -0x757576
+    sget v3, Lcom/termux/app/ux/UxTokens;->MUTED:I
 
     invoke-direct {p0, v2, v3}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
 

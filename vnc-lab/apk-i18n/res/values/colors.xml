@@ -349,9 +349,9 @@
     <color name="ux_danger">#ffff6b35</color>
     <color name="ux_accent">#ff0a0a0a</color>
     <color name="ux_accent_light">#ff0a0a0a</color>
-    <color name="ux_bg_dark">#fff5f5f5</color>
+    <color name="ux_bg_dark">#ff0f0f10</color>
     <color name="ux_bg_light">#fff5f5f5</color>
-    <color name="ux_divider_dark">#ffe4e4e7</color>
+    <color name="ux_divider_dark">#ff2e2e32</color>
     <color name="ux_divider_light">#ffe4e4e7</color>
     <color name="ux_file_archive">#ff8a8a8a</color>
     <color name="ux_file_code">#ff1a1a1a</color>
@@ -360,9 +360,9 @@
     <color name="ux_file_music">#ff8a8a8a</color>
     <color name="ux_file_text">#ff8a8a8a</color>
     <color name="ux_file_video">#ff8a8a8a</color>
-    <color name="ux_input_dark">#ffeeeeee</color>
+    <color name="ux_input_dark">#ff26262a</color>
     <color name="ux_input_light">#ffeeeeee</color>
-    <color name="ux_surface_dark">#ffffffff</color>
+    <color name="ux_surface_dark">#ff1a1a1c</color>
     <color name="ux_surface_light">#ffffffff</color>
     <color name="ux_term_item_bg">#ffe4e4e7</color>
     <color name="ux_term_line_dim">#ff8a8a8a</color>
@@ -375,9 +375,9 @@
     <color name="ux_term_prompt">#ff0a0a0a</color>
     <color name="ux_term_slab">#fff5f5f5</color>
     <color name="ux_term_slab_stroke">#ffe4e4e7</color>
-    <color name="ux_text_dark">#ff0a0a0a</color>
+    <color name="ux_text_dark">#fff1f1f2</color>
     <color name="ux_text_light">#ff0a0a0a</color>
-    <color name="ux_text_secondary_dark">#ff8a8a8a</color>
+    <color name="ux_text_secondary_dark">#ff9a9a9f</color>
     <color name="ux_text_secondary_light">#ff8a8a8a</color>
     <color name="white">#ffffffff</color>
 </resources>

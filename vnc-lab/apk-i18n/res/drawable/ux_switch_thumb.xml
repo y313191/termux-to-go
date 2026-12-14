@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 开关滑块：纯白圆点，带极淡描边保证在浅灰轨道上也看得清。 -->
+<!-- 开关滑块：用页面底色做反色，浅色模式下是白点、深色模式下是深点，
+     两种轨道上都能看清。 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="oval">
-            <solid android:color="#ffffffff" />
-            <stroke android:width="0.5dip" android:color="#22000000" />
+            <solid android:color="?uxBg" />
+            <stroke android:width="0.5dip" android:color="?uxDivider" />
             <size android:width="22.0dip" android:height="22.0dip" />
         </shape>
     </item>
