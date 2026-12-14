@@ -358,6 +358,22 @@ public final class UxDownloader {
         }
     }
 
+    /** Open a non-APK downloaded file with a chooser (MIME is guessed from the extension). */
+    public static void openFile(Context c, File f) {
+        try {
+            Uri uri = UxFileProvider.uriFor(c, f);
+            String mime = f.getName().toLowerCase(java.util.Locale.US).endsWith(".pdf")
+                    ? "application/pdf" : "*/*";
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(uri, mime);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(Intent.createChooser(intent, "打开文件"));
+        } catch (Throwable t) {
+            Toast.makeText(c, "打开失败：" + shortMsg(t), Toast.LENGTH_LONG).show();
+        }
+    }
+
     private static String shortMsg(Throwable t) {
         String m = t.getMessage();
         if (m == null || m.length() == 0) {

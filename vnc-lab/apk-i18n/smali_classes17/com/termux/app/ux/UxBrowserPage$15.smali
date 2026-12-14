@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 555
+    .line 597
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$15;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$15;->val$url:Ljava/lang/String;
@@ -47,19 +47,19 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 557
+    .line 599
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$15;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    .line 558
+    .line 600
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$15;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
@@ -67,7 +67,7 @@
 
     invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
 
-    .line 560
+    .line 602
     :cond_0
     return-void
 .end method

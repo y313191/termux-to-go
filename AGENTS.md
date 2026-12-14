@@ -565,6 +565,20 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **该设备调试注意**：截图经 Vision 看是 540 宽缩放图，`input tap` 要**×2 换算成 1080 实际坐标**；
   MIUI「已连接到无线调试」通知会盖住顶部 180px 且点击会跳开发者选项；adb 在弹窗/建断隧道时
   会掉线数秒。操作要分步 + 每步 dump 校验，别连续盲点。
+- **内嵌浏览器三大页面（2026-12-14 深夜，对标 Via）**：书签/下载/设置不再是弹窗列表，改成
+  **全屏页面**（`UxBrowserPages` 构建 View，浏览器 `showOverlay()` 放进 rootLayout 外的
+  `overlayHost` FrameLayout 覆盖层，盖住浏览器顶栏+底栏）。要点：
+  1. **全屏不是 Dialog**——`new Dialog(act)` 继承 Activity 的浮动主题，`setLayout(MATCH_PARENT)`
+     也压不掉，四周仍留遮罩+圆角。正确做法是浏览器页内加一个 MATCH_PARENT 的 FrameLayout 覆盖层
+     （root 从 LinearLayout 改成包一层 FrameLayout），页面 View 塞进去，`View.GONE/VISIBLE` 切换。
+  2. `UxBrowserPages.Host` 接口：`showPage(View)/closePage()` 由浏览器实现，页面内返回/关闭走
+     `close.run()` 回调（用 AtomicBoolean 防重复关闭）。
+  3. 物理返回键：`onBackPressed()` 先判 overlay 可见就 `hideOverlay()` 关页面，再走网页后退。
+  4. 书签页带 tab 栏（书签/历史/离线页面）+ 搜索过滤 + 编辑态底部（全选/移动/删除/打开/完成），
+     历史走独立 prefs `ux_browser_history`，书签走 `ux_browser_settings`/`items`。
+  5. `UxBrowserPages` 是 Host 之外的独立类，避免 UxBrowserPage 继续膨胀。
+  Via 参考：三个页面都是「顶栏返回+标题 + 内容 + 底部操作栏」全屏，书签页顶部还有 tab 栏和搜索框；
+  条目=圆形图标(首字母/文件类型)+标题(单行截断)+副标题(网址/大小)。
 - **内嵌浏览器按 Via 布局重做（2026-12-14 终版）**：顶栏=返回(离开浏览器)+地址栏(失焦显标题/聚焦显URL)+刷新；
   底栏=5 个纯图标「‹ › ⌂ [标签数方框] ⋯」，标签数用描边数字方框(22dp)表示，Via 同款；中间是新标签页
   (标题+搜索框+书签网格)。「更多」=底部弹出 Dialog，圆角把手 + 4×2 网格(书签/历史/下载/无痕/分享/添加书签/

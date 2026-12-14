@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 251
+    .line 262
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$6;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,32 +38,32 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 253
+    .line 264
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$6;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
     if-nez p1, :cond_0
 
-    .line 254
+    .line 265
     return-void
 
-    .line 256
+    .line 267
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$6;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$700(Lcom/termux/app/ux/UxBrowserPage;)Z
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Z
 
     move-result p1
 
     if-eqz p1, :cond_1
 
-    .line 257
+    .line 268
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$6;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
@@ -71,17 +71,17 @@
 
     goto :goto_0
 
-    .line 259
+    .line 270
     :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$6;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
     invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->reload()V
 
-    .line 261
+    .line 272
     :goto_0
     return-void
 .end method

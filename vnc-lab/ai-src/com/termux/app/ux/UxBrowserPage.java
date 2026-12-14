@@ -67,7 +67,7 @@ import org.mozilla.geckoview.GeckoView;
  * </ul>
  * This must live in onTouch — EditText consumes touches itself and never fires View.onClick.
  */
-public class UxBrowserPage extends UxBasePage {
+public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     private static final String HOME_URL = "https://www.bing.com/";
 
@@ -99,6 +99,7 @@ public class UxBrowserPage extends UxBasePage {
     private boolean incognito;
 
     private FrameLayout contentWrap;
+    private FrameLayout overlayHost;
     private View newTabView;
     private LinearLayout bottomBar;
     private ImageView navBack;
@@ -120,6 +121,8 @@ public class UxBrowserPage extends UxBasePage {
     private boolean loadRequested;
     /** Current page title (set by Gecko), used as the bookmark label when adding one. */
     private String currentTitle = "";
+    /** Last committed URL of the active tab (survives the address bar showing the title). */
+    private String lastUrl = "";
     /** Desktop (true) vs mobile (false) user-agent mode. */
     private boolean desktopUa;
 
@@ -130,6 +133,14 @@ public class UxBrowserPage extends UxBasePage {
     /** Ask the browser tab to load a URL the next time it is shown. */
     public static void requestOpenUrl(String url) {
         sPendingUrl = url;
+    }
+
+    /** Pending flag: the UA toggle came from the settings page, so reload on next show. */
+    private static boolean sPendingUaReload;
+
+    /** Ask the browser to re-read the UA pref and reload the page on next show. */
+    public static void requestUaReload() {
+        sPendingUaReload = true;
     }
 
     @Override
@@ -343,9 +354,40 @@ public class UxBrowserPage extends UxBasePage {
 
         buildBottomBar(ctx);
 
-        root = rootLayout;
+        FrameLayout rootFrame = new FrameLayout(ctx);
+        rootFrame.addView(rootLayout, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        // Full-screen overlay for the in-browser pages (bookmarks / downloads / settings), so they
+        // read as real pages (covering the browser chrome) rather than a floating dialog.
+        overlayHost = new FrameLayout(ctx);
+        overlayHost.setVisibility(View.GONE);
+        overlayHost.setBackgroundColor(pageBg);
+        rootFrame.addView(overlayHost, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        root = rootFrame;
         if (container != null) {
-            container.addView(rootLayout);
+            container.addView(rootFrame);
+        }
+    }
+
+    /** Show a full-screen in-browser page (bookmarks/downloads/settings) inside the overlay. */
+    public void showOverlay(View page) {
+        if (overlayHost == null) {
+            return;
+        }
+        overlayHost.removeAllViews();
+        overlayHost.addView(page, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        overlayHost.setVisibility(View.VISIBLE);
+    }
+
+    /** Close the overlay page and return to the browser. */
+    public void hideOverlay() {
+        if (overlayHost != null) {
+            overlayHost.setVisibility(View.GONE);
+            overlayHost.removeAllViews();
         }
     }
 
@@ -743,6 +785,9 @@ public class UxBrowserPage extends UxBasePage {
                 public void onLocationChange(GeckoSession s, String url,
                                              java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms,
                                              Boolean isSameDocument) {
+                    if (url != null && !url.isEmpty()) {
+                        lastUrl = url;
+                    }
                     refreshAddressDisplay();
                     updateNewTabVisibility();
                     if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
@@ -929,6 +974,17 @@ public class UxBrowserPage extends UxBasePage {
         // Consume a URL handed over from another page (update card etc.).
         String pending = sPendingUrl;
         sPendingUrl = null;
+        if (sPendingUaReload) {
+            sPendingUaReload = false;
+            desktopUa = uaPrefs().getBoolean("desktop", false);
+            applyUaMode();
+            if (session != null) {
+                try {
+                    session.reload();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
         if (pending != null && !pending.isEmpty() && session != null) {
             try {
                 session.loadUri(pending);
@@ -952,6 +1008,11 @@ public class UxBrowserPage extends UxBasePage {
 
     @Override
     public boolean onBackPressed() {
+        // An in-browser page (bookmarks/downloads/settings) is open: back closes it first.
+        if (overlayHost != null && overlayHost.getVisibility() == View.VISIBLE) {
+            hideOverlay();
+            return true;
+        }
         if (session != null && canGoBack) {
             session.goBack();
             return true;
@@ -1087,7 +1148,11 @@ public class UxBrowserPage extends UxBasePage {
         return false;
     }
 
-    private String currentUrl() {
+    @Override
+    public String currentUrl() {
+        if (lastUrl != null && !lastUrl.isEmpty() && !"about:blank".equals(lastUrl)) {
+            return lastUrl;
+        }
         try {
             if (address != null) {
                 String t = address.getText() == null ? "" : address.getText().toString().trim();
@@ -1098,6 +1163,39 @@ public class UxBrowserPage extends UxBasePage {
         } catch (Throwable ignored) {
         }
         return HOME_URL;
+    }
+
+    // ------------------------------------------------------------------ UxBrowserPages.Host
+
+    @Override
+    public void openUrl(String url) {
+        if (url != null && !url.isEmpty()) {
+            UxBrowserPage.requestOpenUrl(url);
+        }
+    }
+
+    @Override
+    public String currentTitle() {
+        return currentTitle;
+    }
+
+    @Override
+    public void showPage(View page) {
+        showOverlay(page);
+    }
+
+    @Override
+    public void closePage() {
+        hideOverlay();
+    }
+
+    @Override
+    public void download(String url) {
+        if (url == null || url.isEmpty()) {
+            return;
+        }
+        String name = UxDownloader.nameFromUrl(url);
+        UxDownloader.enqueue(activity.getApplicationContext(), url, name, false);
     }
 
     private void openInSystemBrowser(String url) {
@@ -1660,29 +1758,7 @@ public class UxBrowserPage extends UxBasePage {
     }
 
     private void showHistory() {
-        final String[] items = loadHistory();
-        if (items.length == 0) {
-            UxDialog.message(activity, "历史", "还没有浏览记录。\n开启无痕后不会记录历史。", null);
-            return;
-        }
-        String[] titles = new String[items.length];
-        final String[] urls = new String[items.length];
-        for (int i = 0; i < items.length; i++) {
-            int tab = items[i].indexOf('\t');
-            titles[i] = tab >= 0 ? items[i].substring(0, tab) : items[i];
-            urls[i] = tab >= 0 ? items[i].substring(tab + 1) : items[i];
-        }
-        UxDialog.list(activity, "历史", titles, urls, new UxDialog.RowClick() {
-            public void onClick(Dialog dlg, int index) {
-                if (session != null && index >= 0 && index < urls.length) {
-                    session.loadUri(urls[index]);
-                }
-            }
-        }, "关闭", "清空", new android.content.DialogInterface.OnClickListener() {
-            public void onClick(android.content.DialogInterface d, int which) {
-                historyPrefs().edit().remove("items").apply();
-            }
-        });
+        UxBrowserPages.showBookmarks(activity, this, 1);
     }
 
     private void toggleIncognito() {
@@ -1710,18 +1786,7 @@ public class UxBrowserPage extends UxBasePage {
     }
 
     private void showBrowserSettings() {
-        UxDialog.Opts opts = new UxDialog.Opts();
-        opts.positive = "清除数据";
-        opts.negative = "关闭";
-        opts.onPositive = new android.content.DialogInterface.OnClickListener() {
-            public void onClick(android.content.DialogInterface d, int which) {
-                historyPrefs().edit().remove("items").apply();
-                Toast.makeText(activity, "已清除浏览历史", Toast.LENGTH_SHORT).show();
-            }
-        };
-        UxDialog.message(activity, "浏览器设置",
-                "当前 UA：" + (desktopUa ? "电脑版" : "手机版") + "（用菜单里的「电脑模式」切换）\n"
-                        + "清除数据会删除浏览历史，不影响书签。", opts);
+        UxBrowserPages.showSettings(activity, this);
     }
 
     /** System selectable-item ripple so menu rows feel native in both palettes. */
@@ -1855,41 +1920,7 @@ public class UxBrowserPage extends UxBasePage {
     }
 
     private void showBookmarks() {
-        final String[] items = loadBookmarks();
-        if (items.length == 0) {
-            UxDialog.message(activity, "书签", "还没有书签。打开一个网页后，在 ⋮ 菜单里点「添加书签」。", null);
-            return;
-        }
-        String[] titles = new String[items.length];
-        String[] urls = new String[items.length];
-        for (int i = 0; i < items.length; i++) {
-            String it = items[i];
-            int tab = it.indexOf('\t');
-            titles[i] = tab >= 0 ? it.substring(0, tab) : it;
-            urls[i] = tab >= 0 ? it.substring(tab + 1) : it;
-            if (titles[i].isEmpty()) {
-                titles[i] = urls[i];
-            }
-        }
-        UxDialog.list(activity, "书签", titles, urls,
-                new UxDialog.RowClick() {
-                    @Override
-                    public void onClick(android.app.Dialog dlg, int index) {
-                        try {
-                            if (session != null) {
-                                session.loadUri(urls[index]);
-                            }
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                },
-                "关闭", "清空", new android.content.DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(android.content.DialogInterface d, int which) {
-                        saveBookmarks(new String[0]);
-                        Toast.makeText(activity, "已清空书签", Toast.LENGTH_SHORT).show();
-                    }
-                });
+        UxBrowserPages.showBookmarks(activity, this);
     }
 
     // ------------------------------------------------------------------ downloads
@@ -1907,55 +1938,10 @@ public class UxBrowserPage extends UxBasePage {
 
     /** Download manager: live task list with progress; tap a finished item to install/open. */
     private void showDownloads() {
-        final java.util.List<UxDownloader.Task> snapshot =
-                new java.util.ArrayList<UxDownloader.Task>(UxDownloader.tasks());
-        if (snapshot.isEmpty()) {
-            UxDialog.message(activity, "下载管理",
-                    "还没有下载任务。点网页里的文件链接，或用「下载当前链接」开始。", null);
-            return;
-        }
-        String[] names = new String[snapshot.size()];
-        String[] states = new String[snapshot.size()];
-        for (int i = 0; i < snapshot.size(); i++) {
-            names[i] = snapshot.get(i).name;
-            states[i] = describeTaskState(snapshot.get(i));
-        }
-        UxDialog.list(activity, "下载管理", names, states,
-                new UxDialog.RowClick() {
-                    @Override
-                    public void onClick(android.app.Dialog dlg, int index) {
-                        UxDownloader.Task t = snapshot.get(index);
-                        if (t.state == UxDownloader.DONE) {
-                            if (t.name.toLowerCase(Locale.US).endsWith(".apk")) {
-                                UxDownloader.installApk(activity, t.dest);
-                            } else {
-                                try {
-                                    android.content.Intent i = new android.content.Intent(
-                                            android.content.Intent.ACTION_VIEW);
-                                    i.setDataAndType(UxFileProvider.uriFor(activity, t.dest), "*/*");
-                                    i.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                                    activity.startActivity(i);
-                                } catch (Throwable ignored) {
-                                }
-                            }
-                        } else if (t.state == UxDownloader.RUNNING || t.state == UxDownloader.QUEUED) {
-                            UxDownloader.cancel(t);
-                            Toast.makeText(activity, "已取消下载", Toast.LENGTH_SHORT).show();
-                        } else {
-                            showDownloads(); // 失败/已取消：重开面板
-                        }
-                    }
-                },
-                "关闭", "清空已完成", new android.content.DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(android.content.DialogInterface d, int which) {
-                        UxDownloader.clearFinished();
-                        Toast.makeText(activity, "已清空", Toast.LENGTH_SHORT).show();
-                    }
-                });
+        UxBrowserPages.showDownloads(activity, this);
+        return;
     }
-
+    // kept for reference only; superseded by UxBrowserPages.showDownloads
     private static String describeTaskState(UxDownloader.Task t) {
         switch (t.state) {
             case UxDownloader.DONE:

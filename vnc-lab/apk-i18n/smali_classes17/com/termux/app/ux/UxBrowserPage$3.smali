@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 218
+    .line 229
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$3;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,14 +38,14 @@
 .method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .locals 0
 
-    .line 220
+    .line 231
     const/4 p1, 0x2
 
     if-eq p2, p1, :cond_1
 
     if-eqz p3, :cond_0
 
-    .line 221
+    .line 232
     invoke-virtual {p3}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result p1
@@ -56,20 +56,20 @@
 
     goto :goto_0
 
-    .line 225
+    .line 236
     :cond_0
     const/4 p1, 0x0
 
     return p1
 
-    .line 222
+    .line 233
     :cond_1
     :goto_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$3;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$300(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 223
+    .line 234
     const/4 p1, 0x1
 
     return p1

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1875
+    .line 1894
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$47;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$47;->val$urls:[Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/app/Dialog;I)V
     .locals 1
 
-    .line 1879
+    .line 1898
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$47;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -57,7 +57,7 @@
 
     if-eqz p1, :cond_0
 
-    .line 1880
+    .line 1899
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$47;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
@@ -72,15 +72,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1883
+    .line 1902
     :cond_0
     goto :goto_0
 
-    .line 1882
+    .line 1901
     :catchall_0
     move-exception p1
 
-    .line 1884
+    .line 1903
     :goto_0
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1924
+    .line 1943
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$snapshot:Ljava/util/List;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/app/Dialog;I)V
     .locals 2
 
-    .line 1927
+    .line 1946
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$snapshot:Ljava/util/List;
 
     invoke-interface {p1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -56,7 +56,7 @@
 
     check-cast p1, Lcom/termux/app/ux/UxDownloader$Task;
 
-    .line 1928
+    .line 1947
     iget p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
 
     const/4 v0, 0x2
@@ -65,7 +65,7 @@
 
     if-ne p2, v0, :cond_1
 
-    .line 1929
+    .line 1948
     iget-object p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->name:Ljava/lang/String;
 
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -82,7 +82,7 @@
 
     if-eqz p2, :cond_0
 
-    .line 1930
+    .line 1949
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p2, p2, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -93,7 +93,7 @@
 
     goto :goto_2
 
-    .line 1933
+    .line 1952
     :cond_0
     :try_start_0
     new-instance p2, Landroid/content/Intent;
@@ -102,7 +102,7 @@
 
     invoke-direct {p2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 1935
+    .line 1954
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -117,15 +117,15 @@
 
     invoke-virtual {p2, p1, v0}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 1936
+    .line 1955
     invoke-virtual {p2, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 1937
+    .line 1956
     const/high16 p1, 0x10000000
 
     invoke-virtual {p2, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 1938
+    .line 1957
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -136,15 +136,15 @@
 
     goto :goto_0
 
-    .line 1939
+    .line 1958
     :catchall_0
     move-exception p1
 
-    .line 1940
+    .line 1959
     :goto_0
     goto :goto_2
 
-    .line 1942
+    .line 1961
     :cond_1
     iget p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
 
@@ -156,7 +156,7 @@
 
     goto :goto_1
 
-    .line 1946
+    .line 1965
     :cond_2
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -164,12 +164,12 @@
 
     goto :goto_2
 
-    .line 1943
+    .line 1962
     :cond_3
     :goto_1
     invoke-static {p1}, Lcom/termux/app/ux/UxDownloader;->cancel(Lcom/termux/app/ux/UxDownloader$Task;)V
 
-    .line 1944
+    .line 1963
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -184,7 +184,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1948
+    .line 1967
     :goto_2
     return-void
 .end method
