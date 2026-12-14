@@ -36,6 +36,10 @@ public class UxVpnService extends VpnService {
     private EngineThread engineThread;
     private TrafficThread trafficThread;
     private String currentProfile = "";
+    /** Wall-clock start of the current session, 0 when none is running. */
+    private long sessionStart;
+    /** Guards against archiving the same session twice (stopTunnel then onDestroy). */
+    private boolean sessionRecorded;
 
     @Override
     public void onCreate() {
@@ -99,6 +103,8 @@ public class UxVpnService extends VpnService {
             return;
         }
         currentProfile = profile.name;
+        sessionStart = System.currentTimeMillis();
+        sessionRecorded = false;
         String user = intent == null ? null : intent.getStringExtra(EXTRA_USERNAME);
         String pass = intent == null ? null : intent.getStringExtra(EXTRA_PASSWORD);
         String key = intent == null ? null : intent.getStringExtra(EXTRA_KEY_PASSWORD);
@@ -244,6 +250,7 @@ public class UxVpnService extends VpnService {
                     return;
                 }
                 stopping = true;
+                recordSession();
                 UxVpnState.log(UxVpnService.this, "FAILURE: " + message);
                 UxVpnState.set(UxVpnService.this, UxVpnState.ERROR, message, currentProfile);
                 stopClient();
@@ -269,6 +276,7 @@ public class UxVpnService extends VpnService {
                     return;
                 }
                 stopping = true;
+                recordSession();
                 UxVpnState.set(UxVpnService.this, UxVpnState.OFF,
                         "会话已由引擎关闭", currentProfile);
                 try {
@@ -278,6 +286,34 @@ public class UxVpnService extends VpnService {
                 stopSelf();
             }
         });
+    }
+
+    /**
+     * Archive the finished session into {@link UxVpnHistory} and zero the live counters, so a
+     * paused/disconnected page never keeps showing the previous session's numbers.
+     */
+    private void recordSession() {
+        if (sessionRecorded) {
+            return;
+        }
+        sessionRecorded = true;
+        long in = UxVpnState.bytesIn(this);
+        long out = UxVpnState.bytesOut(this);
+        // The process may have been recreated (MIUI reclaims it aggressively), leaving these
+        // fields empty while the traffic counters survive in prefs. Fall back to the persisted
+        // profile/time so the history row still has a name and a sane duration.
+        String profile = currentProfile == null || currentProfile.isEmpty()
+                ? UxVpnState.profile(this) : currentProfile;
+        long start = sessionStart;
+        if (start <= 0) {
+            start = UxVpnState.time(this);
+        }
+        if (start <= 0) {
+            start = System.currentTimeMillis();
+        }
+        UxVpnHistory.record(this, profile, start, System.currentTimeMillis(), in, out);
+        UxVpnState.setTraffic(this, 0L, 0L, 0L);
+        sessionStart = 0;
     }
 
     private void stopClient() {
@@ -293,6 +329,7 @@ public class UxVpnService extends VpnService {
     private void stopTunnel(String message) {
         stopping = true;
         stopClient();
+        recordSession();
         UxVpnState.set(this, UxVpnState.OFF, message, currentProfile);
         UxVpnState.log(this, "Stop: " + message);
         if (trafficThread != null) {
@@ -316,6 +353,7 @@ public class UxVpnService extends VpnService {
     public void onDestroy() {
         stopping = true;
         stopClient();
+        recordSession();
         if (trafficThread != null) {
             trafficThread.interrupt();
             trafficThread = null;

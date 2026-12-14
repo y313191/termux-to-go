@@ -3,12 +3,12 @@
 .source "UxVpnPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxVpnPage;->onConnectClick()V
+    value = Lcom/termux/app/ux/UxVpnPage;->renderProfiles(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxVpnPage;
 
+.field final synthetic val$activeTarget:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 524
+    .line 567
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$10;->val$activeTarget:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,14 +44,16 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 527
-    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
+    .line 570
+    iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$10;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$700(Lcom/termux/app/ux/UxVpnPage;)V
+    iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$10;->val$activeTarget:Ljava/lang/String;
 
-    .line 528
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxVpnPage;->access$700(Lcom/termux/app/ux/UxVpnPage;Ljava/lang/String;)V
+
+    .line 571
     return-void
 .end method

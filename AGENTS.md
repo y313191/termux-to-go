@@ -534,6 +534,15 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
 - **授权交互**：`VpnService.prepare()` 用 `startActivityForResult(prepare, REQ_VPN)` 让系统对话框正常停留
   （`startActivity` 启动的 `vpndialogs.ConfirmDialog` 在 MIUI 上约 40ms 就被自动 finish）；
   但**不依赖回调**：授权后提示「再点一次连接」，`prepare()` 返回 null 时直接连。
+- **日志区滚动（坑）**：`logScroll.addView(logView, ...)` **必须用 `FrameLayout.LayoutParams`**
+  （ScrollView 是 FrameLayout）。传 `ViewGroup.LayoutParams(-1,-2)` 会被按视口测量，50 行日志被
+  压成容器高度、既看不全也滚不动。另需在 logScroll 上做 `requestDisallowInterceptTouchEvent`
+  边界感知转发（到顶/到底时交还外层页面），否则外层 ScrollView 抢走手势。
+- **会话与历史流量**：`UxVpnService.recordSession()` 在 stopTunnel / engineFailure / engineFinished /
+  onDestroy 里调用，把本次会话（start|end|in|out|profile）写进 `UxVpnHistory` 并**把实时计数清零**
+  （否则断开后页面还挂着上次的 9.0/7.6）。服务进程被 MIUI 回收重建时内存字段会丢，profile/start
+  要回落到 `UxVpnState.profile()` / `UxVpnState.time()`。页面只在 ON/CONNECTING 时显示实时流量，
+  历史区（累计 + 会话数 + 最近 3 条）常驻。
 - **页面版式（2026-12-14 优化）**：配置条目改**两行**——首行文件名 + 操作，次行
   `host:port · 协议 · tun` 独占整宽（原来三项挤一行，副标题被截成 `8.217.193.93:10...`）；
   选中态是「当前」淡底 pill，未选中是「选择」pill，「删除」降为无底灰字，主次分明。

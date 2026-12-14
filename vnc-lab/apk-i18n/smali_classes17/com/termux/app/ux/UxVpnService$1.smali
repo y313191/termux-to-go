@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnService;)V
     .locals 0
 
-    .line 182
+    .line 188
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 4
 
-    .line 185
+    .line 191
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnService;->access$100(Lcom/termux/app/ux/UxVpnService;)Z
@@ -47,10 +47,10 @@
 
     if-eqz v0, :cond_0
 
-    .line 186
+    .line 192
     return-void
 
-    .line 188
+    .line 194
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
@@ -66,7 +66,7 @@
 
     invoke-static {v0, v2, v3, v1}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 189
+    .line 195
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -97,7 +97,7 @@
 
     invoke-static {v0, v2, v1}, Lcom/termux/app/ux/UxVpnService;->access$300(Lcom/termux/app/ux/UxVpnService;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 190
+    .line 196
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnService;->access$400(Lcom/termux/app/ux/UxVpnService;)Lcom/termux/app/ux/UxVpnService$TrafficThread;
@@ -118,7 +118,7 @@
 
     if-nez v0, :cond_2
 
-    .line 191
+    .line 197
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
@@ -130,7 +130,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxVpnService;->access$402(Lcom/termux/app/ux/UxVpnService;Lcom/termux/app/ux/UxVpnService$TrafficThread;)Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
-    .line 192
+    .line 198
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$1;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnService;->access$400(Lcom/termux/app/ux/UxVpnService;)Lcom/termux/app/ux/UxVpnService$TrafficThread;
@@ -139,7 +139,7 @@
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVpnService$TrafficThread;->start()V
 
-    .line 194
+    .line 200
     :cond_2
     return-void
 .end method

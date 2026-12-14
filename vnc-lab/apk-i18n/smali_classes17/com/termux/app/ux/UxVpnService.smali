@@ -37,6 +37,10 @@
 
 .field private final main:Landroid/os/Handler;
 
+.field private sessionRecorded:Z
+
+.field private sessionStart:J
+
 .field private volatile stopping:Z
 
 .field private trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
@@ -155,12 +159,21 @@
     .locals 0
 
     .line 21
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->recordSession()V
+
+    return-void
+.end method
+
+.method static synthetic access$700(Lcom/termux/app/ux/UxVpnService;)V
+    .locals 0
+
+    .line 21
     invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->stopClient()V
 
     return-void
 .end method
 
-.method static synthetic access$700(Lcom/termux/app/ux/UxVpnService;Ljava/lang/String;Ljava/lang/String;Z)Landroid/app/Notification;
+.method static synthetic access$800(Lcom/termux/app/ux/UxVpnService;Ljava/lang/String;Ljava/lang/String;Z)Landroid/app/Notification;
     .locals 0
 
     .line 21
@@ -174,19 +187,19 @@
 .method private buildNotification(Ljava/lang/String;Ljava/lang/String;Z)Landroid/app/Notification;
     .locals 7
 
-    .line 374
+    .line 412
     new-instance v0, Landroid/content/Intent;
 
     const-class v1, Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 375
+    .line 413
     const/high16 v1, 0x14000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    .line 376
+    .line 414
     const/4 v1, 0x0
 
     const/high16 v2, 0xc000000
@@ -195,7 +208,7 @@
 
     move-result-object v0
 
-    .line 379
+    .line 417
     new-instance v1, Landroid/content/Intent;
 
     const-class v3, Lcom/termux/app/ux/UxVpnService;
@@ -208,14 +221,14 @@
 
     move-result-object v1
 
-    .line 380
+    .line 418
     const/4 v3, 0x1
 
     invoke-static {p0, v3, v1, v2}, Landroid/app/PendingIntent;->getService(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
 
     move-result-object v1
 
-    .line 383
+    .line 421
     invoke-virtual {p0}, Lcom/termux/app/ux/UxVpnService;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -232,13 +245,13 @@
 
     move-result v2
 
-    .line 384
+    .line 422
     if-nez v2, :cond_0
 
-    .line 385
+    .line 423
     const v2, 0x108009b
 
-    .line 387
+    .line 425
     :cond_0
     new-instance v4, Landroid/app/Notification$Builder;
 
@@ -246,7 +259,7 @@
 
     invoke-direct {v4, p0, v5}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 388
+    .line 426
     invoke-virtual {v4, v2}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 
     move-result-object v2
@@ -269,12 +282,12 @@
 
     move-result-object p1
 
-    .line 389
+    .line 427
     invoke-virtual {v2, p1}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p1
 
-    .line 390
+    .line 428
     invoke-virtual {p1, p2}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p1
@@ -283,7 +296,7 @@
 
     invoke-direct {v2}, Landroid/app/Notification$BigTextStyle;-><init>()V
 
-    .line 391
+    .line 429
     invoke-virtual {v2, p2}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
 
     move-result-object p2
@@ -292,32 +305,32 @@
 
     move-result-object p1
 
-    .line 392
+    .line 430
     invoke-virtual {p1, v0}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
 
     move-result-object p1
 
-    .line 393
+    .line 431
     invoke-virtual {p1, p3}, Landroid/app/Notification$Builder;->setOngoing(Z)Landroid/app/Notification$Builder;
 
     move-result-object p1
 
-    .line 394
+    .line 432
     invoke-virtual {p1, v3}, Landroid/app/Notification$Builder;->setOnlyAlertOnce(Z)Landroid/app/Notification$Builder;
 
     move-result-object p1
 
-    .line 395
+    .line 433
     const-string p2, "service"
 
     invoke-virtual {p1, p2}, Landroid/app/Notification$Builder;->setCategory(Ljava/lang/String;)Landroid/app/Notification$Builder;
 
     move-result-object p1
 
-    .line 396
+    .line 434
     if-eqz p3, :cond_1
 
-    .line 397
+    .line 435
     new-instance p2, Landroid/app/Notification$Action$Builder;
 
     const p3, 0x1080038
@@ -326,15 +339,15 @@
 
     invoke-direct {p2, p3, v0, v1}, Landroid/app/Notification$Action$Builder;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)V
 
-    .line 398
+    .line 436
     invoke-virtual {p2}, Landroid/app/Notification$Action$Builder;->build()Landroid/app/Notification$Action;
 
     move-result-object p2
 
-    .line 397
+    .line 435
     invoke-virtual {p1, p2}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
 
-    .line 400
+    .line 438
     :cond_1
     invoke-virtual {p1}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
@@ -346,7 +359,7 @@
 .method private createChannel()V
     .locals 5
 
-    .line 66
+    .line 70
     const-string v0, "notification"
 
     invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxVpnService;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -355,13 +368,13 @@
 
     check-cast v0, Landroid/app/NotificationManager;
 
-    .line 67
+    .line 71
     if-nez v0, :cond_0
 
-    .line 68
+    .line 72
     return-void
 
-    .line 71
+    .line 75
     :cond_0
     :try_start_0
     new-instance v1, Landroid/app/NotificationChannel;
@@ -374,37 +387,144 @@
 
     invoke-direct {v1, v2, v3, v4}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
 
-    .line 73
+    .line 77
     const-string v2, "OpenVPN \u96a7\u9053\u72b6\u6001\u5e38\u9a7b\u901a\u77e5"
 
     invoke-virtual {v1, v2}, Landroid/app/NotificationChannel;->setDescription(Ljava/lang/String;)V
 
-    .line 74
+    .line 78
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/app/NotificationChannel;->setShowBadge(Z)V
 
-    .line 75
+    .line 79
     invoke-virtual {v0, v1}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 77
+    .line 81
     goto :goto_0
 
-    .line 76
+    .line 80
     :catchall_0
     move-exception v0
 
-    .line 78
+    .line 82
     :goto_0
+    return-void
+.end method
+
+.method private recordSession()V
+    .locals 12
+
+    .line 296
+    iget-boolean v1, p0, Lcom/termux/app/ux/UxVpnService;->sessionRecorded:Z
+
+    if-eqz v1, :cond_0
+
+    .line 297
+    return-void
+
+    .line 299
+    :cond_0
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Lcom/termux/app/ux/UxVpnService;->sessionRecorded:Z
+
+    .line 300
+    invoke-static {p0}, Lcom/termux/app/ux/UxVpnState;->bytesIn(Landroid/content/Context;)J
+
+    move-result-wide v6
+
+    .line 301
+    invoke-static {p0}, Lcom/termux/app/ux/UxVpnState;->bytesOut(Landroid/content/Context;)J
+
+    move-result-wide v8
+
+    .line 305
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
+
+    if-eqz v1, :cond_2
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    goto :goto_0
+
+    .line 306
+    :cond_1
+    iget-object v1, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
+
+    goto :goto_1
+
+    :cond_2
+    :goto_0
+    invoke-static {p0}, Lcom/termux/app/ux/UxVpnState;->profile(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 307
+    :goto_1
+    iget-wide v2, p0, Lcom/termux/app/ux/UxVpnService;->sessionStart:J
+
+    .line 308
+    const-wide/16 v10, 0x0
+
+    cmp-long v4, v2, v10
+
+    if-gtz v4, :cond_3
+
+    .line 309
+    invoke-static {p0}, Lcom/termux/app/ux/UxVpnState;->time(Landroid/content/Context;)J
+
+    move-result-wide v2
+
+    .line 311
+    :cond_3
+    cmp-long v4, v2, v10
+
+    if-gtz v4, :cond_4
+
+    .line 312
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    .line 314
+    :cond_4
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    move-object v0, p0
+
+    invoke-static/range {v0 .. v9}, Lcom/termux/app/ux/UxVpnHistory;->record(Landroid/content/Context;Ljava/lang/String;JJJJ)V
+
+    .line 315
+    const-wide/16 v3, 0x0
+
+    const-wide/16 v5, 0x0
+
+    const-wide/16 v1, 0x0
+
+    invoke-static/range {v0 .. v6}, Lcom/termux/app/ux/UxVpnState;->setTraffic(Landroid/content/Context;JJJ)V
+
+    .line 316
+    iput-wide v10, p0, Lcom/termux/app/ux/UxVpnService;->sessionStart:J
+
+    .line 317
     return-void
 .end method
 
 .method private stageText(Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 331
+    .line 369
     const-string v0, "RESOLVE"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -413,12 +533,12 @@
 
     if-eqz v0, :cond_0
 
-    .line 332
+    .line 370
     const-string p1, "\u89e3\u6790\u670d\u52a1\u5668\u5730\u5740"
 
     return-object p1
 
-    .line 334
+    .line 372
     :cond_0
     const-string v0, "TCP_CONNECT"
 
@@ -428,12 +548,12 @@
 
     if-eqz v0, :cond_1
 
-    .line 335
+    .line 373
     const-string p1, "\u5efa\u7acb TCP \u8fde\u63a5"
 
     return-object p1
 
-    .line 337
+    .line 375
     :cond_1
     const-string v0, "UDP_CONNECT"
 
@@ -443,12 +563,12 @@
 
     if-eqz v0, :cond_2
 
-    .line 338
+    .line 376
     const-string p1, "\u5efa\u7acb UDP \u8fde\u63a5"
 
     return-object p1
 
-    .line 340
+    .line 378
     :cond_2
     const-string v0, "TLS_CONNECT"
 
@@ -458,12 +578,12 @@
 
     if-eqz v0, :cond_3
 
-    .line 341
+    .line 379
     const-string p1, "TLS \u63e1\u624b"
 
     return-object p1
 
-    .line 343
+    .line 381
     :cond_3
     const-string v0, "AUTH"
 
@@ -473,12 +593,12 @@
 
     if-eqz v0, :cond_4
 
-    .line 344
+    .line 382
     const-string p1, "\u8eab\u4efd\u9a8c\u8bc1"
 
     return-object p1
 
-    .line 346
+    .line 384
     :cond_4
     const-string v0, "GET_CONFIG"
 
@@ -498,7 +618,7 @@
 
     goto :goto_0
 
-    .line 349
+    .line 387
     :cond_5
     const-string v0, "RECONNECTING"
 
@@ -508,12 +628,12 @@
 
     if-eqz v0, :cond_6
 
-    .line 350
+    .line 388
     const-string p1, "\u91cd\u65b0\u8fde\u63a5"
 
     return-object p1
 
-    .line 352
+    .line 390
     :cond_6
     const-string v0, "CONNECTION_TIMEOUT"
 
@@ -523,12 +643,12 @@
 
     if-eqz v0, :cond_7
 
-    .line 353
+    .line 391
     const-string p1, "\u8fde\u63a5\u8d85\u65f6"
 
     return-object p1
 
-    .line 355
+    .line 393
     :cond_7
     const-string v0, "DISCONNECTED"
 
@@ -538,12 +658,12 @@
 
     if-eqz v0, :cond_8
 
-    .line 356
+    .line 394
     const-string p1, "\u8fde\u63a5\u5df2\u5173\u95ed"
 
     return-object p1
 
-    .line 358
+    .line 396
     :cond_8
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
@@ -556,7 +676,7 @@
     :cond_9
     return-object p1
 
-    .line 347
+    .line 385
     :cond_a
     :goto_0
     const-string p1, "\u83b7\u53d6\u670d\u52a1\u7aef\u914d\u7f6e"
@@ -567,7 +687,7 @@
 .method private startForegroundCompat(Landroid/app/Notification;)V
     .locals 3
 
-    .line 404
+    .line 442
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x22
@@ -576,99 +696,109 @@
 
     if-lt v0, v1, :cond_0
 
-    .line 405
+    .line 443
     const/high16 v0, 0x40000000    # 2.0f
 
     invoke-virtual {p0, v2, p1, v0}, Lcom/termux/app/ux/UxVpnService;->startForeground(ILandroid/app/Notification;I)V
 
     goto :goto_0
 
-    .line 407
+    .line 445
     :cond_0
     invoke-virtual {p0, v2, p1}, Lcom/termux/app/ux/UxVpnService;->startForeground(ILandroid/app/Notification;)V
 
-    .line 409
+    .line 447
     :goto_0
     return-void
 .end method
 
 .method private startTunnel(Landroid/content/Intent;)V
-    .locals 7
+    .locals 8
 
-    .line 81
+    .line 85
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->client:Lcom/termux/app/ux/UxOvpn3Client;
 
     if-eqz v0, :cond_0
 
-    .line 82
+    .line 86
     const-string p1, "\u8fde\u63a5\u88ab\u5ffd\u7565\uff1a\u4f1a\u8bdd\u5df2\u5b58\u5728"
 
     invoke-static {p0, p1}, Lcom/termux/app/ux/UxVpnState;->log(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 83
+    .line 87
     return-void
 
-    .line 85
+    .line 89
     :cond_0
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxVpnService;->stopping:Z
 
-    .line 87
+    .line 91
     :try_start_0
-    const-string v0, "\u51c6\u5907\u4e2d\u2026"
+    const-string v1, "\u51c6\u5907\u4e2d\u2026"
 
-    const-string v1, "\u6b63\u5728\u542f\u52a8 OpenVPN 3"
+    const-string v2, "\u6b63\u5728\u542f\u52a8 OpenVPN 3"
 
-    const/4 v2, 0x1
+    const/4 v3, 0x1
 
-    invoke-direct {p0, v0, v1, v2}, Lcom/termux/app/ux/UxVpnService;->buildNotification(Ljava/lang/String;Ljava/lang/String;Z)Landroid/app/Notification;
+    invoke-direct {p0, v1, v2, v3}, Lcom/termux/app/ux/UxVpnService;->buildNotification(Ljava/lang/String;Ljava/lang/String;Z)Landroid/app/Notification;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxVpnService;->startForegroundCompat(Landroid/app/Notification;)V
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxVpnService;->startForegroundCompat(Landroid/app/Notification;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 93
+    .line 97
     nop
 
-    .line 95
+    .line 99
     nop
 
-    .line 96
+    .line 100
     invoke-static {p0}, Lcom/termux/app/ux/UxVpnProfileStore;->active(Landroid/content/Context;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 95
-    invoke-static {p0, v0}, Lcom/termux/app/ux/UxVpnProfileStore;->find(Landroid/content/Context;Ljava/lang/String;)Lcom/termux/app/ux/UxVpnProfileStore$Profile;
+    .line 99
+    invoke-static {p0, v1}, Lcom/termux/app/ux/UxVpnProfileStore;->find(Landroid/content/Context;Ljava/lang/String;)Lcom/termux/app/ux/UxVpnProfileStore$Profile;
 
-    move-result-object v3
+    move-result-object v4
 
-    .line 97
-    if-nez v3, :cond_1
+    .line 101
+    if-nez v4, :cond_1
 
-    .line 98
+    .line 102
     const-string p1, "\u6ca1\u6709\u53ef\u7528\u914d\u7f6e\uff0c\u8bf7\u5148\u4ece\u300c\u66f4\u591a\u300d\u5bfc\u5165 .ovpn\u3002"
 
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxVpnService;->engineFailure(Ljava/lang/String;)V
 
-    .line 99
+    .line 103
     return-void
 
-    .line 101
+    .line 105
     :cond_1
-    iget-object v0, v3, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
+    iget-object v1, v4, Lcom/termux/app/ux/UxVpnProfileStore$Profile;->name:Ljava/lang/String;
 
-    iput-object v0, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
+    iput-object v1, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
 
-    .line 102
+    .line 106
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    iput-wide v1, p0, Lcom/termux/app/ux/UxVpnService;->sessionStart:J
+
+    .line 107
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxVpnService;->sessionRecorded:Z
+
+    .line 108
     const/4 v0, 0x0
 
     if-nez p1, :cond_2
 
-    move-object v4, v0
+    move-object v5, v0
 
     goto :goto_0
 
@@ -679,13 +809,13 @@
 
     move-result-object v1
 
-    move-object v4, v1
+    move-object v5, v1
 
-    .line 103
+    .line 109
     :goto_0
     if-nez p1, :cond_3
 
-    move-object v5, v0
+    move-object v6, v0
 
     goto :goto_1
 
@@ -696,9 +826,9 @@
 
     move-result-object v1
 
-    move-object v5, v1
+    move-object v6, v1
 
-    .line 104
+    .line 110
     :goto_1
     if-nez p1, :cond_4
 
@@ -712,12 +842,12 @@
     move-result-object v0
 
     :goto_2
-    move-object v6, v0
+    move-object v7, v0
 
-    .line 106
+    .line 112
     invoke-static {p0}, Lcom/termux/app/ux/UxVpnState;->clearLogs(Landroid/content/Context;)V
 
-    .line 107
+    .line 113
     const-string p1, "\u6b63\u5728\u521d\u59cb\u5316 OpenVPN 3\u2026"
 
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
@@ -726,7 +856,7 @@
 
     invoke-static {p0, v1, p1, v0}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 108
+    .line 114
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -755,32 +885,32 @@
 
     invoke-static {p0, p1}, Lcom/termux/app/ux/UxVpnState;->log(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 109
-    new-instance v1, Lcom/termux/app/ux/UxVpnService$EngineThread;
+    .line 115
+    new-instance v2, Lcom/termux/app/ux/UxVpnService$EngineThread;
 
-    move-object v2, p0
+    move-object v3, p0
 
-    invoke-direct/range {v1 .. v6}, Lcom/termux/app/ux/UxVpnService$EngineThread;-><init>(Lcom/termux/app/ux/UxVpnService;Lcom/termux/app/ux/UxVpnProfileStore$Profile;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct/range {v2 .. v7}, Lcom/termux/app/ux/UxVpnService$EngineThread;-><init>(Lcom/termux/app/ux/UxVpnService;Lcom/termux/app/ux/UxVpnProfileStore$Profile;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    iput-object v1, v2, Lcom/termux/app/ux/UxVpnService;->engineThread:Lcom/termux/app/ux/UxVpnService$EngineThread;
+    iput-object v2, v3, Lcom/termux/app/ux/UxVpnService;->engineThread:Lcom/termux/app/ux/UxVpnService$EngineThread;
 
-    .line 110
-    iget-object p1, v2, Lcom/termux/app/ux/UxVpnService;->engineThread:Lcom/termux/app/ux/UxVpnService$EngineThread;
+    .line 116
+    iget-object p1, v3, Lcom/termux/app/ux/UxVpnService;->engineThread:Lcom/termux/app/ux/UxVpnService$EngineThread;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxVpnService$EngineThread;->start()V
 
-    .line 111
+    .line 117
     return-void
 
-    .line 88
+    .line 92
     :catchall_0
     move-exception v0
 
-    move-object v2, p0
+    move-object v3, p0
 
     move-object p1, v0
 
-    .line 89
+    .line 93
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -791,7 +921,7 @@
 
     move-result-object v0
 
-    .line 90
+    .line 94
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p1
@@ -808,43 +938,43 @@
 
     move-result-object p1
 
-    iget-object v0, v2, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
+    iget-object v0, v3, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
 
-    .line 89
+    .line 93
     const-string v1, "error"
 
     invoke-static {p0, v1, p1, v0}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 91
+    .line 95
     invoke-virtual {p0}, Lcom/termux/app/ux/UxVpnService;->stopSelf()V
 
-    .line 92
+    .line 96
     return-void
 .end method
 
 .method private stopClient()V
     .locals 1
 
-    .line 284
+    .line 320
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->client:Lcom/termux/app/ux/UxOvpn3Client;
 
-    .line 285
+    .line 321
     if-eqz v0, :cond_0
 
-    .line 287
+    .line 323
     :try_start_0
     invoke-virtual {v0}, Lcom/termux/app/ux/UxOvpn3Client;->stop()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 289
+    .line 325
     goto :goto_0
 
-    .line 288
+    .line 324
     :catchall_0
     move-exception v0
 
-    .line 291
+    .line 327
     :cond_0
     :goto_0
     return-void
@@ -853,22 +983,25 @@
 .method private stopTunnel(Ljava/lang/String;)V
     .locals 3
 
-    .line 294
+    .line 330
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxVpnService;->stopping:Z
 
-    .line 295
+    .line 331
     invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->stopClient()V
 
-    .line 296
+    .line 332
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->recordSession()V
+
+    .line 333
     const-string v1, "off"
 
     iget-object v2, p0, Lcom/termux/app/ux/UxVpnService;->currentProfile:Ljava/lang/String;
 
     invoke-static {p0, v1, p1, v2}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 297
+    .line 334
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -889,47 +1022,47 @@
 
     invoke-static {p0, p1}, Lcom/termux/app/ux/UxVpnState;->log(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 298
+    .line 335
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnService;->trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
     if-eqz p1, :cond_0
 
-    .line 299
+    .line 336
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnService;->trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxVpnService$TrafficThread;->interrupt()V
 
-    .line 300
+    .line 337
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnService;->trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
-    .line 303
+    .line 340
     :cond_0
     :try_start_0
     invoke-virtual {p0, v0}, Lcom/termux/app/ux/UxVpnService;->stopForeground(I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 305
+    .line 342
     goto :goto_0
 
-    .line 304
+    .line 341
     :catchall_0
     move-exception p1
 
-    .line 306
+    .line 343
     :goto_0
     invoke-virtual {p0}, Lcom/termux/app/ux/UxVpnService;->stopSelf()V
 
-    .line 307
+    .line 344
     return-void
 .end method
 
 .method private updateNotification(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
-    .line 365
+    .line 403
     :try_start_0
     const-string v0, "notification"
 
@@ -939,10 +1072,10 @@
 
     check-cast v0, Landroid/app/NotificationManager;
 
-    .line 366
+    .line 404
     if-eqz v0, :cond_0
 
-    .line 367
+    .line 405
     const/4 v1, 0x1
 
     invoke-direct {p0, p1, p2, v1}, Lcom/termux/app/ux/UxVpnService;->buildNotification(Ljava/lang/String;Ljava/lang/String;Z)Landroid/app/Notification;
@@ -955,15 +1088,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 370
+    .line 408
     :cond_0
     goto :goto_0
 
-    .line 369
+    .line 407
     :catchall_0
     move-exception p1
 
-    .line 371
+    .line 409
     :goto_0
     return-void
 .end method
@@ -973,7 +1106,7 @@
 .method public engineConnected()V
     .locals 2
 
-    .line 182
+    .line 188
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/termux/app/ux/UxVpnService$1;
@@ -982,14 +1115,14 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 196
+    .line 202
     return-void
 .end method
 
 .method public engineFailure(Ljava/lang/String;)V
     .locals 2
 
-    .line 240
+    .line 246
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/termux/app/ux/UxVpnService$4;
@@ -998,14 +1131,14 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 262
+    .line 269
     return-void
 .end method
 
 .method public engineFinished()V
     .locals 2
 
-    .line 265
+    .line 272
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/termux/app/ux/UxVpnService$5;
@@ -1014,14 +1147,14 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 281
+    .line 289
     return-void
 .end method
 
 .method public engineHint(Ljava/lang/String;)V
     .locals 2
 
-    .line 218
+    .line 224
     if-nez p1, :cond_0
 
     const-string p1, ""
@@ -1033,7 +1166,7 @@
 
     move-result-object p1
 
-    .line 219
+    .line 225
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->main:Landroid/os/Handler;
 
@@ -1043,27 +1176,27 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 230
+    .line 236
     return-void
 .end method
 
 .method public engineStage(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
-    .line 199
+    .line 205
     const-string v0, ""
 
     if-nez p1, :cond_0
 
     move-object p1, v0
 
-    .line 200
+    .line 206
     :cond_0
     if-nez p2, :cond_1
 
     move-object p2, v0
 
-    .line 201
+    .line 207
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->main:Landroid/os/Handler;
 
@@ -1073,14 +1206,14 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 215
+    .line 221
     return-void
 .end method
 
 .method public engineTraffic(JJ)V
     .locals 8
 
-    .line 234
+    .line 240
     const-wide/16 v6, 0x0
 
     move-object v1, p0
@@ -1094,14 +1227,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 236
+    .line 242
     goto :goto_0
 
-    .line 235
+    .line 241
     :catchall_0
     move-exception v0
 
-    .line 237
+    .line 243
     :goto_0
     return-void
 .end method
@@ -1109,7 +1242,7 @@
 .method public isStopping()Z
     .locals 1
 
-    .line 62
+    .line 66
     iget-boolean v0, p0, Lcom/termux/app/ux/UxVpnService;->stopping:Z
 
     return v0
@@ -1118,7 +1251,7 @@
 .method public newTunBuilder()Landroid/net/VpnService$Builder;
     .locals 1
 
-    .line 58
+    .line 62
     new-instance v0, Landroid/net/VpnService$Builder;
 
     invoke-direct {v0, p0}, Landroid/net/VpnService$Builder;-><init>(Landroid/net/VpnService;)V
@@ -1129,49 +1262,52 @@
 .method public onCreate()V
     .locals 0
 
-    .line 42
+    .line 46
     invoke-super {p0}, Landroid/net/VpnService;->onCreate()V
 
-    .line 43
+    .line 47
     invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->createChannel()V
 
-    .line 44
+    .line 48
     return-void
 .end method
 
 .method public onDestroy()V
     .locals 3
 
-    .line 317
+    .line 354
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxVpnService;->stopping:Z
 
-    .line 318
+    .line 355
     invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->stopClient()V
 
-    .line 319
+    .line 356
+    invoke-direct {p0}, Lcom/termux/app/ux/UxVpnService;->recordSession()V
+
+    .line 357
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
     if-eqz v0, :cond_0
 
-    .line 320
+    .line 358
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService;->trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVpnService$TrafficThread;->interrupt()V
 
-    .line 321
+    .line 359
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/termux/app/ux/UxVpnService;->trafficThread:Lcom/termux/app/ux/UxVpnService$TrafficThread;
 
-    .line 323
+    .line 361
     :cond_0
     invoke-static {p0}, Lcom/termux/app/ux/UxVpnState;->state(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 324
+    .line 362
     const-string v1, "on"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1188,7 +1324,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 325
+    .line 363
     :cond_1
     const-string v0, "VPN \u670d\u52a1\u5df2\u505c\u6b62"
 
@@ -1198,33 +1334,33 @@
 
     invoke-static {p0, v2, v0, v1}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 327
+    .line 365
     :cond_2
     invoke-super {p0}, Landroid/net/VpnService;->onDestroy()V
 
-    .line 328
+    .line 366
     return-void
 .end method
 
 .method public onRevoke()V
     .locals 1
 
-    .line 311
+    .line 348
     const-string v0, "VPN \u5df2\u88ab\u7cfb\u7edf\u6216\u5176\u4ed6 VPN \u5e94\u7528\u65ad\u5f00"
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxVpnService;->stopTunnel(Ljava/lang/String;)V
 
-    .line 312
+    .line 349
     invoke-super {p0}, Landroid/net/VpnService;->onRevoke()V
 
-    .line 313
+    .line 350
     return-void
 .end method
 
 .method public onStartCommand(Landroid/content/Intent;II)I
     .locals 0
 
-    .line 48
+    .line 52
     if-nez p1, :cond_0
 
     const/4 p2, 0x0
@@ -1236,7 +1372,7 @@
 
     move-result-object p2
 
-    .line 49
+    .line 53
     :goto_0
     const-string p3, "com.termux.app.ux.action.VPN_DISCONNECT"
 
@@ -1248,18 +1384,18 @@
 
     if-eqz p2, :cond_1
 
-    .line 50
+    .line 54
     const-string p1, "\u5df2\u65ad\u5f00"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnService;->stopTunnel(Ljava/lang/String;)V
 
-    .line 51
+    .line 55
     return p3
 
-    .line 53
+    .line 57
     :cond_1
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxVpnService;->startTunnel(Landroid/content/Intent;)V
 
-    .line 54
+    .line 58
     return p3
 .end method

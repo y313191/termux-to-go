@@ -14,8 +14,10 @@ import android.provider.OpenableColumns;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -120,6 +122,7 @@ public class UxVpnPage extends UxBasePage {
     private TextView connectButton;
     private TextView prepareButton;
     private TextView subtitleView;
+    private LinearLayout historyList;
     private ScrollView logScroll;
     /** Signature of the last rendered state; skips redundant UI work each tick. */
     private String lastSignature;
@@ -266,9 +269,46 @@ public class UxVpnPage extends UxBasePage {
         logView.setPadding(dp(12), dp(10), dp(12), dp(10));
         logView.setLineSpacing(dp(2), 1.0f);
         logView.setText("尚无日志");
-        logScroll.addView(logView, new ViewGroup.LayoutParams(-1, -2));
+        // Must be FrameLayout.LayoutParams (ScrollView is a FrameLayout): a bare
+        // ViewGroup.LayoutParams(-1,-2) gets measured against the viewport and the log body is
+        // squashed to the box height, so long logs can be neither seen nor scrolled.
+        logScroll.addView(logView, new FrameLayout.LayoutParams(-1, -2));
         logScroll.setClipToPadding(false);
         logScroll.setPadding(0, dp(6), 0, dp(6));
+        // The page is itself inside a ScrollView: without this the outer one steals vertical
+        // drags and the log box cannot be scrolled at all. Only intercept while it overflows.
+        logScroll.setOnTouchListener(new View.OnTouchListener() {
+            private final float[] lastY = {0f};
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                // A gesture starting inside the log box belongs to the log box first, otherwise the
+                // outer page ScrollView eats it and the log can never scroll. Once the log hits an
+                // edge the outer page takes over again, so the page stays reachable.
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        lastY[0] = event.getY();
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
+                        break;
+                    case MotionEvent.ACTION_MOVE: {
+                        float dy = event.getY() - lastY[0];
+                        boolean atTop = !logScroll.canScrollVertically(-1);
+                        boolean atBottom = !logScroll.canScrollVertically(1);
+                        boolean handBack = (dy > 0 && atTop) || (dy < 0 && atBottom);
+                        v.getParent().requestDisallowInterceptTouchEvent(!handBack);
+                        lastY[0] = event.getY();
+                        break;
+                    }
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        break;
+                    default:
+                        break;
+                }
+                return false;
+            }
+        });
         body.addView(logScroll, new LinearLayout.LayoutParams(-1, dp(190)));
 
         TextView clear = pill("清空日志", false, new View.OnClickListener() {
@@ -286,12 +326,13 @@ public class UxVpnPage extends UxBasePage {
         body.addView(logTools, ltlp);
         logTools.addView(clear, new LinearLayout.LayoutParams(-2, dp(34)));
 
-        TextView note = new TextView(activity);
-        note.setText("仅支持内联证书（<ca> / <cert> / <key> / <tls-crypt>）配置；外链证书与静态密钥不支持。");
-        note.setTextSize(UxTokens.FS_SMALL);
-        note.setTextColor(UxTokens.MUTED);
-        note.setPadding(0, dp(16), 0, 0);
-        body.addView(note, new LinearLayout.LayoutParams(-1, -2));
+        // ---- traffic history ----------------------------------------------
+        body.addView(sectionLabel("历史流量"));
+        historyList = new LinearLayout(activity);
+        historyList.setOrientation(LinearLayout.VERTICAL);
+        UxTokens.applyCard(historyList);
+        historyList.setPadding(dp(14), dp(12), dp(14), dp(12));
+        body.addView(historyList, new LinearLayout.LayoutParams(-1, -2));
     }
 
     @Override
@@ -334,6 +375,8 @@ public class UxVpnPage extends UxBasePage {
             for (int i = 0; i < profiles.size(); i++) {
                 sig.append(',').append(profiles.get(i).name);
             }
+            long[] hist = UxVpnHistory.totals(activity);
+            sig.append('#').append(hist[0]).append(',').append(hist[1]).append(',').append(hist[2]);
             String signature = sig.toString();
             if (signature.equals(lastSignature)) {
                 return;
@@ -357,12 +400,16 @@ public class UxVpnPage extends UxBasePage {
                     : "代理手机所有 App 流量 · 需要系统 VPN 授权");
             stateDot.setBackground(UxTokens.dot(activity, dotColor));
             stateLabel.setText(label);
+            renderHistory();
             stateMessage.setText(profiles.isEmpty()
                     ? "导入 .ovpn 配置后点击连接"
                     : (profile.isEmpty() ? "" : profile + " · ") + message);
             trafficView.setText(traffic);
-            // No profile means nothing can ever have been transferred; hide the stale counter.
-            trafficView.setVisibility(profiles.isEmpty() ? View.GONE : View.VISIBLE);
+            // Live counters only make sense during a session; the history card keeps the past,
+            // so a paused tunnel must not leave stale numbers on screen.
+            trafficView.setVisibility(
+                    UxVpnState.ON.equals(state) || UxVpnState.CONNECTING.equals(state)
+                            ? View.VISIBLE : View.GONE);
 
             boolean connected = UxVpnState.ON.equals(state)
                     || UxVpnState.CONNECTING.equals(state);
@@ -383,6 +430,57 @@ public class UxVpnPage extends UxBasePage {
             });
             renderProfiles(profile);
         } catch (Throwable ignored) {
+        }
+    }
+
+    /** Rebuilds the "历史流量" card: all-time totals plus the latest few sessions. */
+    private void renderHistory() {
+        if (historyList == null) {
+            return;
+        }
+        historyList.removeAllViews();
+        long[] totals = UxVpnHistory.totals(activity);
+        List<UxVpnHistory.Session> recent = UxVpnHistory.recent(activity);
+
+        LinearLine head = new LinearLine();
+        TextView label = new TextView(activity);
+        label.setText("累计");
+        label.setTextSize(UxTokens.FS_SMALL);
+        label.setTextColor(UxTokens.MUTED);
+        head.add(label, new LinearLayout.LayoutParams(-2, -2));
+
+        TextView total = new TextView(activity);
+        total.setText("↑ " + UxVpnState.formatBytes(totals[1])
+                + "   ↓ " + UxVpnState.formatBytes(totals[0]));
+        total.setTextSize(UxTokens.FS_BODY);
+        total.setTypeface(UxTokens.titleFace());
+        total.setTextColor(UxTokens.INK);
+        UxTokens.tabular(total);
+        total.setPadding(dp(10), 0, 0, 0);
+        head.add(total, new LinearLayout.LayoutParams(0, -2, 1f));
+        historyList.addView(head, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView count = new TextView(activity);
+        count.setText(totals[2] > 0 ? "共 " + totals[2] + " 次会话" : "还没有会话记录");
+        count.setTextSize(UxTokens.FS_SMALL);
+        count.setTextColor(UxTokens.MUTED);
+        count.setPadding(0, dp(4), 0, 0);
+        historyList.addView(count, new LinearLayout.LayoutParams(-1, -2));
+
+        int shown = Math.min(3, recent.size());
+        for (int i = 0; i < shown; i++) {
+            UxVpnHistory.Session s = recent.get(i);
+            TextView row = new TextView(activity);
+            row.setText(UxVpnHistory.stamp(s.start) + "  ·  " + UxVpnHistory.duration(s.seconds())
+                    + "  ·  ↑" + UxVpnState.formatBytes(s.out)
+                    + "  ↓" + UxVpnState.formatBytes(s.in));
+            row.setTextSize(UxTokens.FS_SMALL);
+            row.setTextColor(UxTokens.INK_2);
+            row.setSingleLine(true);
+            row.setEllipsize(TextUtils.TruncateAt.END);
+            UxTokens.tabular(row);
+            row.setPadding(0, dp(6), 0, 0);
+            historyList.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
     }
 
@@ -465,6 +563,16 @@ public class UxVpnPage extends UxBasePage {
                 plp.leftMargin = dp(6);
                 top.addView(pick, plp);
             }
+
+            TextView edit = textAction("编辑", UxTokens.MUTED, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    showEditProfile(activeTarget);
+                }
+            });
+            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-2, dp(26));
+            elp.leftMargin = dp(2);
+            top.addView(edit, elp);
 
             TextView del = textAction("删除", UxTokens.MUTED, new View.OnClickListener() {
                 @Override
@@ -700,6 +808,53 @@ public class UxVpnPage extends UxBasePage {
         return name;
     }
 
+    /** Opens the same name+body editor used for pasting, pre-filled for an existing profile. */
+    private void showEditProfile(String profileName) {
+        final UxVpnProfileStore.Profile p = UxVpnProfileStore.find(activity, profileName);
+        if (p == null) {
+            activity.toast("配置已不存在");
+            return;
+        }
+        LinearLayout box = new LinearLayout(activity);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(12), dp(20), 0);
+
+        final EditText nameField = field("配置名称");
+        nameField.setSingleLine(true);
+        nameField.setText(p.name);
+        box.addView(labeled("名称", nameField));
+
+        final EditText text = field("完整 .ovpn 内容");
+        text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        text.setLines(8);
+        text.setGravity(Gravity.TOP | Gravity.START);
+        text.setText(p.config);
+        box.addView(labeled(".ovpn 内容", text));
+
+        showInputDialog("编辑配置", box, new Runnable() {
+            @Override
+            public void run() {
+                String n = nameField.getText().toString().trim();
+                if (n.isEmpty()) {
+                    n = p.name;
+                }
+                String raw = text.getText().toString();
+                String error = UxOvpnConfig.validate(raw);
+                if (error != null) {
+                    activity.toast(error);
+                    return;
+                }
+                if (!n.equals(p.name)) {
+                    UxVpnProfileStore.remove(activity, p.name);
+                }
+                UxVpnProfileStore.save(activity, n, raw);
+                UxVpnProfileStore.setActive(activity, n);
+                activity.toast("已保存「" + n + "」");
+                refreshState();
+            }
+        });
+    }
+
     private void importConfig(String name, String raw) {
         String error = UxOvpnConfig.validate(raw);
         if (error != null) {
@@ -831,6 +986,13 @@ public class UxVpnPage extends UxBasePage {
         inputDialog.setContentView(card);
         inputDialog.setCanceledOnTouchOutside(true);
         inputDialog.show();
+        // Default dialog width is wrap_content, which squeezes the multi-line .ovpn body into
+        // one or two words per line. Pin it to most of the screen instead.
+        Window win = inputDialog.getWindow();
+        if (win != null) {
+            int w = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.92f);
+            win.setLayout(w, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private Dialog inputDialog;

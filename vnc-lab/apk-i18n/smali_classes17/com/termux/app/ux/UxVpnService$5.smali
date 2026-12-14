@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnService;)V
     .locals 0
 
-    .line 265
+    .line 272
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 5
 
-    .line 268
+    .line 275
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnService;->access$100(Lcom/termux/app/ux/UxVpnService;)Z
@@ -47,10 +47,10 @@
 
     if-eqz v0, :cond_0
 
-    .line 269
+    .line 276
     return-void
 
-    .line 271
+    .line 278
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
@@ -58,24 +58,29 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxVpnService;->access$102(Lcom/termux/app/ux/UxVpnService;Z)Z
 
-    .line 272
+    .line 279
+    iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxVpnService;->access$600(Lcom/termux/app/ux/UxVpnService;)V
+
+    .line 280
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
-    .line 273
+    .line 281
     invoke-static {v2}, Lcom/termux/app/ux/UxVpnService;->access$200(Lcom/termux/app/ux/UxVpnService;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 272
+    .line 280
     const-string v3, "off"
 
     const-string v4, "\u4f1a\u8bdd\u5df2\u7531\u5f15\u64ce\u5173\u95ed"
 
     invoke-static {v0, v3, v4, v2}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 275
+    .line 283
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
@@ -83,19 +88,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 277
+    .line 285
     goto :goto_0
 
-    .line 276
+    .line 284
     :catchall_0
     move-exception v0
 
-    .line 278
+    .line 286
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$5;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxVpnService;->stopSelf()V
 
-    .line 279
+    .line 287
     return-void
 .end method

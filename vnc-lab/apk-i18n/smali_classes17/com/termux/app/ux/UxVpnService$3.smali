@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 219
+    .line 225
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnService$3;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxVpnService$3;->val$text:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 5
 
-    .line 222
+    .line 228
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$3;->this$0:Lcom/termux/app/ux/UxVpnService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnService;->access$100(Lcom/termux/app/ux/UxVpnService;)Z
@@ -72,7 +72,7 @@
 
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$3;->val$text:Ljava/lang/String;
 
-    .line 223
+    .line 229
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -81,11 +81,11 @@
 
     goto :goto_1
 
-    .line 226
+    .line 232
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnService$3;->this$0:Lcom/termux/app/ux/UxVpnService;
 
-    .line 227
+    .line 233
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnService$3;->val$text:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -134,15 +134,15 @@
 
     move-result-object v2
 
-    .line 226
+    .line 232
     const-string v3, "connecting"
 
     invoke-static {v0, v3, v1, v2}, Lcom/termux/app/ux/UxVpnState;->set(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 228
+    .line 234
     return-void
 
-    .line 224
+    .line 230
     :cond_2
     :goto_1
     return-void
