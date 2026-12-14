@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 833
+    .line 844
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,24 +49,24 @@
         }
     .end annotation
 
-    .line 838
+    .line 849
     if-eqz p2, :cond_0
 
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2100(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2200(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    .line 839
+    .line 850
     nop
 
-    .line 840
+    .line 851
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$18;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2100(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2200(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
 
     move-result-object p1
 
@@ -76,7 +76,7 @@
 
     invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoView;->post(Ljava/lang/Runnable;)Z
 
-    .line 846
+    .line 857
     :cond_0
     const/4 p1, 0x0
 

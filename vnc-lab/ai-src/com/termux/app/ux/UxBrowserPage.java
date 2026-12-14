@@ -770,6 +770,17 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             session.setProgressDelegate(new GeckoSession.ProgressDelegate() {
 
                 @Override
+                public void onPageStart(GeckoSession s, String url) {
+                    // Any real navigation hides the new-tab cover immediately — otherwise the
+                    // "浏览 / 搜索或输入网址" surface stays on top of a loading page (e.g. GitHub).
+                    if (newTabView != null && url != null && !"about:blank".equals(url)) {
+                        newTabView.setVisibility(View.GONE);
+                    }
+                    currentTitle = "";
+                    setLoading(true);
+                }
+
+                @Override
                 public void onPageStop(GeckoSession s, boolean success) {
                     setLoading(false);
                 }

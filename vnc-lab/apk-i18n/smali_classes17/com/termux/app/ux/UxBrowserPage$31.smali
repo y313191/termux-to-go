@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 1396
+    .line 1407
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$31;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$31;->val$pw:Landroid/widget/PopupWindow;
@@ -51,7 +51,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1399
+    .line 1410
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$31;->val$pw:Landroid/widget/PopupWindow;
 
@@ -59,20 +59,20 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1401
+    .line 1412
     goto :goto_0
 
-    .line 1400
+    .line 1411
     :catchall_0
     move-exception p1
 
-    .line 1402
+    .line 1413
     :goto_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$31;->val$action:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_0
 
-    .line 1404
+    .line 1415
     :try_start_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$31;->val$action:Ljava/lang/Runnable;
 
@@ -80,14 +80,14 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 1406
+    .line 1417
     goto :goto_1
 
-    .line 1405
+    .line 1416
     :catchall_1
     move-exception p1
 
-    .line 1408
+    .line 1419
     :cond_0
     :goto_1
     return-void
