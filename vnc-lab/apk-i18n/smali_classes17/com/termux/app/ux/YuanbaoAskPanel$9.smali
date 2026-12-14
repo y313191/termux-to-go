@@ -61,7 +61,7 @@
 .end method
 
 .method public onReceiveValue(Ljava/lang/String;)V
-    .locals 5
+    .locals 4
 
     .line 339
     :try_start_0
@@ -73,9 +73,9 @@
 
     move-result-wide v2
 
-    cmp-long v4, v0, v2
+    cmp-long v0, v0, v2
 
-    if-lez v4, :cond_0
+    if-lez v0, :cond_0
 
     .line 340
     iget-object p1, p0, Lcom/termux/app/ux/YuanbaoAskPanel$9;->val$c:Landroid/content/Context;

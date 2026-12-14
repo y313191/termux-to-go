@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 280
+    .line 316
     iput-object p1, p0, Lcom/termux/app/ux/BoreTunnel$1$1;->this$0:Lcom/termux/app/ux/BoreTunnel$1;
 
     iput-object p2, p0, Lcom/termux/app/ux/BoreTunnel$1$1;->val$cur:Ljava/lang/Process;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 1
 
-    .line 283
+    .line 319
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/BoreTunnel$1$1;->val$cur:Ljava/lang/Process;
 
@@ -55,14 +55,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 285
+    .line 321
     goto :goto_0
 
-    .line 284
+    .line 320
     :catchall_0
     move-exception v0
 
-    .line 286
+    .line 322
     :goto_0
     return-void
 .end method

@@ -3,12 +3,12 @@
 .source "UxToolPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxToolPage;->openClicker()V
+    value = Lcom/termux/app/ux/UxToolPage;->buildList()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxToolPage;)V
     .locals 0
 
-    .line 230
+    .line 162
     iput-object p1, p0, Lcom/termux/app/ux/UxToolPage$3;->this$0:Lcom/termux/app/ux/UxToolPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,14 +35,14 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 233
-    iget-object v0, p0, Lcom/termux/app/ux/UxToolPage$3;->this$0:Lcom/termux/app/ux/UxToolPage;
+    .line 165
+    iget-object p1, p0, Lcom/termux/app/ux/UxToolPage$3;->this$0:Lcom/termux/app/ux/UxToolPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxToolPage;->access$200(Lcom/termux/app/ux/UxToolPage;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxToolPage;->access$100(Lcom/termux/app/ux/UxToolPage;)V
 
-    .line 234
+    .line 166
     return-void
 .end method

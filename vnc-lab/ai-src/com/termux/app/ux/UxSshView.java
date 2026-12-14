@@ -128,8 +128,8 @@ public class UxSshView {
         head.setPadding(dp(4), dp(22), dp(4), dp(4));
         TextView title = new TextView(act);
         title.setText("SSH 终端");
-        title.setTextSize(18f);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        title.setTextSize(UxTokens.FS_H2);
+        title.setTypeface(UxTokens.titleFace());
         title.setTextColor(textMain);
         title.setIncludeFontPadding(false);
         head.addView(title);
@@ -153,7 +153,7 @@ public class UxSshView {
         emptyHint.setTextSize(13f);
         emptyHint.setTextColor(textDim);
         emptyHint.setGravity(Gravity.CENTER);
-        emptyHint.setBackground(round(cardBg, 16, 1, stroke));
+        emptyHint.setBackground(UxTokens.cardBg(act));
         emptyHint.setPadding(dp(14), dp(20), dp(14), dp(20));
         content.addView(emptyHint, marginLp(-1, -2, 0, 8, 0, 10));
 
@@ -165,7 +165,7 @@ public class UxSshView {
         add.setTextColor(accent);
         add.setGravity(Gravity.CENTER);
         add.setPadding(0, 0, 0, 0);
-        add.setBackground(ripple(round(cardBg, 14, 1, stroke), 0x33000000));
+        add.setBackground(ripple(UxTokens.cardBg(act), 0x14000000));
         add.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 openForm(null);
@@ -181,14 +181,14 @@ public class UxSshView {
     private void buildForm() {
         formCard = new LinearLayout(act);
         formCard.setOrientation(LinearLayout.VERTICAL);
-        formCard.setBackground(round(cardBg, 16, 1, stroke));
+        formCard.setBackground(UxTokens.cardBg(act));
         formCard.setPadding(dp(14), dp(14), dp(14), dp(14));
         formCard.setVisibility(View.GONE);
 
         formTitle = new TextView(act);
         formTitle.setText("新建主机");
-        formTitle.setTextSize(15f);
-        formTitle.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        formTitle.setTextSize(UxTokens.FS_H2);
+        formTitle.setTypeface(UxTokens.titleFace());
         formTitle.setTextColor(textMain);
         formCard.addView(formTitle);
 
@@ -224,7 +224,7 @@ public class UxSshView {
         formCard.addView(label("认证方式"), marginLp(-1, -2, 0, 14, 0, 6));
         LinearLayout chips = new LinearLayout(act);
         chips.setOrientation(LinearLayout.HORIZONTAL);
-        chips.setBackground(round(inputBg, 12, 0, 0));
+        chips.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_PILL, 0, 0));
         chips.setPadding(dp(4), dp(4), dp(4), dp(4));
         chipPwd = chip("密码");
         chipKey = chip("密钥");
@@ -260,7 +260,7 @@ public class UxSshView {
 
         LinearLayout btns = new LinearLayout(act);
         btns.setOrientation(LinearLayout.HORIZONTAL);
-        cancelBtn = pill("取消", stroke, textMain, false);
+        cancelBtn = pill("取消", stroke, UxTokens.INK, false);
         cancelBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 closeForm();
@@ -327,18 +327,18 @@ public class UxSshView {
         if (t == null) {
             return;
         }
-        t.setTextColor(on ? accent : textDim);
-        t.setTypeface(Typeface.create("sans-serif", on ? Typeface.BOLD : Typeface.NORMAL));
+        t.setTextColor(on ? UxTokens.ON_INK : UxTokens.MUTED);
+        t.setTypeface(on ? UxTokens.titleFace() : UxTokens.bodyFace());
         GradientDrawable bg;
         if (on) {
-            bg = round(cardBg, 9, 1, withAlpha(stroke, 0xFF));
+            bg = UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL);
         } else {
             bg = new GradientDrawable();
             bg.setColor(Color.TRANSPARENT);
-            bg.setCornerRadius(dp(9));
+            bg.setCornerRadius(dp(999));
         }
         t.setBackground(new RippleDrawable(
-                ColorStateList.valueOf((accent & 0x00FFFFFF) | 0x22000000), bg, null));
+                ColorStateList.valueOf(on ? 0x22FFFFFF : 0x14000000), bg, null));
     }
 
     private void saveForm() {
@@ -414,7 +414,7 @@ public class UxSshView {
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setPadding(dp(12), dp(12), dp(12), dp(12));
-        card.setBackground(ripple(round(cardBg, 16, 1, stroke), 0x22000000));
+        card.setBackground(ripple(UxTokens.cardBg(act), 0x14000000));
         card.setClickable(true);
         card.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -434,16 +434,16 @@ public class UxSshView {
         avatar.setTypeface(Typeface.create("monospace", Typeface.BOLD));
         avatar.setTextColor(accent);
         avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(round(withAlpha(accent, 0x22), 13, 0, 0));
+        avatar.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_CTL, 0, 0));
         card.addView(avatar, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
         LinearLayout col = new LinearLayout(act);
         col.setOrientation(LinearLayout.VERTICAL);
         TextView name = new TextView(act);
         name.setText(h.name);
-        name.setTextSize(14.5f);
+        name.setTextSize(15f);
         name.setTextColor(textMain);
-        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setTypeface(UxTokens.titleFace());
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(name);
@@ -745,13 +745,13 @@ public class UxSshView {
     private void resolveTheme() {
         boolean dark = (act.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        pageBg = themeColor("uxBg", dark ? 0xFF0E1013 : 0xFFF5F6F8);
-        cardBg = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
-        textMain = themeColor("uxText", dark ? 0xFFF2F4F7 : 0xFF111418);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
-        inputBg = themeColor("uxInputBg", dark ? 0xFF1E232A : 0xFFF1F3F6);
-        accent = themeColor("colorPrimary", 0xFF3B82F6);
+        pageBg = themeColor("uxBg", UxTokens.BG);
+        cardBg = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
+        textMain = themeColor("uxText", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
+        inputBg = themeColor("uxInputBg", UxTokens.SURFACE_2);
+        accent = themeColor("colorPrimary", UxTokens.INK);
     }
 
     private int themeColor(String attrName, int fallback) {
@@ -785,7 +785,7 @@ public class UxSshView {
         e.setTextSize(14f);
         e.setSingleLine(!multi);
         e.setInputType(inputType);
-        e.setBackground(round(inputBg, 12, 0, 0));
+        e.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_CTL, 0, 0));
         e.setPadding(dp(12), dp(11), dp(12), dp(11));
         e.setIncludeFontPadding(false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
@@ -833,9 +833,10 @@ public class UxSshView {
         t.setTextColor(fgColor);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         if (filled) {
-            t.setBackground(ripple(round(bgColor, 12, 0, 0), 0x33FFFFFF));
+            t.setBackground(ripple(UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL), 0x22FFFFFF));
+            t.setElevation(dp(2));
         } else {
-            t.setBackground(ripple(round(cardBg, 12, 1, bgColor), 0x22000000));
+            t.setBackground(ripple(UxTokens.outline(act, UxTokens.RADIUS_PILL), 0x14000000));
         }
         return t;
     }
@@ -856,7 +857,7 @@ public class UxSshView {
         return g;
     }
 
-    private RippleDrawable ripple(GradientDrawable bg, int alphaMaskedColor) {
+    private RippleDrawable ripple(android.graphics.drawable.Drawable bg, int alphaMaskedColor) {
         return new RippleDrawable(
                 ColorStateList.valueOf((accent & 0x00FFFFFF) | alphaMaskedColor), bg, null);
     }

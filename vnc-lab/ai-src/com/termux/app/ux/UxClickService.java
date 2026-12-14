@@ -1,6 +1,7 @@
 package com.termux.app.ux;
 
 import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.AccessibilityService.GestureResultCallback;
 import android.accessibilityservice.GestureDescription;
 import android.content.Context;
 import android.content.Intent;
@@ -189,7 +190,7 @@ public class UxClickService extends AccessibilityService {
 
             @Override
             public void onMarkerTapped(int x, int y) {
-                tap(x, y);
+                tap(x, y, null);
             }
 
             @Override
@@ -518,7 +519,7 @@ public class UxClickService extends AccessibilityService {
                 stopRun();
                 return;
             }
-            tap(x, y);
+            tap(x, y, null);
             singleRuns++;
             if (!settings.singleLoopForever && singleRuns >= settings.singleLoopCount) {
                 stopRun();
@@ -785,7 +786,7 @@ public class UxClickService extends AccessibilityService {
         TextView count = new TextView(uiCtx);
         count.setTag("uxclick_count");
         count.setTextSize(12.5f);
-        count.setTextColor(0xFFE5E7EB);
+        count.setTextColor(UxTokens.SURFACE_2);
         count.setText("0 点");
         bar.addView(count);
 
@@ -877,14 +878,43 @@ public class UxClickService extends AccessibilityService {
         updateBarText();
     }
 
-    /** A drag on the capture layer becomes a swipe step: start, end and how long it took. */
-    private void onCapturedSwipe(float x1, float y1, float x2, float y2, int dur) {
+    /**
+     * A drag on the capture layer becomes a swipe step: start, end, how long it took, and — when
+     * the finger actually moved — the dense trajectory it followed.
+     *
+     * @param trail flat [x,y,...] screen coordinates sampled during the drag, or null when the
+     *              finger barely moved (replay then falls back to a straight line).
+     */
+    private void onCapturedSwipe(float x1, float y1, float x2, float y2, int dur, int[] trail) {
         long now = SystemClock.uptimeMillis();
         int gap = (int) Math.max(MIN_GAP, Math.min(MAX_GAP, now - lastTapAt));
         lastTapAt = now;
-        recorded.add(new UxClickStore.Point(Math.round(x1), Math.round(y1), gap,
+        UxClickStore.Point p = new UxClickStore.Point(Math.round(x1), Math.round(y1), gap,
                 UxClickStore.Point.TYPE_SWIPE, Math.round(x2), Math.round(y2),
-                Math.max(80, Math.min(3000, dur))));
+                Math.max(80, Math.min(3000, dur)));
+        if (trail != null && trail.length >= 4) {
+            p.trail = trail;
+        }
+        recorded.add(p);
+        updateBarText();
+    }
+
+    /** A multi-finger sweep: one trail per finger, replayed as simultaneous strokes. */
+    private void onCapturedMultiSwipe(List<int[]> fingers, int dur) {
+        if (fingers == null || fingers.size() < 2) {
+            return;
+        }
+        long now = SystemClock.uptimeMillis();
+        int gap = (int) Math.max(MIN_GAP, Math.min(MAX_GAP, now - lastTapAt));
+        lastTapAt = now;
+        int[] primary = fingers.get(0);
+        UxClickStore.Point p = new UxClickStore.Point(primary[0], primary[1], gap,
+                UxClickStore.Point.TYPE_SWIPE,
+                primary[primary.length - 2], primary[primary.length - 1],
+                Math.max(80, Math.min(3000, dur)));
+        p.trail = primary;
+        p.multiTrail = fingers.toArray(new int[fingers.size()][]);
+        recorded.add(p);
         updateBarText();
     }
 
@@ -1012,11 +1042,30 @@ public class UxClickService extends AccessibilityService {
         private long downAt;
         private boolean tracking;
 
+        /**
+         * Dense trajectory of each finger during the current gesture, keyed by pointer id and
+         * stored as a flat [x,y,x,y,...] list in view (= screen, because the capture layer is
+         * pinned to the screen origin) coordinates.
+         *
+         * <p>This is what fixes the "stiff" replay: the old code only remembered the first and
+         * last point of a drag, so a curve, a bend or a variable-speed scroll came back as one
+         * straight line. Here every {@link MotionEvent} sample, including the historical points
+         * Android batches between frames, is appended, then downsampled on release.
+         */
+        private final java.util.HashMap<Integer, List<Integer>> fingerTrails =
+                new java.util.HashMap<Integer, List<Integer>>();
+        /** Order in which pointers went down, so multi-finger trails keep a stable order. */
+        private final List<Integer> pointerOrder = new ArrayList<Integer>();
+        /** Safety cap so a long scribble can never bloat the saved script. */
+        private static final int MAX_TRAIL_POINTS = 240;
+        /** Drop samples closer than this (px) to the previous one; removes jitter, saves space. */
+        private static final float TRAIL_MIN_STEP_PX = 2f;
+
         CaptureView() {
             super(uiCtx);
             ring.setStyle(Paint.Style.STROKE);
             ring.setStrokeWidth(dp(2));
-            ring.setColor(0xFFFF6B6B);
+            ring.setColor(0xFFFF6B35);
             fill.setStyle(Paint.Style.FILL);
             fill.setColor(0x33FF6B6B);
             text.setColor(0xFFFFFFFF);
@@ -1042,7 +1091,7 @@ public class UxClickService extends AccessibilityService {
         @Override
         public boolean onTouchEvent(MotionEvent ev) {
             switch (ev.getActionMasked()) {
-                case MotionEvent.ACTION_DOWN:
+                case MotionEvent.ACTION_DOWN: {
                     downRawX = ev.getRawX();
                     downRawY = ev.getRawY();
                     downX = ev.getX();
@@ -1051,37 +1100,149 @@ public class UxClickService extends AccessibilityService {
                     curY = downY;
                     downAt = SystemClock.uptimeMillis();
                     tracking = true;
+                    pointerOrder.clear();
+                    fingerTrails.clear();
+                    pointerOrder.add(ev.getPointerId(0));
+                    List<Integer> t0 = new ArrayList<Integer>();
+                    appendSample(t0, downX, downY);
+                    fingerTrails.put(ev.getPointerId(0), t0);
                     invalidate();
                     return true;
-                case MotionEvent.ACTION_MOVE:
+                }
+                case MotionEvent.ACTION_POINTER_DOWN: {
+                    int idx = ev.getActionIndex();
+                    int pid = ev.getPointerId(idx);
+                    if (!pointerOrder.contains(pid)) {
+                        pointerOrder.add(pid);
+                    }
+                    List<Integer> t = new ArrayList<Integer>();
+                    appendSample(t, ev.getX(idx), ev.getY(idx));
+                    fingerTrails.put(pid, t);
+                    invalidate();
+                    return true;
+                }
+                case MotionEvent.ACTION_MOVE: {
                     if (tracking) {
-                        curX = ev.getX();
-                        curY = ev.getY();
+                        // One event carries several timestamped samples; the current position is
+                        // the last one. Walking the historical ones keeps curves smooth.
+                        for (int p = 0; p < ev.getPointerCount(); p++) {
+                            int pid = ev.getPointerId(p);
+                            List<Integer> t = fingerTrails.get(pid);
+                            if (t == null) {
+                                t = new ArrayList<Integer>();
+                                fingerTrails.put(pid, t);
+                            }
+                            int hs = ev.getHistorySize();
+                            for (int h = 0; h < hs; h++) {
+                                appendSample(t, ev.getHistoricalX(p, h), ev.getHistoricalY(p, h));
+                            }
+                            appendSample(t, ev.getX(p), ev.getY(p));
+                        }
+                        curX = ev.getX(0);
+                        curY = ev.getY(0);
                         invalidate();
                     }
                     return true;
+                }
+                case MotionEvent.ACTION_POINTER_UP: {
+                    int idx = ev.getActionIndex();
+                    int pid = ev.getPointerId(idx);
+                    List<Integer> t = fingerTrails.get(pid);
+                    if (t != null) {
+                        appendSample(t, ev.getX(idx), ev.getY(idx));
+                    }
+                    invalidate();
+                    return true;
+                }
                 case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_CANCEL:
+                case MotionEvent.ACTION_CANCEL: {
                     if (!tracking) {
                         return true;
                     }
                     tracking = false;
+                    // Final sample for every finger still down at the release.
+                    for (int p = 0; p < ev.getPointerCount(); p++) {
+                        List<Integer> t = fingerTrails.get(ev.getPointerId(p));
+                        if (t != null) {
+                            appendSample(t, ev.getX(p), ev.getY(p));
+                        }
+                    }
                     float endRawX = ev.getRawX();
                     float endRawY = ev.getRawY();
                     int dur = (int) (SystemClock.uptimeMillis() - downAt);
-                    boolean swipe = Math.hypot(endRawX - downRawX, endRawY - downRawY) > dp(24);
-                    if (swipe) {
-                        onCapturedSwipe(downRawX, downRawY, endRawX, endRawY, dur);
+                    // Distance check uses the primary finger; other fingers only exist in the
+                    // multi-touch path.
+                    float primaryStartX = downRawX;
+                    float primaryStartY = downRawY;
+                    if (fingerTrails.containsKey(ev.getPointerId(0)) && !pointerOrder.isEmpty()) {
+                        List<Integer> p0 = fingerTrails.get(pointerOrder.get(0));
+                        if (p0 != null && p0.size() >= 4) {
+                            primaryStartX = p0.get(0);
+                            primaryStartY = p0.get(1);
+                        }
+                    }
+                    boolean swipe = Math.hypot(endRawX - primaryStartX, endRawY - primaryStartY) > dp(24);
+                    // Collect per-finger trails. A finger that barely moved is dropped so a stray
+                    // resting thumb does not turn a one-finger swipe into a two-finger gesture.
+                    List<int[]> multi = new ArrayList<int[]>();
+                    for (Integer pid : pointerOrder) {
+                        List<Integer> t = fingerTrails.get(pid);
+                        if (t == null || t.size() < 4) {
+                            continue;
+                        }
+                        // Require at least some travel for secondary fingers.
+                        boolean moved = true;
+                        if (multi.size() > 0) {
+                            moved = Math.hypot(t.get(t.size() - 2) - t.get(0), t.get(t.size() - 1) - t.get(1)) > dp(24);
+                        }
+                        if (moved) {
+                            multi.add(toIntArray(t));
+                        }
+                    }
+                    if (swipe && multi.size() >= 2) {
+                        // Multi-finger sweep.
+                        onCapturedMultiSwipe(multi, dur);
+                        marks.add(new float[]{downX, downY, ev.getX(), ev.getY(), 1f});
+                    } else if (swipe) {
+                        int[] trail = multi.isEmpty() ? null : multi.get(0);
+                        onCapturedSwipe(primaryStartX, primaryStartY, endRawX, endRawY, dur, trail);
                         marks.add(new float[]{downX, downY, ev.getX(), ev.getY(), 1f});
                     } else {
                         onCapturedTap(endRawX, endRawY);
                         marks.add(new float[]{ev.getX(), ev.getY(), 0, 0, 0f});
                     }
+                    pointerOrder.clear();
+                    fingerTrails.clear();
                     invalidate();
                     return true;
+                }
                 default:
                     return true;
             }
+        }
+
+        /** Append one sample unless it is within {@link #TRAIL_MIN_STEP_PX} of the last one. */
+        private void appendSample(List<Integer> t, float x, float y) {
+            if (t.size() >= MAX_TRAIL_POINTS * 2) {
+                return;
+            }
+            if (t.size() >= 2) {
+                float lx = t.get(t.size() - 2);
+                float ly = t.get(t.size() - 1);
+                if (Math.hypot(x - lx, y - ly) < TRAIL_MIN_STEP_PX) {
+                    return;
+                }
+            }
+            t.add(Math.round(x));
+            t.add(Math.round(y));
+        }
+
+        private int[] toIntArray(List<Integer> t) {
+            int[] a = new int[t.size()];
+            for (int i = 0; i < a.length; i++) {
+                a[i] = t.get(i);
+            }
+            return a;
         }
 
         @Override
@@ -1177,26 +1338,55 @@ public class UxClickService extends AccessibilityService {
                     return;
                 }
             }
-            UxClickStore.Point p = current.points.get(pointIndex);
-            boolean ok = p.isSwipe()
-                    ? swipe(p.x, p.y, p.ex, p.ey, p.dur)
-                    : tap(p.x, p.y);
+            final UxClickStore.Point p = current.points.get(pointIndex);
             pointIndex++;
-            int nextDelay = ok ? nextGap() : 400;
-            handler.postDelayed(this, nextDelay);
+            // Dispatch the gesture and, on its real completion, wait the recorded gap before the
+            // next one. The old code scheduled the next point on a fixed delay measured from when
+            // the gesture was *started*, ignoring how long the gesture itself ran, so playback
+            // gradually drifted (and a slow drag made the following tap fire while the drag was
+            // still moving). Driving off onCompleted keeps the rhythm faithful and never overlaps.
+            Runnable afterGesture = new Runnable() {
+                @Override
+                public void run() {
+                    if (!playing) {
+                        return;
+                    }
+                    handler.postDelayed(step, nextWaitMs());
+                }
+            };
+            boolean ok;
+            if (p.isSwipe()) {
+                ok = swipe(p, afterGesture);
+            } else {
+                ok = tap(p.x, p.y, afterGesture);
+            }
+            if (!ok) {
+                // Dispatch was rejected (service lost, gesture rejected). Back off and try the
+                // next point rather than freezing on a callback that will never fire.
+                handler.postDelayed(step, 400);
+            }
         }
     };
 
-    /** Delay to the next point; wraps to the head of the list on a new loop. */
-    private int nextGap() {
+    /**
+     * Time to wait *after* the current gesture finishes before the next point starts.
+     *
+     * <p>{@code Point.d} is the gap the recorder measured between the end of the previous action
+     * and the end of this one, which already includes this gesture's own duration. Since
+     * {@link #step} now waits for completion, the extra pause we still owe is
+     * {@code d - duration(thisPoint)} — clamped so it never goes negative.
+     */
+    private int nextWaitMs() {
         if (current == null || current.points.isEmpty()) {
             return 400;
         }
-        if (pointIndex < current.points.size()) {
-            return Math.max(MIN_GAP, current.points.get(pointIndex).d);
-        }
-        return Math.max(MIN_GAP, current.points.get(0).d);
+        UxClickStore.Point done = current.points.get(
+                (pointIndex - 1 + current.points.size()) % current.points.size());
+        int dur = done.isSwipe() ? Math.max(80, Math.min(3000, done.dur)) : TAP_MS;
+        int wait = done.d - dur;
+        return Math.max(MIN_GAP, wait);
     }
+
 
     /**
      * True when the touch event was produced by an accessibility service, that is: by this
@@ -1242,46 +1432,143 @@ public class UxClickService extends AccessibilityService {
 
     /** Inject one tap at screen coordinates; used by the ad skipper's gesture fallback. */
     public boolean tapAt(int x, int y) {
-        return tap(x, y);
+        return tap(x, y, null);
     }
 
-    private boolean tap(int x, int y) {
+    private boolean tap(int x, int y, Runnable after) {
         Path path = new Path();
         path.moveTo(x, y);
-        return inject(path, TAP_MS, x, y);
-    }
-
-    /** Drag from one point to another; used by swipe steps recorded on the capture layer. */
-    private boolean swipe(int x1, int y1, int x2, int y2, int dur) {
-        Path path = new Path();
-        path.moveTo(x1, y1);
-        path.lineTo(x2, y2);
-        return inject(path, Math.max(80, Math.min(3000, dur)), x2, y2);
+        return inject(path, TAP_MS, x, y, after);
     }
 
     /**
-     * Inject one gesture.
+     * Replay one recorded swipe.
+     *
+     * <p>When the recording carries a dense trajectory, the path is rebuilt through those points
+     * with quadratic Bézier smoothing ({@code quadTo}), so a curve, a bend or a variable-speed
+     * scroll plays back as the curve it was, not as a straight line. Multi-finger sweeps
+     * ({@code multiTrail}) are dispatched as several strokes sharing one start time, which is how
+     * the accessibility API represents a multi-touch gesture. A swipe with no trajectory (from an
+     * older recording) falls back to the original straight {@code (x,y)->(ex,ey)} line, so old
+     * scripts replay exactly as before.
+     */
+    private boolean swipe(UxClickStore.Point p, Runnable after) {
+        int dur = Math.max(80, Math.min(3000, p.dur));
+        GestureDescription.Builder builder = new GestureDescription.Builder();
+        if (p.hasMultiTrail()) {
+            for (int[] finger : p.multiTrail) {
+                Path fp = buildSmoothPath(finger, null, null);
+                if (fp.isEmpty()) {
+                    continue;
+                }
+                builder.addStroke(new GestureDescription.StrokeDescription(fp, 0, dur));
+            }
+            int[] last = p.multiTrail[p.multiTrail.length - 1];
+            return dispatch(builder, dur, last[last.length - 2], last[last.length - 1], after);
+        }
+        Path path = p.hasTrail()
+                ? buildSmoothPath(p.trail, p.x, p.y)
+                : straightPath(p.x, p.y, p.ex, p.ey);
+        if (path.isEmpty()) {
+            path = straightPath(p.x, p.y, p.ex, p.ey);
+        }
+        builder.addStroke(new GestureDescription.StrokeDescription(path, 0, dur));
+        return dispatch(builder, dur, p.ex, p.ey, after);
+    }
+
+    private Path straightPath(int x1, int y1, int x2, int y2) {
+        Path path = new Path();
+        path.moveTo(x1, y1);
+        path.lineTo(x2, y2);
+        return path;
+    }
+
+    /**
+     * Rebuild a smooth path through a dense trajectory.
+     *
+     * <p>Uses the classic midpoint-quadratic trick (the one most gesture recorders use): instead
+     * of joining raw samples with straight {@code lineTo} segments — which produces a visibly
+     * faceted, "stiff" line — each sample becomes the control point of a {@code quadTo} whose end
+     * is the midpoint to the next sample. The result hugs the sampled curve while staying smooth
+     * at every joint.
+     *
+     * @param trail flat [x,y,...] screen coordinates
+     * @param fallbackX first point to use if the trail is empty, or the marker is at -1
+     * @param fallbackY see {@code fallbackX}; pass null to skip the fallback
+     */
+    private Path buildSmoothPath(int[] trail, Integer fallbackX, Integer fallbackY) {
+        Path path = new Path();
+        int n = trail.length / 2;
+        if (n == 0) {
+            return path;
+        }
+        float firstX = trail[0];
+        float firstY = trail[1];
+        if (n == 1) {
+            path.moveTo(firstX, firstY);
+            return path;
+        }
+        path.moveTo(firstX, firstY);
+        if (n == 2) {
+            path.lineTo(trail[2], trail[3]);
+            return path;
+        }
+        // Midpoint quadratic: control point = current sample, endpoint = midpoint of next segment.
+        for (int i = 1; i < n - 1; i++) {
+            float cx = trail[i * 2];
+            float cy = trail[i * 2 + 1];
+            float mx = (cx + trail[(i + 1) * 2]) / 2f;
+            float my = (cy + trail[(i + 1) * 2 + 1]) / 2f;
+            path.quadTo(cx, cy, mx, my);
+        }
+        // Final segment to the very last sample.
+        path.lineTo(trail[(n - 1) * 2], trail[(n - 1) * 2 + 1]);
+        return path;
+    }
+
+    /**
+     * Inject a gesture built from one or more strokes.
      *
      * <p>A touchable overlay swallows the injected gesture, so the touch would land on the
      * floating circle instead of the target app. Only the marker goes transparent: it sits
      * exactly on the click target. The menu keeps its touch handling at all times because it
      * owns the "stop" button, and a menu that cannot be tapped means the run cannot be stopped.
+     *
+     * <p>{@code after} runs on the UI thread once the platform reports the gesture finished (or
+     * rejected), so the playback loop can keep an exact rhythm instead of guessing with a fixed
+     * delay.
      */
-    private boolean inject(Path path, int durationMs, int endX, int endY) {
+    private boolean dispatch(GestureDescription.Builder builder, int durationMs,
+                             int endX, int endY, final Runnable after) {
         if (overlay != null) {
             overlay.setMarkerTouchThrough(true);
         }
         try {
-            GestureDescription.StrokeDescription stroke =
-                    new GestureDescription.StrokeDescription(path, 0, durationMs);
-            GestureDescription gesture = new GestureDescription.Builder().addStroke(stroke).build();
+            GestureDescription gesture = builder.build();
             // Remember what we are about to inject, so the app can tell our own clicks apart
             // from a real finger touch.
             lastInjectUptime = SystemClock.uptimeMillis();
             lastInjectX = endX;
             lastInjectY = endY;
-            return dispatchGesture(gesture, null, null);
+            GestureResultCallback cb = (after == null) ? null : new GestureResultCallback() {
+                @Override
+                public void onCompleted(GestureDescription g) {
+                    runAfter(after);
+                }
+
+                @Override
+                public void onCancelled(GestureDescription g) {
+                    runAfter(after);
+                }
+            };
+            boolean ok = dispatchGesture(gesture, cb, handler);
+            if (!ok) {
+                // Rejected synchronously: still release the caller so playback does not stall.
+                runAfter(after);
+            }
+            return ok;
         } catch (Throwable t) {
+            runAfter(after);
             return false;
         } finally {
             if (overlay != null) {
@@ -1299,6 +1586,31 @@ public class UxClickService extends AccessibilityService {
                 }, durationMs + 60);
             }
         }
+    }
+
+    /** Run a continuation exactly once, on the UI thread. */
+    private void runAfter(final Runnable after) {
+        if (after == null) {
+            return;
+        }
+        handler.post(new Runnable() {
+            @Override
+            public void run() {
+                after.run();
+            }
+        });
+    }
+
+    /**
+     * Inject one gesture (legacy entry point that takes a ready-made path).
+     *
+     * <p>Kept for callers that already built a path; behaviour is the same as before the
+     * trajectory rework: a single stroke, fire-and-forget unless {@code after} is supplied.
+     */
+    private boolean inject(Path path, int durationMs, int endX, int endY, Runnable after) {
+        GestureDescription.Builder builder = new GestureDescription.Builder();
+        builder.addStroke(new GestureDescription.StrokeDescription(path, 0, durationMs));
+        return dispatch(builder, durationMs, endX, endY, after);
     }
 
     public void stopPlay() {

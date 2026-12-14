@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 698
+    .line 711
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$13;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput p2, p0, Lcom/termux/app/ux/ServicePanelView$13;->val$e:I
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 700
+    .line 713
     iget v0, p0, Lcom/termux/app/ux/ServicePanelView$13;->val$e:I
 
     if-nez v0, :cond_0
@@ -75,7 +75,7 @@
 
     move-result v0
 
-    .line 701
+    .line 714
     :goto_0
     invoke-static {}, Lcom/termux/app/ux/ServicePanelView;->access$100()Landroid/os/Handler;
 
@@ -87,6 +87,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 713
+    .line 727
     return-void
 .end method

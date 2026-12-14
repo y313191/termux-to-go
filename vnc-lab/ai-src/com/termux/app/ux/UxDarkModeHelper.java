@@ -77,19 +77,14 @@ public final class UxDarkModeHelper {
     }
 
     public static boolean forceDark(Context c) {
-        return pick(c) == PICK_DARK;
+        // The monochrome redesign is light-only: a dark variant would break the
+        // single palette, so the flag is pinned regardless of what was stored.
+        return false;
     }
 
-    /** Night mode to hand to AppCompatDelegate. */
+    /** Night mode to hand to AppCompatDelegate (always light). */
     public static int nightMode(Context c) {
-        int which = pick(c);
-        if (which == PICK_DARK) {
-            return MODE_NIGHT_YES;
-        }
-        if (which == PICK_LIGHT) {
-            return MODE_NIGHT_NO;
-        }
-        return MODE_NIGHT_FOLLOW_SYSTEM;
+        return MODE_NIGHT_NO;
     }
 
     /** Called at the end of UxSettingsPage.onCreate. */
@@ -125,9 +120,9 @@ public final class UxDarkModeHelper {
     }
 
     private static void buildRow(final Activity act, final ViewGroup card) {
-        int textMain = themeColor(act, "uxText", 0xFF111111);
-        int textDim = themeColor(act, "uxTextSecondary", 0xFF8894A0);
-        final int accent = themeColor(act, "colorPrimary", 0xFF3D7EFF);
+        int textMain = themeColor(act, "uxText", UxTokens.INK);
+        int textDim = themeColor(act, "uxTextSecondary", UxTokens.MUTED);
+        final int accent = themeColor(act, "colorPrimary", UxTokens.INK);
 
         LinearLayout row = new LinearLayout(act);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -137,11 +132,11 @@ public final class UxDarkModeHelper {
         texts.setOrientation(LinearLayout.VERTICAL);
 
         TextView title = new TextView(act);
-        title.setText("深色模式");
-        style(act, title, "UxCardTitle", 15, textMain);
+        title.setText("外观");
+        style(act, title, "UxCardTitle", 17, textMain);
 
         final TextView desc = new TextView(act);
-        desc.setText(DESCS[pick(act)]);
+        desc.setText("浅色（固定）· 中性灰阶，无深色变体");
         style(act, desc, "UxCardBody", 12, textDim);
 
         texts.addView(title, new LinearLayout.LayoutParams(-1, -2));
@@ -149,34 +144,21 @@ public final class UxDarkModeHelper {
         row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
 
         final TextView pill = new TextView(act);
-        pill.setTextSize(13);
+        pill.setTextSize(12);
         pill.setGravity(Gravity.CENTER);
-        pill.setTextColor(accent);
-        pill.setText(pillText(act));
-        pill.setPadding(dp(act, 12), dp(act, 7), dp(act, 12), dp(act, 7));
+        pill.setTextColor(UxTokens.ON_INK);
+        pill.setText("浅色");
+        pill.setTypeface(UxTokens.titleFace());
+        pill.setPadding(dp(act, 14), dp(act, 7), dp(act, 14), dp(act, 7));
         GradientDrawable pillBg = new GradientDrawable();
-        pillBg.setCornerRadius(dp(act, 10));
-        pillBg.setColor((accent & 0x00FFFFFF) | 0x1F000000);
-        pillBg.setStroke(Math.max(1, dp(act, 1)), (accent & 0x00FFFFFF) | 0x55000000);
+        pillBg.setCornerRadius(dp(act, 999));
+        pillBg.setColor(UxTokens.INK);
         pill.setBackground(pillBg);
 
         LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(-2, -2);
         pillLp.leftMargin = dp(act, 10);
         row.addView(pill, pillLp);
 
-        final View.OnClickListener open = new View.OnClickListener() {
-            public void onClick(View v) {
-                showMenu(act, pill, new Runnable() {
-                    public void run() {
-                        pill.setText(pillText(act));
-                        desc.setText(DESCS[pick(act)]);
-                        apply(act);
-                    }
-                });
-            }
-        };
-        pill.setOnClickListener(open);
-        row.setOnClickListener(open);
 
         card.addView(row, new LinearLayout.LayoutParams(-1, -2));
     }
@@ -189,8 +171,8 @@ public final class UxDarkModeHelper {
     private static void showMenu(final Activity act, final View anchor, final Runnable after) {
         int surface = themeColor(act, "uxSurface", 0xFFFFFFFF);
         int divider = themeColor(act, "uxDivider", 0x1F808080);
-        int textMain = themeColor(act, "uxText", 0xFF111111);
-        int accent = themeColor(act, "colorPrimary", 0xFF3D7EFF);
+        int textMain = themeColor(act, "uxText", UxTokens.INK);
+        int accent = themeColor(act, "colorPrimary", UxTokens.INK);
 
         final LinearLayout box = new LinearLayout(act);
         box.setOrientation(LinearLayout.VERTICAL);

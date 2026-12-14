@@ -3,12 +3,12 @@
 .source "UxFilesView.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxFilesView;->sortDialog()V
+    value = Lcom/termux/app/ux/UxFilesView;->deleteSelected(Ljava/util/List;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,15 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxFilesView;
 
-.field final synthetic val$asc:[Z
+.field final synthetic val$pd:Landroid/app/ProgressDialog;
 
-.field final synthetic val$hidden:[Z
-
-.field final synthetic val$key:[I
+.field final synthetic val$picked:Ljava/util/List;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxFilesView;[I[Z[Z)V
+.method constructor <init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;Landroid/app/ProgressDialog;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,14 +34,12 @@
         }
     .end annotation
 
-    .line 1400
+    .line 1406
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxFilesView$24;->val$key:[I
+    iput-object p2, p0, Lcom/termux/app/ux/UxFilesView$24;->val$picked:Ljava/util/List;
 
-    iput-object p3, p0, Lcom/termux/app/ux/UxFilesView$24;->val$asc:[Z
-
-    iput-object p4, p0, Lcom/termux/app/ux/UxFilesView$24;->val$hidden:[Z
+    iput-object p3, p0, Lcom/termux/app/ux/UxFilesView$24;->val$pd:Landroid/app/ProgressDialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,50 +48,97 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 1
+.method public run()V
+    .locals 6
 
-    .line 1402
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
+    .line 1408
+    const/4 v0, 0x1
 
-    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$24;->val$key:[I
+    new-array v1, v0, [I
 
-    const/4 v0, 0x0
+    const/4 v2, 0x0
 
-    aget p2, p2, v0
+    aput v2, v1, v2
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxFilesView;->access$3402(Lcom/termux/app/ux/UxFilesView;I)I
+    .line 1409
+    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView$24;->val$picked:Ljava/util/List;
 
-    .line 1403
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$24;->val$asc:[Z
+    move-result-object v3
 
-    aget-boolean p2, p2, v0
+    :goto_0
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxFilesView;->access$3502(Lcom/termux/app/ux/UxFilesView;Z)Z
+    move-result v4
 
-    .line 1404
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
+    if-eqz v4, :cond_2
 
-    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$24;->val$hidden:[Z
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    aget-boolean p2, p2, v0
+    move-result-object v4
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxFilesView;->access$2602(Lcom/termux/app/ux/UxFilesView;Z)Z
+    check-cast v4, Ljava/io/File;
 
-    .line 1405
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
+    .line 1411
+    :try_start_0
+    invoke-virtual {v4}, Ljava/io/File;->isDirectory()Z
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$2700(Lcom/termux/app/ux/UxFilesView;)V
+    move-result v5
 
-    .line 1406
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
+    if-eqz v5, :cond_0
 
-    const/4 p2, 0x1
+    invoke-static {v4}, Lcom/termux/app/ux/UxFilesView;->access$4000(Ljava/io/File;)Z
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxFilesView;->access$1100(Lcom/termux/app/ux/UxFilesView;Z)V
+    move-result v4
 
-    .line 1407
+    if-eqz v4, :cond_1
+
+    goto :goto_1
+
+    :cond_0
+    invoke-virtual {v4}, Ljava/io/File;->delete()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    .line 1412
+    :goto_1
+    aget v4, v1, v2
+
+    add-int/2addr v4, v0
+
+    aput v4, v1, v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 1415
+    :cond_1
+    goto :goto_2
+
+    .line 1414
+    :catchall_0
+    move-exception v4
+
+    .line 1416
+    :goto_2
+    goto :goto_0
+
+    .line 1417
+    :cond_2
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$24;->this$0:Lcom/termux/app/ux/UxFilesView;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxFilesView;->access$3100(Lcom/termux/app/ux/UxFilesView;)Landroid/os/Handler;
+
+    move-result-object v0
+
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$24$1;
+
+    invoke-direct {v2, p0, v1}, Lcom/termux/app/ux/UxFilesView$24$1;-><init>(Lcom/termux/app/ux/UxFilesView$24;[I)V
+
+    invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1428
     return-void
 .end method

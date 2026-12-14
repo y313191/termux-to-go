@@ -645,14 +645,14 @@
 .end method
 
 .method private static human(J)Ljava/lang/String;
-    .locals 5
+    .locals 2
 
     .line 1155
     const-wide/16 v0, 0x400
 
-    cmp-long v2, p0, v0
+    cmp-long v0, p0, v0
 
-    if-gez v2, :cond_0
+    if-gez v0, :cond_0
 
     .line 1156
     new-instance v0, Ljava/lang/StringBuilder;
@@ -679,13 +679,9 @@
     :cond_0
     const-wide/32 v0, 0x100000
 
-    const/4 v2, 0x0
+    cmp-long v0, p0, v0
 
-    const/4 v3, 0x1
-
-    cmp-long v4, p0, v0
-
-    if-gez v4, :cond_1
+    if-gez v0, :cond_1
 
     .line 1159
     long-to-double p0, p0
@@ -698,13 +694,13 @@
 
     move-result-object p0
 
-    new-array p1, v3, [Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    aput-object p0, p1, v2
+    move-result-object p0
 
-    const-string p0, "%.1f KB"
+    const-string p1, "%.1f KB"
 
-    invoke-static {p0, p1}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p1, p0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -714,9 +710,9 @@
     :cond_1
     const-wide/32 v0, 0x40000000
 
-    cmp-long v4, p0, v0
+    cmp-long v0, p0, v0
 
-    if-gez v4, :cond_2
+    if-gez v0, :cond_2
 
     .line 1162
     long-to-double p0, p0
@@ -729,13 +725,13 @@
 
     move-result-object p0
 
-    new-array p1, v3, [Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    aput-object p0, p1, v2
+    move-result-object p0
 
-    const-string p0, "%.1f MB"
+    const-string p1, "%.1f MB"
 
-    invoke-static {p0, p1}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p1, p0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -753,13 +749,13 @@
 
     move-result-object p0
 
-    new-array p1, v3, [Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    aput-object p0, p1, v2
+    move-result-object p0
 
-    const-string p0, "%.2f GB"
+    const-string p1, "%.2f GB"
 
-    invoke-static {p0, p1}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p1, p0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1257,7 +1253,7 @@
 .end method
 
 .method private static jsonStr(Ljava/lang/String;)Ljava/lang/String;
-    .locals 6
+    .locals 5
 
     .line 956
     if-nez p0, :cond_0
@@ -1287,116 +1283,112 @@
     .line 961
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
-
     :goto_0
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v4
+    move-result v3
 
-    if-ge v3, v4, :cond_7
+    if-ge v2, v3, :cond_7
 
     .line 962
-    invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
-    move-result v4
+    move-result v3
 
     .line 963
-    if-ne v4, v1, :cond_1
+    if-ne v3, v1, :cond_1
 
     .line 964
-    const-string v4, "\\\""
+    const-string v3, "\\\""
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
     .line 965
     :cond_1
-    const/16 v5, 0x5c
+    const/16 v4, 0x5c
 
-    if-ne v4, v5, :cond_2
+    if-ne v3, v4, :cond_2
 
     .line 966
-    const-string v4, "\\\\"
+    const-string v3, "\\\\"
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
     .line 967
     :cond_2
-    const/16 v5, 0xa
+    const/16 v4, 0xa
 
-    if-ne v4, v5, :cond_3
+    if-ne v3, v4, :cond_3
 
     .line 968
-    const-string v4, "\\n"
+    const-string v3, "\\n"
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
     .line 969
     :cond_3
-    const/16 v5, 0xd
+    const/16 v4, 0xd
 
-    if-ne v4, v5, :cond_4
+    if-ne v3, v4, :cond_4
 
     .line 970
-    const-string v4, "\\r"
+    const-string v3, "\\r"
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
     .line 971
     :cond_4
-    const/16 v5, 0x9
+    const/16 v4, 0x9
 
-    if-ne v4, v5, :cond_5
+    if-ne v3, v4, :cond_5
 
     .line 972
-    const-string v4, "\\t"
+    const-string v3, "\\t"
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
     .line 973
     :cond_5
-    const/16 v5, 0x20
+    const/16 v4, 0x20
 
-    if-ge v4, v5, :cond_6
+    if-ge v3, v4, :cond_6
 
     .line 974
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v4
+    move-result-object v3
 
-    const/4 v5, 0x1
+    filled-new-array {v3}, [Ljava/lang/Object;
 
-    new-array v5, v5, [Ljava/lang/Object;
-
-    aput-object v4, v5, v2
+    move-result-object v3
 
     const-string v4, "\\u%04x"
 
-    invoke-static {v4, v5}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v4, v3}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1
 
     .line 976
     :cond_6
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 961
     :goto_1
-    add-int/lit8 v3, v3, 0x1
+    add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
@@ -2089,7 +2081,7 @@
 
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    move v3, v2
 
     :goto_0
     if-ge v3, v0, :cond_4

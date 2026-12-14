@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 494
+    .line 497
     iput-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel$12;->this$0:Lcom/termux/app/ux/UxAdSkipPanel;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxAdSkipPanel$12;->val$input:Landroid/widget/EditText;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 497
+    .line 500
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel$12;->this$0:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAdSkipPanel;->access$800(Lcom/termux/app/ux/UxAdSkipPanel;)Lcom/termux/app/ux/UxAdSkipStore$Config;
@@ -70,16 +70,16 @@
 
     iput-object p2, p1, Lcom/termux/app/ux/UxAdSkipStore$Config;->blacklist:Ljava/lang/String;
 
-    .line 498
+    .line 501
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel$12;->this$0:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAdSkipPanel;->access$900(Lcom/termux/app/ux/UxAdSkipPanel;)V
 
-    .line 499
+    .line 502
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel$12;->this$0:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAdSkipPanel;->access$000(Lcom/termux/app/ux/UxAdSkipPanel;)V
 
-    .line 500
+    .line 503
     return-void
 .end method

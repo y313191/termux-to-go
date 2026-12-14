@@ -5,25 +5,32 @@
 
 ---
 
-## 进度总览（截至 2026-12-01 21:25，v33）
+## 进度总览（截至 2026-12-03 14:53，v36 + 未提交的青龙排错 / 问 AI 流式 / 查快递（圆通中通直连官网，其余公司给结论）；APK 已重打包）
+
+> **⚠️ 最新进展（2026-12-14）**：本文档主体停在 12-03。12-13/12-14 两天做了大量新功能与版本号改版，
+> 详见文末「第五阶段：浏览器 + 软件更新 + 版本号改版（12-13 ~ 12-14）」。
+> **当前面向用户的版本 = `rc0.118-v13.01`**（GitHub Release），最新状态以 `AGENTS.md` 第 0 节为准。
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v33**（tag `v33`，工作区干净） |
-| 产物 | `vnc-lab/termux-uxsvc-signed.apk` 44M，与源码一致，已装机 |
-| 设备 | Redmi Note 8，1080×2340，Android 17；adb 端口 `192.168.10.11:41385`（会变，`tmp/adbp.sh` 会自己回退 mDNS 并回填） |
+| 当前版本 | **v36**（tag `v36`，HEAD=`5da1dfd`）。**工作区不干净**：`qinglong/install.sh`、`UxAskAi.java`(+smali)、`build-svc.sh`、`tmp/adbp.sh`、两份交接文档已改，另有 `apk-i18n/assets/ux-ask-ai.sh` 等未跟踪文件（详见下方「当前改动」） |
+| 产物 | `vnc-lab/termux-uxsvc-signed.apk` 45MiB，**12-03 13:20 重打包**（含 DEP0205 patch + 问 AI 流式 + 查快递官方源），已装真机；无障碍服务已重新绑定（`Bound services` 有 `UxClickService`） |
+| 设备 | Redmi Note 8，1080×2340，Android 17；adb 连接口 **`192.168.10.15:40007`**（每次开调试会变；`tmp/adbp.sh` 已回填此端口，失败回退 mDNS 名 `adb-aacfcca3-I5oJAZ._adb-tls-connect._tcp`）。12-03 用配对口 `192.168.10.15:40791` + 一次性配对码完成配对。**配对口 ≠ 连接口**，配对后 mDNS 可能仍扫不到，必要时扫 30000–60000 端口找连接口 |
 
 **已完成**：五页骨架（首页/文件/远程/服务/工具）、自动点击器（单点/多点，点击+滑动）、
 跳开屏广告、
 VNC 客户端（触摸板+鼠标双模式）、SSH、内网穿透/FTP/HTTP、终端抽屉 + OpenCode 卡片、
-长按「问 AI」（去噪音 + 自定义提问）、初始化自动补库、
-**后台签到框架**（Termux cron + `~/.signin` 脚本，App 启动兜底补跑）。
+长按「问 AI」（**12-03 升级为真流式 + 多轮 + 带附件**）、
+**工具页「查快递」**（手动录单号 + 打开即刷新 + 取件码高亮胶囊；圆通/中通直连官网）、初始化自动补库、
+**青龙面板 Termux 原生部署**（v36，按需部署/启动/停止/看日志）。
+脚本签到框架（v33/v34）已整体下线，勿恢复。
 
 **已下线**：Linux 容器页 + proot 安装 + XFCE 桌面（v26 全删，用户改用脚本自装）、
 条件动作规则（v10 加、v12 删）、**智能录制 / 按控件录制（v31 加、v32 删，用户实测判定不好用）**。
 
 **未解决 / 已知限制**：opencode 免费额度有限（用尽时 rc=0 空输出）；
-问 AI 因 `tee` 非流式；MIUI 重装 APK 会解绑无障碍服务（需手动重开）。
+MIUI 重装 APK 会解绑无障碍服务（需手动重开）；**青龙 cookie 已失效 + 12-03 10:14 设备
+Termux 数据被清过一次**（`~/.ql`、node、旧 opencode 全没了，需要用户确认后重新部署）。
 
 ---
 
@@ -290,11 +297,378 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
 
 ---
 
+### 第四阶段：青龙原生部署排错与任务环境修复（v36 收尾，2026-12-02 晚 ~ 12-03）
+
+> 背景：v36 把青龙做成 Termux 原生部署（**不是 proot Debian**），用户随后在真机上逐条贴错误，
+> 一路修到订阅拉取、定时任务执行全部跑通。核心认知：**绝大多数报错是「青龙假设自己在 Docker/Linux，
+> 实际在 Termux」的路径与环境不兼容**，不是 proot 的问题（K60 上单独验证过 proot 可行，但旧设备内存不足）。
+
+**错误链与修复（按用户贴错的先后顺序，均已固化进 `qinglong/install.sh`）：**
+
+1. 侧边栏「安装」按钮 npm 装不上 → npm 源切 `registry.npmmirror.com`；更深三层：libc++ 29/30 与
+   NDK r30 不匹配（加 `fix_libcxx()`）、apt conffile 交互阻塞（`DEBIAN_FRONTEND=noninteractive`
+   + `--force-confold`）、残留 dpkg 锁（装前清理）。
+2. 启动报 `Couldn't find .env file` → 实际路径是 `$QL_DIR/.env` 而非 data 目录，`run.sh` 模板加
+   `cp .env.example .env` 兜底。
+3. 关闭 Termux 后仍可访问面板 → node 被 `setsid` 成孤儿进程；用 `run-as com.termux kill -9` 停。
+4. 订阅执行 `/usr/bin/env: bad interpreter` → 13 个 shell 脚本 shebang 改成 `$PREFIX/bin/env bash`。
+5. `git/jq/perl/wget: command not found` → pkg 全量预装。
+6. `egrep` 弃用 + `awk -F "\("` 转义警告 → 改 `grep -E` 和 awk 字符类 `[(]`/`[)]`（只消噪音）。
+7. `spawnSync /bin/bash ENOENT`、`/tmp EACCES`、`Cannot find module 'axios'` → 改
+   `sitecustomize.js` 的 shell 为 `$PREFIX/bin/bash`、`/tmp/env_*.json` 改 `$PREFIX/tmp/`、
+   `node_path_cache.sh` 加 npm 全局路径兜底（无 pnpm）。
+8. `got.extend is not a function` / `lowercaseKeys is not a function` → faker4 用 CJS 版 got，
+   锁 `got@11.8.6`，**不要**在顶层装新版传递依赖覆盖它的嵌套版本。
+9. 端到端：`jd_water_new.js` 跑通全流程（加载配置→sendNotify→识别 Cookie→业务输出），
+   模块错误清零。真机验证在 Note8（`192.168.10.11`），faker4 仓库订阅全部「添加成功」。
+
+**12-03 补充排错（用户最后三个问题）：**
+
+- **DEP0205 噪音**：`node v26.13.1` 把青龙 2.24.0 的 `sitecustomize.js` 里 `Module.register()`
+  标为弃用，每次任务刷两行警告。**无害**，已用局部 patch 精准屏蔽（只在 register 调用期间过滤
+  `DEP0205`，不动其他 warning、不覆盖 `NODE_OPTIONS`）；备份 `sitecustomize.js.bak-dep0205`。
+  该 patch 已写进 `install.sh` 3.5 节的 python 段，**但还没重打包进 APK**。
+- **cookie「刚放就过期」**：数据库 `~/.ql/data/db/database.sqlite` 的 `Envs` 表里 `JD_COOKIE`
+  长度 108，只有 `pt_key`(75) + `pt_pin`(16)，**没有 `pt_token`**；curl 实测 `signIndex` 返回
+  302 跳登录页 → cookie 本身失效。关键点：`pt_key` 从**登录时刻**算时效，不是放进青龙的时刻，
+  复制浏览器旧登录态会刚放就过期。faker4 格式自检只要求 `pt_key`+`pt_pin`（不强制 `pt_token`）。
+  需用户重新登录 JD 取完整三件套 `pt_key=xxx;pt_token=yyy;pt_pin=zzz;`（多账号用 `&` 连）。
+- **端口区分**：无线调试「配对口」（如 38849，配对码每次变）≠「连接口」（39843）。配对成功不等于
+  能连；mDNS 扫不到时直接扫 30000–60000 找连接口。
+
+**连接与排查手法（可复用）：**
+```bash
+cd /home/yi/WorkBuddy/2026-11-26-15-36-06
+./vnc-lab/tmp/adbp.sh shell 'run-as com.termux sh -c "..."'   # adb shell UID 2000 权限不够，用 run-as
+# 青龙程序目录：$PREFIX/lib/node_modules/@whyour/qinglong（Q），数据目录 ~/.ql
+# cookie 在 ~/.ql/data/db/database.sqlite 的 Envs 表；任务日志在 ~/.ql/data/log/<repo>_<script>/
+```
+
+---
+
+### 12-03 10:00 重打包与连接地址更新
+
+- 用户提供新无线调试地址：连接口 `192.168.10.15:40007`、配对口 `192.168.10.15:40791`、一次性配对码；
+  `adb pair` + `adb connect` 均成功，`tmp/adbp.sh` 的 `D=` 已更新（旧值 `192.168.10.11:39843`）。
+  设备仍是 Redmi Note 8（mDNS guid 不变，只是换了网络地址）。
+- `bash build-svc.sh --no-install` 全流程通过（7 步 + 所有校验），10:09 产出 46.9M APK；
+  `unzip -p ... assets/ux-qinglong/install.sh | grep -c DEP0205` = 4，确认最后那个 patch 进包。
+- `adbp.sh install -r` 成功；MIUI 又把无障碍服务解绑（`enabled_accessibility_services=null`），
+  跑 `regrant-a11y.sh` 走系统 UI 重新打开，确认 `Bound services` 有 `UxClickService`。
+- 本次安装没有杀掉青龙面板（`curl 127.0.0.1:5700` 仍 200）；截图核对抽屉已打开，
+  青龙卡片显示「运行中」并带「停止 / 看日志」按钮。注意：APK 只更新 assets，已部署的 `~/.ql/install.sh`
+  不会自动替换，要拿到 DEP0205 patch 需在卡片里重新部署一次。
+
+---
+
+### 12-03 10:40 ~ 11:45 问 AI 改成真流式 + 多轮 + 带文件
+
+用户一句需求：「问 AI 改成真流式 + 多轮/带文件」。改完并真机验证。
+
+**排查过程（结论已写进 AGENTS 0.4，别再重走）**
+1. `opencode run | tee` 不流式 —— 换成 pty（util-linux `script -q -f -e -c`）**也不流式**：
+   实测日志只在子进程退出后才长（t=1/2s 140B，t=3s 214B），run 内部自己 buffer。
+2. 唯一能逐字的路子是 **HTTP API**：`opencode serve` + `POST /api/session/:id/prompt`
+   + `GET /api/event`（SSE）。认证是 basic auth `opencode:<日志里的 server password>`，
+   端口与密码都从 serve 日志里 sed 出来。
+3. 收尾事件 `session.idle` **根本不发**；实际发的是 `session.execution.succeeded`
+   （+ `session.step.ended` / `session.usage.updated`）。只等 idle 会永久挂住（11:28 那次跑挂）。
+   现在同时认 `succeeded` / `text.ended` / `idle` 三个，并给 SSE 加 `--max-time 600` 兜底。
+4. 附件一开始死活传不进去，`sh -x` 才看出 `while IFS= read -r f; do …; done < .files` 的
+   **循环体一次都没执行**：App 写的 `.files` 最后一行没有换行符，`read` 在 EOF 返回非 0。
+   修法 `while IFS= read -r f || [ -n "$f" ]`，同时让 `normalizeFiles()` 末尾补 `\n`。
+
+**改了什么**
+- `UxAskAi.java`：对话框加「接着上次对话（多轮）」勾选 + 附件路径栏（每行一个），
+  整块套 `ScrollView`；`send()` 多写 `.files` / `.cont`，脚本不再由 Java 拼字符串，改成
+  **读 APK assets 里的 `ux-ask-ai.sh`** 释放到 `$HOME/.ux-ask-ai.sh`；删掉 `wrapperScript()` /
+  `childScript()` 两个旧方法（pty 方案遗物）。
+- 新增 `vnc-lab/apk-i18n/assets/ux-ask-ai.sh`（约 200 行）：JSON 转义提问、拼 `files[]`、
+  起临时 serve、续聊复用 `.sid`、awk 解析 delta 逐字打印、按端口 `pkill` 收尾。
+- `build-svc.sh`：问 AI 的旧校验（`opencode run` / `2>"$D.err"` / `--agent ask`）换成
+  校验 assets 脚本存在 + 含 `session.text.delta` / `api/event` / `"files":`。
+
+**真机验证（Redmi Note 8）**
+- 附件：CLI 传两个文件 → 模型准确回 `alpha-file-content beta-file-value`；
+  真机走完整 UI（长按 → 问 AI → 填附件 → 发送）→ 模型同时读到 `.in` 和 `a.txt`，
+  回答后自动回到 `$`。
+- 多轮：第一轮「记住：青柚783」，第二轮换进程再问 → 准确回「青柚783」，`.sid` 未变。
+- 流式：长回答时按 0.5s 采样输出文件，字节数 `229 → 520 → 910 → 1324 → 1701`，是逐段吐。
+- 装包后 MIUI 这次**没有**解绑无障碍（`Bound services` 仍有 `UxClickService`）。
+
+**顺手发现（要告诉用户）**
+- 设备上 Termux 的数据在 **12-03 10:14 被清过一次**（`files/home` 只剩 `.termux`，dpkg 只有
+  80 个包，`~/.ql`、node、旧 opencode 全没了）。opencode 是这次测试里重装的，**青龙面板需要重新部署**。
+- 上一轮遗留的孤儿 `opencode serve --port 4096` 等进程已用 `run-as` 杀掉（adb shell 是 shell uid，
+  kill 不动 app uid 的进程，必须 `run-as com.termux kill`）。
+
+---
+
+### 12-03 12:10 ~ 12:45 工具页新增「查快递」（初版）
+
+用户先问「工具自己用脚本查单号」可行不可行，确认后直接开工：
+**工具页加「查快递」卡片 + 页面，手填单号记录，每次打开页面自动查询更新，
+有取件码要用高亮胶囊显示，卡片之间不要黏一起。**
+
+**技术结论（已实测，别再重新调研）**
+- 数据源是**快递100 的公开查询页**，不需要 key：`autonumber/autoComNum` 认公司、
+  `query?type=&postid=` 拉轨迹。用 Java `HttpURLConnection` 直接发，不依赖 Termux/curl。
+- 实测能认：中通 758…/顺丰 SF…/圆通 YT…/极兔 JT…；连打 3 次没有限频。
+- `message:"ok"` 却 `context:"查无结果"` 是**正常返回**（单号不存在/未发货），不是解析错。
+- 取件码只能从轨迹文字里捞（关键词 + 紧邻 token），不能用"猜数字"。
+
+**新增/改动**
+- `UxParcelStore.java`（本地 JSON，SharedPreferences `uxparcel`）、
+  `UxParcelQuery.java`（HTTP + 解析 + 取件码提取）、`UxParcelPage.java`（列表/新增/刷新/删除/轨迹展开）。
+- `UxToolPage.java`：新增「生活」分组 + 「查快递」卡片，套用 clicker/adSkip 同款 openPanel/closeDetail。
+- `build-svc.sh`：新增 8 条校验（入口、页面、autoComNum、kuaidi100、取件码正则、取件码胶囊、状态胶囊）。
+  注意**中文常量在 smali 里是 `\uXXXX` 转义**，校验项要挑正则里的 ASCII 片段，写中文会失败（踩过）。
+
+**真机验证（Redmi Note 8，截图逐项核对）**
+- 工具页：新分组「生活」→「查快递」，卡片间距正常，不黏。
+- 页面：标题 24sp + 说明、输入卡、`我的快递 · N 个` + 刷新胶囊、每张卡独立 10dp 间距。
+- 取件码：橙底胶囊「取件码 8-3-1204」，17sp 加粗，全页最显眼（用演示数据验证）；
+- 真实数据：中通/顺丰两个号跑出真实轨迹（已签收绿胶囊、运输中灰胶囊、8/4 条轨迹、展开按时间倒序）。
+- 添加/删除/展开/刷新全部验证；长按删除弹窗正常。
+- 途中修掉两个体验问题：进页面自动弹键盘（ScrollView 抢焦点）、提交后键盘不收（`hideIme()`）。
+- `apply()` 改 `commit()`：装包杀进程时丢过一条手输单号。
+
+**遗留**
+- 测试用的两条演示单号已清掉，设备上还原成用户原来那条 `YT0734502576231`（查无结果状态）。
+- 自动识别单号（读屏抓淘宝/拼多多/京东物流页）**没做**，但这台机器上三个购物 App 一个都没装。
+
+---
+
+### 12-03 12:50 ~ 13:25 查快递查不准 → 换官方数据源
+
+用户反馈：`YT0734502576231` 显示「查无结果」，但截图里同一单号有 06:40 途经惠州市、03:19 深圳转运中心→福州转运中心。
+**结论：不是单号错，是数据源死了。**
+
+**实测结论（别再重复调研）**
+- 快递100 免 key 的 `www.kuaidi100.com/query` **整体失效**：所有单号都回 `condition:"F00"` +
+  一条 `{"context":"查无结果"}` 的占位轨迹，中通圆通都一样。之前"能查到"的印象来自我们自己注入的演示数据。
+- 手机版 `m.kuaidi100.com/result.jsp` 同样「暂无」；17track 要 token；ickd 是 reCAPTCHA；
+  vvhan / pearktrue / oioweb / 52vmy 这些免费聚合**全部挂了或域名不解析**（设备上测的，不是代理问题）。
+- **圆通官网有个免验证码接口**：
+  `POST https://www.yto.net.cn/ec/order/gwWaybillInfoList`，body `["单号"]` →
+  `[{waybillNo, waybillProcessInfo:[{opTime, description, opCode}], personalOrder, signPic}]`。
+  真机 + 沙箱都验过，能刷出当天新节点（13:00 那次回了 12:49 漳州市）。
+- **中通**：新接口 `hdgateway.zto.com/batchGetTrace` 要顶象滑块（`statusCode:10201 请输入验证码`），
+  但 **PC 老接口 `hdgateway.zto.com/getHistoryTraceForPC` 不要**，body `{"billCode":"…"}`，
+  回 `{status:true, message:"请求成功", result:…}`；**真实样本没拿到，解析走通用摊平**。
+- 顺丰/申通/极兔/京东/EMS 官网均要验证码，暂时无解。
+
+**改动**
+- `UxParcelQuery.java` 重写：认公司（前缀表优先，再问 autoComNum）→ 按公司分流（圆通/中通走官网，
+  其余走快递100 兜底）→ `collectTracks()` 通用摊平未知结构 → `guessState()` 从文字推状态。
+- 圆通 500/-50400 翻译成「查不到这条单号，可能还没揽收」（原文是"请求超时"，会让人以为断网）。
+- 官方源已明确"查不到"时不再跑兜底（少等十几秒）。
+- `UxParcelPage`：输入卡说明改成"圆通、中通直连官网…不会编轨迹"；失败卡片不再重复显示「还没查到物流」。
+- `build-svc.sh` 增两条校验（`gwWaybillInfoList`、`getHistoryTraceForPC`）。
+
+**校验（真机）**：真实单号 → `圆通速递 / 运输中 / 快件途径漳州市 / 12:49:50`，与用户截图一致；
+另一老单号 `YT9999999999999` → 显示「已投递」并正确判成签收色（修掉"已投递被当成派送中"）；
+中通无数据单号 → 红胶囊「查询失败」+「中通查不到这条单号，可能还没揽收」，不崩。
+装包两次都掉了无障碍，已用 `regrant-a11y.sh` 复原。
+
+**已知限制**：圆通公开接口只回最近 2 个节点（官网页面同样如此）；中通解析待真实单号验证。
+
+---
+
+### 12-03 13:25 ~ 13:50 京东查不到 → 确认无免费通道，改为"说明 + 浏览器入口"
+
+用户反馈「京东的无法查询」。设备上留着他填的真实单号 `JDVB73831320249`，卡片显示
+「免费通道查不到这条（快递100 已停供该快递公司的数据）」。
+
+**排查过程（结论都在这里，别再重跑）**
+1. 快递100 免费 `/query` 对京东**偶尔能出真数据**（第一次请求拿到 12-03 04:46「预计明日到达哈尔滨」），
+   但紧接着 10 次里 8 次是 `F00`。继续测发现了更严重的事：**对根本不存在的
+   `JDVB99999999999`，它返回了「预计【12月4日】到达【天津市】」的完整轨迹，`nu` 却回显查询号**。
+   多节点负载均衡，重试就能抽到别人的包裹。→ 这个源必须永久停用，重试也不行。
+2. 转京东官方。翻 `www.jdl.com` 的 Nuxt bundle（`state.js`）拿到真配置：
+   `PROXY_BASE_API=https://api.jdl.com`、`AJAX_BASE_API=/`（同源）、`HEADERS` 含
+   `LOP-DN: jdwl.com`、`access: JDWL-GW`、`app-key: jexpress`。
+   - `POST api.jdl.com/waybillQuery/needVerify` → `{"code":1,"msg":"no pin","obj":true}`：**未登录就必然要验证**。
+   - `POST api.jdl.com/waybillQuery/trackWaybill`（免验证码那条路）→ 网关回 142「参数错误 1349」，
+     试过 `v=2.0`/`app_key`/`access`/`access_token`/`timestamp`/`Authorization` 各种组合，都要 LOP 签名，签不出来。
+   - `GET /waybill/trackNoPin`（同源）参数齐了回 `-200010 验证码验证错误`；它配的 `sendCaptcha`
+     是**给收件人手机发短信**，不是图形码。
+   - 带 `waybillCodes` 参数请求官网查询页做 SSR → HTML 里没有轨迹（纯客户端渲染）。
+   - 真机点「用浏览器查」打开 `www.jdl.com/orderSearch/` → 直接 302 到 `passport.jd.com/new/login`。
+   → **京东 C 端查询必须登录（或过短信验证），没有免登录通道。**顺丰/申通/极兔/EMS 同理。
+
+**改动**
+- `UxParcelQuery`：删掉整个 `refreshKuaidi100()` 与 `URL_QUERY`（`/autonumber/autoComNum` 保留，只管认公司）；
+  其余公司不再发请求，走新的 `noChannel()` 给准确理由（京东=要登录、顺丰=要验证码…）。
+- `UxParcelPage`：京东卡片加「用浏览器查」胶囊（`ux_parcel_browser`），跳
+  `https://www.jdl.com/orderSearch/?waybillCodes=<单号>&type=2`；状态胶囊对无源公司由红「查询失败」
+  改成灰「需登录」/「要去官网」——失败听着像网络问题，其实是没这条路。
+- `build-svc.sh`：`兜底轨迹查询地址` 校验换成 `noChannel` + `ux_parcel_browser`。
+
+**校验（真机）**：京东卡显示灰色「需登录」+ 红字说明 + 「用浏览器查」；点击后跳系统浏览器并停在京东登录页
+（符合预期，也反证了结论）。圆通卡照常 `运输中 / 快件途径漳州市 / 13:47 更新`。
+
+---
+
+### 12-03 13:55 ~ 14:25 试 17TRACK → 确认"无 key 查不了京东" → 用户定：京东不查
+
+用户提议「用 https://t.17track.net/ 直接查」，并明确不要"跳浏览器"。
+
+**实测（结论齐全，别再重跑）**
+1. `t.17track.net/track/restapi` 是它前端真用的接口（从 Nuxt bundle 里挖到 baseURL
+   `https://t.17track.net`、路径 `/track/restapi`）。任何非浏览器请求都回
+   `{"id":0,"shipments":[],"meta":{"code":-14}}`；`-14` 在源码里映射到 `showCustom()`（自家点选图片验证码）。
+   试过 `sign` 空串/32hex/64hex/base64、`x-api-version`/`x-csrf-token`/`17token` 头、带 cookie —— 一律 -14。
+   真机浏览器打开同一 URL 也弹「安全验证（选右侧图片）」→ 它的风控靠 WASM 设备指纹，Java 复刻不了。
+2. `api.17track.net/track/v2.2/gettrackinfo`（官方开放 API，`17token` 头）没 token 回
+   `{"code":401,"data":{"errors":[{"code":-18010002,"message":"Access token is invalid."}]}}`；
+   官方定价页写明免费 100 单/月。
+3. `api.track123.com/gateway/tk/api/v2/anonymous/track/query-track-nos`：手机 IP 回 `System Error`
+   （缺前端算的 `Track-Key`：md5 链 + base64 + `Date.now()` 拼串），本机 IP 直接
+   `IP exception, restricted`。
+4. `uapis.cn` 访客每月 2 次；`ickd.cn` 接口 404；`kuaidi100` 已定论失效。
+
+**过程里做过又撤掉的**
+- 先给无源公司加了「用 17TRACK 查」+「京东官网」两个胶囊（跳系统浏览器）→ 用户否掉，要求工具内直查。
+- 又接了 17TRACK 官方 API：`UxParcelQuery.refresh17()`（先 gettrackinfo、`accepted` 空才 register，
+  避免白扣额度）+ 页面顶部「17TRACK API Token」配置卡（存 `uxparcel` prefs 的 `t17token`）。
+- 最后用户选「京东就不查了」，于是把上述两套全部撤掉：`UxParcelPage` 去掉 `browserUrl/browserButton`、
+  去掉 Token 卡；`build-svc.sh` 加反向校验——页面里再出现 `ux_parcel_browser` 直接构建失败。
+
+**校验（真机 14:23）**：页面无 Token 卡、无任何跳转按钮；京东灰色「需登录」+ 红字原因；
+圆通 `运输中 / 快件途径漳州市 / 12:49:50 / 共 2 条轨迹`。APK 14:22 重打包已装。
+
+---
+
+### 12-03 14:30 ~ 14:45 用户发现百度搜索自带轨迹 → 接口挖到了，但不可用
+
+用户截图：`baidu.com/s?wd=YT0734502576231` 直接出圆通轨迹卡，问 GitHub 上有没有同类项目。
+
+**挖到的接口（别再重挖）**
+- 搜索结果页 HTML 里带 `"numDetailUrl"`（PC）/ `"dataUrl"`（手机），指向
+  `alayn.baidu.com/express/appdetail/{pc_express|wise_express}?query_from_srcid=…&tokenV2=…&com=…`
+- 补 `&nu=<单号>` 即返回 JSON。参数名必须是 `nu`；`num`/`expNum` 回 `号码[]不是合法的快递单号`。
+  缺 `tokenV2` 回 `11005 页面已过期`，缺 `query_from_srcid` 回 `11000 命中反作弊`。
+- `data.info.context` 是轨迹（圆通 4 条，比官网的 2 条全），另有 `current:"运输中"`、`state:"50"`。
+
+**为什么最终没接**
+1. 京东没有卡片：`JDVB73831320249` 换 4 种搜索词（原样 / 加"京东物流" / 加"快递" / "快递查询 X"）
+   全是普通网页结果，只有第三方 `kuaidi.com` 链接。卡片里 `isPartner:true`，只给签约快递。
+2. 反爬按真实 IP：干净环境能查 1–2 次，第 3–4 次直接 302 到
+   `bioc-static.cdn.bcebos.com/pages/ds_svcp.html`（百度安全验证·点选图片）。本机封后 8 分钟没恢复；
+   手机 4G（设备上 curl）同样封。伪造 `X-Forwarded-For`/`X-Real-IP`/`Client-IP` 无效。
+3. 封禁是 IP 级 → 接入后用户自己手机浏览器也查不了百度，副作用比收益大。
+
+**GitHub 调研**：`thisliu/kuaidi`→`finecho/logistics`、`sfyc23/EverydayWechat`（`kdniao_express.py`）、
+`iqiqiya/iqiqiya-API`（`kuaidi100.php`，2019 年快递100 + 随机 XFF）、`minosss/express-plus`、`justmd5/express`
+—— 全是「快递100/快递鸟/阿里云/聚合」的 SDK，**全要 key**；没有一个做免 key 抓网页。业界做法就是买 key。
+
+**本轮无代码改动**（源码仍是 14:22 那版：圆通/中通直连，其余公司 `noChannel()` 给结论）。结论写进 AGENTS §4.6.1。
+
+---
+
+### 12-03 14:41 ~ 14:50 用户决定：查快递功能整体移除
+
+「那就算了，移除掉查快递这个功能，不用保留相关代码」。
+
+**删除清单**
+| 位置 | 处理 |
+|---|---|
+| `ai-src/.../UxParcelStore.java` `UxParcelQuery.java` `UxParcelPage.java` | 删除（git 里是未跟踪文件，删前备份到 `/tmp/parcel-removed-backup/`） |
+| `UxToolPage.java` | 去掉 `parcel` 字段、`onShow/onHide/closeDetail` 里三处调用、「生活」分组与卡片、`openParcel()` |
+| `build-svc.sh` | 删掉 21 行查快递校验（`ux_tool_parcel`/`ux_parcel_*`/`autoComNum`/`gwWaybillInfoList`/`getHistoryTraceForPC`/`noChannel`/反向校验） |
+| `apk-i18n/smali_classes17/com/termux/app/ux/UxParcel*.smali` | **手删 21 个**（关键坑，见下） |
+
+> ⚠️ **关键坑**：`build-svc.sh` 第 64 行是 `cp -f "$BUILD/smali/smali/.../*.smali" "$DST/"` —— **只覆盖不删除**。
+> 光删 Java 源码，上次构建残留的 `UxParcel*.smali` 还会被打进新 APK。以后删任何 ux 类，
+> 都要同步删 `apk-i18n/smali_classes17/com/termux/app/ux/` 下对应的 smali。
+
+**校验**：工具页只剩「自动化」（自动点击器/跳开屏广告）+「屏幕」（屏幕信息）；APK 内 `UxParcel`
+字符串命中 0 次、`ux_parcel` 命中 0 次。APK 14:45 重打包已装。设备 `shared_prefs/uxparcel.xml`
+里的历史单号未动（功能已删，读不到，留着无害）。
+
+**文档**：`AGENTS.md` 删掉整节 §4.6.1 与 §0.5 两条待办，功能表去掉查快递；教训压缩进新的 §5.0
+（含京东/快递100/17TRACK/百度/GitHub 五项结论，防止以后重跑）。
+
+---
+
+### 12-03 14:50 去掉工具页「屏幕信息」卡片
+
+「工具页面的屏幕信息这个卡片区域不需要」。
+
+- `UxToolPage.buildList()` 删掉 `sectionLabel("屏幕")` + `screenInfoCard()` 两行。
+- 删掉 `screenInfoCard()` 方法与**只被它调用**的 `pxToDp()`（`UxClickOverlay.realScreenSize`
+  因此不再出现，但它在同包内无 import，无需清理）。
+- 工具页现在只剩「自动化」一组两张卡：自动点击器、跳开屏广告。APK 14:53 重打包已装。
+
+**注**：屏幕尺寸这类调试信息原先靠这张卡查看，删掉后要看只能用
+`adb shell wm size` / `wm density`。
+
+---
+
+### 当前未提交的改动（接手先确认要不要 commit / 重打包）
+
+| 文件 | 状态 | 说明 |
+|---|---|---|
+| `vnc-lab/qinglong/install.sh` | M，+220 行 | 单一来源，含全部 1–9 修复 + DEP0205 patch；已同步到 `apk-i18n/assets/ux-qinglong/install.sh` |
+| `vnc-lab/ai-src/.../UxAskAi.java` | M | 问 AI 流式/多轮/附件改造（+ 编译出的 smali_classes17 三个文件） |
+| `vnc-lab/apk-i18n/assets/ux-ask-ai.sh` | ?? | 新增，问 AI 流式客户端（APK assets 单一来源） |
+| `vnc-lab/build-svc.sh` | M | 问 AI 校验项跟着改成校验 assets 脚本；新增查快递 8 条校验 |
+| `vnc-lab/ai-src/.../UxParcelStore.java`、`UxParcelQuery.java`、`UxParcelPage.java` | ?? | 新增，查快递 |
+| `vnc-lab/ai-src/.../UxToolPage.java` | M | 新增「生活」分组 + 查快递卡片与面板挂载 |
+| `vnc-lab/tmp/adbp.sh` | M | 12-03 端口回填为 `192.168.10.15:40007`（旧值 39843） |
+| `qinglong/fix-task-env.sh`、`fix-warnings.sh` | ?? | 临时验证脚本，逻辑已并入 install.sh，可删 |
+| `qinglong/jd_sign.py` | ?? | 轻量京东签到脚本（requests + `JD_COOKIE`），已上传旧设备 |
+| `qinglong/proot-install.sh` | ?? | proot 部署脚本，K60 验证过；当前路线已弃用 proot，仅存档 |
+
+---
+
+## 第五阶段：浏览器 + 软件更新 + 版本号改版（2026-12-13 ~ 12-14）
+
+> 详细逐日工作日志在 `.workbuddy/memory/2026-12-13.md` 和 `2026-12-14.md`；技术细节见 `AGENTS.md` 4.6.x 各小节。这里只列时间线与关键决策。
+
+### 12-13：内置浏览器（GeckoView）+ 软件更新 + 样式化弹窗 + UA 切换
+
+- **内置浏览器**（`UxBrowserPage`，GeckoView 内核）：Via 式单行顶栏 `[←][→][地址][⟳][⋮]`，
+  书签、下载管理（走内置代理/hosts 的下载器 `UxDownloader`）、Gecko 多进程配置（MIUI 收 helper 进程的坑）。
+- **软件更新**（`UxUpdateCard`）：设置页最底部卡片，查 GitHub `releases/latest`，
+  内置浏览器下载器下载 APK 后唤起安装。内嵌版本 `UxUpdateVersion.java`。
+- **样式化弹窗 `UxDialog`**：替代原生 AlertDialog（MIUI 主题与项目灰阶风格冲突），
+  `message()`/`list()` 两入口，白卡圆角 + 黑底白字主按钮。
+- **浏览器 UA 切换**：⋮ 菜单「切到电脑版/手机版 (UA)」，`setUserAgentMode` + `setViewportMode`，持久化。
+- 发布 v9 → v12（纯数字版本号时代）。
+
+### 12-14：后台崩溃修复 + 版本号方案改版 + 底部导航整理
+
+- **后台崩溃修复**：退后台闪退，`AbstractMethodError: DefaultLifecycleObserver.onStop`。
+  GeckoView 的 `LifecycleListener` 缺 onStop/onDestroy，补上两空实现（详见 LESSONS 3.8）。
+- **版本号方案改版**（用户明确要求）：
+  - 从「v1/v2/v3 迭代太快」改成 `rc0.118-v{M}.{MM}`，每次小改只 +0.01（`rc0.118-v13.01` → `v13.02`）。
+  - 老设备升级兼容：v12（纯数字）→ 过渡版 **v13**（纯数字 tag，老代码能识别 13>12）→ 之后全用 rc 格式。
+  - `UxUpdateVersion` 从 `int` 改 `String`；`UxUpdateCard.versionValue()` 统一比较（M*1000+MM）。
+  - 发布：v13（过渡版）→ **rc0.118-v13.01**（当前最新）。
+- **底部导航整理**：7 个 tab 太挤 → 5 主 tab（首页/文件/远程/服务/浏览）+ 1「更多」入口。
+  用户先选「更多=弹窗」，后又改「更多=真实页面」。最终 `UxMorePage`（第 8 页）卡片列表收纳工具/设置。
+  `UxTabNav` 维护 tab↔page 映射。
+- **二级页返回按钮**：工具/设置页顶部加 ← 返回按钮（`UxBackNav`），点击回更多页。
+
+### 当前未提交的改动（12-14 版，接手先确认要不要 commit）
+
+- git 工作区大量 M/D：青龙已下线（删 `UxQinglong.java`/`UxQinglongIcon.java`）、
+  大量 ai-src 改动（浏览器/更新/导航/返回按钮等）、`apk-i18n` 资源与 smali 改动。
+- 新增源码类：`UxBrowserPage`、`UxUpdateCard`、`UxUpdateVersion`、`UxDownloader`、`UxLocalProxy`、
+  `UxFileProvider`、`UxDialog`、`UxTabNav`、`UxMorePage`、`UxBackNav` 等（ai-src 共 45 个 .java）。
+- 这些改动**已经发布到 GitHub Release**（rc0.118-v13.01），但**尚未 git commit**。
+  用户习惯自己决定 commit/tag，接手先问是否 commit。
+
+---
+
 ## 待办 / 悬而未决
 
-1. 问 AI 若要**流式**：得放弃"空输出检测"（去掉 `tee`），或换一个能分配 pty 的方案
-   （Termux 里没有 `script`/`stdbuf`，需要自己起一个 pty 转发）。
-2. 抽屉里继续加卡片（照 OpenCode / 青龙三态卡抄）；问 AI 可扩展多轮/多文件。
+1. ~~问 AI 流式~~ **已解决（12-03 11:45）**：走 `opencode serve` + SSE `session.text.delta`，
+   已真机验证逐字输出；多轮（`.sid` 复用）与附件（`files[]`）同批做完。
+2. 抽屉里继续加卡片（照 OpenCode / 青龙三态卡抄）；问 AI 下一步可做：把回答重定向到文件、
+   追问快捷键、按会话记住模型选择。
 3. 容器路线：`AGENTS.md` 5.5 已定性（v36 用 Termux proot 又挂了一次），**不要再拿它装青龙**；
    若真要碰，先按 5.1 换 proot-me 5.3.0 验证 fork。
 4. **脚本签到已整体下线（v35）**：想签 App（淘宝/汽水音乐）就必须动屏幕，cron 脚本这条路走不通
@@ -305,3 +679,16 @@ SCROLLED 误触熔断、裸 `close` 杀合法按钮）；之后酷安漏跳又�
 6. 智能录制已整体下线（v32）。用户要的「抗遮挡/抗加载慢的签到」目前**没有方案**：
    现有的多点点击器只能按坐标点。若用户再提，先解决 AGENTS 5.3 列的「看得见 + 改得动」，
    别直接照 v31 重写一遍。
+7. ~~APK 落后于源码~~ **已解决（12-03 10:09）**：已重打包并安装，APK 内 assets 的 `install.sh`
+   含 DEP0205 patch。但**已部署设备上的 `~/.ql/install.sh` 是旧版**，如需消除任务日志两行警告，
+   要在青龙卡片里重新部署一次（会覆盖设备脚本，数据 `~/.ql/data` 保留）。
+8. **用户需自行换 cookie**：当前 `JD_COOKIE` 已失效（缺 pt_token + pt_key 过期），需重新登录 JD
+   取完整 `pt_key;pt_token;pt_pin` 三件套更新环境变量，AI 无法代生成。
+9. 工作区 dirty 状态下的文件（见「当前未提交的改动」）需接手者决定：commit / 丢弃临时脚本 /
+   重打包。用户习惯按 tag 回退，动大改前先 `git tag vXX-试`。
+10. 查快递只覆盖圆通/中通（12-03 13:50 定论）：京东必须登录、顺丰/申通/极兔/EMS 要验证码，
+   工具内做不到，京东卡片已改成「需登录 + 用浏览器查」。要真支持这些公司只剩两条路：
+   ①用户自己在浏览器/App 看；②接付费开放平台（要 key，用户明确不要）。别再回头试快递100。
+11. 查快递的**自动识别单号**还没做：要在淘宝/拼多多/京东的「物流详情页」用无障碍读屏抓
+   「运单号」或点「复制」读剪贴板。前提是这三个 App 装到本机（现在没有），
+   且记住「待收货列表页通常不显示单号」，别在列表页白费劲。

@@ -3,12 +3,12 @@
 .source "UxFilesView.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/widget/AdapterView$OnItemLongClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxFilesView;->showState(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
+    value = Lcom/termux/app/ux/UxFilesView;->addList()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxFilesView;
 
-.field final synthetic val$onAction:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxFilesView;Ljava/lang/Runnable;)V
+.method constructor <init>(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 1015
+    .line 780
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxFilesView$15;->val$onAction:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,53 +35,56 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onItemLongClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)Z
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/widget/AdapterView<",
+            "*>;",
+            "Landroid/view/View;",
+            "IJ)Z"
+        }
+    .end annotation
 
-    .line 1017
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->val$onAction:Ljava/lang/Runnable;
+    .line 782
+    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    if-eqz p1, :cond_0
+    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$1800(Lcom/termux/app/ux/UxFilesView;)Ljava/util/List;
 
-    .line 1018
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->val$onAction:Ljava/lang/Runnable;
+    move-result-object p1
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    invoke-interface {p1, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/termux/app/ux/UxFilesView$Entry;
+
+    .line 783
+    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
+
+    invoke-static {p2}, Lcom/termux/app/ux/UxFilesView;->access$1900(Lcom/termux/app/ux/UxFilesView;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_0
+
+    .line 784
+    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
+
+    invoke-static {p2, p1}, Lcom/termux/app/ux/UxFilesView;->access$2000(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
 
     goto :goto_0
 
-    .line 1019
+    .line 786
     :cond_0
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
+    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$2800(Lcom/termux/app/ux/UxFilesView;)I
+    invoke-static {p2, p1}, Lcom/termux/app/ux/UxFilesView;->access$2200(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    move-result p1
-
-    if-nez p1, :cond_1
-
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$2900(Lcom/termux/app/ux/UxFilesView;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_1
-
-    .line 1020
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$3000(Lcom/termux/app/ux/UxFilesView;)V
-
-    goto :goto_0
-
-    .line 1022
-    :cond_1
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$15;->this$0:Lcom/termux/app/ux/UxFilesView;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$200(Lcom/termux/app/ux/UxFilesView;)V
-
-    .line 1024
+    .line 788
     :goto_0
-    return-void
+    const/4 p1, 0x1
+
+    return p1
 .end method

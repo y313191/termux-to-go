@@ -34,17 +34,19 @@ import android.widget.Toast;
 public final class ServicePanelView extends LinearLayout {
 
     // Fallbacks only used when the host theme attribute cannot be resolved.
-    private static final int F_PAGE_DARK = 0xFF121316;
-    private static final int F_PAGE_LIGHT = 0xFFF7F8FA;
-    private static final int F_CARD_DARK = 0xFF1C1E22;
-    private static final int F_CARD_LIGHT = 0xFFFFFFFF;
-    private static final int F_STROKE_DARK = 0xFF2A2D33;
-    private static final int F_STROKE_LIGHT = 0xFFE9EBEF;
-    private static final int F_TEXT_DARK = 0xFFE6E8EA;
-    private static final int F_TEXT_LIGHT = 0xFF16181D;
-    private static final int F_DIM_DARK = 0xFF9AA0AA;
-    private static final int F_DIM_LIGHT = 0xFF7C8698;
-    private static final int F_ACCENT = 0xFF3D7EFF;
+    private static final int F_PAGE_DARK = UxTokens.BG;
+    private static final int F_PAGE_LIGHT = UxTokens.BG;
+    private static final int F_CARD_DARK = UxTokens.SURFACE;
+    private static final int F_CARD_LIGHT = UxTokens.SURFACE;
+    private static final int F_STROKE_DARK = UxTokens.BORDER;
+    private static final int F_STROKE_LIGHT = UxTokens.BORDER;
+    private static final int F_TEXT_DARK = UxTokens.INK;
+    private static final int F_TEXT_LIGHT = UxTokens.INK;
+    private static final int F_DIM_DARK = UxTokens.MUTED;
+    private static final int F_DIM_LIGHT = UxTokens.MUTED;
+    private static final int F_ACCENT = UxTokens.INK;
+    private static final int F_ERR_DARK = UxTokens.DANGER;
+    private static final int F_ERR_LIGHT = UxTokens.DANGER;
 
     private static final String PREFS = "filesvc";
 
@@ -82,6 +84,9 @@ public final class ServicePanelView extends LinearLayout {
     private int textMain;
     private int textDim;
     private int accent;
+    private int danger;
+    /** Only one failure toast per outage, not one per 1.2s refresh. */
+    private boolean tunToastShown;
 
     public ServicePanelView(Activity a) {
         super(a);
@@ -96,11 +101,10 @@ public final class ServicePanelView extends LinearLayout {
     }
 
     private boolean systemDark() {
-        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
-    }
+        // Light-only palette: the monochrome system has no dark variant.
+        return false;
 
-    /** Resolve a theme attribute (e.g. "uxSurface") to its color value. */
+    }/** Resolve a theme attribute (e.g. "uxSurface") to its color value. */
     private int themeColor(String attrName, int fallback) {
         try {
             int attrId = act.getResources().getIdentifier(attrName, "attr", act.getPackageName());
@@ -130,6 +134,7 @@ public final class ServicePanelView extends LinearLayout {
         textMain = themeColor("uxText", dark ? F_TEXT_DARK : F_TEXT_LIGHT);
         textDim = themeColor("uxTextSecondary", dark ? F_DIM_DARK : F_DIM_LIGHT);
         accent = themeColor("colorPrimary", F_ACCENT);
+        danger = themeColor("uxDanger", dark ? F_ERR_DARK : F_ERR_LIGHT);
         if (accent == F_ACCENT) {
             try {
                 int cid = act.getResources().getIdentifier("ux_accent", "color", act.getPackageName());
@@ -157,12 +162,13 @@ public final class ServicePanelView extends LinearLayout {
         return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
     }
 
-    private GradientDrawable card() {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(cardBg);
-        g.setCornerRadius(dp(14));
-        g.setStroke(dp(1), stroke);
-        return g;
+    /** White plate with a hairline border, inner highlight and a whisper of shadow. */
+    private void styleCard(View v) {
+        if (v == null) {
+            return;
+        }
+        v.setBackground(UxTokens.cardBg(act));
+        v.setElevation(dp(1));
     }
 
     private void buildUi() {
@@ -180,15 +186,16 @@ public final class ServicePanelView extends LinearLayout {
         // ---- page title, consistent with the other bottom-tab pages ----
         TextView pageTitle = new TextView(act);
         pageTitle.setText("服务");
-        pageTitle.setTextSize(24f);
-        pageTitle.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        pageTitle.setTextSize(UxTokens.FS_H1);
+        pageTitle.setTypeface(UxTokens.titleFace());
+        pageTitle.setLetterSpacing(-0.01f);
         pageTitle.setTextColor(textMain);
         content.addView(pageTitle, lp(-1, -2, 0, 0, 0, dp(14)));
 
         // ---- Web card ----
         LinearLayout webCard = new LinearLayout(act);
         webCard.setOrientation(VERTICAL);
-        webCard.setBackground(card());
+        styleCard(webCard);
         webCard.setPadding(dp(16), dp(14), dp(16), dp(14));
 
         LinearLayout webRow = new LinearLayout(act);
@@ -216,7 +223,7 @@ public final class ServicePanelView extends LinearLayout {
         // ---- FTP card ----
         LinearLayout ftpCard = new LinearLayout(act);
         ftpCard.setOrientation(VERTICAL);
-        ftpCard.setBackground(card());
+        styleCard(ftpCard);
         ftpCard.setPadding(dp(16), dp(14), dp(16), dp(14));
 
         LinearLayout ftpRow = new LinearLayout(act);
@@ -244,7 +251,7 @@ public final class ServicePanelView extends LinearLayout {
         // ---- Tunnel card: no-login relay (default) or own FRP server ----
         LinearLayout tunCard = new LinearLayout(act);
         tunCard.setOrientation(VERTICAL);
-        tunCard.setBackground(card());
+        styleCard(tunCard);
         tunCard.setPadding(dp(16), dp(14), dp(16), dp(14));
         tunCard.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -306,10 +313,10 @@ public final class ServicePanelView extends LinearLayout {
     /** Give switches the app accent color instead of the default theme tint. */
     private void tintSwitch(Switch s) {
         try {
-            int thumbOn = accent;
-            int thumbOff = dark ? 0xFF8A8F94 : 0xFFB9BEC4;
-            int trackOn = (accent & 0x00FFFFFF) | 0x55000000;
-            int trackOff = dark ? 0xFF3A3F44 : 0xFFDDE1E4;
+            int thumbOn = UxTokens.INK;
+            int thumbOff = UxTokens.SURFACE;
+            int trackOn = 0xFFBDBDBD;
+            int trackOff = UxTokens.SURFACE_2;
             ColorStateList thumb = new ColorStateList(
                     new int[][]{{android.R.attr.state_checked}, {-android.R.attr.state_checked}},
                     new int[]{thumbOn, thumbOff});
@@ -370,13 +377,10 @@ public final class ServicePanelView extends LinearLayout {
         t.setText("复制");
         t.setTextSize(12);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(12), dp(4), dp(12), dp(4));
-        GradientDrawable g = new GradientDrawable();
-        g.setCornerRadius(dp(8));
-        g.setColor((accent & 0x00FFFFFF) | (dark ? 0x1F000000 : 0x12000000));
-        g.setStroke(dp(1), (accent & 0x00FFFFFF) | 0x55000000);
-        t.setBackground(g);
-        t.setTextColor(accent);
+        t.setPadding(dp(14), dp(5), dp(14), dp(5));
+        t.setBackground(UxTokens.outline(act, UxTokens.RADIUS_PILL));
+        t.setTextColor(UxTokens.INK);
+        t.setElevation(dp(1));
         return t;
     }
 
@@ -427,9 +431,9 @@ public final class ServicePanelView extends LinearLayout {
             final int idx = i;
             chips[i] = chip(i == 0 ? "内部存储" : "Termux 主目录", ServerRoot.mode(svc) == modes[i]);
             chips[i].setTextSize(12);
-            chips[i].setPadding(dp(10), dp(5), dp(10), dp(5));
+            chips[i].setPadding(dp(12), dp(6), dp(12), dp(6));
             if (modes[i] == ServerRoot.MODE_TERMUX && !ServerRoot.termuxAvailable()) {
-                chips[i].setTextColor(dark ? 0xFF5A5F66 : 0xFFBFC5CD);
+                chips[i].setTextColor(dark ? UxTokens.INK : UxTokens.MUTED);
             } else {
                 chips[i].setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
@@ -459,7 +463,7 @@ public final class ServicePanelView extends LinearLayout {
         for (int i = 0; i < chips.length; i++) {
             styleChip(chips[i], (i == 0 ? ServerRoot.MODE_STORAGE : ServerRoot.MODE_TERMUX) == mode);
             chips[i].setTextSize(12);
-            chips[i].setPadding(dp(10), dp(5), dp(10), dp(5));
+            chips[i].setPadding(dp(12), dp(6), dp(12), dp(6));
         }
         final boolean running = svc == ServerRoot.SVC_WEB
                 ? HttpFileServer.isRunning() : FtpServer.isRunning();
@@ -658,6 +662,15 @@ public final class ServicePanelView extends LinearLayout {
         return e == ENGINE_BORE ? BoreTunnel.detailText() : FrpClient.detailText();
     }
 
+    /** True when the engine reports a failed connection, not merely "not running". */
+    private boolean engineFailing(int e) {
+        if (e == ENGINE_BORE) {
+            return BoreTunnel.isFailed();
+        }
+        String s = FrpClient.statusText();
+        return s.contains("失败") || s.contains("无法连接");
+    }
+
     private String tunnelUrl() {
         return engine() == ENGINE_BORE ? BoreTunnel.publicUrl() : FrpClient.publicUrl();
     }
@@ -704,6 +717,7 @@ public final class ServicePanelView extends LinearLayout {
                                 setSilent(tunSwitch, false);
                                 setTunnelAutoStart(false);
                                 String d = engineDetail(e);
+                                tunToastShown = true;   // already reported here
                                 toast(d.isEmpty() ? engineStatus(e) : d);
                             }
                             refreshTunnel();
@@ -726,30 +740,44 @@ public final class ServicePanelView extends LinearLayout {
             return;
         }
         int e = engine();
+        boolean running = engineRunning(e);
+        boolean connected = engineConnected(e);
+        // Between retries the process is gone but the user still wants it up.
+        boolean active = running || (e == ENGINE_BORE ? BoreTunnel.isWanted() : FrpClient.isWanted());
+        boolean failing = !connected && engineFailing(e);
         String text;
         int color;
-        if (engineRunning(e)) {
+        if (connected) {
             setSilent(tunSwitch, true);
-            if (engineConnected(e)) {
-                text = "已连接  ·  " + tunnelUrl();
-                color = accent;
-                if (tunCopy != null) {
-                    tunCopy.setVisibility(VISIBLE);
-                }
-            } else {
-                String d = engineDetail(e);
-                text = engineStatus(e) + (d.isEmpty() ? "" : "  ·  " + d);
-                color = textDim;
-                if (tunCopy != null) {
-                    tunCopy.setVisibility(GONE);
-                }
+            text = "已连接  ·  " + tunnelUrl();
+            color = accent;
+            if (tunCopy != null) {
+                tunCopy.setVisibility(VISIBLE);
+            }
+        } else if (failing) {
+            // Keep the switch on while the watcher keeps retrying every 3s.
+            setSilent(tunSwitch, active);
+            String d = engineDetail(e);
+            text = "⚠ 连接失败" + (d.isEmpty() ? "" : "  ·  " + d);
+            color = danger;
+            if (tunCopy != null) {
+                tunCopy.setVisibility(GONE);
+            }
+            if (!tunToastShown) {
+                tunToastShown = true;
+                toast(d.isEmpty() ? "内网穿透连接失败" : "内网穿透连接失败：" + d);
+            }
+        } else if (active) {
+            setSilent(tunSwitch, true);
+            String d = engineDetail(e);
+            text = engineStatus(e) + (d.isEmpty() ? "" : "  ·  " + d);
+            color = textDim;
+            if (tunCopy != null) {
+                tunCopy.setVisibility(GONE);
             }
         } else {
             setSilent(tunSwitch, false);
-            String d = engineDetail(e);
-            if (!d.isEmpty()) {
-                text = "未运行  ·  " + d;
-            } else if (e == ENGINE_BORE) {
+            if (e == ENGINE_BORE) {
                 int keep = BoreTunnel.wantedPort();
                 text = "免登录  ·  bore.pub  " + (keep > 0 ? "固定 " + keep : "随机端口");
             } else {
@@ -759,6 +787,9 @@ public final class ServicePanelView extends LinearLayout {
             if (tunCopy != null) {
                 tunCopy.setVisibility(GONE);
             }
+        }
+        if (!failing) {
+            tunToastShown = false;
         }
         if (!text.equals(tunStatus.getText().toString())) {
             tunStatus.setText(text);
@@ -816,17 +847,14 @@ public final class ServicePanelView extends LinearLayout {
     }
 
     private void styleChip(TextView t, boolean on) {
-        GradientDrawable g = new GradientDrawable();
-        g.setCornerRadius(dp(9));
         if (on) {
-            g.setColor(accent);
-            t.setTextColor(Color.WHITE);
+            t.setBackground(UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL));
+            t.setTextColor(UxTokens.ON_INK);
         } else {
-            g.setColor(Color.TRANSPARENT);
-            g.setStroke(dp(1), stroke);
-            t.setTextColor(textDim);
+            t.setBackground(UxTokens.outline(act, UxTokens.RADIUS_PILL));
+            t.setTextColor(UxTokens.MUTED);
         }
-        t.setBackground(g);
+        t.setElevation(on ? 0 : dp(1));
     }
 
     private EditText input(LinearLayout parent, String hint, String value, boolean number) {
@@ -837,14 +865,17 @@ public final class ServicePanelView extends LinearLayout {
         e.setTextColor(textMain);
         e.setHintTextColor(textDim);
         e.setSingleLine(true);
-        e.setPadding(0, dp(2), 0, dp(6));
+        e.setBackground(UxTokens.field(act));
+        e.setPadding(dp(12), dp(9), dp(12), dp(9));
         if (number) {
             e.setInputType(InputType.TYPE_CLASS_NUMBER);
         } else {
             e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         }
-        e.setBackground(null);
-        parent.addView(e, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(2);
+        lp.bottomMargin = dp(6);
+        parent.addView(e, lp);
         return e;
     }
 
@@ -1058,20 +1089,42 @@ public final class ServicePanelView extends LinearLayout {
     }
 
     /** Update status lines from current server state (must run on UI thread). */
+    /**
+     * Status label with the system's only chromatic accent: a 7dp warm dot for
+     * "running", a hollow hairline ring for "stopped".
+     */
+    private void markLive(TextView tv, boolean live) {
+        if (tv == null) {
+            return;
+        }
+        tv.setTextColor(live ? UxTokens.INK : UxTokens.MUTED);
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.OVAL);
+        if (live) {
+            d.setColor(UxTokens.DANGER);
+        } else {
+            d.setColor(Color.TRANSPARENT);
+            d.setStroke(dp(1), UxTokens.BORDER);
+        }
+        d.setSize(dp(7), dp(7));
+        tv.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
+        tv.setCompoundDrawablePadding(dp(7));
+    }
+
     public void refresh() {
         if (webStatus == null || ftpStatus == null) {
             return;
         }
         if (HttpFileServer.isRunning()) {
             webStatus.setText("运行中  ·  http://" + HttpFileServer.localIp() + ":" + HttpFileServer.getPort());
-            webStatus.setTextColor(accent);
+            markLive(webStatus, true);
             setSilent(webSwitch, true);
             if (webCopy != null) {
                 webCopy.setVisibility(VISIBLE);
             }
         } else {
             webStatus.setText("未运行");
-            webStatus.setTextColor(textDim);
+            markLive(webStatus, false);
             setSilent(webSwitch, false);
             if (webCopy != null) {
                 webCopy.setVisibility(GONE);
@@ -1079,14 +1132,14 @@ public final class ServicePanelView extends LinearLayout {
         }
         if (FtpServer.isRunning()) {
             ftpStatus.setText("运行中  ·  ftp://" + HttpFileServer.localIp() + ":" + FtpServer.getPort());
-            ftpStatus.setTextColor(accent);
+            markLive(ftpStatus, true);
             setSilent(ftpSwitch, true);
             if (ftpCopy != null) {
                 ftpCopy.setVisibility(VISIBLE);
             }
         } else {
             ftpStatus.setText("未运行");
-            ftpStatus.setTextColor(textDim);
+            markLive(ftpStatus, false);
             setSilent(ftpSwitch, false);
             if (ftpCopy != null) {
                 ftpCopy.setVisibility(GONE);
@@ -1166,7 +1219,7 @@ public final class ServicePanelView extends LinearLayout {
 
     private static void setTab(View v, boolean active) {
         if (v instanceof TextView) {
-            ((TextView) v).setTextColor(active ? Color.WHITE : 0xFF888888);
+            ((TextView) v).setTextColor(active ? UxTokens.ON_INK : UxTokens.MUTED);
         }
     }
 

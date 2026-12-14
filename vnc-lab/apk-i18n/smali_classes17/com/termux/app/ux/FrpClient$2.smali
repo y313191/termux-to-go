@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 323
+    .line 328
     iput-object p1, p0, Lcom/termux/app/ux/FrpClient$2;->val$p:Ljava/lang/Process;
 
     iput-object p2, p0, Lcom/termux/app/ux/FrpClient$2;->val$c:Landroid/content/Context;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 326
+    .line 331
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/FrpClient$2;->val$p:Ljava/lang/Process;
 
@@ -55,20 +55,20 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 328
+    .line 333
     goto :goto_0
 
-    .line 327
+    .line 332
     :catchall_0
     move-exception v0
 
-    .line 329
+    .line 334
     :goto_0
     const-class v0, Lcom/termux/app/ux/FrpClient;
 
     monitor-enter v0
 
-    .line 330
+    .line 335
     :try_start_1
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->access$500()Ljava/lang/Process;
 
@@ -78,39 +78,39 @@
 
     if-ne v1, v2, :cond_0
 
-    .line 331
+    .line 336
     const/4 v1, 0x0
 
     invoke-static {v1}, Lcom/termux/app/ux/FrpClient;->access$502(Ljava/lang/Process;)Ljava/lang/Process;
 
-    .line 333
+    .line 338
     :cond_0
     monitor-exit v0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 334
+    .line 339
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/termux/app/ux/FrpClient;->access$102(Z)Z
 
-    .line 335
+    .line 340
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->access$600()Z
 
     move-result v0
 
     if-nez v0, :cond_1
 
-    .line 336
+    .line 341
     return-void
 
-    .line 338
+    .line 343
     :cond_1
     const-string v0, "\u5df2\u65ad\u5f00\uff0c\u91cd\u8fde\u4e2d\u2026"
 
     invoke-static {v0}, Lcom/termux/app/ux/FrpClient;->access$202(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 340
+    .line 345
     const-wide/16 v0, 0xbb8
 
     :try_start_2
@@ -118,10 +118,10 @@
     :try_end_2
     .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 343
+    .line 348
     nop
 
-    .line 344
+    .line 349
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->access$600()Z
 
     move-result v0
@@ -134,23 +134,23 @@
 
     if-nez v0, :cond_2
 
-    .line 345
+    .line 350
     iget-object v0, p0, Lcom/termux/app/ux/FrpClient$2;->val$c:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/termux/app/ux/FrpClient;->start(Landroid/content/Context;)Z
 
-    .line 347
+    .line 352
     :cond_2
     return-void
 
-    .line 341
+    .line 346
     :catch_0
     move-exception v0
 
-    .line 342
+    .line 347
     return-void
 
-    .line 333
+    .line 338
     :catchall_1
     move-exception v1
 

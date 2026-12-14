@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 564
+    .line 568
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->this$1:Lcom/termux/app/ux/ServicePanelView$11;
 
     iput-object p2, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->val$url:Ljava/lang/String;
@@ -47,14 +47,14 @@
 .method public run()V
     .locals 4
 
-    .line 566
+    .line 570
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->val$url:Ljava/lang/String;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_1
 
-    .line 567
+    .line 571
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->this$1:Lcom/termux/app/ux/ServicePanelView$11;
 
     iget-object v0, v0, Lcom/termux/app/ux/ServicePanelView$11;->this$0:Lcom/termux/app/ux/ServicePanelView;
@@ -85,12 +85,12 @@
 
     if-eqz v2, :cond_0
 
-    const/4 v1, 0x1
+    move v1, v3
 
     :cond_0
     invoke-static {v0, v3, v1}, Lcom/termux/app/ux/ServicePanelView;->access$1100(Lcom/termux/app/ux/ServicePanelView;ZZ)V
 
-    .line 568
+    .line 572
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->this$1:Lcom/termux/app/ux/ServicePanelView$11;
 
     iget-object v0, v0, Lcom/termux/app/ux/ServicePanelView$11;->this$0:Lcom/termux/app/ux/ServicePanelView;
@@ -101,7 +101,7 @@
 
     goto :goto_0
 
-    .line 570
+    .line 574
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->this$1:Lcom/termux/app/ux/ServicePanelView$11;
 
@@ -117,7 +117,7 @@
 
     invoke-static {v0, v2, v1}, Lcom/termux/app/ux/ServicePanelView;->access$1400(Lcom/termux/app/ux/ServicePanelView;Landroid/widget/Switch;Z)V
 
-    .line 571
+    .line 575
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->this$1:Lcom/termux/app/ux/ServicePanelView$11;
 
     iget-object v0, v0, Lcom/termux/app/ux/ServicePanelView$11;->this$0:Lcom/termux/app/ux/ServicePanelView;
@@ -126,7 +126,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/ServicePanelView;->access$1200(Lcom/termux/app/ux/ServicePanelView;Ljava/lang/String;)V
 
-    .line 573
+    .line 577
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$11$1;->this$1:Lcom/termux/app/ux/ServicePanelView$11;
 
@@ -134,6 +134,6 @@
 
     invoke-virtual {v0}, Lcom/termux/app/ux/ServicePanelView;->refresh()V
 
-    .line 574
+    .line 578
     return-void
 .end method

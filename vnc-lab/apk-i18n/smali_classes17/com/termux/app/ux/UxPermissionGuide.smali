@@ -295,7 +295,7 @@
     goto :goto_0
 
     :cond_1
-    const/4 v0, 0x0
+    move v0, v3
 
     :cond_2
     :goto_0
@@ -310,22 +310,12 @@
 .end method
 
 .method private static overlayOk(Landroid/content/Context;)Z
-    .locals 3
+    .locals 0
 
     .line 142
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x17
-
-    const/4 v2, 0x1
-
-    if-ge v0, v1, :cond_0
-
-    .line 143
-    return v2
+    nop
 
     .line 146
-    :cond_0
     :try_start_0
     invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
 
@@ -340,7 +330,9 @@
     move-exception p0
 
     .line 148
-    return v2
+    const/4 p0, 0x1
+
+    return p0
 .end method
 
 .method private static show(Landroid/app/Activity;)V

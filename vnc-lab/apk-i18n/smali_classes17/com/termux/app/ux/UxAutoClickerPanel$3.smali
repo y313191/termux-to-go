@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxAutoClickerPanel;)V
     .locals 0
 
-    .line 208
+    .line 209
     iput-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$3;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 211
+    .line 212
     iget-object p1, p0, Lcom/termux/app/ux/UxAutoClickerPanel$3;->this$0:Lcom/termux/app/ux/UxAutoClickerPanel;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAutoClickerPanel;->access$300(Lcom/termux/app/ux/UxAutoClickerPanel;)Lcom/termux/app/ux/UxShellActivity;
@@ -47,6 +47,6 @@
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickService;->openSettings(Landroid/content/Context;)V
 
-    .line 212
+    .line 213
     return-void
 .end method

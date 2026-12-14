@@ -32,10 +32,10 @@
 .method constructor <init>(Landroid/content/Context;II)V
     .locals 1
 
-    .line 798
+    .line 794
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 792
+    .line 788
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -44,58 +44,58 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
-    .line 793
+    .line 789
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
 
-    .line 794
+    .line 790
     new-instance p1, Landroid/graphics/RectF;
 
     invoke-direct {p1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
-    .line 795
+    .line 791
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
-    .line 799
+    .line 795
     iput p2, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->type:I
 
-    .line 800
+    .line 796
     iput p3, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->color:I
 
-    .line 801
+    .line 797
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 802
+    .line 798
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 803
+    .line 799
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
 
     sget-object p2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 804
+    .line 800
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 805
+    .line 801
     return-void
 .end method
 
@@ -104,7 +104,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 27
 
-    .line 809
+    .line 805
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -113,26 +113,26 @@
 
     move-result v2
 
-    .line 810
+    .line 806
     invoke-virtual {v0}, Lcom/termux/app/ux/UxPermissionGuide$IconView;->getHeight()I
 
     move-result v3
 
-    .line 811
+    .line 807
     int-to-float v2, v2
 
     const v4, 0x3e4ccccd    # 0.2f
 
-    mul-float v4, v4, v2
+    mul-float/2addr v4, v2
 
-    .line 814
+    .line 810
     new-instance v5, Landroid/graphics/Paint;
 
     const/4 v6, 0x1
 
     invoke-direct {v5, v6}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 815
+    .line 811
     iget v6, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->color:I
 
     const v7, 0xffffff
@@ -145,7 +145,7 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 816
+    .line 812
     iget-object v6, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     const/4 v7, 0x0
@@ -154,19 +154,19 @@
 
     invoke-virtual {v6, v7, v7, v2, v3}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 817
+    .line 813
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     const v6, 0x3e99999a    # 0.3f
 
-    mul-float v6, v6, v2
+    mul-float/2addr v6, v2
 
     invoke-virtual {v1, v3, v6, v6, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 819
+    .line 815
     const/high16 v3, 0x40000000    # 2.0f
 
-    mul-float v3, v3, v4
+    mul-float/2addr v3, v4
 
     sub-float/2addr v2, v3
 
@@ -174,42 +174,42 @@
 
     div-float/2addr v2, v3
 
-    .line 820
+    .line 816
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 821
+    .line 817
     invoke-virtual {v1, v4, v4}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 822
+    .line 818
     invoke-virtual {v1, v2, v2}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 823
+    .line 819
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     const v3, 0x3ff33333    # 1.9f
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 824
+    .line 820
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 825
+    .line 821
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 827
+    .line 823
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
 
-    .line 828
+    .line 824
     iget v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->type:I
 
     const/high16 v3, 0x41400000    # 12.0f
@@ -234,26 +234,26 @@
 
     packed-switch v2, :pswitch_data_0
 
-    .line 879
+    .line 875
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v5, 0x40666666    # 3.6f
 
     invoke-virtual {v2, v3, v5}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 880
+    .line 876
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v8, v11}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 881
+    .line 877
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x4139999a    # 11.6f
 
     invoke-virtual {v2, v8, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 882
+    .line 878
     iget-object v13, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const/high16 v18, 0x41400000    # 12.0f
@@ -270,7 +270,7 @@
 
     invoke-virtual/range {v13 .. v19}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 883
+    .line 879
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v25, 0x40933333    # 4.6f
@@ -289,31 +289,31 @@
 
     invoke-virtual/range {v20 .. v26}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 884
+    .line 880
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x40933333    # 4.6f
 
     invoke-virtual {v2, v3, v11}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 885
+    .line 881
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 886
+    .line 882
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 887
+    .line 883
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
 
-    .line 888
+    .line 884
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x410ccccd    # 8.8f
@@ -322,17 +322,17 @@
 
     invoke-virtual {v2, v3, v5}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 889
+    .line 885
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v4, v10}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 890
+    .line 886
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v7, v12}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 891
+    .line 887
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
@@ -341,7 +341,7 @@
 
     goto/16 :goto_0
 
-    .line 872
+    .line 868
     :pswitch_0
     const v2, 0x40c66666    # 6.2f
 
@@ -349,34 +349,34 @@
 
     invoke-virtual {v1, v12, v12, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 873
+    .line 869
     const v2, 0x40066666    # 2.1f
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v12, v12, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 874
+    .line 870
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v10, v10}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 875
+    .line 871
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v9, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 876
+    .line 872
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 877
+    .line 873
     goto/16 :goto_0
 
-    .line 866
+    .line 862
     :pswitch_1
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
@@ -386,7 +386,7 @@
 
     invoke-virtual {v2, v3, v4, v7, v7}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 867
+    .line 863
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
@@ -395,7 +395,7 @@
 
     invoke-virtual {v1, v2, v4, v4, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 868
+    .line 864
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     const v3, 0x41a4cccd    # 20.6f
@@ -406,17 +406,17 @@
 
     invoke-virtual {v2, v6, v7, v3, v5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 869
+    .line 865
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v4, v4, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 870
+    .line 866
     goto/16 :goto_0
 
-    .line 858
+    .line 854
     :pswitch_2
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
@@ -428,7 +428,7 @@
 
     invoke-virtual {v2, v6, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 859
+    .line 855
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
@@ -437,7 +437,7 @@
 
     invoke-virtual {v1, v2, v4, v4, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 860
+    .line 856
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     const v3, 0x41a9999a    # 21.2f
@@ -448,7 +448,7 @@
 
     invoke-virtual {v2, v8, v5, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 861
+    .line 857
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
@@ -457,7 +457,7 @@
 
     invoke-virtual {v1, v2, v4, v4, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 862
+    .line 858
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     const v3, 0x41233333    # 10.2f
@@ -468,7 +468,7 @@
 
     invoke-virtual {v2, v5, v3, v4, v10}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 863
+    .line 859
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->r:Landroid/graphics/RectF;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
@@ -477,10 +477,10 @@
 
     invoke-virtual {v1, v2, v4, v4, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 864
+    .line 860
     goto/16 :goto_0
 
-    .line 846
+    .line 842
     :pswitch_3
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
@@ -488,12 +488,12 @@
 
     invoke-virtual {v2, v11, v5}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 847
+    .line 843
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2, v11, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 848
+    .line 844
     iget-object v12, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const/high16 v17, 0x41400000    # 12.0f
@@ -510,7 +510,7 @@
 
     invoke-virtual/range {v12 .. v18}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 849
+    .line 845
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v24, 0x418ccccd    # 17.6f
@@ -529,14 +529,14 @@
 
     invoke-virtual/range {v19 .. v25}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 850
+    .line 846
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v4, 0x418ccccd    # 17.6f
 
     invoke-virtual {v2, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 851
+    .line 847
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v4, 0x419a6666    # 19.3f
@@ -545,36 +545,36 @@
 
     invoke-virtual {v2, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 852
+    .line 848
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v4, 0x40966666    # 4.7f
 
     invoke-virtual {v2, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 853
+    .line 849
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 854
+    .line 850
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 855
+    .line 851
     const/high16 v2, 0x3fc00000    # 1.5f
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v3, v9, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 856
+    .line 852
     goto/16 :goto_0
 
-    .line 830
+    .line 826
     :pswitch_4
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
@@ -584,14 +584,14 @@
 
     invoke-virtual {v2, v4, v3}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 831
+    .line 827
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x40d33333    # 6.6f
 
     invoke-virtual {v2, v4, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 832
+    .line 828
     iget-object v7, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v12, 0x409ccccd    # 4.9f
@@ -608,14 +608,14 @@
 
     invoke-virtual/range {v7 .. v13}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 833
+    .line 829
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x40a66666    # 5.2f
 
     invoke-virtual {v2, v6, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 834
+    .line 830
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x4129999a    # 10.6f
@@ -624,14 +624,14 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 835
+    .line 831
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x4198cccd    # 19.1f
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 836
+    .line 832
     iget-object v6, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const/high16 v11, 0x41a40000    # 20.5f
@@ -648,14 +648,14 @@
 
     invoke-virtual/range {v6 .. v12}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 837
+    .line 833
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const/high16 v3, 0x41a40000    # 20.5f
 
     invoke-virtual {v2, v3, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 838
+    .line 834
     iget-object v6, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v11, 0x4198cccd    # 19.1f
@@ -672,7 +672,7 @@
 
     invoke-virtual/range {v6 .. v12}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 839
+    .line 835
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const v3, 0x409ccccd    # 4.9f
@@ -681,7 +681,7 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 840
+    .line 836
     iget-object v5, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     const/high16 v10, 0x40600000    # 3.5f
@@ -698,19 +698,19 @@
 
     invoke-virtual/range {v5 .. v11}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 841
+    .line 837
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 842
+    .line 838
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->path:Landroid/graphics/Path;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 843
+    .line 839
     const v5, 0x4129999a    # 10.6f
 
     iget-object v6, v0, Lcom/termux/app/ux/UxPermissionGuide$IconView;->stroke:Landroid/graphics/Paint;
@@ -723,15 +723,17 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 844
+    .line 840
     nop
 
-    .line 894
+    .line 890
     :goto_0
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 895
+    .line 891
     return-void
+
+    nop
 
     :pswitch_data_0
     .packed-switch 0x0

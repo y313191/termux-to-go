@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxDarkModeHelper$1;)V
     .locals 0
 
-    .line 169
+    .line 164
     iput-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$1$1;->this$0:Lcom/termux/app/ux/UxDarkModeHelper$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 3
 
-    .line 171
+    .line 166
     iget-object v0, p0, Lcom/termux/app/ux/UxDarkModeHelper$1$1;->this$0:Lcom/termux/app/ux/UxDarkModeHelper$1;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$pill:Landroid/widget/TextView;
@@ -53,7 +53,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 172
+    .line 167
     iget-object v0, p0, Lcom/termux/app/ux/UxDarkModeHelper$1$1;->this$0:Lcom/termux/app/ux/UxDarkModeHelper$1;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$desc:Landroid/widget/TextView;
@@ -74,13 +74,13 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 173
+    .line 168
     iget-object v0, p0, Lcom/termux/app/ux/UxDarkModeHelper$1$1;->this$0:Lcom/termux/app/ux/UxDarkModeHelper$1;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$act:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxDarkModeHelper;->access$300(Landroid/app/Activity;)V
 
-    .line 174
+    .line 169
     return-void
 .end method

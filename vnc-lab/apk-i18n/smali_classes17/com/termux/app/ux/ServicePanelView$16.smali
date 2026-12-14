@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 974
+    .line 1005
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$16;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput-object p2, p0, Lcom/termux/app/ux/ServicePanelView$16;->val$boreBox:Landroid/widget/LinearLayout;
@@ -55,7 +55,7 @@
 .method public run()V
     .locals 5
 
-    .line 976
+    .line 1007
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$16;->val$boreBox:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/ServicePanelView$16;->val$eng:[I
@@ -68,17 +68,17 @@
 
     if-nez v1, :cond_0
 
-    const/4 v1, 0x0
+    move v1, v2
 
     goto :goto_0
 
     :cond_0
-    const/16 v1, 0x8
+    move v1, v3
 
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 977
+    .line 1008
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$16;->val$frpBox:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/ServicePanelView$16;->val$eng:[I
@@ -92,11 +92,11 @@
     goto :goto_1
 
     :cond_1
-    const/16 v2, 0x8
+    move v2, v3
 
     :goto_1
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 978
+    .line 1009
     return-void
 .end method

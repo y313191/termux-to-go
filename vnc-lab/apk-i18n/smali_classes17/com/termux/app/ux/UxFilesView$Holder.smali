@@ -17,6 +17,8 @@
 # instance fields
 .field badge:Landroid/widget/FrameLayout;
 
+.field check:Landroid/widget/TextView;
+
 .field chevron:Lcom/termux/app/ux/UxFilesView$Glyph;
 
 .field icon:Lcom/termux/app/ux/UxFilesView$Glyph;
@@ -32,7 +34,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 1591
+    .line 2077
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

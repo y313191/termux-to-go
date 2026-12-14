@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxFilesView;->addSearch()V
+    value = Lcom/termux/app/ux/UxFilesView;->addSelectionBar()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 641
+    .line 657
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$7;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,19 +36,13 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
-    .line 643
+    .line 659
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$7;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$1200(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/EditText;
+    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$1000(Lcom/termux/app/ux/UxFilesView;)V
 
-    move-result-object p1
-
-    const-string v0, ""
-
-    invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
-    .line 644
+    .line 660
     return-void
 .end method

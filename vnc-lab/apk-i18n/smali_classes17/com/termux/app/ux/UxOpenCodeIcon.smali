@@ -4,11 +4,11 @@
 
 
 # static fields
-.field private static final COLOR_BG:I = -0xeceff0
+.field private static final COLOR_BG:I = -0xf5f5f6
 
 .field private static final COLOR_FRAME:I = -0x1
 
-.field private static final COLOR_INNER:I = -0xa5a7a8
+.field private static final COLOR_INNER:I = -0x757576
 
 
 # instance fields
@@ -149,7 +149,7 @@
 
     const v5, 0x3e6147ae    # 0.22f
 
-    mul-float v4, v4, v5
+    mul-float/2addr v4, v5
 
     sget-object v5, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
@@ -166,7 +166,7 @@
     .line 54
     iget-object v2, v0, Lcom/termux/app/ux/UxOpenCodeIcon;->paint:Landroid/graphics/Paint;
 
-    const v3, -0xeceff0
+    const v3, -0xf5f5f6
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
@@ -180,32 +180,32 @@
     .line 58
     iget-object v2, v0, Lcom/termux/app/ux/UxOpenCodeIcon;->paint:Landroid/graphics/Paint;
 
-    const v3, -0xa5a7a8
+    const v3, -0x757576
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 59
     const/high16 v2, 0x43400000    # 192.0f
 
-    mul-float v2, v2, v9
+    mul-float/2addr v2, v9
 
     add-float/2addr v2, v7
 
     const/high16 v3, 0x43600000    # 224.0f
 
-    mul-float v3, v3, v9
+    mul-float/2addr v3, v9
 
     add-float/2addr v3, v8
 
     const/high16 v4, 0x43a00000    # 320.0f
 
-    mul-float v4, v4, v9
+    mul-float/2addr v4, v9
 
     add-float/2addr v4, v7
 
     const/high16 v5, 0x43b00000    # 352.0f
 
-    mul-float v5, v5, v9
+    mul-float/2addr v5, v9
 
     add-float v14, v8, v5
 
@@ -232,25 +232,25 @@
 
     const/high16 v3, 0x43000000    # 128.0f
 
-    mul-float v3, v3, v9
+    mul-float/2addr v3, v9
 
     add-float v16, v7, v3
 
     const/high16 v3, 0x42c00000    # 96.0f
 
-    mul-float v3, v3, v9
+    mul-float/2addr v3, v9
 
     add-float v17, v8, v3
 
     const/high16 v3, 0x43c00000    # 384.0f
 
-    mul-float v3, v3, v9
+    mul-float/2addr v3, v9
 
     add-float v18, v7, v3
 
     const/high16 v3, 0x43d00000    # 416.0f
 
-    mul-float v3, v3, v9
+    mul-float/2addr v3, v9
 
     add-float v19, v8, v3
 
@@ -263,7 +263,7 @@
 
     const/high16 v3, 0x43200000    # 160.0f
 
-    mul-float v9, v9, v3
+    mul-float/2addr v9, v3
 
     add-float v12, v8, v9
 

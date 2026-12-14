@@ -99,11 +99,11 @@ public final class UxEnvRebuildHelper {
 
     private static View buildCard(final Activity act) {
         int cardBg = themeColor(act, "uxSurface", 0xFFFFFFFF);
-        int stroke = themeColor(act, "uxDivider", 0xFFE6E8EC);
-        int textMain = themeColor(act, "uxText", 0xFF111418);
-        int textDim = themeColor(act, "uxTextSecondary", 0xFF6B7280);
-        int accent = themeColor(act, "colorPrimary", 0xFF3B82F6);
-        int danger = 0xFFE5484D;
+        int stroke = themeColor(act, "uxDivider", UxTokens.BORDER);
+        int textMain = themeColor(act, "uxText", UxTokens.INK);
+        int textDim = themeColor(act, "uxTextSecondary", UxTokens.MUTED);
+        int accent = themeColor(act, "colorPrimary", UxTokens.INK);
+        int danger = UxTokens.DANGER;
 
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -207,8 +207,8 @@ public final class UxEnvRebuildHelper {
 
     private static View row(final Activity act, String title, String desc,
                             int tint, final Runnable click) {
-        int textMain = themeColor(act, "uxText", 0xFF111418);
-        int textDim = themeColor(act, "uxTextSecondary", 0xFF6B7280);
+        int textMain = themeColor(act, "uxText", UxTokens.INK);
+        int textDim = themeColor(act, "uxTextSecondary", UxTokens.MUTED);
 
         LinearLayout row = new LinearLayout(act);
         row.setOrientation(LinearLayout.HORIZONTAL);

@@ -15,31 +15,31 @@
 
 
 # static fields
-.field private static final F_ACCENT:I = -0xc28101
+.field private static final F_ACCENT:I = -0xf5f5f6
 
-.field private static final F_CARD_DARK:I = -0xe3e1de
+.field private static final F_CARD_DARK:I = -0x1
 
 .field private static final F_CARD_LIGHT:I = -0x1
 
-.field private static final F_DIM_DARK:I = -0x655f56
+.field private static final F_DIM_DARK:I = -0x757576
 
-.field private static final F_DIM_LIGHT:I = -0x837968
+.field private static final F_DIM_LIGHT:I = -0x757576
 
-.field private static final F_INPUT_DARK:I = -0xdcd9d5
+.field private static final F_INPUT_DARK:I = -0x111112
 
-.field private static final F_INPUT_LIGHT:I = -0x100e0b
+.field private static final F_INPUT_LIGHT:I = -0x111112
 
-.field private static final F_PAGE_DARK:I = -0xedecea
+.field private static final F_PAGE_DARK:I = -0xa0a0b
 
-.field private static final F_PAGE_LIGHT:I = -0x80706
+.field private static final F_PAGE_LIGHT:I = -0xa0a0b
 
-.field private static final F_STROKE_DARK:I = -0xd5d2cd
+.field private static final F_STROKE_DARK:I = -0x1b1b19
 
-.field private static final F_STROKE_LIGHT:I = -0x161411
+.field private static final F_STROKE_LIGHT:I = -0x1b1b19
 
-.field private static final F_TEXT_DARK:I = -0x191716
+.field private static final F_TEXT_DARK:I = -0xf5f5f6
 
-.field private static final F_TEXT_LIGHT:I = -0xe9e7e3
+.field private static final F_TEXT_LIGHT:I = -0xf5f5f6
 
 .field private static final K_ASC:Ljava/lang/String; = "sort_asc"
 
@@ -93,7 +93,21 @@
 
 .field private clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
+.field private clipMove:Z
+
+.field private final clipSources:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/io/File;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private final collator:Ljava/text/Collator;
+
+.field private crumbBar:Landroid/widget/LinearLayout;
 
 .field private crumbRow:Landroid/widget/LinearLayout;
 
@@ -123,7 +137,11 @@
 
 .field private final main:Landroid/os/Handler;
 
+.field private multiMode:Z
+
 .field private pageBg:I
+
+.field private pasteBtn:Landroid/widget/TextView;
 
 .field private prefs:Landroid/content/SharedPreferences;
 
@@ -134,6 +152,20 @@
 .field private rootMode:I
 
 .field private searchBox:Landroid/widget/EditText;
+
+.field private selBar:Landroid/widget/LinearLayout;
+
+.field private selCount:Landroid/widget/TextView;
+
+.field private final selectedPaths:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field private shell:Landroid/widget/LinearLayout;
 
@@ -186,10 +218,10 @@
 .method public constructor <init>(Lcom/termux/app/ux/UxShellActivity;)V
     .locals 5
 
-    .line 157
+    .line 174
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBasePage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
 
-    .line 105
+    .line 110
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -200,21 +232,21 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->main:Landroid/os/Handler;
 
-    .line 106
+    .line 111
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->all:Ljava/util/List;
 
-    .line 107
+    .line 112
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
 
-    .line 108
+    .line 113
     new-instance v0, Lcom/termux/app/ux/UxFilesView$Adapter;
 
     const/4 v1, 0x0
@@ -223,7 +255,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->adapter:Lcom/termux/app/ux/UxFilesView$Adapter;
 
-    .line 109
+    .line 114
     sget-object v0, Ljava/util/Locale;->CHINA:Ljava/util/Locale;
 
     invoke-static {v0}, Ljava/text/Collator;->getInstance(Ljava/util/Locale;)Ljava/text/Collator;
@@ -232,52 +264,66 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->collator:Ljava/text/Collator;
 
-    .line 114
+    .line 119
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
-    .line 115
+    .line 120
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->sortKey:I
 
-    .line 116
+    .line 121
     const/4 v2, 0x1
 
     iput-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->sortAsc:Z
 
-    .line 117
+    .line 122
     iput-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
-    .line 118
+    .line 123
     const-string v3, ""
 
     iput-object v3, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
-    .line 119
+    .line 124
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->loadSeq:I
 
-    .line 120
+    .line 125
     iput-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->loaded:Z
 
-    .line 121
+    .line 126
     const-wide/16 v3, -0x1
 
     iput-wide v3, p0, Lcom/termux/app/ux/UxFilesView;->freeBytes:J
 
-    .line 122
+    .line 127
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->hiddenCount:I
 
-    .line 137
+    .line 130
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v3, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    .line 135
+    new-instance v3, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v3}, Ljava/util/LinkedHashSet;-><init>()V
+
+    iput-object v3, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    .line 150
     const/4 v3, 0x3
 
     new-array v3, v3, [Landroid/widget/TextView;
 
     iput-object v3, p0, Lcom/termux/app/ux/UxFilesView;->tabs:[Landroid/widget/TextView;
 
-    .line 158
+    .line 175
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    .line 160
+    .line 177
     :try_start_0
     const-string v3, "uxfiles"
 
@@ -287,7 +333,7 @@
 
     iput-object v3, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
-    .line 161
+    .line 178
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
     const-string v4, "sort_key"
@@ -298,7 +344,7 @@
 
     iput v3, p0, Lcom/termux/app/ux/UxFilesView;->sortKey:I
 
-    .line 162
+    .line 179
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
     const-string v4, "sort_asc"
@@ -309,7 +355,7 @@
 
     iput-boolean v3, p0, Lcom/termux/app/ux/UxFilesView;->sortAsc:Z
 
-    .line 163
+    .line 180
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
     const-string v4, "show_hidden"
@@ -320,7 +366,7 @@
 
     iput-boolean v3, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
-    .line 164
+    .line 181
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
     const-string v4, "root_mode"
@@ -331,12 +377,12 @@
 
     if-eqz p1, :cond_0
 
-    const/4 p1, 0x0
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 p1, 0x1
+    move p1, v2
 
     :goto_0
     invoke-interface {v3, v4, p1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
@@ -347,23 +393,23 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 166
+    .line 183
     goto :goto_1
 
-    .line 165
+    .line 182
     :catchall_0
     move-exception p1
 
-    .line 167
+    .line 184
     :goto_1
     iget p1, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     if-eq p1, v2, :cond_1
 
-    .line 168
+    .line 185
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
-    .line 170
+    .line 187
     :cond_1
     iget p1, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
@@ -373,12 +419,12 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
-    .line 171
+    .line 188
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 174
+    .line 191
     :try_start_1
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
@@ -398,16 +444,16 @@
 
     goto :goto_2
 
-    .line 175
+    .line 192
     :goto_3
     if-eqz v1, :cond_3
 
-    .line 176
+    .line 193
     new-instance p1, Ljava/io/File;
 
     invoke-direct {p1, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 177
+    .line 194
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
@@ -420,20 +466,20 @@
 
     if-eqz v0, :cond_3
 
-    .line 178
+    .line 195
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 182
+    .line 199
     :cond_3
     goto :goto_4
 
-    .line 181
+    .line 198
     :catchall_1
     move-exception p1
 
-    .line 183
+    .line 200
     :goto_4
     return-void
 .end method
@@ -441,7 +487,7 @@
 .method private EntryMenu(Lcom/termux/app/ux/UxFilesView$Entry;)V
     .locals 5
 
-    .line 1116
+    .line 1227
     iget-boolean v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     const/4 v1, 0x0
@@ -450,7 +496,7 @@
 
     iget-object v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->name:Ljava/lang/String;
 
-    .line 1117
+    .line 1228
     invoke-static {v0}, Lcom/termux/app/ux/UxFilesView;->kindOf(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -483,76 +529,91 @@
     goto :goto_0
 
     :cond_1
-    const/4 v0, 0x0
+    move v0, v1
 
-    .line 1118
+    .line 1229
     :goto_0
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1119
+    .line 1230
     const-string v3, "\u6253\u5f00"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1120
+    .line 1231
     iget-boolean v3, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     if-nez v3, :cond_2
 
-    .line 1121
+    .line 1232
     const-string v3, "\u7528\u5176\u4ed6\u5e94\u7528\u6253\u5f00"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1123
+    .line 1234
     :cond_2
     if-eqz v0, :cond_3
 
-    .line 1124
+    .line 1235
     const-string v3, "\u7f16\u8f91\u6587\u672c"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1126
+    .line 1237
     :cond_3
+    const-string v3, "\u590d\u5236"
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1238
+    const-string v3, "\u79fb\u52a8"
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1239
     const-string v3, "\u91cd\u547d\u540d"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1127
+    .line 1240
     const-string v3, "\u590d\u5236\u8def\u5f84"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1128
+    .line 1241
     const-string v3, "\u6743\u9650"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1129
+    .line 1242
     const-string v3, "\u8be6\u60c5"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1130
+    .line 1243
+    const-string v3, "\u591a\u9009"
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1244
     iget-boolean v3, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     if-nez v3, :cond_4
 
-    .line 1131
+    .line 1245
     const-string v3, "\u5728\u7ec8\u7aef\u6253\u5f00"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1133
+    .line 1247
     :cond_4
     const-string v3, "\u5220\u9664"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1135
+    .line 1249
     new-instance v3, Landroid/app/AlertDialog$Builder;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -561,29 +622,29 @@
 
     iget-object v4, p1, Lcom/termux/app/ux/UxFilesView$Entry;->name:Ljava/lang/String;
 
-    .line 1136
+    .line 1250
     invoke-virtual {v3, v4}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v3
 
     new-array v1, v1, [Ljava/lang/String;
 
-    .line 1137
+    .line 1251
     invoke-interface {v2, v1}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, [Ljava/lang/CharSequence;
 
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$16;
+    new-instance v4, Lcom/termux/app/ux/UxFilesView$22;
 
-    invoke-direct {v2, p0, p1, v0}, Lcom/termux/app/ux/UxFilesView$16;-><init>(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;Z)V
+    invoke-direct {v4, p0, p1, v2, v0}, Lcom/termux/app/ux/UxFilesView$22;-><init>(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;Ljava/util/List;Z)V
 
-    invoke-virtual {v3, v1, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v3, v1, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 1142
+    .line 1256
     const-string v0, "\u53d6\u6d88"
 
     const/4 v1, 0x0
@@ -592,89 +653,170 @@
 
     move-result-object p1
 
-    .line 1143
+    .line 1257
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1144
+    .line 1258
     return-void
 .end method
 
 .method static synthetic access$100(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->sortDialog()V
 
     return-void
 .end method
 
-.method static synthetic access$1000(Lcom/termux/app/ux/UxFilesView;)Lcom/termux/app/ux/UxFilesView$Glyph;
+.method static synthetic access$1000(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 67
-    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 72
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->selectAll()V
 
-    return-object p0
+    return-void
 .end method
 
 .method static synthetic access$1100(Lcom/termux/app/ux/UxFilesView;Z)V
     .locals 0
 
-    .line 67
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->copySelected(Z)V
+
+    return-void
+.end method
+
+.method static synthetic access$1200(Lcom/termux/app/ux/UxFilesView;)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->confirmDeleteSelected()V
+
+    return-void
+.end method
+
+.method static synthetic access$1300(Lcom/termux/app/ux/UxFilesView;Z)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->setMultiMode(Z)V
+
+    return-void
+.end method
+
+.method static synthetic access$1400(Lcom/termux/app/ux/UxFilesView;)Ljava/lang/String;
+    .locals 0
+
+    .line 72
+    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1402(Lcom/termux/app/ux/UxFilesView;Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
+
+    .line 72
+    iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$1500(Lcom/termux/app/ux/UxFilesView;)Lcom/termux/app/ux/UxFilesView$Glyph;
+    .locals 0
+
+    .line 72
+    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1600(Lcom/termux/app/ux/UxFilesView;Z)V
+    .locals 0
+
+    .line 72
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->applyFilter(Z)V
 
     return-void
 .end method
 
-.method static synthetic access$1200(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/EditText;
+.method static synthetic access$1700(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/EditText;
     .locals 0
 
-    .line 67
+    .line 72
     iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     return-object p0
 .end method
 
-.method static synthetic access$1300(Lcom/termux/app/ux/UxFilesView;)Ljava/util/List;
+.method static synthetic access$1800(Lcom/termux/app/ux/UxFilesView;)Ljava/util/List;
     .locals 0
 
-    .line 67
+    .line 72
     iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
 
     return-object p0
 .end method
 
-.method static synthetic access$1400(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
+.method static synthetic access$1900(Lcom/termux/app/ux/UxFilesView;)Z
     .locals 0
 
-    .line 67
+    .line 72
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxFilesView;->multiMode:Z
+
+    return p0
+.end method
+
+.method static synthetic access$200(Lcom/termux/app/ux/UxFilesView;)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
+
+    return-void
+.end method
+
+.method static synthetic access$2000(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toggleSelected(Lcom/termux/app/ux/UxFilesView$Entry;)V
+
+    return-void
+.end method
+
+.method static synthetic access$2100(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
+    .locals 0
+
+    .line 72
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->openEntry(Lcom/termux/app/ux/UxFilesView$Entry;)V
 
     return-void
 .end method
 
-.method static synthetic access$1500(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
+.method static synthetic access$2200(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->EntryMenu(Lcom/termux/app/ux/UxFilesView$Entry;)V
 
     return-void
 .end method
 
-.method static synthetic access$1600(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/HorizontalScrollView;
+.method static synthetic access$2300(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/HorizontalScrollView;
     .locals 0
 
-    .line 67
+    .line 72
     iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
 
     return-object p0
 .end method
 
-.method static synthetic access$1700(Ljava/io/File;)I
+.method static synthetic access$2400(Ljava/io/File;)I
     .locals 0
 
-    .line 67
+    .line 72
     invoke-static {p0}, Lcom/termux/app/ux/UxFilesView;->countChildren(Ljava/io/File;)I
 
     move-result p0
@@ -682,94 +824,11 @@
     return p0
 .end method
 
-.method static synthetic access$1800(Lcom/termux/app/ux/UxFilesView;)I
+.method static synthetic access$2500(Lcom/termux/app/ux/UxFilesView;)I
     .locals 0
 
-    .line 67
+    .line 72
     iget p0, p0, Lcom/termux/app/ux/UxFilesView;->loadSeq:I
-
-    return p0
-.end method
-
-.method static synthetic access$1902(Lcom/termux/app/ux/UxFilesView;Z)Z
-    .locals 0
-
-    .line 67
-    iput-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->loaded:Z
-
-    return p1
-.end method
-
-.method static synthetic access$200(Lcom/termux/app/ux/UxFilesView;)V
-    .locals 0
-
-    .line 67
-    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
-
-    return-void
-.end method
-
-.method static synthetic access$2000(Lcom/termux/app/ux/UxFilesView;)Ljava/util/List;
-    .locals 0
-
-    .line 67
-    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->all:Ljava/util/List;
-
-    return-object p0
-.end method
-
-.method static synthetic access$2100(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/ProgressBar;
-    .locals 0
-
-    .line 67
-    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
-
-    return-object p0
-.end method
-
-.method static synthetic access$2202(Lcom/termux/app/ux/UxFilesView;J)J
-    .locals 0
-
-    .line 67
-    iput-wide p1, p0, Lcom/termux/app/ux/UxFilesView;->freeBytes:J
-
-    return-wide p1
-.end method
-
-.method static synthetic access$2300(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)J
-    .locals 0
-
-    .line 67
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dirFreeSpace(Ljava/io/File;)J
-
-    move-result-wide p0
-
-    return-wide p0
-.end method
-
-.method static synthetic access$2400(Lcom/termux/app/ux/UxFilesView;)Landroid/os/Handler;
-    .locals 0
-
-    .line 67
-    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->main:Landroid/os/Handler;
-
-    return-object p0
-.end method
-
-.method static synthetic access$2500(Lcom/termux/app/ux/UxFilesView;)Ljava/text/Collator;
-    .locals 0
-
-    .line 67
-    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->collator:Ljava/text/Collator;
-
-    return-object p0
-.end method
-
-.method static synthetic access$2600(Lcom/termux/app/ux/UxFilesView;)Z
-    .locals 0
-
-    .line 67
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
     return p0
 .end method
@@ -777,34 +836,117 @@
 .method static synthetic access$2602(Lcom/termux/app/ux/UxFilesView;Z)Z
     .locals 0
 
-    .line 67
+    .line 72
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->loaded:Z
+
+    return p1
+.end method
+
+.method static synthetic access$2700(Lcom/termux/app/ux/UxFilesView;)Ljava/util/List;
+    .locals 0
+
+    .line 72
+    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->all:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2800(Lcom/termux/app/ux/UxFilesView;)Landroid/widget/ProgressBar;
+    .locals 0
+
+    .line 72
+    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
+
+    return-object p0
+.end method
+
+.method static synthetic access$2902(Lcom/termux/app/ux/UxFilesView;J)J
+    .locals 0
+
+    .line 72
+    iput-wide p1, p0, Lcom/termux/app/ux/UxFilesView;->freeBytes:J
+
+    return-wide p1
+.end method
+
+.method static synthetic access$300(Lcom/termux/app/ux/UxFilesView;)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->overflowMenu()V
+
+    return-void
+.end method
+
+.method static synthetic access$3000(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)J
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dirFreeSpace(Ljava/io/File;)J
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+.method static synthetic access$3100(Lcom/termux/app/ux/UxFilesView;)Landroid/os/Handler;
+    .locals 0
+
+    .line 72
+    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->main:Landroid/os/Handler;
+
+    return-object p0
+.end method
+
+.method static synthetic access$3200(Lcom/termux/app/ux/UxFilesView;)Ljava/text/Collator;
+    .locals 0
+
+    .line 72
+    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->collator:Ljava/text/Collator;
+
+    return-object p0
+.end method
+
+.method static synthetic access$3300(Lcom/termux/app/ux/UxFilesView;)Z
+    .locals 0
+
+    .line 72
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
+
+    return p0
+.end method
+
+.method static synthetic access$3302(Lcom/termux/app/ux/UxFilesView;Z)Z
+    .locals 0
+
+    .line 72
     iput-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
     return p1
 .end method
 
-.method static synthetic access$2700(Lcom/termux/app/ux/UxFilesView;)V
+.method static synthetic access$3400(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->savePrefs()V
 
     return-void
 .end method
 
-.method static synthetic access$2800(Lcom/termux/app/ux/UxFilesView;)I
+.method static synthetic access$3500(Lcom/termux/app/ux/UxFilesView;)I
     .locals 0
 
-    .line 67
+    .line 72
     iget p0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     return p0
 .end method
 
-.method static synthetic access$2900(Lcom/termux/app/ux/UxFilesView;)Z
+.method static synthetic access$3600(Lcom/termux/app/ux/UxFilesView;)Z
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->hasAccess()Z
 
     move-result p0
@@ -812,37 +954,46 @@
     return p0
 .end method
 
-.method static synthetic access$300(Lcom/termux/app/ux/UxFilesView;)V
+.method static synthetic access$3700(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 67
-    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->overflowMenu()V
-
-    return-void
-.end method
-
-.method static synthetic access$3000(Lcom/termux/app/ux/UxFilesView;)V
-    .locals 0
-
-    .line 67
+    .line 72
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->requestStorage()V
 
     return-void
 .end method
 
-.method static synthetic access$3100(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;IZ)V
+.method static synthetic access$3800(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;Ljava/lang/String;Z)V
     .locals 0
 
-    .line 67
-    invoke-direct {p0, p1, p2, p3}, Lcom/termux/app/ux/UxFilesView;->handleMenu(Lcom/termux/app/ux/UxFilesView$Entry;IZ)V
+    .line 72
+    invoke-direct {p0, p1, p2, p3}, Lcom/termux/app/ux/UxFilesView;->handleMenu(Lcom/termux/app/ux/UxFilesView$Entry;Ljava/lang/String;Z)V
 
     return-void
 .end method
 
-.method static synthetic access$3200(Ljava/io/File;)Z
+.method static synthetic access$3900(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;)V
     .locals 0
 
-    .line 67
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->deleteSelected(Ljava/util/List;)V
+
+    return-void
+.end method
+
+.method static synthetic access$400(Lcom/termux/app/ux/UxFilesView;I)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->onTab(I)V
+
+    return-void
+.end method
+
+.method static synthetic access$4000(Ljava/io/File;)Z
+    .locals 0
+
+    .line 72
     invoke-static {p0}, Lcom/termux/app/ux/UxFilesView;->deleteRecursive(Ljava/io/File;)Z
 
     move-result p0
@@ -850,46 +1001,86 @@
     return p0
 .end method
 
-.method static synthetic access$3300(Lcom/termux/app/ux/UxFilesView;[Landroid/widget/TextView;I)V
+.method static synthetic access$4100(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 67
+    .line 72
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->clearClipboard()V
+
+    return-void
+.end method
+
+.method static synthetic access$4200(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;Ljava/io/File;Z)V
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1, p2, p3}, Lcom/termux/app/ux/UxFilesView;->performPaste(Ljava/util/List;Ljava/io/File;Z)V
+
+    return-void
+.end method
+
+.method static synthetic access$4300(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
+
+    .line 72
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxFilesView;->uniqueName(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$4400(Ljava/io/File;Ljava/io/File;)Z
+    .locals 0
+
+    .line 72
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxFilesView;->copyRecursive(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$4500(Lcom/termux/app/ux/UxFilesView;[Landroid/widget/TextView;I)V
+    .locals 0
+
+    .line 72
     invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxFilesView;->paintChips([Landroid/widget/TextView;I)V
 
     return-void
 .end method
 
-.method static synthetic access$3402(Lcom/termux/app/ux/UxFilesView;I)I
+.method static synthetic access$4602(Lcom/termux/app/ux/UxFilesView;I)I
     .locals 0
 
-    .line 67
+    .line 72
     iput p1, p0, Lcom/termux/app/ux/UxFilesView;->sortKey:I
 
     return p1
 .end method
 
-.method static synthetic access$3502(Lcom/termux/app/ux/UxFilesView;Z)Z
+.method static synthetic access$4702(Lcom/termux/app/ux/UxFilesView;Z)Z
     .locals 0
 
-    .line 67
+    .line 72
     iput-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->sortAsc:Z
 
     return p1
 .end method
 
-.method static synthetic access$3600(Lcom/termux/app/ux/UxFilesView;)Landroid/app/Activity;
+.method static synthetic access$4800(Lcom/termux/app/ux/UxFilesView;)Landroid/app/Activity;
     .locals 0
 
-    .line 67
+    .line 72
     iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     return-object p0
 .end method
 
-.method static synthetic access$3700(Lcom/termux/app/ux/UxFilesView;F)I
+.method static synthetic access$4900(Lcom/termux/app/ux/UxFilesView;F)I
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result p0
@@ -897,128 +1088,10 @@
     return p0
 .end method
 
-.method static synthetic access$3800(Lcom/termux/app/ux/UxFilesView;)I
-    .locals 0
-
-    .line 67
-    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
-
-    return p0
-.end method
-
-.method static synthetic access$3900(Lcom/termux/app/ux/UxFilesView;)I
-    .locals 0
-
-    .line 67
-    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
-
-    return p0
-.end method
-
-.method static synthetic access$400(Lcom/termux/app/ux/UxFilesView;I)V
-    .locals 0
-
-    .line 67
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->onTab(I)V
-
-    return-void
-.end method
-
-.method static synthetic access$4000(Lcom/termux/app/ux/UxFilesView;)I
-    .locals 0
-
-    .line 67
-    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
-
-    return p0
-.end method
-
-.method static synthetic access$4100(Lcom/termux/app/ux/UxFilesView;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-    .locals 0
-
-    .line 67
-    invoke-direct/range {p0 .. p6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static synthetic access$4200(II)I
-    .locals 0
-
-    .line 67
-    invoke-static {p0, p1}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$4300(Lcom/termux/app/ux/UxFilesView;Ljava/lang/String;)I
-    .locals 0
-
-    .line 67
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->kindColor(Ljava/lang/String;)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$4400(Lcom/termux/app/ux/UxFilesView;)Z
-    .locals 0
-
-    .line 67
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    return p0
-.end method
-
-.method static synthetic access$4500(Lcom/termux/app/ux/UxFilesView;IIII)Landroid/graphics/drawable/GradientDrawable;
-    .locals 0
-
-    .line 67
-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static synthetic access$4600(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)Ljava/lang/String;
-    .locals 0
-
-    .line 67
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->metaOf(Lcom/termux/app/ux/UxFilesView$Entry;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static synthetic access$4700(Lcom/termux/app/ux/UxFilesView;)I
-    .locals 0
-
-    .line 67
-    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
-
-    return p0
-.end method
-
-.method static synthetic access$4800(Lcom/termux/app/ux/UxFilesView;)I
-    .locals 0
-
-    .line 67
-    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
-
-    return p0
-.end method
-
 .method static synthetic access$500(Lcom/termux/app/ux/UxFilesView;)Z
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->canGoUp()Z
 
     move-result p0
@@ -1026,19 +1099,139 @@
     return p0
 .end method
 
+.method static synthetic access$5000(Lcom/termux/app/ux/UxFilesView;)I
+    .locals 0
+
+    .line 72
+    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+
+    return p0
+.end method
+
+.method static synthetic access$5100(Lcom/termux/app/ux/UxFilesView;)I
+    .locals 0
+
+    .line 72
+    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
+
+    return p0
+.end method
+
+.method static synthetic access$5200(Lcom/termux/app/ux/UxFilesView;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    .locals 0
+
+    .line 72
+    invoke-direct/range {p0 .. p6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$5300(II)I
+    .locals 0
+
+    .line 72
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$5400(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)Z
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->isSelected(Lcom/termux/app/ux/UxFilesView$Entry;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$5500(Lcom/termux/app/ux/UxFilesView;Ljava/lang/String;)I
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->kindColor(Ljava/lang/String;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$5600(Lcom/termux/app/ux/UxFilesView;IIII)Landroid/graphics/drawable/GradientDrawable;
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1, p2, p3, p4}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$5700(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)Ljava/lang/String;
+    .locals 0
+
+    .line 72
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->metaOf(Lcom/termux/app/ux/UxFilesView$Entry;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$5800(Lcom/termux/app/ux/UxFilesView;)I
+    .locals 0
+
+    .line 72
+    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
+
+    return p0
+.end method
+
+.method static synthetic access$5900(Lcom/termux/app/ux/UxFilesView;)Z
+    .locals 0
+
+    .line 72
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+
+    return p0
+.end method
+
 .method static synthetic access$600(Lcom/termux/app/ux/UxFilesView;)Ljava/io/File;
     .locals 0
 
-    .line 67
+    .line 72
     iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     return-object p0
 .end method
 
+.method static synthetic access$6000(Lcom/termux/app/ux/UxFilesView;)I
+    .locals 0
+
+    .line 72
+    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
+
+    return p0
+.end method
+
+.method static synthetic access$6100(Lcom/termux/app/ux/UxFilesView;)I
+    .locals 0
+
+    .line 72
+    iget p0, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
+
+    return p0
+.end method
+
 .method static synthetic access$700(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)V
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->navigateTo(Ljava/io/File;)V
 
     return-void
@@ -1047,270 +1240,408 @@
 .method static synthetic access$800(Lcom/termux/app/ux/UxFilesView;Ljava/lang/String;)V
     .locals 0
 
-    .line 67
+    .line 72
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method static synthetic access$900(Lcom/termux/app/ux/UxFilesView;)Ljava/lang/String;
+.method static synthetic access$900(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 67
-    iget-object p0, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
+    .line 72
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->confirmPaste()V
 
-    return-object p0
-.end method
-
-.method static synthetic access$902(Lcom/termux/app/ux/UxFilesView;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
-
-    .line 67
-    iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
-
-    return-object p1
+    return-void
 .end method
 
 .method private addCrumbs()V
-    .locals 13
+    .locals 16
 
-    .line 569
-    new-instance v0, Landroid/widget/LinearLayout;
+    .line 587
+    move-object/from16 v0, p0
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    new-instance v7, Landroid/widget/LinearLayout;
 
-    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    .line 570
-    const/4 v1, 0x0
+    invoke-direct {v7, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 588
+    iput-object v7, v0, Lcom/termux/app/ux/UxFilesView;->crumbBar:Landroid/widget/LinearLayout;
 
-    .line 571
-    const/16 v2, 0x10
+    .line 589
+    const/4 v8, 0x0
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 572
-    const/high16 v3, 0x41800000    # 16.0f
+    .line 590
+    const/16 v9, 0x10
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    move-result v4
+    .line 591
+    const/high16 v1, 0x41800000    # 16.0f
 
-    const/high16 v5, 0x41400000    # 12.0f
+    invoke-direct {v0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    move-result v2
 
-    move-result v5
+    const/high16 v10, 0x41400000    # 12.0f
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v3
 
-    invoke-virtual {v0, v4, v5, v3, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-direct {v0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    .line 574
-    new-instance v3, Lcom/termux/app/ux/UxFilesView$Glyph;
+    move-result v1
 
-    iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    invoke-virtual {v7, v2, v3, v1, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    const/4 v5, 0x5
+    .line 593
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    iget v6, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    invoke-direct {v3, v4, v5, v6}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
+    const/4 v3, 0x5
 
-    iput-object v3, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    iget v4, v0, Lcom/termux/app/ux/UxFilesView;->accent:I
 
-    .line 575
-    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    invoke-direct {v1, v2, v3, v4}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
 
-    const/high16 v4, 0x41000000    # 8.0f
+    iput-object v1, v0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    .line 594
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    move-result v5
+    const/high16 v11, 0x41000000    # 8.0f
 
-    invoke-virtual {v3, v5}, Lcom/termux/app/ux/UxFilesView$Glyph;->setInset(I)V
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    .line 576
-    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    move-result v2
 
-    new-instance v5, Landroid/graphics/drawable/RippleDrawable;
+    invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setInset(I)V
 
-    iget v6, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    .line 595
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    const v7, 0xffffff
+    new-instance v2, Landroid/graphics/drawable/RippleDrawable;
 
-    and-int/2addr v6, v7
+    iget v3, v0, Lcom/termux/app/ux/UxFilesView;->accent:I
 
-    const/high16 v7, 0x33000000
+    const v4, 0xffffff
 
-    or-int/2addr v6, v7
+    and-int/2addr v3, v4
 
-    invoke-static {v6}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    const/high16 v4, 0x33000000
 
-    move-result-object v6
+    or-int/2addr v3, v4
 
-    iget v7, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
+    invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    iget v8, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
+    move-result-object v3
 
-    .line 577
-    const/16 v9, 0xa
+    iget v4, v0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
 
-    const/4 v10, 0x1
+    iget v5, v0, Lcom/termux/app/ux/UxFilesView;->stroke:I
 
-    invoke-direct {p0, v7, v9, v10, v8}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    .line 596
+    const/16 v6, 0xa
 
-    move-result-object v7
+    const/4 v12, 0x1
 
-    const/4 v8, 0x0
-
-    invoke-direct {v5, v6, v7, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    .line 576
-    invoke-virtual {v3, v5}, Lcom/termux/app/ux/UxFilesView$Glyph;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 578
-    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
-
-    new-instance v5, Lcom/termux/app/ux/UxFilesView$5;
-
-    invoke-direct {v5, p0}, Lcom/termux/app/ux/UxFilesView$5;-><init>(Lcom/termux/app/ux/UxFilesView;)V
-
-    invoke-virtual {v3, v5}, Lcom/termux/app/ux/UxFilesView$Glyph;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 587
-    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
-
-    const/high16 v5, 0x42080000    # 34.0f
-
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v7
-
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v8
-
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v11
-
-    const/4 v12, 0x0
-
-    const/4 v9, 0x0
-
-    const/4 v10, 0x0
-
-    move-object v6, p0
-
-    invoke-direct/range {v6 .. v12}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v4, v6, v12, v5}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v4
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v13, 0x0
 
-    .line 589
-    new-instance v3, Landroid/widget/HorizontalScrollView;
-
-    iget-object v4, v6, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
-
-    invoke-direct {v3, v4}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
-
-    iput-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
-
-    .line 590
-    iget-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
-
-    invoke-virtual {v3, v1}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
-
-    .line 591
-    iget-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
-
-    invoke-virtual {v3, v1}, Landroid/widget/HorizontalScrollView;->setFillViewport(Z)V
-
-    .line 592
-    new-instance v3, Landroid/widget/LinearLayout;
-
-    iget-object v4, v6, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
-
-    invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    iput-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
-
-    .line 593
-    iget-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 594
-    iget-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-direct {v2, v3, v4, v13}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     .line 595
-    iget-object v2, v6, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
+    invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    iget-object v3, v6, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
+    .line 597
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$5;
 
-    const/4 v5, -0x2
+    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxFilesView$5;-><init>(Lcom/termux/app/ux/UxFilesView;)V
 
-    invoke-direct {v4, v5, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v2, v3, v4}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 606
+    iget-object v14, v0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    .line 596
-    iget-object v2, v6, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
+    const/high16 v15, 0x42080000    # 34.0f
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    const/high16 v4, 0x3f800000    # 1.0f
+    move-result v1
 
-    invoke-direct {v3, v1, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result v2
 
-    .line 598
-    iget-object v1, v6, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v5
+
+    const/4 v6, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v7, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 608
+    new-instance v1, Landroid/widget/HorizontalScrollView;
+
+    iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
+
+    .line 609
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
+
+    invoke-virtual {v1, v8}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
+
+    .line 610
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
+
+    invoke-virtual {v1, v8}, Landroid/widget/HorizontalScrollView;->setFillViewport(Z)V
+
+    .line 611
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
+
+    .line 612
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 613
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 614
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
+
+    iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v9, -0x2
+
+    invoke-direct {v3, v9, v9}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 615
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->crumbScroll:Landroid/widget/HorizontalScrollView;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v3, -0x1
+    const/high16 v3, 0x3f800000    # 1.0f
 
-    invoke-direct {v2, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v8, v9, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 599
+    .line 619
+    new-instance v1, Landroid/widget/TextView;
+
+    iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    .line 620
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    const-string v2, "\u7c98\u8d34"
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 621
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v10}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 622
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 623
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    const/4 v10, -0x1
+
+    invoke-virtual {v1, v10}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 624
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    const/16 v2, 0x11
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 625
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v12}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 626
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v8}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    .line 627
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    const/high16 v2, 0x41600000    # 14.0f
+
+    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v3
+
+    const/high16 v4, 0x41100000    # 9.0f
+
+    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v5
+
+    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v2
+
+    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v4
+
+    invoke-virtual {v1, v3, v5, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 628
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    new-instance v2, Landroid/graphics/drawable/RippleDrawable;
+
+    const v3, 0x22ffffff
+
+    invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v3
+
+    iget-object v4, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    .line 629
+    const v5, -0xf5f5f6
+
+    const/16 v6, 0x3e7
+
+    invoke-static {v4, v5, v6}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v4
+
+    invoke-direct {v2, v3, v4, v13}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    .line 628
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 630
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$6;
+
+    invoke-direct {v2, v0}, Lcom/termux/app/ux/UxFilesView$6;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 635
+    iget-object v8, v0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v2
+
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v3
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v1, -0x2
+
+    const/4 v4, 0x0
+
+    invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v7, v8, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 636
+    invoke-direct {v0}, Lcom/termux/app/ux/UxFilesView;->renderClipboard()V
+
+    .line 638
+    iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
+
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v2, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 639
+    invoke-direct {v0}, Lcom/termux/app/ux/UxFilesView;->addSelectionBar()V
+
+    .line 640
     return-void
 .end method
 
 .method private addHeader()V
     .locals 14
 
-    .line 406
+    .line 423
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 407
+    .line 424
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 408
+    .line 425
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 409
+    .line 426
     const/high16 v3, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -1329,56 +1660,59 @@
 
     invoke-virtual {v0, v4, v3, v5, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 411
+    .line 428
     new-instance v3, Landroid/widget/LinearLayout;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 412
+    .line 429
     const/4 v4, 0x1
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 413
+    .line 430
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v6, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 414
+    .line 431
     const-string v6, "\u6587\u4ef6"
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 415
-    const/high16 v6, 0x41c00000    # 24.0f
+    .line 432
+    const/high16 v6, 0x41d00000    # 26.0f
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 416
-    const-string v6, "sans-serif"
-
-    invoke-static {v6, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    .line 433
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v6
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 417
-    iget v6, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
+    .line 434
+    const v6, -0x43dc28f6    # -0.01f
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setLetterSpacing(F)V
+
+    .line 435
+    const v6, -0xf5f5f6
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 418
+    .line 436
     invoke-virtual {v5, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 419
+    .line 437
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 421
+    .line 439
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v6, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -1387,33 +1721,33 @@
 
     iput-object v5, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
-    .line 422
+    .line 440
     iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     const/high16 v6, 0x41400000    # 12.0f
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 423
+    .line 441
     iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     iget v6, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 424
+    .line 442
     iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     invoke-virtual {v5, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 425
+    .line 443
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 426
+    .line 444
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     const/4 v10, 0x0
@@ -1438,7 +1772,7 @@
 
     invoke-virtual {v3, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 427
+    .line 445
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x3f800000    # 1.0f
@@ -1449,20 +1783,20 @@
 
     invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 429
+    .line 447
     new-instance v3, Landroid/widget/LinearLayout;
 
     iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 430
+    .line 448
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 431
+    .line 449
     invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 432
+    .line 450
     const/4 v1, 0x2
 
     iget v2, v7, Lcom/termux/app/ux/UxFilesView;->textDim:I
@@ -1479,7 +1813,7 @@
 
     move-result-object v1
 
-    .line 436
+    .line 454
     const/high16 v2, 0x42200000    # 40.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -1502,10 +1836,10 @@
 
     move-result-object v5
 
-    .line 432
+    .line 450
     invoke-virtual {v3, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 437
+    .line 455
     const/4 v1, 0x3
 
     iget v5, v7, Lcom/termux/app/ux/UxFilesView;->textDim:I
@@ -1522,7 +1856,7 @@
 
     move-result-object v1
 
-    .line 441
+    .line 459
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v8
@@ -1539,10 +1873,10 @@
 
     move-result-object v4
 
-    .line 437
+    .line 455
     invoke-virtual {v3, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 442
+    .line 460
     const/4 v1, 0x4
 
     iget v4, v7, Lcom/termux/app/ux/UxFilesView;->textDim:I
@@ -1559,7 +1893,7 @@
 
     move-result-object v1
 
-    .line 446
+    .line 464
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v8
@@ -1574,17 +1908,17 @@
 
     move-result-object v2
 
-    .line 442
+    .line 460
     invoke-virtual {v3, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 447
+    .line 465
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 449
+    .line 467
     iget-object v1, v7, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -1595,14 +1929,14 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 450
+    .line 468
     return-void
 .end method
 
 .method private addList()V
     .locals 7
 
-    .line 661
+    .line 762
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -1611,7 +1945,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->listWrap:Landroid/widget/FrameLayout;
 
-    .line 662
+    .line 763
     new-instance v0, Landroid/widget/ListView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -1620,14 +1954,14 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
-    .line 663
+    .line 764
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->adapter:Lcom/termux/app/ux/UxFilesView$Adapter;
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
 
-    .line 664
+    .line 765
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
@@ -1638,7 +1972,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
 
-    .line 665
+    .line 766
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     const/high16 v1, 0x40c00000    # 6.0f
@@ -1649,17 +1983,17 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setDividerHeight(I)V
 
-    .line 666
+    .line 767
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 667
+    .line 768
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setClipToPadding(Z)V
 
-    .line 668
+    .line 769
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -1686,25 +2020,25 @@
 
     invoke-virtual {v0, v3, v5, v1, v6}, Landroid/widget/ListView;->setPadding(IIII)V
 
-    .line 669
+    .line 770
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$8;
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$14;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$8;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$14;-><init>(Lcom/termux/app/ux/UxFilesView;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
 
-    .line 674
+    .line 780
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$9;
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$15;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$9;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$15;-><init>(Lcom/termux/app/ux/UxFilesView;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setOnItemLongClickListener(Landroid/widget/AdapterView$OnItemLongClickListener;)V
 
-    .line 680
+    .line 791
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->listWrap:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
@@ -1717,7 +2051,7 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 682
+    .line 793
     new-instance v0, Landroid/widget/ProgressBar;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -1730,21 +2064,21 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
 
-    .line 683
+    .line 794
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 684
+    .line 795
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 685
+    .line 796
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->listWrap:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
@@ -1761,10 +2095,10 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 687
+    .line 798
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->buildStateBox()V
 
-    .line 688
+    .line 799
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->listWrap:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
@@ -1775,7 +2109,7 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 690
+    .line 801
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->listWrap:Landroid/widget/FrameLayout;
@@ -1788,31 +2122,31 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 691
+    .line 802
     return-void
 .end method
 
 .method private addSearch()V
-    .locals 12
+    .locals 14
 
-    .line 602
+    .line 702
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 603
+    .line 703
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 604
+    .line 704
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 605
+    .line 705
     const/high16 v2, 0x41400000    # 12.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -1827,152 +2161,165 @@
 
     invoke-virtual {v0, v2, v1, v4, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 606
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->inputBg:I
+    .line 706
+    const v2, -0x1b1b19
 
-    const/16 v4, 0xd
+    const/4 v4, -0x1
 
-    invoke-direct {p0, v2, v4, v1, v1}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    const/16 v5, 0x3e7
+
+    const/4 v6, 0x1
+
+    invoke-direct {p0, v4, v5, v6, v2}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 608
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 707
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
-
-    iget v5, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
-
-    invoke-direct {v2, v4, v1, v5}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
-
-    .line 609
-    const/high16 v4, 0x41800000    # 16.0f
-
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v6
-
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v7
-
-    const/high16 v4, 0x41000000    # 8.0f
-
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v10
-
-    const/4 v11, 0x0
-
-    const/4 v8, 0x0
-
-    const/4 v9, 0x0
-
-    move-object v5, p0
-
-    invoke-direct/range {v5 .. v11}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 611
-    new-instance v2, Landroid/widget/EditText;
-
-    iget-object v4, v5, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
-
-    invoke-direct {v2, v4}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
-
-    .line 612
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 613
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
-
-    const-string v4, "\u641c\u7d22\u5f53\u524d\u6587\u4ef6\u5939"
-
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
-
-    .line 614
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
-
-    iget v4, v5, Lcom/termux/app/ux/UxFilesView;->textDim:I
-
-    const/16 v6, 0xcc
-
-    invoke-static {v4, v6}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v4
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setHintTextColor(I)V
+    int-to-float v4, v4
 
-    .line 615
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setElevation(F)V
 
-    iget v4, v5, Lcom/termux/app/ux/UxFilesView;->textMain:I
+    .line 709
+    new-instance v4, Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setTextColor(I)V
+    iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    .line 616
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    iget v7, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
-    const/high16 v4, 0x41580000    # 13.5f
+    invoke-direct {v4, v5, v1, v7}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setTextSize(F)V
+    .line 710
+    const/high16 v5, 0x41800000    # 16.0f
 
-    .line 617
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    const/4 v4, 0x1
+    move-result v8
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setSingleLine(Z)V
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    .line 618
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    move-result v9
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setInputType(I)V
+    const/high16 v5, 0x41000000    # 8.0f
 
-    .line 619
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    invoke-virtual {v2, v1, v1, v1, v1}, Landroid/widget/EditText;->setPadding(IIII)V
+    move-result v12
 
-    .line 620
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    const/4 v13, 0x0
 
-    invoke-virtual {v2, v1}, Landroid/widget/EditText;->setMinHeight(I)V
+    const/4 v10, 0x0
 
-    .line 621
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    const/4 v11, 0x0
 
-    invoke-virtual {v2, v1}, Landroid/widget/EditText;->setMinimumHeight(I)V
+    move-object v7, p0
 
-    .line 622
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    invoke-direct/range {v7 .. v13}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v2, v1}, Landroid/widget/EditText;->setIncludeFontPadding(Z)V
+    move-result-object v5
 
-    .line 623
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v4, Lcom/termux/app/ux/UxFilesView$6;
+    .line 712
+    new-instance v4, Landroid/widget/EditText;
 
-    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxFilesView$6;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+    iget-object v5, v7, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+    invoke-direct {v4, v5}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 636
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+    iput-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    .line 713
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 714
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    const-string v5, "\u641c\u7d22\u5f53\u524d\u6587\u4ef6\u5939"
+
+    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+
+    .line 715
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    iget v5, v7, Lcom/termux/app/ux/UxFilesView;->textDim:I
+
+    const/16 v8, 0xcc
+
+    invoke-static {v5, v8}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
+
+    move-result v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setHintTextColor(I)V
+
+    .line 716
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    iget v5, v7, Lcom/termux/app/ux/UxFilesView;->textMain:I
+
+    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setTextColor(I)V
+
+    .line 717
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    const/high16 v5, 0x41580000    # 13.5f
+
+    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setTextSize(F)V
+
+    .line 718
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v4, v6}, Landroid/widget/EditText;->setSingleLine(Z)V
+
+    .line 719
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v4, v6}, Landroid/widget/EditText;->setInputType(I)V
+
+    .line 720
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v4, v1, v1, v1, v1}, Landroid/widget/EditText;->setPadding(IIII)V
+
+    .line 721
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v4, v1}, Landroid/widget/EditText;->setMinHeight(I)V
+
+    .line 722
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v4, v1}, Landroid/widget/EditText;->setMinimumHeight(I)V
+
+    .line 723
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    invoke-virtual {v4, v1}, Landroid/widget/EditText;->setIncludeFontPadding(Z)V
+
+    .line 724
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    new-instance v5, Lcom/termux/app/ux/UxFilesView$12;
+
+    invoke-direct {v5, p0}, Lcom/termux/app/ux/UxFilesView$12;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    .line 737
+    iget-object v4, v7, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x42280000    # 42.0f
 
@@ -1980,27 +2327,25 @@
 
     move-result v6
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    invoke-direct {v5, v1, v6, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-direct {v4, v1, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 638
+    .line 739
     new-instance v1, Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    iget-object v2, v5, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    iget-object v2, v7, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     const/4 v4, 0x6
 
-    iget v6, v5, Lcom/termux/app/ux/UxFilesView;->textDim:I
+    iget v5, v7, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
-    invoke-direct {v1, v2, v4, v6}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
+    invoke-direct {v1, v2, v4, v5}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
 
-    iput-object v1, v5, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    iput-object v1, v7, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    .line 639
-    iget-object v1, v5, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 740
+    iget-object v1, v7, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
@@ -2008,76 +2353,282 @@
 
     invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setInset(I)V
 
-    .line 640
-    iget-object v1, v5, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 741
+    iget-object v1, v7, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     const/16 v2, 0x8
 
     invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setVisibility(I)V
 
-    .line 641
-    iget-object v1, v5, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 742
+    iget-object v1, v7, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$7;
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$13;
 
-    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxFilesView$7;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxFilesView$13;-><init>(Lcom/termux/app/ux/UxFilesView;)V
 
     invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 646
-    iget-object v1, v5, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 747
+    iget-object v1, v7, Lcom/termux/app/ux/UxFilesView;->clearBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     const/high16 v2, 0x41e00000    # 28.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    move-result v6
+    move-result v8
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    move-result v7
+    move-result v9
 
     const/high16 v2, 0x40000000    # 2.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    move-result v8
+    move-result v10
 
-    const/4 v10, 0x0
+    const/4 v12, 0x0
 
-    invoke-direct/range {v5 .. v11}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct/range {v7 .. v13}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 648
-    iget-object v1, v5, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
+    .line 749
+    iget-object v1, v7, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
+
+    const/16 v12, 0x10
+
+    const/4 v8, -0x1
+
+    const/4 v9, -0x2
 
     const/16 v10, 0x10
 
-    const/4 v6, -0x1
+    const/16 v11, 0xc
 
-    const/4 v7, -0x2
-
-    const/16 v8, 0x10
-
-    const/16 v9, 0xc
-
-    invoke-direct/range {v5 .. v11}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct/range {v7 .. v13}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 649
+    .line 750
+    return-void
+.end method
+
+.method private addSelectionBar()V
+    .locals 6
+
+    .line 644
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    .line 645
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 646
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    const/16 v2, 0x10
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 647
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    const/high16 v2, 0x41800000    # 16.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v3
+
+    const/high16 v4, 0x41200000    # 10.0f
+
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v4
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v2
+
+    const/high16 v5, 0x40000000    # 2.0f
+
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v5
+
+    invoke-virtual {v0, v3, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 648
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    const/16 v2, 0x8
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 650
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v0, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    .line 651
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 652
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    const v2, -0xf5f5f6
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 653
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 654
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 655
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    const/4 v5, -0x2
+
+    invoke-direct {v3, v1, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 657
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$7;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$7;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    const-string v2, "\u5168\u9009"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxFilesView;->selAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 662
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$8;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$8;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    const-string v2, "\u590d\u5236"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxFilesView;->selAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 667
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$9;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$9;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    const-string v2, "\u79fb\u52a8"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxFilesView;->selAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 672
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$10;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$10;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    const-string v2, "\u5220\u9664"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxFilesView;->selAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 677
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$11;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$11;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    const-string v2, "\u9000\u51fa"
+
+    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxFilesView;->selAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 682
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x1
+
+    invoke-direct {v2, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 683
     return-void
 .end method
 
 .method private addStat()V
     .locals 5
 
-    .line 652
+    .line 753
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -2086,14 +2637,14 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
-    .line 653
+    .line 754
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
     const/high16 v1, 0x41380000    # 11.5f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 654
+    .line 755
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
@@ -2106,14 +2657,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 655
+    .line 756
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 656
+    .line 757
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
     const/high16 v1, 0x41a00000    # 20.0f
@@ -2140,7 +2691,7 @@
 
     invoke-virtual {v0, v2, v3, v1, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 657
+    .line 758
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
@@ -2155,14 +2706,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 658
+    .line 759
     return-void
 .end method
 
 .method private addTabs()V
     .locals 9
 
-    .line 479
+    .line 498
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -2171,14 +2722,14 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
-    .line 480
+    .line 499
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 481
+    .line 500
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
     const/high16 v2, 0x40800000    # 4.0f
@@ -2201,12 +2752,12 @@
 
     invoke-virtual {v0, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 482
+    .line 501
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->inputBg:I
+    const v2, -0x111112
 
-    const/16 v3, 0xe
+    const/16 v3, 0x3e7
 
     invoke-direct {p0, v2, v3, v1, v1}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
@@ -2214,14 +2765,14 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 483
+    .line 502
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
     const-string v2, "ux_files_tabs"
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 485
+    .line 504
     const-string v0, "\u5185\u90e8\u5b58\u50a8"
 
     const-string v2, "FTP \u8fde\u63a5"
@@ -2232,60 +2783,60 @@
 
     move-result-object v0
 
-    .line 486
-    const/4 v2, 0x0
+    .line 505
+    move v2, v1
 
     :goto_0
     const/4 v3, 0x3
 
     if-ge v2, v3, :cond_0
 
-    .line 487
+    .line 506
     nop
 
-    .line 488
+    .line 507
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 489
+    .line 508
     aget-object v4, v0, v2
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 490
+    .line 509
     const/high16 v4, 0x41500000    # 13.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 491
+    .line 510
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 492
+    .line 511
     const/4 v4, 0x1
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 493
+    .line 512
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 494
+    .line 513
     new-instance v4, Lcom/termux/app/ux/UxFilesView$4;
 
     invoke-direct {v4, p0, v2}, Lcom/termux/app/ux/UxFilesView$4;-><init>(Lcom/termux/app/ux/UxFilesView;I)V
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 499
+    .line 518
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->tabs:[Landroid/widget/TextView;
 
     aput-object v3, v4, v2
 
-    .line 500
+    .line 519
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x42100000    # 36.0f
@@ -2298,7 +2849,7 @@
 
     invoke-direct {v4, v1, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 501
+    .line 520
     const/high16 v5, 0x40000000    # 2.0f
 
     invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -2311,17 +2862,17 @@
 
     invoke-virtual {v4, v6, v1, v5, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 502
+    .line 521
     iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->tabBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 486
+    .line 505
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 504
+    .line 523
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
@@ -2347,22 +2898,22 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 505
+    .line 524
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderTabs()V
 
-    .line 506
+    .line 525
     return-void
 .end method
 
 .method private applyFilter(Z)V
     .locals 8
 
-    .line 887
+    .line 998
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 888
+    .line 999
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -2371,10 +2922,10 @@
 
     move-result-object v1
 
-    .line 889
+    .line 1000
     nop
 
-    .line 890
+    .line 1001
     iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->all:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2383,7 +2934,7 @@
 
     const/4 v3, 0x0
 
-    const/4 v4, 0x0
+    move v4, v3
 
     :goto_0
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
@@ -2398,7 +2949,7 @@
 
     check-cast v5, Lcom/termux/app/ux/UxFilesView$Entry;
 
-    .line 891
+    .line 1002
     iget-object v6, v5, Lcom/termux/app/ux/UxFilesView$Entry;->name:Ljava/lang/String;
 
     const-string v7, "."
@@ -2409,18 +2960,18 @@
 
     if-eqz v6, :cond_0
 
-    .line 892
+    .line 1003
     add-int/lit8 v4, v4, 0x1
 
-    .line 893
+    .line 1004
     iget-boolean v6, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
     if-nez v6, :cond_0
 
-    .line 894
+    .line 1005
     goto :goto_0
 
-    .line 897
+    .line 1008
     :cond_0
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
@@ -2442,99 +2993,99 @@
 
     if-gez v6, :cond_1
 
-    .line 898
+    .line 1009
     goto :goto_0
 
-    .line 900
+    .line 1011
     :cond_1
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 901
+    .line 1012
     goto :goto_0
 
-    .line 902
+    .line 1013
     :cond_2
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->sortKey:I
 
-    .line 903
+    .line 1014
     iget-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->sortAsc:Z
 
-    .line 904
-    new-instance v5, Lcom/termux/app/ux/UxFilesView$13;
+    .line 1015
+    new-instance v5, Lcom/termux/app/ux/UxFilesView$19;
 
-    invoke-direct {v5, p0, v1, v2}, Lcom/termux/app/ux/UxFilesView$13;-><init>(Lcom/termux/app/ux/UxFilesView;IZ)V
+    invoke-direct {v5, p0, v1, v2}, Lcom/termux/app/ux/UxFilesView$19;-><init>(Lcom/termux/app/ux/UxFilesView;IZ)V
 
     invoke-static {v0, v5}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 923
+    .line 1034
     iput v4, p0, Lcom/termux/app/ux/UxFilesView;->hiddenCount:I
 
-    .line 924
+    .line 1035
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 925
+    .line 1036
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 926
+    .line 1037
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->adapter:Lcom/termux/app/ux/UxFilesView$Adapter;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxFilesView$Adapter;->notifyDataSetChanged()V
 
-    .line 927
+    .line 1038
     if-eqz p1, :cond_3
 
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     if-eqz p1, :cond_3
 
-    .line 928
+    .line 1039
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     invoke-virtual {p1, v3}, Landroid/widget/ListView;->setSelection(I)V
 
-    .line 930
+    .line 1041
     :cond_3
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->updateHeaderStats()V
 
-    .line 931
+    .line 1042
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->updateState()V
 
-    .line 932
+    .line 1043
     return-void
 .end method
 
 .method private buildStateBox()V
-    .locals 14
+    .locals 15
 
-    .line 694
-    new-instance v1, Landroid/widget/LinearLayout;
+    .line 805
+    new-instance v0, Landroid/widget/LinearLayout;
 
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    .line 695
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    .line 806
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 696
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    .line 807
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    const/16 v7, 0x11
+    const/16 v1, 0x11
 
-    invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 697
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    .line 808
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
     const/high16 v2, 0x42000000    # 32.0f
 
@@ -2542,9 +3093,9 @@
 
     move-result v3
 
-    const/high16 v8, 0x41a00000    # 20.0f
+    const/high16 v4, 0x41a00000    # 20.0f
 
-    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v4
 
@@ -2558,355 +3109,368 @@
 
     move-result v5
 
-    invoke-virtual {v1, v3, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v0, v3, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 698
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    .line 809
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    const/16 v9, 0x8
+    const/16 v2, 0x8
 
-    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 700
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$Glyph;
+    .line 811
+    new-instance v0, Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    iget v3, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
+    iget v4, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
-    const/16 v4, 0x66
+    const/16 v5, 0x66
 
-    invoke-static {v3, v4}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
-
-    move-result v3
-
-    const/4 v4, 0x7
-
-    invoke-direct {v1, v2, v4, v3}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
-
-    iput-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateIcon:Lcom/termux/app/ux/UxFilesView$Glyph;
-
-    .line 701
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
-
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->stateIcon:Lcom/termux/app/ux/UxFilesView$Glyph;
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v4, 0x42500000    # 52.0f
-
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    invoke-static {v4, v5}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
 
     move-result v4
 
-    invoke-direct {v3, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v5, 0x7
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v0, v3, v5, v4}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
 
-    .line 703
-    new-instance v1, Landroid/widget/TextView;
+    iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateIcon:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    .line 812
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->stateIcon:Lcom/termux/app/ux/UxFilesView$Glyph;
 
-    iput-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 704
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+    const/high16 v5, 0x42500000    # 52.0f
 
-    const/high16 v2, 0x41680000    # 14.5f
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    move-result v6
 
-    .line 705
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    const-string v10, "sans-serif-medium"
+    move-result v5
+
+    invoke-direct {v4, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 814
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v0, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+
+    .line 815
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+
+    const/high16 v3, 0x41680000    # 14.5f
+
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 816
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+
+    const-string v3, "sans-serif-medium"
+
+    const/4 v4, 0x0
+
+    invoke-static {v3, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v5
+
+    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 817
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+
+    iget v5, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
+
+    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 818
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 819
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
 
     const/4 v11, 0x0
 
-    invoke-static {v10, v11}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    const/4 v12, 0x0
 
-    move-result-object v2
+    const/4 v7, -0x1
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    const/4 v8, -0x2
 
-    .line 706
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+    const/4 v9, 0x0
 
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
+    const/16 v10, 0xe
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    move-object v6, p0
 
-    .line 707
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+    invoke-direct/range {v6 .. v12}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setGravity(I)V
+    move-result-object v7
 
-    .line 708
-    iget-object v12, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    move-object v8, v6
 
-    iget-object v13, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
+    invoke-virtual {v0, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/4 v5, 0x0
+    .line 821
+    new-instance v0, Landroid/widget/TextView;
 
-    const/4 v6, 0x0
+    iget-object v5, v8, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    const/4 v1, -0x1
+    invoke-direct {v0, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const/4 v2, -0x2
+    iput-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
-    const/4 v3, 0x0
+    .line 822
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
-    const/16 v4, 0xe
+    const/high16 v5, 0x41480000    # 12.5f
 
-    move-object v0, p0
+    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    .line 823
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
-    move-result-object v1
+    iget v5, v8, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
-    invoke-virtual {v12, v13, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 710
-    new-instance v1, Landroid/widget/TextView;
+    .line 824
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    .line 825
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
-    iput-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
+    const/high16 v5, 0x40000000    # 2.0f
 
-    .line 711
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    const/high16 v2, 0x41480000    # 12.5f
+    move-result v6
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    int-to-float v6, v6
 
-    .line 712
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
+    const/high16 v7, 0x3f800000    # 1.0f
 
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
+    invoke-virtual {v0, v6, v7}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 826
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    .line 713
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
+    iget-object v6, v8, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
-    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setGravity(I)V
+    const/4 v13, 0x0
 
-    .line 714
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
+    const/4 v14, 0x0
 
-    const/high16 v2, 0x40000000    # 2.0f
+    const/4 v9, -0x1
 
-    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    const/4 v10, -0x2
 
-    move-result v2
+    const/4 v12, 0x6
 
-    int-to-float v2, v2
+    invoke-direct/range {v8 .. v14}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    move-result-object v7
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v0, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 715
-    iget-object v12, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    .line 828
+    new-instance v0, Landroid/widget/TextView;
 
-    iget-object v13, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
+    iget-object v6, v8, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
-    const/4 v1, -0x1
+    invoke-direct {v0, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const/4 v2, -0x2
+    iput-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    const/4 v3, 0x0
+    .line 829
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    const/4 v4, 0x6
+    const/high16 v6, 0x41500000    # 13.0f
 
-    invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v0, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    move-result-object v1
+    .line 830
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    invoke-virtual {v12, v13, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-static {v3, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    .line 717
-    new-instance v1, Landroid/widget/TextView;
+    move-result-object v3
 
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    .line 831
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    iput-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
+    const/4 v3, -0x1
 
-    .line 718
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    const/high16 v2, 0x41500000    # 13.0f
+    .line 832
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 719
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
+    .line 833
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    invoke-static {v10, v11}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    const/high16 v1, 0x41b00000    # 22.0f
 
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 720
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
-
-    const/4 v2, -0x1
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 721
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
-
-    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 722
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
-
-    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v2
-
-    const/high16 v3, 0x41200000    # 10.0f
-
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v4
-
-    invoke-direct {p0, v8}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v3
 
-    invoke-virtual {v1, v2, v4, v5, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    const/high16 v4, 0x41300000    # 11.0f
 
-    .line 723
-    iget v1, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    const/16 v2, 0xc
+    move-result v6
 
-    invoke-direct {p0, v1, v2, v11, v11}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    move-result-object v1
+    move-result v1
 
-    .line 724
-    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v4
+
+    invoke-virtual {v0, v3, v6, v1, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 834
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    const v1, -0xf5f5f6
+
+    const/16 v3, 0x3e7
+
+    invoke-static {v0, v1, v3}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v0
+
+    .line 835
+    iget-object v1, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
     new-instance v3, Landroid/graphics/drawable/RippleDrawable;
 
-    const v4, 0x33ffffff
+    const v4, 0x22ffffff
 
     invoke-static {v4}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v4
 
-    const/4 v5, 0x0
+    const/4 v6, 0x0
 
-    invoke-direct {v3, v4, v1, v5}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v3, v4, v0, v6}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 725
-    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
+    .line 836
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    invoke-virtual {v1, v9}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
-    .line 726
-    iget-object v7, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
+    move-result v1
 
-    iget-object v8, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
+    int-to-float v1, v1
 
-    const/4 v5, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setElevation(F)V
 
-    const/4 v1, -0x2
+    .line 837
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    const/4 v2, -0x2
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    const/4 v3, 0x0
+    .line 838
+    iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
-    const/16 v4, 0x10
+    iget-object v1, v8, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v9, -0x2
 
-    move-result-object v1
+    const/16 v12, 0x10
 
-    invoke-virtual {v7, v8, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct/range {v8 .. v14}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 727
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 839
     return-void
 .end method
 
 .method private buildUi()V
     .locals 2
 
-    .line 362
+    .line 379
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_0
 
-    .line 363
+    .line 380
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 364
+    .line 381
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->pageBg:I
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 365
+    .line 382
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addHeader()V
 
-    .line 366
+    .line 383
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addTabs()V
 
-    .line 367
+    .line 384
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addCrumbs()V
 
-    .line 368
+    .line 385
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addSearch()V
 
-    .line 369
+    .line 386
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addStat()V
 
-    .line 370
+    .line 387
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addList()V
 
-    .line 371
+    .line 388
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 372
+    .line 389
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderCrumbs()V
 
-    .line 373
+    .line 390
     return-void
 
-    .line 375
+    .line 392
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->resolveTheme()V
 
-    .line 376
+    .line 393
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -2915,56 +3479,56 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
-    .line 377
+    .line 394
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 378
+    .line 395
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->pageBg:I
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 379
+    .line 396
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     const-string v1, "ux_files_view"
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 380
+    .line 397
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addHeader()V
 
-    .line 381
+    .line 398
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addTabs()V
 
-    .line 382
+    .line 399
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addCrumbs()V
 
-    .line 383
+    .line 400
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addSearch()V
 
-    .line 384
+    .line 401
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addStat()V
 
-    .line 385
+    .line 402
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->addList()V
 
-    .line 386
+    .line 403
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderCrumbs()V
 
-    .line 387
+    .line 404
     return-void
 .end method
 
 .method private canGoUp()Z
     .locals 2
 
-    .line 343
+    .line 360
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     if-eqz v0, :cond_0
@@ -2981,7 +3545,7 @@
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
-    .line 344
+    .line 361
     invoke-virtual {v0, v1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -3007,7 +3571,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 343
+    .line 360
     :goto_0
     return v0
 .end method
@@ -3015,27 +3579,27 @@
 .method private chip(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 2
 
-    .line 1422
+    .line 1894
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1423
+    .line 1895
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1424
+    .line 1896
     const/high16 p1, 0x41500000    # 13.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1425
+    .line 1897
     const/16 p1, 0x11
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1426
+    .line 1898
     const-string p1, "sans-serif-medium"
 
     const/4 v1, 0x0
@@ -3046,28 +3610,48 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1427
+    .line 1899
     return-object v0
+.end method
+
+.method private clearClipboard()V
+    .locals 1
+
+    .line 1443
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    .line 1444
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    .line 1445
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderClipboard()V
+
+    .line 1446
+    return-void
 .end method
 
 .method private confirmDelete(Lcom/termux/app/ux/UxFilesView$Entry;)V
     .locals 4
 
-    .line 1235
+    .line 1707
     iget-boolean v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     if-eqz v0, :cond_0
 
-    .line 1236
+    .line 1708
     const-string v0, "\u6587\u4ef6\u5939\u5185\u7684\u6240\u6709\u5185\u5bb9\u90fd\u4f1a\u88ab\u5220\u9664\uff0c\u4e14\u65e0\u6cd5\u6062\u590d\u3002"
 
     goto :goto_0
 
-    .line 1237
+    .line 1709
     :cond_0
     const-string v0, "\u6587\u4ef6\u5c06\u88ab\u6c38\u4e45\u5220\u9664\uff0c\u65e0\u6cd5\u6062\u590d\u3002"
 
-    .line 1238
+    .line 1710
     :goto_0
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
@@ -3101,28 +3685,28 @@
 
     move-result-object v2
 
-    .line 1239
+    .line 1711
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    .line 1240
+    .line 1712
     invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$18;
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$29;
 
-    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxFilesView$18;-><init>(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
+    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxFilesView$29;-><init>(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    .line 1241
+    .line 1713
     const-string p1, "\u5220\u9664"
 
     invoke-virtual {v0, p1, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 1248
+    .line 1720
     const-string v0, "\u53d6\u6d88"
 
     const/4 v1, 0x0
@@ -3131,17 +3715,904 @@
 
     move-result-object p1
 
-    .line 1249
+    .line 1721
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1250
+    .line 1722
+    return-void
+.end method
+
+.method private confirmDeleteSelected()V
+    .locals 4
+
+    .line 1384
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->selectedFiles()Ljava/util/List;
+
+    move-result-object v0
+
+    .line 1385
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    .line 1386
+    const-string v0, "\u8fd8\u6ca1\u6709\u9009\u4e2d\u4efb\u4f55\u9879\u76ee"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1387
+    return-void
+
+    .line 1389
+    :cond_0
+    new-instance v1, Landroid/app/AlertDialog$Builder;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u5220\u9664 "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    .line 1390
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " \u9879\uff1f"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    .line 1391
+    const-string v2, "\u9009\u4e2d\u7684\u6587\u4ef6\u548c\u6587\u4ef6\u5939\u4f1a\u88ab\u6c38\u4e45\u5220\u9664\uff0c\u65e0\u6cd5\u6062\u590d\u3002"
+
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v1
+
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$23;
+
+    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxFilesView$23;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;)V
+
+    .line 1392
+    const-string v0, "\u5220\u9664"
+
+    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    .line 1397
+    const-string v1, "\u53d6\u6d88"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    .line 1398
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    .line 1399
+    return-void
+.end method
+
+.method private confirmPaste()V
+    .locals 8
+
+    .line 1456
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxFilesView;->topLevelSources(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 1457
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    .line 1458
+    const-string v0, "\u6ca1\u6709\u5f85\u7c98\u8d34\u7684\u5185\u5bb9"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1459
+    return-void
+
+    .line 1461
+    :cond_0
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/io/File;
+
+    .line 1462
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    .line 1463
+    const-string v0, "\u6e90\u6587\u4ef6\u5df2\u4e0d\u5b58\u5728"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1464
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->clearClipboard()V
+
+    .line 1465
+    return-void
+
+    .line 1467
+    :cond_1
+    goto :goto_0
+
+    .line 1468
+    :cond_2
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
+
+    .line 1469
+    if-eqz v1, :cond_e
+
+    invoke-virtual {v1}, Ljava/io/File;->isDirectory()Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    goto/16 :goto_7
+
+    .line 1473
+    :cond_3
+    iget-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    if-eqz v2, :cond_5
+
+    .line 1474
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_1
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_5
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/io/File;
+
+    .line 1475
+    invoke-static {v1, v3}, Lcom/termux/app/ux/UxFilesView;->isUnder(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_4
+
+    .line 1476
+    const-string v0, "\u4e0d\u80fd\u628a\u6587\u4ef6\u5939\u79fb\u52a8\u8fdb\u5b83\u81ea\u5df1"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1477
+    return-void
+
+    .line 1479
+    :cond_4
+    goto :goto_1
+
+    .line 1483
+    :cond_5
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const-string v3, " \u79fb\u52a8\u81f3 "
+
+    const-string v4, " \u590d\u5236\u81f3 "
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x1
+
+    if-ne v2, v6, :cond_8
+
+    .line 1484
+    invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/io/File;
+
+    .line 1485
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "\u300c"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v6, "\u300d"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    iget-boolean v7, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    if-eqz v7, :cond_6
+
+    goto :goto_2
+
+    :cond_6
+    move-object v3, v4
+
+    :goto_2
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1486
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v1, v4}, Lcom/termux/app/ux/UxFilesView;->uniqueName(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 1487
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_7
+
+    .line 1488
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "\n\u540c\u540d\uff0c\u5c06\u6539\u540d\u4e3a\u300c"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1490
+    :cond_7
+    goto :goto_5
+
+    .line 1491
+    :cond_8
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v6, " \u9879"
+
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-boolean v6, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    if-eqz v6, :cond_9
+
+    goto :goto_3
+
+    :cond_9
+    move-object v3, v4
+
+    :goto_3
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1492
+    nop
+
+    .line 1493
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_4
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_b
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    .line 1494
+    invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v1, v6}, Lcom/termux/app/ux/UxFilesView;->uniqueName(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v6, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_a
+
+    .line 1495
+    add-int/lit8 v5, v5, 0x1
+
+    .line 1497
+    :cond_a
+    goto :goto_4
+
+    .line 1498
+    :cond_b
+    if-lez v5, :cond_c
+
+    .line 1499
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "\n\u5176\u4e2d "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " \u9879\u540c\u540d\uff0c\u5c06\u81ea\u52a8\u6539\u540d"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1502
+    :cond_c
+    :goto_5
+    iget-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    .line 1503
+    new-instance v4, Landroid/app/AlertDialog$Builder;
+
+    iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v4, v5}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    .line 1504
+    if-eqz v2, :cond_d
+
+    const-string v5, "\u79fb\u52a8\u5230\u6b64"
+
+    goto :goto_6
+
+    :cond_d
+    const-string v5, "\u590d\u5236\u5230\u6b64"
+
+    :goto_6
+    invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v4
+
+    .line 1505
+    invoke-virtual {v4, v3}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v3
+
+    new-instance v4, Lcom/termux/app/ux/UxFilesView$26;
+
+    invoke-direct {v4, p0, v0, v1, v2}, Lcom/termux/app/ux/UxFilesView$26;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;Ljava/io/File;Z)V
+
+    .line 1506
+    const-string v0, "\u786e\u5b9a"
+
+    invoke-virtual {v3, v0, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$25;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$25;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+
+    .line 1511
+    const-string v2, "\u6e05\u7a7a\u526a\u8d34\u677f"
+
+    invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    .line 1516
+    const-string v1, "\u53d6\u6d88"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    .line 1517
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    .line 1518
+    return-void
+
+    .line 1470
+    :cond_e
+    :goto_7
+    const-string v0, "\u76ee\u6807\u6587\u4ef6\u5939\u4e0d\u53ef\u7528"
+
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1471
+    return-void
+.end method
+
+.method private static copyRecursive(Ljava/io/File;Ljava/io/File;)Z
+    .locals 7
+
+    .line 1628
+    invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_4
+
+    .line 1629
+    invoke-virtual {p1}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p1}, Ljava/io/File;->mkdirs()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    .line 1630
+    return v2
+
+    .line 1632
+    :cond_0
+    invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object p0
+
+    .line 1633
+    if-nez p0, :cond_1
+
+    .line 1634
+    return v2
+
+    .line 1636
+    :cond_1
+    array-length v0, p0
+
+    move v3, v2
+
+    :goto_0
+    if-ge v3, v0, :cond_3
+
+    aget-object v4, p0, v3
+
+    .line 1637
+    new-instance v5, Ljava/io/File;
+
+    invoke-virtual {v4}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-direct {v5, p1, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-static {v4, v5}, Lcom/termux/app/ux/UxFilesView;->copyRecursive(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_2
+
+    .line 1638
+    return v2
+
+    .line 1636
+    :cond_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    .line 1641
+    :cond_3
+    return v1
+
+    .line 1644
+    :cond_4
+    invoke-virtual {p0}, Ljava/io/File;->isFile()Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    .line 1645
+    return v1
+
+    .line 1647
+    :cond_5
+    nop
+
+    .line 1648
+    nop
+
+    .line 1650
+    const/4 v0, 0x0
+
+    :try_start_0
+    new-instance v3, Ljava/io/FileInputStream;
+
+    invoke-direct {v3, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_4
+
+    .line 1651
+    :try_start_1
+    new-instance p0, Ljava/io/FileOutputStream;
+
+    invoke-direct {p0, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_3
+
+    .line 1652
+    const/high16 p1, 0x10000
+
+    :try_start_2
+    new-array p1, p1, [B
+
+    .line 1654
+    :goto_1
+    invoke-virtual {v3, p1}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v0
+
+    if-lez v0, :cond_6
+
+    .line 1655
+    invoke-virtual {p0, p1, v2, v0}, Ljava/io/FileOutputStream;->write([BII)V
+
+    goto :goto_1
+
+    .line 1657
+    :cond_6
+    invoke-virtual {p0}, Ljava/io/FileOutputStream;->flush()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    .line 1658
+    nop
+
+    .line 1663
+    :try_start_3
+    invoke-virtual {p0}, Ljava/io/FileOutputStream;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    .line 1665
+    goto :goto_2
+
+    .line 1664
+    :catchall_0
+    move-exception p0
+
+    .line 1667
+    :goto_2
+    :try_start_4
+    invoke-virtual {v3}, Ljava/io/FileInputStream;->close()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    .line 1669
+    goto :goto_3
+
+    .line 1668
+    :catchall_1
+    move-exception p0
+
+    .line 1658
+    :goto_3
+    return v1
+
+    .line 1659
+    :catchall_2
+    move-exception p1
+
+    move-object v0, p0
+
+    goto :goto_4
+
+    :catchall_3
+    move-exception p0
+
+    goto :goto_4
+
+    :catchall_4
+    move-exception p0
+
+    move-object v3, v0
+
+    .line 1660
+    :goto_4
+    nop
+
+    .line 1663
+    if-eqz v0, :cond_7
+
+    :try_start_5
+    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_5
+
+    goto :goto_5
+
+    .line 1664
+    :catchall_5
+    move-exception p0
+
+    goto :goto_6
+
+    .line 1665
+    :cond_7
+    :goto_5
+    nop
+
+    .line 1667
+    :goto_6
+    if-eqz v3, :cond_8
+
+    :try_start_6
+    invoke-virtual {v3}, Ljava/io/FileInputStream;->close()V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_6
+
+    goto :goto_7
+
+    .line 1668
+    :catchall_6
+    move-exception p0
+
+    goto :goto_8
+
+    .line 1669
+    :cond_8
+    :goto_7
+    nop
+
+    .line 1660
+    :goto_8
+    return v2
+.end method
+
+.method private copySelected(Z)V
+    .locals 2
+
+    .line 1369
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->selectedFiles()Ljava/util/List;
+
+    move-result-object v0
+
+    .line 1370
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    .line 1371
+    const-string p1, "\u8fd8\u6ca1\u6709\u9009\u4e2d\u4efb\u4f55\u9879\u76ee"
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1372
+    return-void
+
+    .line 1374
+    :cond_0
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->clear()V
+
+    .line 1375
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    .line 1376
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    .line 1377
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderClipboard()V
+
+    .line 1378
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->setMultiMode(Z)V
+
+    .line 1379
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    if-eqz p1, :cond_1
+
+    const-string p1, "\u5df2\u9009\u62e9\u79fb\u52a8 "
+
+    goto :goto_0
+
+    :cond_1
+    const-string p1, "\u5df2\u9009\u62e9\u590d\u5236 "
+
+    :goto_0
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v0, " \u9879\uff0c\u5230\u76ee\u6807\u6587\u4ef6\u5939\u70b9\u300c\u7c98\u8d34\u300d"
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1381
     return-void
 .end method
 
 .method private static countChildren(Ljava/io/File;)I
     .locals 1
 
-    .line 870
+    .line 981
     const/4 v0, -0x1
 
     :try_start_0
@@ -3149,7 +4620,7 @@
 
     move-result-object p0
 
-    .line 871
+    .line 982
     if-nez p0, :cond_0
 
     goto :goto_0
@@ -3162,18 +4633,18 @@
     :goto_0
     return v0
 
-    .line 872
+    .line 983
     :catchall_0
     move-exception p0
 
-    .line 873
+    .line 984
     return v0
 .end method
 
 .method private static deleteRecursive(Ljava/io/File;)Z
     .locals 5
 
-    .line 1254
+    .line 1726
     const/4 v0, 0x0
 
     :try_start_0
@@ -3183,33 +4654,33 @@
 
     if-eqz v1, :cond_0
 
-    .line 1255
+    .line 1727
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v1
 
-    .line 1256
+    .line 1728
     if-eqz v1, :cond_0
 
-    .line 1257
+    .line 1729
     array-length v2, v1
 
-    const/4 v3, 0x0
+    move v3, v0
 
     :goto_0
     if-ge v3, v2, :cond_0
 
     aget-object v4, v1, v3
 
-    .line 1258
+    .line 1730
     invoke-static {v4}, Lcom/termux/app/ux/UxFilesView;->deleteRecursive(Ljava/io/File;)Z
 
-    .line 1257
+    .line 1729
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 1262
+    .line 1734
     :cond_0
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
@@ -3219,23 +4690,70 @@
 
     return p0
 
-    .line 1263
+    .line 1735
     :catchall_0
     move-exception p0
 
-    .line 1264
+    .line 1736
     return v0
+.end method
+
+.method private deleteSelected(Ljava/util/List;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/io/File;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1402
+    new-instance v0, Landroid/app/ProgressDialog;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v0, v1}, Landroid/app/ProgressDialog;-><init>(Landroid/content/Context;)V
+
+    .line 1403
+    const-string v1, "\u6b63\u5728\u5220\u9664\u2026"
+
+    invoke-virtual {v0, v1}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
+
+    .line 1404
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/app/ProgressDialog;->setCancelable(Z)V
+
+    .line 1405
+    invoke-virtual {v0}, Landroid/app/ProgressDialog;->show()V
+
+    .line 1406
+    new-instance v1, Ljava/lang/Thread;
+
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$24;
+
+    invoke-direct {v2, p0, p1, v0}, Lcom/termux/app/ux/UxFilesView$24;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;Landroid/app/ProgressDialog;)V
+
+    invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1429
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+
+    .line 1430
+    return-void
 .end method
 
 .method private details(Ljava/io/File;)V
     .locals 5
 
-    .line 1269
+    .line 1741
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1270
+    .line 1742
     const-string v1, "\u8def\u5f84\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -3254,24 +4772,24 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1271
+    .line 1743
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
     move-result v1
 
     if-eqz v1, :cond_1
 
-    .line 1272
+    .line 1744
     const-string v1, "\u7c7b\u578b\n\u6587\u4ef6\u5939\n\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1273
+    .line 1745
     invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->countChildren(Ljava/io/File;)I
 
     move-result v1
 
-    .line 1274
+    .line 1746
     const-string v3, "\u5305\u542b\n"
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -3310,10 +4828,10 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1275
+    .line 1747
     goto :goto_1
 
-    .line 1276
+    .line 1748
     :cond_1
     const-string v1, "\u7c7b\u578b\n"
 
@@ -3343,7 +4861,7 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1277
+    .line 1749
     const-string v1, "\u5927\u5c0f\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -3380,7 +4898,7 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1279
+    .line 1751
     :goto_1
     const-string v1, "\u4fee\u6539\u65f6\u95f4\n"
 
@@ -3402,7 +4920,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1280
+    .line 1752
     const-string v1, "\u6743\u9650\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -3429,14 +4947,14 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1281
+    .line 1753
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 1282
+    .line 1754
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v2
@@ -3445,7 +4963,7 @@
 
     move-result-object v1
 
-    .line 1283
+    .line 1755
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -3454,7 +4972,7 @@
 
     move-result-object v0
 
-    .line 1284
+    .line 1756
     const-string v1, "\u5173\u95ed"
 
     const/4 v2, 0x0
@@ -3463,28 +4981,28 @@
 
     move-result-object v0
 
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$19;
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$30;
 
-    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxFilesView$19;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)V
+    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxFilesView$30;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)V
 
-    .line 1285
+    .line 1757
     const-string p1, "\u590d\u5236\u8def\u5f84"
 
     invoke-virtual {v0, p1, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 1294
+    .line 1766
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1295
+    .line 1767
     return-void
 .end method
 
 .method private dirFreeSpace(Ljava/io/File;)J
     .locals 2
 
-    .line 879
+    .line 990
     :try_start_0
     new-instance v0, Landroid/os/StatFs;
 
@@ -3494,7 +5012,7 @@
 
     invoke-direct {v0, p1}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
 
-    .line 880
+    .line 991
     invoke-virtual {v0}, Landroid/os/StatFs;->getAvailableBytes()J
 
     move-result-wide v0
@@ -3503,11 +5021,11 @@
 
     return-wide v0
 
-    .line 881
+    .line 992
     :catchall_0
     move-exception p1
 
-    .line 882
+    .line 993
     const-wide/16 v0, -0x1
 
     return-wide v0
@@ -3516,7 +5034,7 @@
 .method private dp(F)I
     .locals 1
 
-    .line 296
+    .line 313
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -3529,7 +5047,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    mul-float p1, p1, v0
+    mul-float/2addr p1, v0
 
     const/high16 v0, 0x3f000000    # 0.5f
 
@@ -3543,37 +5061,37 @@
 .method private static varargs eq(Ljava/lang/String;[Ljava/lang/String;)Z
     .locals 4
 
-    .line 1877
+    .line 2366
     array-length v0, p1
 
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
     if-ge v2, v0, :cond_1
 
     aget-object v3, p1, v2
 
-    .line 1878
+    .line 2367
     invoke-virtual {v3, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-eqz v3, :cond_0
 
-    .line 1879
+    .line 2368
     const/4 p0, 0x1
 
     return p0
 
-    .line 1877
+    .line 2366
     :cond_0
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 1882
+    .line 2371
     :cond_1
     return v1
 .end method
@@ -3581,14 +5099,14 @@
 .method private static extOf(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 1843
+    .line 2332
     const/16 v0, 0x2e
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v0
 
-    .line 1844
+    .line 2333
     if-lez v0, :cond_0
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -3617,33 +5135,33 @@
 .method private static formatTime(J)Ljava/lang/String;
     .locals 3
 
-    .line 1831
+    .line 2320
     const-wide/16 v0, 0x0
 
-    cmp-long v2, p0, v0
+    cmp-long v0, p0, v0
 
-    if-gtz v2, :cond_0
+    if-gtz v0, :cond_0
 
-    .line 1832
+    .line 2321
     const-string p0, "-"
 
     return-object p0
 
-    .line 1834
+    .line 2323
     :cond_0
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 1835
+    .line 2324
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v1
 
-    .line 1836
+    .line 2325
     invoke-virtual {v1, p0, p1}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
-    .line 1837
+    .line 2326
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Ljava/util/Calendar;->get(I)I
@@ -3656,7 +5174,7 @@
 
     if-ne v0, v1, :cond_1
 
-    .line 1838
+    .line 2327
     const-string v0, "MM-dd HH:mm"
 
     goto :goto_0
@@ -3664,7 +5182,7 @@
     :cond_1
     const-string v0, "yyyy-MM-dd"
 
-    .line 1839
+    .line 2328
     :goto_0
     new-instance v1, Ljava/text/SimpleDateFormat;
 
@@ -3686,14 +5204,14 @@
 .method private glyphView(II)Lcom/termux/app/ux/UxFilesView$Glyph;
     .locals 2
 
-    .line 454
+    .line 472
     new-instance v0, Lcom/termux/app/ux/UxFilesView$Glyph;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1, p1, p2}, Lcom/termux/app/ux/UxFilesView$Glyph;-><init>(Landroid/content/Context;II)V
 
-    .line 455
+    .line 473
     const/high16 p1, 0x41000000    # 8.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -3702,90 +5220,123 @@
 
     invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxFilesView$Glyph;->setInset(I)V
 
-    .line 456
+    .line 474
     return-object v0
 .end method
 
-.method private handleMenu(Lcom/termux/app/ux/UxFilesView$Entry;IZ)V
-    .locals 2
+.method private handleMenu(Lcom/termux/app/ux/UxFilesView$Entry;Ljava/lang/String;Z)V
+    .locals 1
 
-    .line 1148
-    nop
+    .line 1266
+    const-string p3, "\u6253\u5f00"
 
-    .line 1149
-    if-nez p2, :cond_0
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1150
+    move-result p3
+
+    if-eqz p3, :cond_0
+
+    .line 1267
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->openEntry(Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    .line 1151
-    return-void
+    goto/16 :goto_2
 
-    .line 1153
+    .line 1268
     :cond_0
-    iget-boolean v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
+    const-string p3, "\u7528\u5176\u4ed6\u5e94\u7528\u6253\u5f00"
 
-    const/4 v1, 0x1
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-nez v0, :cond_2
+    move-result p3
 
-    .line 1154
-    if-ne p2, v1, :cond_1
+    if-eqz p3, :cond_1
 
-    .line 1155
+    .line 1269
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     const-string p2, "*/*"
 
     invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxFilesView;->openWithSystem(Ljava/io/File;Ljava/lang/String;)Z
 
-    .line 1156
-    return-void
+    goto/16 :goto_2
 
-    .line 1154
+    .line 1270
     :cond_1
-    const/4 v1, 0x2
+    const-string p3, "\u7f16\u8f91\u6587\u672c"
 
-    .line 1159
-    :cond_2
-    if-eqz p3, :cond_4
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1160
-    add-int/lit8 p3, v1, 0x1
+    move-result p3
 
-    if-ne p2, v1, :cond_3
+    if-eqz p3, :cond_2
 
-    .line 1161
+    .line 1271
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->openEditor(Ljava/io/File;)V
 
-    .line 1162
-    return-void
+    goto/16 :goto_2
 
-    .line 1160
+    .line 1272
+    :cond_2
+    const-string p3, "\u590d\u5236"
+
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_3
+
+    .line 1273
+    const/4 p2, 0x0
+
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxFilesView;->setClipboard(Lcom/termux/app/ux/UxFilesView$Entry;Z)V
+
+    goto/16 :goto_2
+
+    .line 1274
     :cond_3
-    move v1, p3
+    const-string p3, "\u79fb\u52a8"
 
-    .line 1165
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    const/4 v0, 0x1
+
+    if-eqz p3, :cond_4
+
+    .line 1275
+    invoke-direct {p0, p1, v0}, Lcom/termux/app/ux/UxFilesView;->setClipboard(Lcom/termux/app/ux/UxFilesView$Entry;Z)V
+
+    goto/16 :goto_2
+
+    .line 1276
     :cond_4
-    add-int/lit8 p3, v1, 0x1
+    const-string p3, "\u91cd\u547d\u540d"
 
-    if-ne p2, v1, :cond_5
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1166
+    move-result p3
+
+    if-eqz p3, :cond_5
+
+    .line 1277
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->rename(Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    .line 1167
-    return-void
+    goto/16 :goto_2
 
-    .line 1169
+    .line 1278
     :cond_5
-    add-int/lit8 v0, p3, 0x1
+    const-string p3, "\u590d\u5236\u8def\u5f84"
 
-    if-ne p2, p3, :cond_6
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1171
+    move-result p3
+
+    if-eqz p3, :cond_6
+
+    .line 1280
     :try_start_0
     iget-object p2, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -3797,21 +5348,20 @@
 
     invoke-virtual {p2, p3}, Lcom/termux/app/ux/UxShellActivity;->copyToClipboard(Ljava/lang/String;)V
 
-    .line 1172
+    .line 1281
     const-string p2, "\u5df2\u590d\u5236\u8def\u5f84"
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1175
     goto :goto_0
 
-    .line 1173
+    .line 1282
     :catchall_0
     move-exception p2
 
-    .line 1174
+    .line 1283
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
@@ -3820,50 +5370,73 @@
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 1176
+    .line 1284
     :goto_0
-    return-void
+    goto :goto_2
 
-    .line 1178
+    .line 1285
     :cond_6
-    add-int/lit8 p3, v0, 0x1
+    const-string p3, "\u6743\u9650"
 
-    if-ne p2, v0, :cond_7
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1179
+    move-result p3
+
+    if-eqz p3, :cond_7
+
+    .line 1286
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->permissions(Ljava/io/File;)V
 
-    .line 1180
-    return-void
+    goto :goto_2
 
-    .line 1182
+    .line 1287
     :cond_7
-    add-int/lit8 v0, p3, 0x1
+    const-string p3, "\u8be6\u60c5"
 
-    if-ne p2, p3, :cond_8
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1183
+    move-result p3
+
+    if-eqz p3, :cond_8
+
+    .line 1288
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->details(Ljava/io/File;)V
 
-    .line 1184
-    return-void
+    goto :goto_2
 
-    .line 1186
+    .line 1289
     :cond_8
-    iget-boolean p3, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
+    const-string p3, "\u591a\u9009"
 
-    if-nez p3, :cond_a
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 1187
-    add-int/lit8 p3, v0, 0x1
+    move-result p3
 
-    if-ne p2, v0, :cond_9
+    if-eqz p3, :cond_9
 
-    .line 1189
+    .line 1290
+    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->setMultiMode(Z)V
+
+    .line 1291
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toggleSelected(Lcom/termux/app/ux/UxFilesView$Entry;)V
+
+    goto :goto_2
+
+    .line 1292
+    :cond_9
+    const-string p3, "\u5728\u7ec8\u7aef\u6253\u5f00"
+
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_a
+
+    .line 1294
     :try_start_1
     iget-object p2, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -3877,42 +5450,44 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 1192
     goto :goto_1
 
-    .line 1190
+    .line 1295
     :catchall_1
     move-exception p1
 
-    .line 1191
+    .line 1296
     const-string p1, "\u65e0\u6cd5\u6253\u5f00\u7ec8\u7aef"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 1193
+    .line 1297
     :goto_1
-    return-void
+    goto :goto_2
 
-    .line 1187
-    :cond_9
-    move v0, p3
-
-    .line 1196
+    .line 1298
     :cond_a
-    if-ne p2, v0, :cond_b
+    const-string p3, "\u5220\u9664"
 
-    .line 1197
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_b
+
+    .line 1299
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->confirmDelete(Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    .line 1199
+    .line 1301
     :cond_b
+    :goto_2
     return-void
 .end method
 
 .method private hasAccess()Z
     .locals 3
 
-    .line 349
+    .line 366
     const/4 v0, 0x0
 
     const/4 v1, 0x1
@@ -3933,21 +5508,21 @@
     if-ne v2, v1, :cond_1
 
     :cond_0
-    const/4 v0, 0x1
+    move v0, v1
 
     :cond_1
     return v0
 
-    .line 350
+    .line 367
     :catchall_0
     move-exception v2
 
-    .line 351
+    .line 368
     iget v2, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     if-ne v2, v1, :cond_2
 
-    const/4 v0, 0x1
+    move v0, v1
 
     :cond_2
     return v0
@@ -3956,7 +5531,7 @@
 .method private homeRoot()Ljava/io/File;
     .locals 2
 
-    .line 319
+    .line 336
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -3964,7 +5539,7 @@
 
     move-result-object v0
 
-    .line 320
+    .line 337
     if-eqz v0, :cond_0
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -3973,7 +5548,7 @@
 
     if-lez v1, :cond_0
 
-    .line 321
+    .line 338
     new-instance v1, Ljava/io/File;
 
     invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -3986,15 +5561,15 @@
 
     return-object v0
 
-    .line 324
+    .line 341
     :cond_0
     goto :goto_0
 
-    .line 323
+    .line 340
     :catchall_0
     move-exception v0
 
-    .line 325
+    .line 342
     :goto_0
     new-instance v0, Ljava/io/File;
 
@@ -4005,204 +5580,115 @@
     return-object v0
 .end method
 
+.method private isSelected(Lcom/termux/app/ux/UxFilesView$Entry;)Z
+    .locals 1
+
+    .line 1340
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->pathOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-interface {v0, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method private static isUnder(Ljava/io/File;Ljava/io/File;)Z
+    .locals 2
+
+    .line 1541
+    const/4 v0, 0x0
+
+    :try_start_0
+    invoke-virtual {p0}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 1542
+    invoke-virtual {p1}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 1543
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    sget-object v1, Ljava/io/File;->separator:Ljava/lang/String;
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz p0, :cond_1
+
+    :cond_0
+    const/4 v0, 0x1
+
+    :cond_1
+    return v0
+
+    .line 1544
+    :catchall_0
+    move-exception p0
+
+    .line 1545
+    return v0
+.end method
+
 .method private kindColor(Ljava/lang/String;)I
     .locals 1
 
-    .line 1900
+    .line 2389
     const-string v0, "dir"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    .line 1901
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_0
-
-    const p1, -0x804f01
-
-    goto :goto_0
-
-    :cond_0
-    const p1, -0xc28101
-
-    :goto_0
-    return p1
-
-    .line 1903
-    :cond_1
-    const-string v0, "image"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_3
-
-    .line 1904
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_2
-
-    const p1, -0xa02f86
-
-    goto :goto_1
-
-    :cond_2
-    const p1, -0xd057b1
-
-    :goto_1
-    return p1
-
-    .line 1906
-    :cond_3
-    const-string v0, "video"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    .line 1907
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_4
-
-    const p1, -0x3f7401
-
-    goto :goto_2
-
-    :cond_4
-    const p1, -0x74ba2a
-
-    :goto_2
-    return p1
-
-    .line 1909
-    :cond_5
-    const-string v0, "music"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    .line 1910
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_6
-
-    const/16 p1, -0x704c
-
-    goto :goto_3
-
-    :cond_6
-    const p1, -0x29ba85
-
-    :goto_3
-    return p1
-
-    .line 1912
-    :cond_7
-    const-string v0, "text"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_9
-
-    .line 1913
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_8
-
-    const p1, -0x4c4133
-
-    goto :goto_4
-
-    :cond_8
-    const p1, -0x94897a
-
-    :goto_4
-    return p1
-
-    .line 1915
-    :cond_9
-    const-string v0, "code"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_b
-
-    .line 1916
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_a
-
-    const p1, -0xa52e24
-
-    goto :goto_5
-
-    :cond_a
-    const p1, -0xe3655a
-
-    :goto_5
-    return p1
-
-    .line 1918
-    :cond_b
-    const-string v0, "archive"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_d
+    if-eqz p1, :cond_0
 
-    .line 1919
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+    const p1, -0xf5f5f6
 
-    if-eqz p1, :cond_c
+    goto :goto_0
 
-    const/16 p1, -0x3f9f
+    :cond_0
+    const p1, -0x757576
 
-    goto :goto_6
-
-    :cond_c
-    const p1, -0x337be0
-
-    :goto_6
-    return p1
-
-    .line 1921
-    :cond_d
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz p1, :cond_e
-
-    const p1, -0x655f56
-
-    goto :goto_7
-
-    :cond_e
-    const p1, -0x837968
-
-    :goto_7
+    :goto_0
     return p1
 .end method
 
 .method static kindOf(Ljava/lang/String;)Ljava/lang/String;
     .locals 35
 
-    .line 1849
+    .line 2338
     invoke-static/range {p0 .. p0}, Lcom/termux/app/ux/UxFilesView;->extOf(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -4213,7 +5699,7 @@
 
     move-result-object v0
 
-    .line 1850
+    .line 2339
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -4222,10 +5708,10 @@
 
     if-nez v1, :cond_0
 
-    .line 1851
+    .line 2340
     return-object v2
 
-    .line 1853
+    .line 2342
     :cond_0
     const-string v13, "tiff"
 
@@ -4261,12 +5747,12 @@
 
     if-eqz v1, :cond_1
 
-    .line 1854
+    .line 2343
     const-string v0, "image"
 
     return-object v0
 
-    .line 1856
+    .line 2345
     :cond_1
     const-string v11, "m4v"
 
@@ -4298,12 +5784,12 @@
 
     if-eqz v1, :cond_2
 
-    .line 1857
+    .line 2346
     const-string v0, "video"
 
     return-object v0
 
-    .line 1859
+    .line 2348
     :cond_2
     const-string v11, "wma"
 
@@ -4335,12 +5821,12 @@
 
     if-eqz v1, :cond_3
 
-    .line 1860
+    .line 2349
     const-string v0, "music"
 
     return-object v0
 
-    .line 1862
+    .line 2351
     :cond_3
     const-string v14, "deb"
 
@@ -4378,12 +5864,12 @@
 
     if-eqz v1, :cond_4
 
-    .line 1863
+    .line 2352
     const-string v0, "archive"
 
     return-object v0
 
-    .line 1865
+    .line 2354
     :cond_4
     const-string v33, "gradle"
 
@@ -4459,12 +5945,12 @@
 
     if-eqz v1, :cond_5
 
-    .line 1868
+    .line 2357
     const-string v0, "code"
 
     return-object v0
 
-    .line 1870
+    .line 2359
     :cond_5
     const-string v10, "nfo"
 
@@ -4494,12 +5980,12 @@
 
     if-eqz v0, :cond_6
 
-    .line 1871
+    .line 2360
     const-string v0, "text"
 
     return-object v0
 
-    .line 1873
+    .line 2362
     :cond_6
     return-object v2
 .end method
@@ -4507,95 +5993,95 @@
 .method private label(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 2
 
-    .line 1414
+    .line 1886
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1415
+    .line 1887
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1416
+    .line 1888
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1417
+    .line 1889
     iget p1, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1418
+    .line 1890
     return-object v0
 .end method
 
 .method private load()V
     .locals 4
 
-    .line 814
+    .line 925
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     if-nez v0, :cond_0
 
-    .line 815
+    .line 926
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 817
+    .line 928
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 818
+    .line 929
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->loadSeq:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p0, Lcom/termux/app/ux/UxFilesView;->loadSeq:I
 
-    .line 819
+    .line 930
     const/4 v2, 0x0
 
     iput-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->loaded:Z
 
-    .line 820
+    .line 931
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
 
     if-eqz v3, :cond_1
 
-    .line 821
+    .line 932
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->thinBar:Landroid/widget/ProgressBar;
 
     invoke-virtual {v3, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 823
+    .line 934
     :cond_1
     new-instance v2, Ljava/lang/Thread;
 
-    new-instance v3, Lcom/termux/app/ux/UxFilesView$12;
+    new-instance v3, Lcom/termux/app/ux/UxFilesView$18;
 
-    invoke-direct {v3, p0, v0, v1}, Lcom/termux/app/ux/UxFilesView$12;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;I)V
+    invoke-direct {v3, p0, v0, v1}, Lcom/termux/app/ux/UxFilesView$18;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;I)V
 
     invoke-direct {v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 865
+    .line 976
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
-    .line 866
+    .line 977
     return-void
 .end method
 
 .method private lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
     .locals 1
 
-    .line 390
+    .line 407
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, p1, p2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 391
+    .line 408
     int-to-float p1, p3
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -4622,29 +6108,29 @@
 
     invoke-virtual {v0, p1, p2, p3, p4}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 392
+    .line 409
     return-object v0
 .end method
 
 .method private metaOf(Lcom/termux/app/ux/UxFilesView$Entry;)Ljava/lang/String;
     .locals 3
 
-    .line 1601
+    .line 2088
     iget-boolean v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     if-eqz v0, :cond_2
 
-    .line 1602
+    .line 2089
     iget v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->childCount:I
 
     if-gez v0, :cond_0
 
-    .line 1603
+    .line 2090
     const-string p1, "\u6587\u4ef6\u5939"
 
     return-object p1
 
-    .line 1605
+    .line 2092
     :cond_0
     iget v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->childCount:I
 
@@ -4678,7 +6164,7 @@
     :goto_0
     return-object p1
 
-    .line 1607
+    .line 2094
     :cond_2
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4720,7 +6206,7 @@
 .method private static mimeOf(Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 1886
+    .line 2375
     const-string v0, "image"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4729,12 +6215,12 @@
 
     if-eqz v0, :cond_0
 
-    .line 1887
+    .line 2376
     const-string p0, "image/*"
 
     return-object p0
 
-    .line 1889
+    .line 2378
     :cond_0
     const-string v0, "video"
 
@@ -4744,12 +6230,12 @@
 
     if-eqz v0, :cond_1
 
-    .line 1890
+    .line 2379
     const-string p0, "video/*"
 
     return-object p0
 
-    .line 1892
+    .line 2381
     :cond_1
     const-string v0, "music"
 
@@ -4759,12 +6245,12 @@
 
     if-eqz p0, :cond_2
 
-    .line 1893
+    .line 2382
     const-string p0, "audio/*"
 
     return-object p0
 
-    .line 1895
+    .line 2384
     :cond_2
     const-string p0, "*/*"
 
@@ -4774,7 +6260,7 @@
 .method private navigateTo(Ljava/io/File;)V
     .locals 1
 
-    .line 799
+    .line 910
     if-eqz p1, :cond_2
 
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
@@ -4785,64 +6271,64 @@
 
     goto :goto_0
 
-    .line 803
+    .line 914
     :cond_0
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 804
+    .line 915
     const-string p1, ""
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
-    .line 805
+    .line 916
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     if-eqz v0, :cond_1
 
-    .line 806
+    .line 917
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 808
+    .line 919
     :cond_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->savePrefs()V
 
-    .line 809
+    .line 920
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderCrumbs()V
 
-    .line 810
+    .line 921
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 811
+    .line 922
     return-void
 
-    .line 800
+    .line 911
     :cond_2
     :goto_0
     const-string p1, "\u65e0\u6cd5\u8fdb\u5165\u8be5\u76ee\u5f55"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 801
+    .line 912
     return-void
 .end method
 
 .method private onTab(I)V
     .locals 1
 
-    .line 533
+    .line 551
     const/4 v0, 0x2
 
     if-ne p1, v0, :cond_0
 
-    .line 534
+    .line 552
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->openFtp()V
 
-    .line 535
+    .line 553
     return-void
 
-    .line 537
+    .line 555
     :cond_0
     if-nez p1, :cond_1
 
@@ -4856,20 +6342,20 @@
     :goto_0
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->switchRoot(I)V
 
-    .line 538
+    .line 556
     return-void
 .end method
 
 .method private openEditor(Ljava/io/File;)V
     .locals 3
 
-    .line 1078
+    .line 1189
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->editor:Lcom/termux/app/ux/UxTextEditor;
 
     if-nez v0, :cond_0
 
-    .line 1079
+    .line 1190
     new-instance v0, Lcom/termux/app/ux/UxTextEditor;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -4884,7 +6370,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->editor:Lcom/termux/app/ux/UxTextEditor;
 
-    .line 1081
+    .line 1192
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->editor:Lcom/termux/app/ux/UxTextEditor;
 
@@ -4892,14 +6378,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1084
+    .line 1195
     goto :goto_0
 
-    .line 1082
+    .line 1193
     :catchall_0
     move-exception p1
 
-    .line 1083
+    .line 1194
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4924,7 +6410,7 @@
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 1085
+    .line 1196
     :goto_0
     return-void
 .end method
@@ -4932,27 +6418,27 @@
 .method private openEntry(Lcom/termux/app/ux/UxFilesView$Entry;)V
     .locals 2
 
-    .line 1056
+    .line 1167
     if-nez p1, :cond_0
 
-    .line 1057
+    .line 1168
     return-void
 
-    .line 1059
+    .line 1170
     :cond_0
     iget-boolean v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     if-eqz v0, :cond_1
 
-    .line 1060
+    .line 1171
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->navigateTo(Ljava/io/File;)V
 
-    .line 1061
+    .line 1172
     return-void
 
-    .line 1063
+    .line 1174
     :cond_1
     iget-object v0, p1, Lcom/termux/app/ux/UxFilesView$Entry;->name:Ljava/lang/String;
 
@@ -4960,7 +6446,7 @@
 
     move-result-object v0
 
-    .line 1064
+    .line 1175
     const-string v1, "text"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4979,7 +6465,7 @@
 
     goto :goto_0
 
-    .line 1068
+    .line 1179
     :cond_2
     const-string v1, "image"
 
@@ -5005,7 +6491,7 @@
 
     if-eqz v1, :cond_4
 
-    .line 1069
+    .line 1180
     :cond_3
     iget-object v1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
@@ -5019,37 +6505,37 @@
 
     if-eqz v0, :cond_4
 
-    .line 1070
+    .line 1181
     return-void
 
-    .line 1073
+    .line 1184
     :cond_4
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->EntryMenu(Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    .line 1074
+    .line 1185
     return-void
 
-    .line 1065
+    .line 1176
     :cond_5
     :goto_0
     iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->openEditor(Ljava/io/File;)V
 
-    .line 1066
+    .line 1177
     return-void
 .end method
 
 .method private openFtp()V
     .locals 4
 
-    .line 1089
+    .line 1200
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->ftp:Lcom/termux/app/ux/UxFtpBrowser;
 
     if-nez v0, :cond_0
 
-    .line 1090
+    .line 1201
     new-instance v0, Lcom/termux/app/ux/UxFtpBrowser;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -5066,7 +6552,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->ftp:Lcom/termux/app/ux/UxFtpBrowser;
 
-    .line 1092
+    .line 1203
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->ftp:Lcom/termux/app/ux/UxFtpBrowser;
 
@@ -5074,19 +6560,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1095
+    .line 1206
     goto :goto_0
 
-    .line 1093
+    .line 1204
     :catchall_0
     move-exception v0
 
-    .line 1094
+    .line 1205
     const-string v0, "FTP \u6d4f\u89c8\u5668\u4e0d\u53ef\u7528"
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 1096
+    .line 1207
     :goto_0
     return-void
 .end method
@@ -5094,7 +6580,7 @@
 .method private openWithSystem(Ljava/io/File;Ljava/lang/String;)Z
     .locals 3
 
-    .line 1100
+    .line 1211
     const/4 v0, 0x0
 
     :try_start_0
@@ -5104,13 +6590,13 @@
 
     move-result-object p1
 
-    .line 1101
+    .line 1212
     if-nez p1, :cond_0
 
-    .line 1102
+    .line 1213
     return v0
 
-    .line 1104
+    .line 1215
     :cond_0
     new-instance v1, Landroid/content/Intent;
 
@@ -5118,51 +6604,56 @@
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 1105
+    .line 1216
     invoke-virtual {v1, p1, p2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 1106
+    .line 1217
     const/4 p1, 0x1
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 1107
+    .line 1218
     iget-object p2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-virtual {p2, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1108
+    .line 1219
     return p1
 
-    .line 1109
+    .line 1220
     :catchall_0
     move-exception p1
 
-    .line 1110
+    .line 1221
     const-string p1, "\u6ca1\u6709\u53ef\u6253\u5f00\u8be5\u7c7b\u578b\u6587\u4ef6\u7684\u5e94\u7528"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 1111
+    .line 1222
     return v0
 .end method
 
 .method private overflowMenu()V
-    .locals 3
+    .locals 4
 
-    .line 1441
+    .line 1916
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1442
+    .line 1917
+    const-string v1, "\u591a\u9009"
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1918
     const-string v1, "\u6392\u5e8f\u65b9\u5f0f"
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1443
+    .line 1919
     iget-boolean v1, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
     if-eqz v1, :cond_0
@@ -5177,17 +6668,17 @@
     :goto_0
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1444
+    .line 1920
     const-string v1, "\u590d\u5236\u5f53\u524d\u8def\u5f84"
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1445
+    .line 1921
     const-string v1, "\u6587\u4ef6\u8bbf\u95ee\u6743\u9650"
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1446
+    .line 1922
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
@@ -5198,42 +6689,42 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
-    .line 1447
+    .line 1923
     invoke-interface {v0, v2}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 
+    move-result-object v2
+
+    check-cast v2, [Ljava/lang/CharSequence;
+
+    new-instance v3, Lcom/termux/app/ux/UxFilesView$36;
+
+    invoke-direct {v3, p0, v0}, Lcom/termux/app/ux/UxFilesView$36;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
     move-result-object v0
 
-    check-cast v0, [Ljava/lang/CharSequence;
-
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$25;
-
-    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxFilesView$25;-><init>(Lcom/termux/app/ux/UxFilesView;)V
-
-    invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    .line 1476
+    .line 1950
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1477
+    .line 1951
     return-void
 .end method
 
 .method private paintChips([Landroid/widget/TextView;I)V
     .locals 7
 
-    .line 1431
+    .line 1903
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    move v1, v0
 
     :goto_0
     array-length v2, p1
 
-    if-ge v1, v2, :cond_4
+    if-ge v1, v2, :cond_5
 
-    .line 1432
+    .line 1904
     if-ne v1, p2, :cond_0
 
     const/4 v2, 0x1
@@ -5241,65 +6732,86 @@
     goto :goto_1
 
     :cond_0
-    const/4 v2, 0x0
+    move v2, v0
 
-    .line 1433
+    .line 1905
     :goto_1
     aget-object v3, p1, v1
 
+    const v4, -0xf5f5f6
+
     if-eqz v2, :cond_1
 
-    const/4 v4, -0x1
+    const/4 v5, -0x1
 
     goto :goto_2
 
     :cond_1
-    iget v4, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
+    move v5, v4
 
     :goto_2
-    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1434
+    .line 1906
+    aget-object v3, p1, v1
+
     if-eqz v2, :cond_2
 
-    iget v3, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v5
 
     goto :goto_3
 
     :cond_2
-    iget v3, p0, Lcom/termux/app/ux/UxFilesView;->inputBg:I
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->bodyFace()Landroid/graphics/Typeface;
+
+    move-result-object v5
 
     :goto_3
-    const/16 v4, 0xa
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    invoke-direct {p0, v3, v4, v0, v0}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    .line 1907
+    const/16 v3, 0x3e7
+
+    if-eqz v2, :cond_3
+
+    .line 1908
+    iget-object v5, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-static {v5, v4, v3}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v3
 
-    .line 1435
+    goto :goto_4
+
+    .line 1909
+    :cond_3
+    iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    const v5, -0x111112
+
+    invoke-static {v4, v5, v3}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    .line 1910
+    :goto_4
     aget-object v4, p1, v1
 
     new-instance v5, Landroid/graphics/drawable/RippleDrawable;
 
-    .line 1436
-    if-eqz v2, :cond_3
+    .line 1911
+    if-eqz v2, :cond_4
 
-    const v2, 0x33ffffff
+    const v2, 0x22ffffff
 
-    goto :goto_4
+    goto :goto_5
 
-    :cond_3
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    :cond_4
+    const/high16 v2, 0x14000000
 
-    const v6, 0xffffff
-
-    and-int/2addr v2, v6
-
-    const/high16 v6, 0x22000000
-
-    or-int/2addr v2, v6
-
-    :goto_4
+    :goto_5
     invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v2
@@ -5308,35 +6820,163 @@
 
     invoke-direct {v5, v2, v3, v6}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    .line 1435
+    .line 1910
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1431
+    .line 1903
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 1438
-    :cond_4
+    .line 1913
+    :cond_5
+    return-void
+.end method
+
+.method private static pathOf(Ljava/io/File;)Ljava/lang/String;
+    .locals 1
+
+    .line 1333
+    :try_start_0
+    invoke-virtual {p0}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    .line 1334
+    :catchall_0
+    move-exception v0
+
+    .line 1335
+    invoke-virtual {p0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private performPaste(Ljava/util/List;Ljava/io/File;Z)V
+    .locals 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/io/File;",
+            ">;",
+            "Ljava/io/File;",
+            "Z)V"
+        }
+    .end annotation
+
+    .line 1567
+    new-instance v5, Landroid/app/ProgressDialog;
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v5, v0}, Landroid/app/ProgressDialog;-><init>(Landroid/content/Context;)V
+
+    .line 1568
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u6b63\u5728"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    if-eqz p3, :cond_0
+
+    const-string v1, "\u79fb\u52a8"
+
+    goto :goto_0
+
+    :cond_0
+    const-string v1, "\u590d\u5236"
+
+    :goto_0
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " 1/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\u2026"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v5, v0}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
+
+    .line 1569
+    const/4 v0, 0x0
+
+    invoke-virtual {v5, v0}, Landroid/app/ProgressDialog;->setCancelable(Z)V
+
+    .line 1570
+    invoke-virtual {v5}, Landroid/app/ProgressDialog;->show()V
+
+    .line 1571
+    new-instance v6, Ljava/lang/Thread;
+
+    new-instance v0, Lcom/termux/app/ux/UxFilesView$27;
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    move v4, p3
+
+    invoke-direct/range {v0 .. v5}, Lcom/termux/app/ux/UxFilesView$27;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;Ljava/io/File;ZLandroid/app/ProgressDialog;)V
+
+    invoke-direct {v6, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1624
+    invoke-virtual {v6}, Ljava/lang/Thread;->start()V
+
+    .line 1625
     return-void
 .end method
 
 .method private permissions(Ljava/io/File;)V
     .locals 5
 
-    .line 1298
+    .line 1770
     new-instance v0, Landroid/widget/EditText;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 1299
+    .line 1771
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 1300
+    .line 1772
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->safeOctal(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v1
@@ -5351,17 +6991,17 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1301
+    .line 1773
     const-string v1, "\u4f8b\u5982 644"
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 1302
+    .line 1774
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 1303
+    .line 1775
     const/high16 v1, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -5384,14 +7024,14 @@
 
     invoke-virtual {v0, v2, v4, v1, v3}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    .line 1304
+    .line 1776
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 1305
+    .line 1777
     const-string v2, "\u6743\u9650"
 
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
@@ -5408,7 +7048,7 @@
 
     move-result-object v2
 
-    .line 1306
+    .line 1778
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->safeSymbolic(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v3
@@ -5445,23 +7085,23 @@
 
     move-result-object v1
 
-    .line 1307
+    .line 1779
     invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$20;
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$31;
 
-    invoke-direct {v2, p0, v0, p1}, Lcom/termux/app/ux/UxFilesView$20;-><init>(Lcom/termux/app/ux/UxFilesView;Landroid/widget/EditText;Ljava/io/File;)V
+    invoke-direct {v2, p0, v0, p1}, Lcom/termux/app/ux/UxFilesView$31;-><init>(Lcom/termux/app/ux/UxFilesView;Landroid/widget/EditText;Ljava/io/File;)V
 
-    .line 1308
+    .line 1780
     const-string p1, "\u5e94\u7528"
 
     invoke-virtual {v1, p1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 1320
+    .line 1792
     const-string v0, "\u53d6\u6d88"
 
     const/4 v1, 0x0
@@ -5470,37 +7110,37 @@
 
     move-result-object p1
 
-    .line 1321
+    .line 1793
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1322
+    .line 1794
     return-void
 .end method
 
 .method public static readableSize(J)Ljava/lang/String;
-    .locals 7
+    .locals 5
 
-    .line 1806
+    .line 2295
     const-wide/16 v0, 0x0
 
-    cmp-long v2, p0, v0
+    cmp-long v0, p0, v0
 
-    if-gez v2, :cond_0
+    if-gez v0, :cond_0
 
-    .line 1807
+    .line 2296
     const-string p0, "-"
 
     return-object p0
 
-    .line 1809
+    .line 2298
     :cond_0
     const-wide/16 v0, 0x400
 
-    cmp-long v2, p0, v0
+    cmp-long v0, p0, v0
 
-    if-gez v2, :cond_1
+    if-gez v0, :cond_1
 
-    .line 1810
+    .line 2299
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5521,11 +7161,11 @@
 
     return-object p0
 
-    .line 1812
+    .line 2301
     :cond_1
     long-to-double p0, p0
 
-    .line 1813
+    .line 2302
     const-string v0, "TB"
 
     const-string v1, "PB"
@@ -5540,10 +7180,10 @@
 
     move-result-object v0
 
-    .line 1814
+    .line 2303
     const/4 v1, -0x1
 
-    .line 1815
+    .line 2304
     :goto_0
     const-wide/high16 v2, 0x4090000000000000L    # 1024.0
 
@@ -5555,73 +7195,69 @@
 
     if-ge v1, v4, :cond_2
 
-    .line 1816
+    .line 2305
     div-double/2addr p0, v2
 
-    .line 1817
+    .line 2306
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 1820
+    .line 2309
     :cond_2
     const-wide/high16 v2, 0x4059000000000000L    # 100.0
 
-    const/4 v4, 0x0
+    cmpl-double v2, p0, v2
 
-    const/4 v5, 0x1
+    if-ltz v2, :cond_3
 
-    cmpl-double v6, p0, v2
-
-    if-ltz v6, :cond_3
-
-    .line 1821
+    .line 2310
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-static {p0, p1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object p0
 
-    new-array p1, v5, [Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    aput-object p0, p1, v4
+    move-result-object p0
 
-    const-string p0, "%.0f"
+    const-string p1, "%.0f"
 
-    invoke-static {v2, p0, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v2, p1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     goto :goto_1
 
-    .line 1822
+    .line 2311
     :cond_3
     const-wide/high16 v2, 0x4024000000000000L    # 10.0
 
-    cmpl-double v6, p0, v2
+    cmpl-double v2, p0, v2
 
-    if-ltz v6, :cond_4
+    if-ltz v2, :cond_4
 
-    .line 1823
+    .line 2312
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-static {p0, p1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object p0
 
-    new-array p1, v5, [Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    aput-object p0, p1, v4
+    move-result-object p0
 
-    const-string p0, "%.1f"
+    const-string p1, "%.1f"
 
-    invoke-static {v2, p0, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v2, p1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     goto :goto_1
 
-    .line 1825
+    .line 2314
     :cond_4
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -5629,17 +7265,17 @@
 
     move-result-object p0
 
-    new-array p1, v5, [Ljava/lang/Object;
-
-    aput-object p0, p1, v4
-
-    const-string p0, "%.2f"
-
-    invoke-static {v2, p0, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 1827
+    const-string p1, "%.2f"
+
+    invoke-static {v2, p1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 2316
     :goto_1
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -5671,40 +7307,40 @@
 .method private rebuild()V
     .locals 0
 
-    .line 300
+    .line 317
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->buildUi()V
 
-    .line 301
+    .line 318
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 302
+    .line 319
     return-void
 .end method
 
 .method private rename(Lcom/termux/app/ux/UxFilesView$Entry;)V
     .locals 5
 
-    .line 1202
+    .line 1674
     new-instance v0, Landroid/widget/EditText;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 1203
+    .line 1675
     iget-object v1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->name:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1204
+    .line 1676
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 1205
+    .line 1677
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSelectAllOnFocus(Z)V
 
-    .line 1206
+    .line 1678
     const/high16 v1, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -5727,37 +7363,37 @@
 
     invoke-virtual {v0, v2, v4, v1, v3}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    .line 1207
+    .line 1679
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 1208
+    .line 1680
     const-string v2, "\u91cd\u547d\u540d"
 
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    .line 1209
+    .line 1681
     invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$17;
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$28;
 
-    invoke-direct {v2, p0, v0, p1}, Lcom/termux/app/ux/UxFilesView$17;-><init>(Lcom/termux/app/ux/UxFilesView;Landroid/widget/EditText;Lcom/termux/app/ux/UxFilesView$Entry;)V
+    invoke-direct {v2, p0, v0, p1}, Lcom/termux/app/ux/UxFilesView$28;-><init>(Lcom/termux/app/ux/UxFilesView;Landroid/widget/EditText;Lcom/termux/app/ux/UxFilesView$Entry;)V
 
-    .line 1210
+    .line 1682
     const-string p1, "\u786e\u5b9a"
 
     invoke-virtual {v1, p1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 1230
+    .line 1702
     const-string v0, "\u53d6\u6d88"
 
     const/4 v1, 0x0
@@ -5766,60 +7402,97 @@
 
     move-result-object p1
 
-    .line 1231
+    .line 1703
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1232
+    .line 1704
+    return-void
+.end method
+
+.method private renderClipboard()V
+    .locals 2
+
+    .line 1449
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    if-nez v0, :cond_0
+
+    .line 1450
+    return-void
+
+    .line 1452
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->pasteBtn:Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    const/16 v1, 0x8
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1453
     return-void
 .end method
 
 .method private renderCrumbs()V
     .locals 10
 
-    .line 732
+    .line 844
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
 
-    if-eqz v0, :cond_d
+    if-eqz v0, :cond_e
 
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     if-nez v0, :cond_0
 
-    goto/16 :goto_7
+    goto/16 :goto_8
 
-    .line 735
+    .line 847
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 736
+    .line 848
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     if-nez v0, :cond_1
 
-    .line 737
+    .line 849
     return-void
 
-    .line 739
+    .line 851
     :cond_1
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 740
+    .line 852
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 741
+    .line 853
     :goto_0
     const/4 v2, 0x0
 
     if-eqz v1, :cond_4
 
-    .line 742
+    .line 854
     invoke-interface {v0, v2, v1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 743
+    .line 855
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
     invoke-virtual {v1, v3}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
@@ -5828,16 +7501,16 @@
 
     if-eqz v3, :cond_2
 
-    .line 744
+    .line 856
     goto :goto_1
 
-    .line 746
+    .line 858
     :cond_2
     invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v1
 
-    .line 747
+    .line 859
     if-eqz v1, :cond_4
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->underRoot(Ljava/io/File;)Z
@@ -5846,36 +7519,36 @@
 
     if-nez v3, :cond_3
 
-    .line 748
+    .line 860
     goto :goto_1
 
-    .line 750
+    .line 862
     :cond_3
     nop
 
-    .line 751
+    .line 863
     goto :goto_0
 
-    .line 752
+    .line 864
     :cond_4
     :goto_1
-    const/4 v1, 0x0
+    move v1, v2
 
     :goto_2
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v3
 
-    if-ge v1, v3, :cond_b
+    if-ge v1, v3, :cond_c
 
-    .line 753
+    .line 865
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Ljava/io/File;
 
-    .line 754
+    .line 866
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v4
@@ -5886,35 +7559,35 @@
 
     if-ne v1, v4, :cond_5
 
-    const/4 v4, 0x1
+    move v4, v5
 
     goto :goto_3
 
     :cond_5
-    const/4 v4, 0x0
+    move v4, v2
 
-    .line 755
+    .line 867
     :goto_3
     if-lez v1, :cond_6
 
-    .line 756
+    .line 868
     new-instance v6, Landroid/widget/TextView;
 
     iget-object v7, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 757
+    .line 869
     const-string v7, "\u203a"
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 758
+    .line 870
     const/high16 v7, 0x41500000    # 13.0f
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 759
+    .line 871
     iget v7, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
     const/16 v8, 0x99
@@ -5925,7 +7598,7 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 760
+    .line 872
     const/high16 v7, 0x40000000    # 2.0f
 
     invoke-direct {p0, v7}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -5938,12 +7611,12 @@
 
     invoke-virtual {v6, v8, v2, v7, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 761
+    .line 873
     iget-object v7, p0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v7, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 763
+    .line 875
     :cond_6
     new-instance v6, Landroid/widget/TextView;
 
@@ -5951,7 +7624,7 @@
 
     invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 764
+    .line 876
     if-nez v1, :cond_7
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->rootLabel()Ljava/lang/String;
@@ -5965,7 +7638,7 @@
 
     move-result-object v7
 
-    .line 765
+    .line 877
     :goto_4
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
@@ -5973,29 +7646,29 @@
 
     if-nez v8, :cond_8
 
-    .line 766
+    .line 878
     invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v7
 
-    .line 768
+    .line 880
     :cond_8
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 769
+    .line 881
     const/high16 v7, 0x41480000    # 12.5f
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 770
+    .line 882
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 771
+    .line 883
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 772
+    .line 884
     const/high16 v5, 0x43160000    # 150.0f
 
     invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -6004,7 +7677,7 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setMaxWidth(I)V
 
-    .line 773
+    .line 885
     const/high16 v5, 0x41000000    # 8.0f
 
     invoke-direct {p0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -6027,38 +7700,40 @@
 
     invoke-virtual {v6, v7, v9, v5, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 774
+    .line 886
     if-eqz v4, :cond_9
 
-    iget v5, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    const v5, -0xf5f5f6
 
     goto :goto_5
 
     :cond_9
-    iget v5, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
+    const v5, -0x757576
 
     :goto_5
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 775
-    nop
+    .line 887
+    if-eqz v4, :cond_a
 
-    .line 776
-    nop
-
-    .line 775
-    const-string v5, "sans-serif"
-
-    invoke-static {v5, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v5
 
+    goto :goto_6
+
+    :cond_a
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->bodyFace()Landroid/graphics/Typeface;
+
+    move-result-object v5
+
+    :goto_6
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 777
-    if-nez v4, :cond_a
+    .line 888
+    if-nez v4, :cond_b
 
-    .line 778
+    .line 889
     new-instance v4, Landroid/graphics/drawable/RippleDrawable;
 
     iget v5, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
@@ -6077,7 +7752,7 @@
 
     iget v7, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
 
-    .line 779
+    .line 890
     const/16 v8, 0x8
 
     invoke-direct {p0, v7, v8, v2, v2}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
@@ -6088,69 +7763,69 @@
 
     invoke-direct {v4, v5, v7, v8}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    .line 778
+    .line 889
     invoke-virtual {v6, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 780
-    new-instance v4, Lcom/termux/app/ux/UxFilesView$10;
+    .line 891
+    new-instance v4, Lcom/termux/app/ux/UxFilesView$16;
 
-    invoke-direct {v4, p0, v3}, Lcom/termux/app/ux/UxFilesView$10;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)V
+    invoke-direct {v4, p0, v3}, Lcom/termux/app/ux/UxFilesView$16;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/io/File;)V
 
     invoke-virtual {v6, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 786
-    :cond_a
+    .line 897
+    :cond_b
     iget-object v3, p0, Lcom/termux/app/ux/UxFilesView;->crumbRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 752
+    .line 864
     add-int/lit8 v1, v1, 0x1
 
     goto/16 :goto_2
 
-    .line 788
-    :cond_b
+    .line 899
+    :cond_c
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->upBtn:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->canGoUp()Z
 
     move-result v1
 
-    if-eqz v1, :cond_c
+    if-eqz v1, :cond_d
 
     const/high16 v1, 0x3f800000    # 1.0f
 
-    goto :goto_6
+    goto :goto_7
 
-    :cond_c
+    :cond_d
     const v1, 0x3ecccccd    # 0.4f
 
-    :goto_6
+    :goto_7
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxFilesView$Glyph;->setAlpha(F)V
 
-    .line 789
+    .line 900
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->main:Landroid/os/Handler;
 
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$11;
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$17;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$11;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxFilesView$17;-><init>(Lcom/termux/app/ux/UxFilesView;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 794
+    .line 905
     return-void
 
-    .line 733
-    :cond_d
-    :goto_7
+    .line 845
+    :cond_e
+    :goto_8
     return-void
 .end method
 
 .method private renderTabs()V
     .locals 9
 
-    .line 509
+    .line 528
     iget v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     const/4 v1, 0x0
@@ -6159,108 +7834,104 @@
 
     if-ne v0, v2, :cond_0
 
-    const/4 v0, 0x0
+    move v0, v1
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x1
+    move v0, v2
 
-    .line 510
+    .line 529
     :goto_0
-    const/4 v3, 0x0
+    move v3, v1
 
     :goto_1
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->tabs:[Landroid/widget/TextView;
 
     array-length v4, v4
 
-    if-ge v3, v4, :cond_6
+    if-ge v3, v4, :cond_7
 
-    .line 511
+    .line 530
     iget-object v4, p0, Lcom/termux/app/ux/UxFilesView;->tabs:[Landroid/widget/TextView;
 
     aget-object v4, v4, v3
 
-    .line 512
+    .line 531
     if-nez v4, :cond_1
 
-    .line 513
-    goto :goto_6
+    .line 532
+    goto :goto_7
 
-    .line 515
+    .line 534
     :cond_1
     if-ne v3, v0, :cond_2
 
-    const/4 v5, 0x1
+    move v5, v2
 
     goto :goto_2
 
     :cond_2
-    const/4 v5, 0x0
+    move v5, v1
 
-    .line 516
+    .line 535
     :goto_2
     if-eqz v5, :cond_3
 
-    iget v6, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    const/4 v6, -0x1
 
     goto :goto_3
 
     :cond_3
-    iget v6, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
-
-    const/16 v7, 0xf0
-
-    invoke-static {v6, v7}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
-
-    move-result v6
+    const v6, -0x757576
 
     :goto_3
     invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 517
-    const-string v6, "sans-serif"
-
-    invoke-static {v6, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v6
-
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 519
+    .line 536
     if-eqz v5, :cond_4
 
-    .line 520
-    iget v6, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
-
-    iget v7, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
-
-    const/16 v8, 0xff
-
-    invoke-static {v7, v8}, Lcom/termux/app/ux/UxFilesView;->withAlpha(II)I
-
-    move-result v7
-
-    const/16 v8, 0xb
-
-    invoke-direct {p0, v6, v8, v2, v7}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v6
 
     goto :goto_4
 
-    .line 522
     :cond_4
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->bodyFace()Landroid/graphics/Typeface;
+
+    move-result-object v6
+
+    :goto_4
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 538
+    if-eqz v5, :cond_5
+
+    .line 539
+    iget-object v6, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    const v7, -0xf5f5f6
+
+    const/16 v8, 0x3e7
+
+    invoke-static {v6, v7, v8}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v6
+
+    goto :goto_5
+
+    .line 541
+    :cond_5
     new-instance v6, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 523
+    .line 542
     invoke-virtual {v6, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 524
-    const/high16 v7, 0x41300000    # 11.0f
+    .line 543
+    const v7, 0x4479c000    # 999.0f
 
     invoke-direct {p0, v7}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
@@ -6270,34 +7941,19 @@
 
     invoke-virtual {v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 526
-    :goto_4
-    const v7, 0xffffff
-
-    if-eqz v5, :cond_5
-
-    iget v5, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
-
-    and-int/2addr v5, v7
-
-    const/high16 v7, 0x1a000000
-
-    or-int/2addr v5, v7
-
-    goto :goto_5
-
-    .line 527
-    :cond_5
-    iget v5, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
-
-    and-int/2addr v5, v7
-
-    const/high16 v7, 0x22000000
-
-    or-int/2addr v5, v7
-
-    .line 528
+    .line 545
     :goto_5
+    if-eqz v5, :cond_6
+
+    const v5, 0x22ffffff
+
+    goto :goto_6
+
+    :cond_6
+    const/high16 v5, 0x14000000
+
+    .line 546
+    :goto_6
     new-instance v7, Landroid/graphics/drawable/RippleDrawable;
 
     invoke-static {v5}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -6310,21 +7966,21 @@
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 510
-    :goto_6
+    .line 529
+    :goto_7
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 530
-    :cond_6
+    .line 548
+    :cond_7
     return-void
 .end method
 
 .method private requestStorage()V
     .locals 1
 
-    .line 1031
+    .line 1142
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -6332,19 +7988,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1034
+    .line 1145
     goto :goto_0
 
-    .line 1032
+    .line 1143
     :catchall_0
     move-exception v0
 
-    .line 1033
+    .line 1144
     const-string v0, "\u8bf7\u5230\u7cfb\u7edf\u8bbe\u7f6e\u91cc\u5f00\u542f\u6587\u4ef6\u8bbf\u95ee\u6743\u9650"
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
 
-    .line 1035
+    .line 1146
     :goto_0
     return-void
 .end method
@@ -6352,26 +8008,16 @@
 .method private resolveTheme()V
     .locals 4
 
-    .line 276
+    .line 293
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->systemDark()Z
 
     move-result v0
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
-    .line 277
-    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+    .line 294
+    const v0, -0xa0a0b
 
-    if-eqz v0, :cond_0
-
-    const v0, -0xedecea
-
-    goto :goto_0
-
-    :cond_0
-    const v0, -0x80706
-
-    :goto_0
     const-string v1, "uxBg"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
@@ -6380,19 +8026,9 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->pageBg:I
 
-    .line 278
-    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
-
-    if-eqz v0, :cond_1
-
-    const v0, -0xe3e1de
-
-    goto :goto_1
-
-    :cond_1
+    .line 295
     const/4 v0, -0x1
 
-    :goto_1
     const-string v1, "uxSurface"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
@@ -6401,19 +8037,9 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
 
-    .line 279
-    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+    .line 296
+    const v0, -0x1b1b19
 
-    if-eqz v0, :cond_2
-
-    const v0, -0xd5d2cd
-
-    goto :goto_2
-
-    :cond_2
-    const v0, -0x161411
-
-    :goto_2
     const-string v1, "uxDivider"
 
     invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
@@ -6422,73 +8048,41 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
 
-    .line 280
-    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+    .line 297
+    const-string v0, "uxText"
 
-    if-eqz v0, :cond_3
+    const v1, -0xf5f5f6
 
-    const v0, -0x191716
-
-    goto :goto_3
-
-    :cond_3
-    const v0, -0xe9e7e3
-
-    :goto_3
-    const-string v1, "uxText"
-
-    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->textMain:I
 
-    .line 281
-    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+    .line 298
+    const v0, -0x757576
 
-    if-eqz v0, :cond_4
+    const-string v2, "uxTextSecondary"
 
-    const v0, -0x655f56
-
-    goto :goto_4
-
-    :cond_4
-    const v0, -0x837968
-
-    :goto_4
-    const-string v1, "uxTextSecondary"
-
-    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v2, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
 
-    .line 282
-    iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
+    .line 299
+    const v0, -0x111112
 
-    if-eqz v0, :cond_5
+    const-string v2, "uxInputBg"
 
-    const v0, -0xdcd9d5
-
-    goto :goto_5
-
-    :cond_5
-    const v0, -0x100e0b
-
-    :goto_5
-    const-string v1, "uxInputBg"
-
-    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v2, v0}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->inputBg:I
 
-    .line 283
+    .line 300
     const-string v0, "colorPrimary"
-
-    const v1, -0xc28101
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxFilesView;->themeColor(Ljava/lang/String;I)I
 
@@ -6496,12 +8090,12 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
 
-    .line 284
+    .line 301
     iget v0, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
 
-    if-ne v0, v1, :cond_7
+    if-ne v0, v1, :cond_1
 
-    .line 286
+    .line 303
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
@@ -6523,10 +8117,10 @@
 
     move-result v0
 
-    .line 287
-    if-eqz v0, :cond_6
+    .line 304
+    if-eqz v0, :cond_0
 
-    .line 288
+    .line 305
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -6541,24 +8135,24 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 291
-    :cond_6
-    goto :goto_6
+    .line 308
+    :cond_0
+    goto :goto_0
 
-    .line 290
+    .line 307
     :catchall_0
     move-exception v0
 
-    .line 293
-    :cond_7
-    :goto_6
+    .line 310
+    :cond_1
+    :goto_0
     return-void
 .end method
 
 .method private rootDirFor(I)Ljava/io/File;
     .locals 1
 
-    .line 329
+    .line 346
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_0
@@ -6581,7 +8175,7 @@
 .method private rootLabel()Ljava/lang/String;
     .locals 2
 
-    .line 356
+    .line 373
     iget v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     const/4 v1, 0x1
@@ -6602,15 +8196,15 @@
 .method private round(IIII)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 396
+    .line 413
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 397
+    .line 414
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 398
+    .line 415
     int-to-float p1, p2
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -6621,10 +8215,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 399
+    .line 416
     if-lez p3, :cond_0
 
-    .line 400
+    .line 417
     int-to-float p1, p3
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -6633,81 +8227,84 @@
 
     invoke-virtual {v0, p1, p4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 402
+    .line 419
     :cond_0
     return-object v0
 .end method
 
 .method private roundIcon(Landroid/view/View;Landroid/view/View$OnClickListener;)Landroid/view/View;
-    .locals 6
+    .locals 7
 
-    .line 460
+    .line 478
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 461
-    iget v1, p0, Lcom/termux/app/ux/UxFilesView;->cardBg:I
+    .line 479
+    const v1, -0x1b1b19
 
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->stroke:I
+    const/4 v2, -0x1
 
-    const/16 v3, 0xc
+    const/16 v3, 0xa
 
     const/4 v4, 0x1
 
-    invoke-direct {p0, v1, v3, v4, v2}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {p0, v2, v3, v4, v1}, Lcom/termux/app/ux/UxFilesView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v1
 
-    .line 462
-    iget v2, p0, Lcom/termux/app/ux/UxFilesView;->accent:I
+    .line 480
+    nop
 
-    const v3, 0xffffff
-
-    and-int/2addr v2, v3
-
-    const/high16 v3, 0x33000000
-
-    or-int/2addr v2, v3
-
-    .line 463
+    .line 481
     new-instance v3, Landroid/graphics/drawable/RippleDrawable;
 
-    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+    const/high16 v5, 0x14000000
 
-    move-result-object v2
+    invoke-static {v5}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    const/4 v5, 0x0
+    move-result-object v5
 
-    invoke-direct {v3, v2, v1, v5}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    const/4 v6, 0x0
+
+    invoke-direct {v3, v5, v1, v6}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     invoke-virtual {v0, v3}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 464
-    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+    .line 482
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    const/4 v2, -0x1
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setElevation(F)V
+
+    .line 483
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 465
+    .line 484
     invoke-virtual {v0, p2}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 466
+    .line 485
     invoke-virtual {v0, v4}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    .line 467
+    .line 486
     return-object v0
 .end method
 
 .method private safeOctal(Ljava/io/File;)Ljava/lang/String;
     .locals 0
 
-    .line 1934
+    .line 2402
     :try_start_0
     invoke-static {p1}, Lcom/termux/app/ux/UxPermissions;->modeOf(Ljava/io/File;)I
 
@@ -6721,11 +8318,11 @@
 
     return-object p1
 
-    .line 1935
+    .line 2403
     :catchall_0
     move-exception p1
 
-    .line 1936
+    .line 2404
     const-string p1, "-"
 
     return-object p1
@@ -6734,7 +8331,7 @@
 .method private safeSymbolic(Ljava/io/File;)Ljava/lang/String;
     .locals 0
 
-    .line 1926
+    .line 2394
     :try_start_0
     invoke-static {p1}, Lcom/termux/app/ux/UxPermissions;->modeOf(Ljava/io/File;)I
 
@@ -6748,11 +8345,11 @@
 
     return-object p1
 
-    .line 1927
+    .line 2395
     :catchall_0
     move-exception p1
 
-    .line 1928
+    .line 2396
     const-string p1, "-"
 
     return-object p1
@@ -6761,16 +8358,16 @@
 .method private savePrefs()V
     .locals 3
 
-    .line 1039
+    .line 1150
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
     if-nez v0, :cond_0
 
-    .line 1040
+    .line 1151
     return-void
 
-    .line 1042
+    .line 1153
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->prefs:Landroid/content/SharedPreferences;
 
@@ -6782,7 +8379,7 @@
 
     iget v2, p0, Lcom/termux/app/ux/UxFilesView;->sortKey:I
 
-    .line 1043
+    .line 1154
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -6791,7 +8388,7 @@
 
     iget-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->sortAsc:Z
 
-    .line 1044
+    .line 1155
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -6800,7 +8397,7 @@
 
     iget-boolean v2, p0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
-    .line 1045
+    .line 1156
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -6809,14 +8406,14 @@
 
     iget v2, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
-    .line 1046
+    .line 1157
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
     const-string v1, "last_path"
 
-    .line 1047
+    .line 1158
     iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     if-nez v2, :cond_1
@@ -6837,58 +8434,402 @@
 
     move-result-object v0
 
-    .line 1048
+    .line 1159
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1050
+    .line 1161
     goto :goto_1
 
-    .line 1049
+    .line 1160
     :catchall_0
     move-exception v0
 
-    .line 1051
+    .line 1162
     :goto_1
+    return-void
+.end method
+
+.method private selAction(Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    .locals 4
+
+    .line 686
+    new-instance v0, Landroid/widget/TextView;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 687
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 688
+    const/high16 p1, 0x41380000    # 11.5f
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 689
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 690
+    const p1, -0xf5f5f6
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 691
+    const/16 p1, 0x11
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 692
+    const/4 p1, 0x1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 693
+    const/4 p1, 0x0
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    .line 694
+    const/high16 p1, 0x41300000    # 11.0f
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v1
+
+    const/high16 v2, 0x41000000    # 8.0f
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result p1
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
+
+    move-result v2
+
+    invoke-virtual {v0, v1, v3, p1, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 695
+    new-instance p1, Landroid/graphics/drawable/RippleDrawable;
+
+    const/high16 v1, 0x14000000
+
+    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
+
+    .line 696
+    const/16 v3, 0x3e7
+
+    invoke-static {v2, v3}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    invoke-direct {p1, v1, v2, v3}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    .line 695
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 697
+    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 698
+    return-object v0
+.end method
+
+.method private selectAll()V
+    .locals 3
+
+    .line 1353
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/termux/app/ux/UxFilesView$Entry;
+
+    .line 1354
+    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    iget-object v1, v1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
+
+    invoke-static {v1}, Lcom/termux/app/ux/UxFilesView;->pathOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v2, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 1355
+    goto :goto_0
+
+    .line 1356
+    :cond_0
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->updateSelCount()V
+
+    .line 1357
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->adapter:Lcom/termux/app/ux/UxFilesView$Adapter;
+
+    invoke-virtual {v0}, Lcom/termux/app/ux/UxFilesView$Adapter;->notifyDataSetChanged()V
+
+    .line 1358
+    return-void
+.end method
+
+.method private selectedFiles()Ljava/util/List;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Ljava/io/File;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1361
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 1362
+    iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    .line 1363
+    new-instance v3, Ljava/io/File;
+
+    invoke-direct {v3, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1364
+    goto :goto_0
+
+    .line 1365
+    :cond_0
+    return-object v0
+.end method
+
+.method private setClipboard(Lcom/termux/app/ux/UxFilesView$Entry;Z)V
+    .locals 2
+
+    .line 1435
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    .line 1436
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->clipSources:Ljava/util/List;
+
+    iget-object v1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1437
+    iput-boolean p2, p0, Lcom/termux/app/ux/UxFilesView;->clipMove:Z
+
+    .line 1438
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderClipboard()V
+
+    .line 1439
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    if-eqz p2, :cond_0
+
+    const-string p2, "\u5df2\u9009\u62e9\u79fb\u52a8\u300c"
+
+    goto :goto_0
+
+    :cond_0
+    const-string p2, "\u5df2\u9009\u62e9\u590d\u5236\u300c"
+
+    :goto_0
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->name:Ljava/lang/String;
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, "\u300d\uff0c\u5230\u76ee\u6807\u6587\u4ef6\u5939\u70b9\u300c\u7c98\u8d34\u300d"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->toast(Ljava/lang/String;)V
+
+    .line 1440
+    return-void
+.end method
+
+.method private setMultiMode(Z)V
+    .locals 4
+
+    .line 1308
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxFilesView;->multiMode:Z
+
+    .line 1309
+    if-nez p1, :cond_0
+
+    .line 1310
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    .line 1312
+    :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->crumbBar:Landroid/widget/LinearLayout;
+
+    const/16 v1, 0x8
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_2
+
+    .line 1313
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->crumbBar:Landroid/widget/LinearLayout;
+
+    if-eqz p1, :cond_1
+
+    move v3, v1
+
+    goto :goto_0
+
+    :cond_1
+    move v3, v2
+
+    :goto_0
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 1315
+    :cond_2
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_4
+
+    .line 1316
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selBar:Landroid/widget/LinearLayout;
+
+    if-eqz p1, :cond_3
+
+    move v1, v2
+
+    :cond_3
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 1318
+    :cond_4
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    if-eqz v0, :cond_5
+
+    .line 1319
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
+
+    xor-int/lit8 p1, p1, 0x1
+
+    invoke-virtual {v0, p1}, Landroid/widget/EditText;->setEnabled(Z)V
+
+    .line 1321
+    :cond_5
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->updateSelCount()V
+
+    .line 1322
+    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->adapter:Lcom/termux/app/ux/UxFilesView$Adapter;
+
+    invoke-virtual {p1}, Lcom/termux/app/ux/UxFilesView$Adapter;->notifyDataSetChanged()V
+
+    .line 1323
     return-void
 .end method
 
 .method private showState(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
     .locals 1
 
-    .line 1003
+    .line 1114
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     const/4 v0, 0x4
 
     invoke-virtual {p1, v0}, Landroid/widget/ListView;->setVisibility(I)V
 
-    .line 1004
+    .line 1115
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 1005
+    .line 1116
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateTitle:Landroid/widget/TextView;
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1006
+    .line 1117
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateHint:Landroid/widget/TextView;
 
     invoke-virtual {p1, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1007
+    .line 1118
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateIcon:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     const/4 p2, 0x7
 
     invoke-virtual {p1, p2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setKind(I)V
 
-    .line 1008
+    .line 1119
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateIcon:Lcom/termux/app/ux/UxFilesView$Glyph;
 
     iget p2, p0, Lcom/termux/app/ux/UxFilesView;->textDim:I
@@ -6901,17 +8842,17 @@
 
     invoke-virtual {p1, p2}, Lcom/termux/app/ux/UxFilesView$Glyph;->setGlyphColor(I)V
 
-    .line 1009
+    .line 1120
     if-nez p4, :cond_0
 
-    .line 1010
+    .line 1121
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
     const/16 p2, 0x8
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 1011
+    .line 1122
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
     const/4 p2, 0x0
@@ -6920,27 +8861,27 @@
 
     goto :goto_0
 
-    .line 1013
+    .line 1124
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 1014
+    .line 1125
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
     invoke-virtual {p1, p4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1015
+    .line 1126
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->stateBtn:Landroid/widget/TextView;
 
-    new-instance p2, Lcom/termux/app/ux/UxFilesView$15;
+    new-instance p2, Lcom/termux/app/ux/UxFilesView$21;
 
-    invoke-direct {p2, p0, p5}, Lcom/termux/app/ux/UxFilesView$15;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/lang/Runnable;)V
+    invoke-direct {p2, p0, p5}, Lcom/termux/app/ux/UxFilesView$21;-><init>(Lcom/termux/app/ux/UxFilesView;Ljava/lang/Runnable;)V
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1027
+    .line 1138
     :goto_0
     return-void
 .end method
@@ -6948,7 +8889,7 @@
 .method private sortDialog()V
     .locals 19
 
-    .line 1325
+    .line 1797
     move-object/from16 v0, p0
 
     iget v1, v0, Lcom/termux/app/ux/UxFilesView;->sortKey:I
@@ -6957,7 +8898,7 @@
 
     move-result-object v7
 
-    .line 1326
+    .line 1798
     iget-boolean v1, v0, Lcom/termux/app/ux/UxFilesView;->sortAsc:Z
 
     const/4 v8, 0x1
@@ -6968,24 +8909,24 @@
 
     aput-boolean v1, v9, v10
 
-    .line 1327
+    .line 1799
     iget-boolean v1, v0, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
     new-array v11, v8, [Z
 
     aput-boolean v1, v11, v10
 
-    .line 1329
+    .line 1801
     new-instance v12, Landroid/widget/LinearLayout;
 
     iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v12, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1330
+    .line 1802
     invoke-virtual {v12, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1331
+    .line 1803
     const/high16 v1, 0x41a00000    # 20.0f
 
     invoke-direct {v0, v1}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -7010,14 +8951,14 @@
 
     invoke-virtual {v12, v2, v3, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1333
+    .line 1805
     const-string v1, "\u6392\u5e8f\u4f9d\u636e"
 
     invoke-direct {v0, v1}, Lcom/termux/app/ux/UxFilesView;->label(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 1334
+    .line 1806
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -7028,22 +8969,22 @@
 
     invoke-virtual {v12, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1336
+    .line 1808
     new-instance v14, Landroid/widget/LinearLayout;
 
     iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v14, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1337
+    .line 1809
     invoke-virtual {v14, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1338
+    .line 1810
     const/4 v1, 0x3
 
     new-array v15, v1, [Landroid/widget/TextView;
 
-    .line 1339
+    .line 1811
     const-string v2, "\u5927\u5c0f"
 
     const-string v3, "\u65f6\u95f4"
@@ -7054,8 +8995,8 @@
 
     move-result-object v2
 
-    .line 1340
-    const/4 v3, 0x0
+    .line 1812
+    move v3, v10
 
     :goto_0
     const/high16 v4, 0x41000000    # 8.0f
@@ -7066,10 +9007,10 @@
 
     if-ge v3, v1, :cond_0
 
-    .line 1341
+    .line 1813
     nop
 
-    .line 1342
+    .line 1814
     aget-object v1, v2, v3
 
     invoke-direct {v0, v1}, Lcom/termux/app/ux/UxFilesView;->chip(Ljava/lang/String;)Landroid/widget/TextView;
@@ -7078,18 +9019,18 @@
 
     aput-object v1, v15, v3
 
-    .line 1343
+    .line 1815
     aget-object v1, v15, v3
 
-    const/16 v17, 0x1
+    move/from16 v17, v8
 
-    new-instance v8, Lcom/termux/app/ux/UxFilesView$21;
+    new-instance v8, Lcom/termux/app/ux/UxFilesView$32;
 
-    invoke-direct {v8, v0, v7, v3, v15}, Lcom/termux/app/ux/UxFilesView$21;-><init>(Lcom/termux/app/ux/UxFilesView;[II[Landroid/widget/TextView;)V
+    invoke-direct {v8, v0, v7, v3, v15}, Lcom/termux/app/ux/UxFilesView$32;-><init>(Lcom/termux/app/ux/UxFilesView;[II[Landroid/widget/TextView;)V
 
     invoke-virtual {v1, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1349
+    .line 1821
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -7098,56 +9039,56 @@
 
     invoke-direct {v1, v10, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 1350
+    .line 1822
     invoke-direct {v0, v4}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
 
     move-result v4
 
     iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1351
+    .line 1823
     aget-object v4, v15, v3
 
     invoke-virtual {v14, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1340
+    .line 1812
     add-int/lit8 v3, v3, 0x1
+
+    move/from16 v8, v17
 
     const/4 v1, 0x3
 
-    const/4 v8, 0x1
-
     goto :goto_0
 
-    .line 1353
+    .line 1825
     :cond_0
-    const/16 v17, 0x1
+    move/from16 v17, v8
 
-    const/high16 v1, 0x42100000    # 36.0f
+    move v1, v5
 
     const/4 v5, 0x0
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    move v2, v6
 
     const/4 v6, 0x0
 
-    const/high16 v3, 0x42100000    # 36.0f
+    move v3, v1
 
     const/4 v1, -0x1
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    move v8, v2
 
     const/4 v2, -0x2
 
-    const/high16 v16, 0x42100000    # 36.0f
+    move/from16 v16, v3
 
     const/4 v3, 0x0
 
-    const/high16 v18, 0x41000000    # 8.0f
+    move/from16 v18, v4
 
     const/16 v4, 0x8
 
-    const/high16 v13, 0x42100000    # 36.0f
+    move/from16 v13, v16
 
     invoke-direct/range {v0 .. v6}, Lcom/termux/app/ux/UxFilesView;->lp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
@@ -7155,14 +9096,14 @@
 
     invoke-virtual {v12, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1355
+    .line 1827
     const-string v1, "\u987a\u5e8f"
 
     invoke-direct {v0, v1}, Lcom/termux/app/ux/UxFilesView;->label(Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v14
 
-    .line 1356
+    .line 1828
     const/4 v1, -0x1
 
     const/16 v4, 0xe
@@ -7173,22 +9114,22 @@
 
     invoke-virtual {v12, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1358
+    .line 1830
     new-instance v14, Landroid/widget/LinearLayout;
 
     iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v14, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1359
+    .line 1831
     invoke-virtual {v14, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1360
+    .line 1832
     const/4 v1, 0x2
 
     new-array v2, v1, [Landroid/widget/TextView;
 
-    .line 1361
+    .line 1833
     const-string v3, "\u5347\u5e8f"
 
     const-string v4, "\u964d\u5e8f"
@@ -7197,23 +9138,23 @@
 
     move-result-object v3
 
-    .line 1362
-    const/4 v4, 0x0
+    .line 1834
+    move v4, v10
 
     :goto_1
     if-ge v4, v1, :cond_2
 
-    .line 1363
+    .line 1835
     if-nez v4, :cond_1
 
-    const/4 v5, 0x1
+    move/from16 v5, v17
 
     goto :goto_2
 
     :cond_1
-    const/4 v5, 0x0
+    move v5, v10
 
-    .line 1364
+    .line 1836
     :goto_2
     aget-object v6, v3, v4
 
@@ -7223,16 +9164,16 @@
 
     aput-object v6, v2, v4
 
-    .line 1365
+    .line 1837
     aget-object v6, v2, v4
 
-    new-instance v1, Lcom/termux/app/ux/UxFilesView$22;
+    new-instance v1, Lcom/termux/app/ux/UxFilesView$33;
 
-    invoke-direct {v1, v0, v9, v5, v2}, Lcom/termux/app/ux/UxFilesView$22;-><init>(Lcom/termux/app/ux/UxFilesView;[ZZ[Landroid/widget/TextView;)V
+    invoke-direct {v1, v0, v9, v5, v2}, Lcom/termux/app/ux/UxFilesView$33;-><init>(Lcom/termux/app/ux/UxFilesView;[ZZ[Landroid/widget/TextView;)V
 
     invoke-virtual {v6, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1371
+    .line 1843
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v13}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -7241,7 +9182,7 @@
 
     invoke-direct {v1, v10, v5, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 1372
+    .line 1844
     const/high16 v5, 0x41000000    # 8.0f
 
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxFilesView;->dp(F)I
@@ -7250,19 +9191,19 @@
 
     iput v6, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1373
+    .line 1845
     aget-object v6, v2, v4
 
     invoke-virtual {v14, v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1362
+    .line 1834
     add-int/lit8 v4, v4, 0x1
 
     const/4 v1, 0x2
 
     goto :goto_1
 
-    .line 1375
+    .line 1847
     :cond_2
     const/4 v5, 0x0
 
@@ -7288,44 +9229,44 @@
 
     invoke-virtual {v12, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1377
+    .line 1849
     new-instance v14, Landroid/widget/LinearLayout;
 
     iget-object v1, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v14, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1378
+    .line 1850
     invoke-virtual {v14, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1379
+    .line 1851
     const/16 v1, 0x10
 
     invoke-virtual {v14, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1380
+    .line 1852
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1381
+    .line 1853
     const-string v2, "\u663e\u793a\u9690\u85cf\u6587\u4ef6"
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1382
+    .line 1854
     const/high16 v2, 0x41580000    # 13.5f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1383
+    .line 1855
     iget v2, v0, Lcom/termux/app/ux/UxFilesView;->textMain:I
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1384
+    .line 1856
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
@@ -7334,26 +9275,26 @@
 
     invoke-virtual {v14, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1385
+    .line 1857
     new-instance v1, Landroid/widget/Switch;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
 
-    .line 1386
+    .line 1858
     aget-boolean v2, v11, v10
 
     invoke-virtual {v1, v2}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 1387
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$23;
+    .line 1859
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$34;
 
-    invoke-direct {v2, v0, v11}, Lcom/termux/app/ux/UxFilesView$23;-><init>(Lcom/termux/app/ux/UxFilesView;[Z)V
+    invoke-direct {v2, v0, v11}, Lcom/termux/app/ux/UxFilesView$34;-><init>(Lcom/termux/app/ux/UxFilesView;[Z)V
 
     invoke-virtual {v1, v2}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 
-    .line 1392
+    .line 1864
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
@@ -7362,7 +9303,7 @@
 
     invoke-virtual {v14, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1393
+    .line 1865
     const/4 v1, -0x1
 
     const/4 v2, -0x2
@@ -7377,42 +9318,42 @@
 
     invoke-virtual {v12, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1395
+    .line 1867
     aget v1, v7, v10
 
     invoke-direct {v0, v15, v1}, Lcom/termux/app/ux/UxFilesView;->paintChips([Landroid/widget/TextView;I)V
 
-    .line 1396
+    .line 1868
     aget-boolean v1, v9, v10
 
     xor-int/lit8 v1, v1, 0x1
 
     invoke-direct {v0, v13, v1}, Lcom/termux/app/ux/UxFilesView;->paintChips([Landroid/widget/TextView;I)V
 
-    .line 1398
+    .line 1870
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 1399
+    .line 1871
     invoke-virtual {v1, v12}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    new-instance v2, Lcom/termux/app/ux/UxFilesView$24;
+    new-instance v2, Lcom/termux/app/ux/UxFilesView$35;
 
-    invoke-direct {v2, v0, v7, v9, v11}, Lcom/termux/app/ux/UxFilesView$24;-><init>(Lcom/termux/app/ux/UxFilesView;[I[Z[Z)V
+    invoke-direct {v2, v0, v7, v9, v11}, Lcom/termux/app/ux/UxFilesView$35;-><init>(Lcom/termux/app/ux/UxFilesView;[I[Z[Z)V
 
-    .line 1400
+    .line 1872
     const-string v3, "\u5b8c\u6210"
 
     invoke-virtual {v1, v3, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    .line 1409
+    .line 1881
     const-string v2, "\u53d6\u6d88"
 
     const/4 v3, 0x0
@@ -7421,26 +9362,26 @@
 
     move-result-object v1
 
-    .line 1410
+    .line 1882
     invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 1411
+    .line 1883
     return-void
 .end method
 
 .method private storageRoot()Ljava/io/File;
     .locals 2
 
-    .line 308
+    .line 325
     :try_start_0
     invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
 
     move-result-object v0
 
-    .line 309
+    .line 326
     if-eqz v0, :cond_0
 
-    .line 310
+    .line 327
     invoke-virtual {v0}, Ljava/io/File;->getAbsoluteFile()Ljava/io/File;
 
     move-result-object v0
@@ -7449,15 +9390,15 @@
 
     return-object v0
 
-    .line 313
+    .line 330
     :cond_0
     goto :goto_0
 
-    .line 312
+    .line 329
     :catchall_0
     move-exception v0
 
-    .line 314
+    .line 331
     :goto_0
     new-instance v0, Ljava/io/File;
 
@@ -7471,17 +9412,17 @@
 .method private switchRoot(I)V
     .locals 1
 
-    .line 542
+    .line 560
     iget v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     if-ne p1, v0, :cond_3
 
-    .line 543
+    .line 561
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->rootDirFor(I)Ljava/io/File;
 
     move-result-object p1
 
-    .line 544
+    .line 562
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     if-eqz v0, :cond_2
@@ -7496,20 +9437,20 @@
 
     goto :goto_0
 
-    .line 547
+    .line 565
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     if-eqz p1, :cond_1
 
-    .line 548
+    .line 566
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/ListView;->setSelection(I)V
 
-    .line 550
+    .line 568
     :cond_1
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -7543,103 +9484,79 @@
 
     goto :goto_1
 
-    .line 545
+    .line 563
     :cond_2
     :goto_0
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->navigateTo(Ljava/io/File;)V
 
-    .line 552
+    .line 570
     :goto_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderTabs()V
 
-    .line 553
+    .line 571
     return-void
 
-    .line 555
+    .line 573
     :cond_3
     iput p1, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
-    .line 556
+    .line 574
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxFilesView;->rootDirFor(I)Ljava/io/File;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
-    .line 557
+    .line 575
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 558
+    .line 576
     const-string p1, ""
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
-    .line 559
+    .line 577
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     if-eqz v0, :cond_4
 
-    .line 560
+    .line 578
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 562
+    .line 580
     :cond_4
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->savePrefs()V
 
-    .line 563
+    .line 581
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderTabs()V
 
-    .line 564
+    .line 582
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderCrumbs()V
 
-    .line 565
+    .line 583
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 566
+    .line 584
     return-void
 .end method
 
 .method private systemDark()Z
-    .locals 2
+    .locals 1
 
-    .line 250
-    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
-
-    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
-
-    move-result-object v0
-
-    iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
-
-    and-int/lit8 v0, v0, 0x30
-
-    const/16 v1, 0x20
-
-    if-ne v0, v1, :cond_0
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
+    .line 268
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 256
+    .line 273
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
@@ -7659,19 +9576,19 @@
 
     move-result p1
 
-    .line 257
+    .line 274
     if-nez p1, :cond_0
 
-    .line 258
+    .line 275
     return p2
 
-    .line 260
+    .line 277
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 261
+    .line 278
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getTheme()Landroid/content/res/Resources$Theme;
@@ -7686,7 +9603,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 262
+    .line 279
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -7699,18 +9616,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 264
+    .line 281
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 266
+    .line 283
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 267
+    .line 284
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -7727,15 +9644,15 @@
 
     return p1
 
-    .line 271
+    .line 288
     :cond_2
     goto :goto_0
 
-    .line 270
+    .line 287
     :catchall_0
     move-exception p1
 
-    .line 272
+    .line 289
     :goto_0
     return p2
 .end method
@@ -7743,7 +9660,7 @@
 .method private toast(Ljava/lang/String;)V
     .locals 2
 
-    .line 1946
+    .line 2414
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -7751,14 +9668,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1949
+    .line 2417
     goto :goto_0
 
-    .line 1947
+    .line 2415
     :catchall_0
     move-exception v0
 
-    .line 1948
+    .line 2416
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->act:Landroid/app/Activity;
 
     const/4 v1, 0x0
@@ -7769,15 +9686,151 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1950
+    .line 2418
     :goto_0
     return-void
+.end method
+
+.method private toggleSelected(Lcom/termux/app/ux/UxFilesView$Entry;)V
+    .locals 1
+
+    .line 1344
+    iget-object p1, p1, Lcom/termux/app/ux/UxFilesView$Entry;->file:Ljava/io/File;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->pathOf(Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 1345
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    invoke-interface {v0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    .line 1346
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 1348
+    :cond_0
+    invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->updateSelCount()V
+
+    .line 1349
+    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->adapter:Lcom/termux/app/ux/UxFilesView$Adapter;
+
+    invoke-virtual {p1}, Lcom/termux/app/ux/UxFilesView$Adapter;->notifyDataSetChanged()V
+
+    .line 1350
+    return-void
+.end method
+
+.method private static topLevelSources(Ljava/util/List;)Ljava/util/List;
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/io/File;",
+            ">;)",
+            "Ljava/util/List<",
+            "Ljava/io/File;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1522
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 1523
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/io/File;
+
+    .line 1524
+    nop
+
+    .line 1525
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_1
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/io/File;
+
+    .line 1526
+    if-eq v4, v2, :cond_0
+
+    invoke-static {v2, v4}, Lcom/termux/app/ux/UxFilesView;->isUnder(Ljava/io/File;Ljava/io/File;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_0
+
+    .line 1527
+    nop
+
+    .line 1528
+    const/4 v3, 0x1
+
+    goto :goto_2
+
+    .line 1530
+    :cond_0
+    goto :goto_1
+
+    .line 1525
+    :cond_1
+    const/4 v3, 0x0
+
+    .line 1531
+    :goto_2
+    if-nez v3, :cond_2
+
+    .line 1532
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1534
+    :cond_2
+    goto :goto_0
+
+    .line 1535
+    :cond_3
+    return-object v0
 .end method
 
 .method private underRoot(Ljava/io/File;)Z
     .locals 3
 
-    .line 334
+    .line 351
     const/4 v0, 0x0
 
     :try_start_0
@@ -7785,7 +9838,7 @@
 
     move-result-object p1
 
-    .line 335
+    .line 352
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxFilesView;->rootDirFor(I)Ljava/io/File;
@@ -7796,7 +9849,7 @@
 
     move-result-object v1
 
-    .line 336
+    .line 353
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
@@ -7835,27 +9888,174 @@
     :cond_1
     return v0
 
-    .line 337
+    .line 354
     :catchall_0
     move-exception p1
 
-    .line 338
+    .line 355
     return v0
+.end method
+
+.method private static uniqueName(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+    .locals 6
+
+    .line 1551
+    new-instance v0, Ljava/io/File;
+
+    invoke-direct {v0, p0, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    .line 1552
+    return-object p1
+
+    .line 1554
+    :cond_0
+    const/16 v0, 0x2e
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v0
+
+    .line 1555
+    if-lez v0, :cond_1
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_1
+    move-object v1, p1
+
+    .line 1556
+    :goto_0
+    if-lez v0, :cond_2
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_1
+
+    :cond_2
+    const-string v0, ""
+
+    .line 1557
+    :goto_1
+    const/4 v2, 0x2
+
+    :goto_2
+    const/16 v3, 0x3e8
+
+    const-string v4, ")"
+
+    const-string v5, " ("
+
+    if-ge v2, v3, :cond_4
+
+    .line 1558
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1559
+    new-instance v4, Ljava/io/File;
+
+    invoke-direct {v4, p0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+
+    move-result v4
+
+    if-nez v4, :cond_3
+
+    .line 1560
+    return-object v3
+
+    .line 1557
+    :cond_3
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_2
+
+    .line 1563
+    :cond_4
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method private updateHeaderStats()V
     .locals 9
 
-    .line 935
+    .line 1046
     nop
 
-    .line 936
+    .line 1047
     nop
 
-    .line 937
+    .line 1048
     nop
 
-    .line 938
+    .line 1049
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -7866,9 +10066,9 @@
 
     const-wide/16 v2, 0x0
 
-    move-wide v5, v2
+    move v4, v1
 
-    const/4 v4, 0x0
+    move-wide v5, v2
 
     :goto_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
@@ -7883,36 +10083,36 @@
 
     check-cast v7, Lcom/termux/app/ux/UxFilesView$Entry;
 
-    .line 939
+    .line 1050
     iget-boolean v8, v7, Lcom/termux/app/ux/UxFilesView$Entry;->dir:Z
 
     if-eqz v8, :cond_0
 
-    .line 940
+    .line 1051
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1
 
-    .line 942
+    .line 1053
     :cond_0
     add-int/lit8 v4, v4, 0x1
 
-    .line 943
+    .line 1054
     iget-wide v7, v7, Lcom/termux/app/ux/UxFilesView$Entry;->size:J
 
     add-long/2addr v5, v7
 
-    .line 945
+    .line 1056
     :goto_1
     goto :goto_0
 
-    .line 946
+    .line 1057
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     if-eqz v0, :cond_2
 
-    .line 947
+    .line 1058
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->subtitle:Landroid/widget/TextView;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -7945,18 +10145,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 949
+    .line 1060
     :cond_2
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
     if-eqz v0, :cond_6
 
-    .line 950
+    .line 1061
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 951
+    .line 1062
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -7967,7 +10167,7 @@
 
     if-lez v1, :cond_3
 
-    .line 952
+    .line 1063
     const-string v1, "\u5339\u914d "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -7988,7 +10188,7 @@
 
     goto :goto_2
 
-    .line 954
+    .line 1065
     :cond_3
     const-string v1, "\u5171 "
 
@@ -8008,11 +10208,11 @@
 
     invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 956
+    .line 1067
     :goto_2
     if-lez v4, :cond_4
 
-    .line 957
+    .line 1068
     const-string v1, " \u00b7 "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -8025,7 +10225,7 @@
 
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 959
+    .line 1070
     :cond_4
     iget v1, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
@@ -8037,7 +10237,7 @@
 
     if-lez v1, :cond_5
 
-    .line 960
+    .line 1071
     const-string v1, " \u00b7 \u53ef\u7528 "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -8052,7 +10252,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 962
+    .line 1073
     :cond_5
     iget-object v1, p0, Lcom/termux/app/ux/UxFilesView;->statLine:Landroid/widget/TextView;
 
@@ -8062,15 +10262,63 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 964
+    .line 1075
     :cond_6
+    return-void
+.end method
+
+.method private updateSelCount()V
+    .locals 3
+
+    .line 1326
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_0
+
+    .line 1327
+    iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->selCount:Landroid/widget/TextView;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u5df2\u9009 "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxFilesView;->selectedPaths:Ljava/util/Set;
+
+    invoke-interface {v2}, Ljava/util/Set;->size()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " \u9879"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1329
+    :cond_0
     return-void
 .end method
 
 .method private updateState()V
     .locals 14
 
-    .line 967
+    .line 1078
     iget v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
     const/4 v1, 0x0
@@ -8088,13 +10336,13 @@
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
+    move v0, v1
 
-    .line 968
+    .line 1079
     :goto_0
     if-eqz v0, :cond_1
 
-    .line 969
+    .line 1080
     const-string v6, "\u53bb\u6388\u6743"
 
     const/4 v7, 0x0
@@ -8109,12 +10357,12 @@
 
     invoke-direct/range {v2 .. v7}, Lcom/termux/app/ux/UxFilesView;->showState(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 971
+    .line 1082
     move-object v8, v2
 
     return-void
 
-    .line 973
+    .line 1084
     :cond_1
     move-object v8, p0
 
@@ -8122,7 +10370,7 @@
 
     if-nez v0, :cond_2
 
-    .line 974
+    .line 1085
     const-string v12, "\u91cd\u8bd5"
 
     const/4 v13, 0x0
@@ -8135,10 +10383,10 @@
 
     invoke-direct/range {v8 .. v13}, Lcom/termux/app/ux/UxFilesView;->showState(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 975
+    .line 1086
     return-void
 
-    .line 977
+    .line 1088
     :cond_2
     iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->shown:Ljava/util/List;
 
@@ -8148,7 +10396,7 @@
 
     if-eqz v0, :cond_5
 
-    .line 978
+    .line 1089
     iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -8157,7 +10405,7 @@
 
     if-lez v0, :cond_3
 
-    .line 979
+    .line 1090
     const/4 v12, 0x0
 
     const/4 v13, 0x0
@@ -8172,7 +10420,7 @@
 
     goto :goto_1
 
-    .line 981
+    .line 1092
     :cond_3
     iget-boolean v0, v8, Lcom/termux/app/ux/UxFilesView;->showHidden:Z
 
@@ -8182,7 +10430,7 @@
 
     if-lez v0, :cond_4
 
-    .line 982
+    .line 1093
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -8209,9 +10457,9 @@
 
     move-result-object v11
 
-    new-instance v13, Lcom/termux/app/ux/UxFilesView$14;
+    new-instance v13, Lcom/termux/app/ux/UxFilesView$20;
 
-    invoke-direct {v13, p0}, Lcom/termux/app/ux/UxFilesView$14;-><init>(Lcom/termux/app/ux/UxFilesView;)V
+    invoke-direct {v13, p0}, Lcom/termux/app/ux/UxFilesView$20;-><init>(Lcom/termux/app/ux/UxFilesView;)V
 
     const/4 v9, 0x1
 
@@ -8225,7 +10473,7 @@
 
     goto :goto_1
 
-    .line 992
+    .line 1103
     :cond_4
     const/4 v12, 0x0
 
@@ -8241,11 +10489,11 @@
 
     invoke-direct/range {v8 .. v13}, Lcom/termux/app/ux/UxFilesView;->showState(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 995
+    .line 1106
     :goto_1
     return-void
 
-    .line 997
+    .line 1108
     :cond_5
     iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->stateBox:Landroid/widget/LinearLayout;
 
@@ -8253,19 +10501,19 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 998
+    .line 1109
     iget-object v0, v8, Lcom/termux/app/ux/UxFilesView;->list:Landroid/widget/ListView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setVisibility(I)V
 
-    .line 999
+    .line 1110
     return-void
 .end method
 
 .method private static withAlpha(II)I
     .locals 1
 
-    .line 1941
+    .line 2409
     const v0, 0xffffff
 
     and-int/2addr p0, v0
@@ -8284,7 +10532,7 @@
 .method public onBackPressed()Z
     .locals 3
 
-    .line 212
+    .line 229
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->ftp:Lcom/termux/app/ux/UxFtpBrowser;
 
     const/4 v1, 0x1
@@ -8299,15 +10547,15 @@
 
     if-eqz v0, :cond_0
 
-    .line 213
+    .line 230
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->ftp:Lcom/termux/app/ux/UxFtpBrowser;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxFtpBrowser;->onBackPressed()Z
 
-    .line 214
+    .line 231
     return v1
 
-    .line 216
+    .line 233
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->editor:Lcom/termux/app/ux/UxTextEditor;
 
@@ -8321,15 +10569,15 @@
 
     if-eqz v0, :cond_1
 
-    .line 217
+    .line 234
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->editor:Lcom/termux/app/ux/UxTextEditor;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxTextEditor;->attemptClose()V
 
-    .line 218
+    .line 235
     return v1
 
-    .line 220
+    .line 237
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->query:Ljava/lang/String;
 
@@ -8339,17 +10587,17 @@
 
     if-lez v0, :cond_2
 
-    .line 221
+    .line 238
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->searchBox:Landroid/widget/EditText;
 
     const-string v2, ""
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 222
+    .line 239
     return v1
 
-    .line 224
+    .line 241
     :cond_2
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->canGoUp()Z
 
@@ -8357,7 +10605,7 @@
 
     if-eqz v0, :cond_3
 
-    .line 225
+    .line 242
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
     invoke-virtual {v0}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -8366,10 +10614,10 @@
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->navigateTo(Ljava/io/File;)V
 
-    .line 226
+    .line 243
     return v1
 
-    .line 228
+    .line 245
     :cond_3
     const/4 v0, 0x0
 
@@ -8379,10 +10627,10 @@
 .method public onCreate(Landroid/content/Context;Landroid/view/ViewGroup;)V
     .locals 2
 
-    .line 189
+    .line 206
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->buildUi()V
 
-    .line 190
+    .line 207
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     new-instance v0, Landroid/view/ViewGroup$LayoutParams;
@@ -8393,95 +10641,95 @@
 
     invoke-virtual {p2, p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 191
+    .line 208
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView;->shell:Landroid/widget/LinearLayout;
 
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView;->root:Landroid/view/View;
 
-    .line 192
+    .line 209
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 193
+    .line 210
     return-void
 .end method
 
 .method public onHide()V
     .locals 0
 
-    .line 208
+    .line 225
     return-void
 .end method
 
 .method public onShow()V
     .locals 2
 
-    .line 197
+    .line 214
     iget-boolean v0, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
-    .line 198
+    .line 215
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->resolveTheme()V
 
-    .line 199
+    .line 216
     iget-boolean v1, p0, Lcom/termux/app/ux/UxFilesView;->dark:Z
 
     if-eq v0, v1, :cond_0
 
-    .line 200
+    .line 217
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->rebuild()V
 
-    .line 201
+    .line 218
     return-void
 
-    .line 203
+    .line 220
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 204
+    .line 221
     return-void
 .end method
 
 .method public openStorageNow()V
     .locals 1
 
-    .line 233
+    .line 250
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/termux/app/ux/UxFilesView;->rootMode:I
 
-    .line 234
+    .line 251
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxFilesView;->rootDirFor(I)Ljava/io/File;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
-    .line 235
+    .line 252
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView;->rootDir:Ljava/io/File;
 
     iput-object v0, p0, Lcom/termux/app/ux/UxFilesView;->currentDir:Ljava/io/File;
 
-    .line 236
+    .line 253
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->savePrefs()V
 
-    .line 237
+    .line 254
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderTabs()V
 
-    .line 238
+    .line 255
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->renderCrumbs()V
 
-    .line 239
+    .line 256
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 240
+    .line 257
     return-void
 .end method
 
 .method public refresh()V
     .locals 0
 
-    .line 244
+    .line 261
     invoke-direct {p0}, Lcom/termux/app/ux/UxFilesView;->load()V
 
-    .line 245
+    .line 262
     return-void
 .end method

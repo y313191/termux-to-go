@@ -2,6 +2,7 @@ package com.termux.app.ux;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -40,14 +41,18 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.text.Collator;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Files tab: modern local file browser on top of the Termux home directory and
@@ -67,19 +72,19 @@ import java.util.Locale;
 public class UxFilesView extends UxBasePage {
 
     // ---------------------------------------------------------------- palette
-    private static final int F_PAGE_DARK = 0xFF121316;
-    private static final int F_PAGE_LIGHT = 0xFFF7F8FA;
-    private static final int F_CARD_DARK = 0xFF1C1E22;
-    private static final int F_CARD_LIGHT = 0xFFFFFFFF;
-    private static final int F_STROKE_DARK = 0xFF2A2D33;
-    private static final int F_STROKE_LIGHT = 0xFFE9EBEF;
-    private static final int F_TEXT_DARK = 0xFFE6E8EA;
-    private static final int F_TEXT_LIGHT = 0xFF16181D;
-    private static final int F_DIM_DARK = 0xFF9AA0AA;
-    private static final int F_DIM_LIGHT = 0xFF7C8698;
-    private static final int F_INPUT_DARK = 0xFF23262B;
-    private static final int F_INPUT_LIGHT = 0xFFEFF1F5;
-    private static final int F_ACCENT = 0xFF3D7EFF;
+    private static final int F_PAGE_DARK = UxTokens.BG;
+    private static final int F_PAGE_LIGHT = UxTokens.BG;
+    private static final int F_CARD_DARK = UxTokens.SURFACE;
+    private static final int F_CARD_LIGHT = UxTokens.SURFACE;
+    private static final int F_STROKE_DARK = UxTokens.BORDER;
+    private static final int F_STROKE_LIGHT = UxTokens.BORDER;
+    private static final int F_TEXT_DARK = UxTokens.INK;
+    private static final int F_TEXT_LIGHT = UxTokens.INK;
+    private static final int F_DIM_DARK = UxTokens.MUTED;
+    private static final int F_DIM_LIGHT = UxTokens.MUTED;
+    private static final int F_INPUT_DARK = UxTokens.SURFACE_2;
+    private static final int F_INPUT_LIGHT = UxTokens.SURFACE_2;
+    private static final int F_ACCENT = UxTokens.INK;
 
     private static final String PREFS = "uxfiles";
     private static final String K_SORT = "sort_key";
@@ -121,6 +126,14 @@ public class UxFilesView extends UxBasePage {
     private long freeBytes = -1;
     private int hiddenCount = 0;
 
+    /** Copy/move clipboard. Kept in memory: a paste may cross the two roots. */
+    private final List<File> clipSources = new ArrayList<File>();
+    private boolean clipMove;
+
+    /** Multi-select: paths (not Entry objects) survive filtering and reloads. */
+    private boolean multiMode;
+    private final Set<String> selectedPaths = new LinkedHashSet<String>();
+
     private boolean dark;
     private int pageBg;
     private int cardBg;
@@ -137,7 +150,11 @@ public class UxFilesView extends UxBasePage {
     private final TextView[] tabs = new TextView[3];
     private HorizontalScrollView crumbScroll;
     private LinearLayout crumbRow;
+    private LinearLayout crumbBar;
     private Glyph upBtn;
+    private TextView pasteBtn;
+    private LinearLayout selBar;
+    private TextView selCount;
     private EditText searchBox;
     private Glyph clearBtn;
     private TextView statLine;
@@ -247,8 +264,8 @@ public class UxFilesView extends UxBasePage {
     // ---------------------------------------------------------------- palettes
 
     private boolean systemDark() {
-        return (act.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
+        // Light-only palette: the monochrome system has no dark variant.
+        return false;
     }
 
     private int themeColor(String attrName, int fallback) {
@@ -412,9 +429,10 @@ public class UxFilesView extends UxBasePage {
         col.setOrientation(LinearLayout.VERTICAL);
         TextView title = new TextView(act);
         title.setText("文件");
-        title.setTextSize(24f);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        title.setTextColor(textMain);
+        title.setTextSize(UxTokens.FS_H1);
+        title.setTypeface(UxTokens.titleFace());
+        title.setLetterSpacing(-0.01f);
+        title.setTextColor(UxTokens.INK);
         title.setIncludeFontPadding(false);
         col.addView(title);
 
@@ -458,9 +476,10 @@ public class UxFilesView extends UxBasePage {
 
     private View roundIcon(View content, View.OnClickListener click) {
         FrameLayout box = new FrameLayout(act);
-        GradientDrawable bg = round(cardBg, 12, 1, stroke);
-        int rippleColor = (accent & 0x00FFFFFF) | 0x33000000;
+        GradientDrawable bg = round(UxTokens.SURFACE, UxTokens.RADIUS_CTL, 1, UxTokens.BORDER);
+        int rippleColor = 0x14000000;
         box.setBackground(new RippleDrawable(ColorStateList.valueOf(rippleColor), bg, null));
+        box.setElevation(dp(1));
         box.addView(content, new FrameLayout.LayoutParams(-1, -1));
         box.setOnClickListener(click);
         box.setClickable(true);
@@ -479,7 +498,7 @@ public class UxFilesView extends UxBasePage {
         tabBar = new LinearLayout(act);
         tabBar.setOrientation(LinearLayout.HORIZONTAL);
         tabBar.setPadding(dp(4), dp(4), dp(4), dp(4));
-        tabBar.setBackground(round(inputBg, 14, 0, 0));
+        tabBar.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_PILL, 0, 0));
         tabBar.setTag("ux_files_tabs");
 
         String[] names = {"主目录", "内部存储", "FTP 连接"};
@@ -513,18 +532,17 @@ public class UxFilesView extends UxBasePage {
                 continue;
             }
             boolean on = i == selected;
-            t.setTextColor(on ? accent : withAlpha(textDim, 0xF0));
-            t.setTypeface(Typeface.create("sans-serif", on ? Typeface.BOLD : Typeface.NORMAL));
+            t.setTextColor(on ? UxTokens.ON_INK : UxTokens.MUTED);
+            t.setTypeface(on ? UxTokens.titleFace() : UxTokens.bodyFace());
             GradientDrawable bg;
             if (on) {
-                bg = round(cardBg, 11, 1, withAlpha(stroke, 0xFF));
+                bg = UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL);
             } else {
                 bg = new GradientDrawable();
                 bg.setColor(Color.TRANSPARENT);
-                bg.setCornerRadius(dp(11));
+                bg.setCornerRadius(dp(999));
             }
-            int ripple = on ? (accent & 0x00FFFFFF) | 0x1A000000
-                    : (accent & 0x00FFFFFF) | 0x22000000;
+            int ripple = on ? 0x22FFFFFF : 0x14000000;
             t.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), bg, null));
         }
     }
@@ -567,6 +585,7 @@ public class UxFilesView extends UxBasePage {
 
     private void addCrumbs() {
         LinearLayout row = new LinearLayout(act);
+        crumbBar = row;
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(16), dp(12), dp(16), 0);
@@ -595,7 +614,88 @@ public class UxFilesView extends UxBasePage {
         crumbScroll.addView(crumbRow, new FrameLayout.LayoutParams(-2, -2));
         row.addView(crumbScroll, new LinearLayout.LayoutParams(0, -2, 1f));
 
+        // Paste target is always "the folder you are currently looking at", so copying
+        // between 主目录 and 内部存储 is just: copy → switch tab → navigate → paste.
+        pasteBtn = new TextView(act);
+        pasteBtn.setText("粘贴");
+        pasteBtn.setTextSize(12f);
+        pasteBtn.setTypeface(UxTokens.titleFace());
+        pasteBtn.setTextColor(UxTokens.ON_INK);
+        pasteBtn.setGravity(Gravity.CENTER);
+        pasteBtn.setSingleLine(true);
+        pasteBtn.setIncludeFontPadding(false);
+        pasteBtn.setPadding(dp(14), dp(9), dp(14), dp(9));
+        pasteBtn.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22FFFFFF),
+                UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL), null));
+        pasteBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                confirmPaste();
+            }
+        });
+        row.addView(pasteBtn, lp(-2, dp(34), dp(8), 0, 0, 0));
+        renderClipboard();
+
         shell.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        addSelectionBar();
+    }
+
+    /** The action bar that replaces the breadcrumb while multi-select is on. */
+    private void addSelectionBar() {
+        selBar = new LinearLayout(act);
+        selBar.setOrientation(LinearLayout.HORIZONTAL);
+        selBar.setGravity(Gravity.CENTER_VERTICAL);
+        selBar.setPadding(dp(16), dp(10), dp(16), dp(2));
+        selBar.setVisibility(View.GONE);
+
+        selCount = new TextView(act);
+        selCount.setTextSize(12f);
+        selCount.setTextColor(UxTokens.INK);
+        selCount.setTypeface(UxTokens.titleFace());
+        selCount.setSingleLine(true);
+        selBar.addView(selCount, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        selBar.addView(selAction("全选", new View.OnClickListener() {
+            public void onClick(View v) {
+                selectAll();
+            }
+        }));
+        selBar.addView(selAction("复制", new View.OnClickListener() {
+            public void onClick(View v) {
+                copySelected(false);
+            }
+        }));
+        selBar.addView(selAction("移动", new View.OnClickListener() {
+            public void onClick(View v) {
+                copySelected(true);
+            }
+        }));
+        selBar.addView(selAction("删除", new View.OnClickListener() {
+            public void onClick(View v) {
+                confirmDeleteSelected();
+            }
+        }));
+        selBar.addView(selAction("退出", new View.OnClickListener() {
+            public void onClick(View v) {
+                setMultiMode(false);
+            }
+        }));
+        shell.addView(selBar, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private TextView selAction(String label, View.OnClickListener click) {
+        TextView t = new TextView(act);
+        t.setText(label);
+        t.setTextSize(11.5f);
+        t.setTypeface(UxTokens.titleFace());
+        t.setTextColor(UxTokens.INK);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setIncludeFontPadding(false);
+        t.setPadding(dp(11), dp(8), dp(11), dp(8));
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(0x14000000),
+                UxTokens.outline(act, UxTokens.RADIUS_PILL), null));
+        t.setOnClickListener(click);
+        return t;
     }
 
     private void addSearch() {
@@ -603,7 +703,8 @@ public class UxFilesView extends UxBasePage {
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
         pill.setPadding(dp(12), 0, dp(6), 0);
-        pill.setBackground(round(inputBg, 13, 0, 0));
+        pill.setBackground(round(UxTokens.SURFACE, UxTokens.RADIUS_PILL, 1, UxTokens.BORDER));
+        pill.setElevation(dp(1));
 
         View lens = new Glyph(act, Glyph.SEARCH, textDim);
         pill.addView(lens, lp(dp(16), dp(16), 0, 0, dp(8), 0));
@@ -668,12 +769,22 @@ public class UxFilesView extends UxBasePage {
         list.setPadding(dp(10), dp(2), dp(10), dp(26));
         list.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
             public void onItemClick(android.widget.AdapterView<?> parent, View view, int pos, long id) {
-                openEntry((Entry) shown.get(pos));
+                Entry e = (Entry) shown.get(pos);
+                if (multiMode) {
+                    toggleSelected(e);
+                } else {
+                    openEntry(e);
+                }
             }
         });
         list.setOnItemLongClickListener(new android.widget.AdapterView.OnItemLongClickListener() {
             public boolean onItemLongClick(android.widget.AdapterView<?> parent, View view, int pos, long id) {
-                EntryMenu((Entry) shown.get(pos));
+                Entry e = (Entry) shown.get(pos);
+                if (multiMode) {
+                    toggleSelected(e);
+                } else {
+                    EntryMenu(e);
+                }
                 return true;
             }
         });
@@ -719,9 +830,10 @@ public class UxFilesView extends UxBasePage {
         stateBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         stateBtn.setTextColor(Color.WHITE);
         stateBtn.setGravity(Gravity.CENTER);
-        stateBtn.setPadding(dp(20), dp(10), dp(20), dp(10));
-        GradientDrawable b = round(accent, 12, 0, 0);
-        stateBtn.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), b, null));
+        stateBtn.setPadding(dp(22), dp(11), dp(22), dp(11));
+        GradientDrawable b = UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL);
+        stateBtn.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22FFFFFF), b, null));
+        stateBtn.setElevation(dp(2));
         stateBtn.setVisibility(View.GONE);
         stateBox.addView(stateBtn, lp(-2, -2, 0, 16, 0, 0));
     }
@@ -771,9 +883,8 @@ public class UxFilesView extends UxBasePage {
             seg.setEllipsize(android.text.TextUtils.TruncateAt.END);
             seg.setMaxWidth(dp(150));
             seg.setPadding(dp(8), dp(6), dp(8), dp(6));
-            seg.setTextColor(last ? accent : textMain);
-            seg.setTypeface(Typeface.create("sans-serif",
-                    last ? Typeface.BOLD : Typeface.NORMAL));
+            seg.setTextColor(last ? UxTokens.INK : UxTokens.MUTED);
+            seg.setTypeface(last ? UxTokens.titleFace() : UxTokens.bodyFace());
             if (!last) {
                 seg.setBackground(new RippleDrawable(ColorStateList.valueOf((accent & 0x00FFFFFF) | 0x22000000),
                         round(cardBg, 8, 0, 0), null));
@@ -1123,10 +1234,13 @@ public class UxFilesView extends UxBasePage {
         if (isText) {
             items.add("编辑文本");
         }
+        items.add("复制");
+        items.add("移动");
         items.add("重命名");
         items.add("复制路径");
         items.add("权限");
         items.add("详情");
+        items.add("多选");
         if (!e.dir) {
             items.add("在终端打开");
         }
@@ -1136,65 +1250,423 @@ public class UxFilesView extends UxBasePage {
                 .setTitle(e.name)
                 .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
-                        handleMenu(e, which, isText);
+                        handleMenu(e, items.get(which), isText);
                     }
                 })
                 .setNegativeButton("取消", null)
                 .show();
     }
 
-    private void handleMenu(Entry e, int index, boolean isText) {
-        // keep the index mapping in sync with EntryMenu()
-        int i = 0;
-        if (index == i++) {
+    /**
+     * Dispatch by the label itself, not by index: the menu is conditional
+     * (文件 / 文本 / 文件夹各少几项), and an index-based mapping silently drifts
+     * every time an item is inserted.
+     */
+    private void handleMenu(Entry e, String action, boolean isText) {
+        if ("打开".equals(action)) {
             openEntry(e);
-            return;
-        }
-        if (!e.dir) {
-            if (index == i++) {
-                openWithSystem(e.file, "*/*");
-                return;
-            }
-        }
-        if (isText) {
-            if (index == i++) {
-                openEditor(e.file);
-                return;
-            }
-        }
-        if (index == i++) {
+        } else if ("用其他应用打开".equals(action)) {
+            openWithSystem(e.file, "*/*");
+        } else if ("编辑文本".equals(action)) {
+            openEditor(e.file);
+        } else if ("复制".equals(action)) {
+            setClipboard(e, false);
+        } else if ("移动".equals(action)) {
+            setClipboard(e, true);
+        } else if ("重命名".equals(action)) {
             rename(e);
-            return;
-        }
-        if (index == i++) {
+        } else if ("复制路径".equals(action)) {
             try {
                 activity.copyToClipboard(e.file.getAbsolutePath());
                 toast("已复制路径");
             } catch (Throwable t) {
                 toast(e.file.getAbsolutePath());
             }
-            return;
-        }
-        if (index == i++) {
+        } else if ("权限".equals(action)) {
             permissions(e.file);
-            return;
-        }
-        if (index == i++) {
+        } else if ("详情".equals(action)) {
             details(e.file);
+        } else if ("多选".equals(action)) {
+            setMultiMode(true);
+            toggleSelected(e);
+        } else if ("在终端打开".equals(action)) {
+            try {
+                activity.openTerminalAt(e.file.getParentFile());
+            } catch (Throwable t) {
+                toast("无法打开终端");
+            }
+        } else if ("删除".equals(action)) {
+            confirmDelete(e);
+        }
+    }
+
+    // ------------------------------------------------------------ copy / move
+
+    // ------------------------------------------------------------ multi-select
+
+    private void setMultiMode(boolean on) {
+        multiMode = on;
+        if (!on) {
+            selectedPaths.clear();
+        }
+        if (crumbBar != null) {
+            crumbBar.setVisibility(on ? View.GONE : View.VISIBLE);
+        }
+        if (selBar != null) {
+            selBar.setVisibility(on ? View.VISIBLE : View.GONE);
+        }
+        if (searchBox != null) {
+            searchBox.setEnabled(!on);
+        }
+        updateSelCount();
+        adapter.notifyDataSetChanged();
+    }
+
+    private void updateSelCount() {
+        if (selCount != null) {
+            selCount.setText("已选 " + selectedPaths.size() + " 项");
+        }
+    }
+
+    private static String pathOf(File f) {
+        try {
+            return f.getCanonicalPath();
+        } catch (Throwable t) {
+            return f.getAbsolutePath();
+        }
+    }
+
+    private boolean isSelected(Entry e) {
+        return selectedPaths.contains(pathOf(e.file));
+    }
+
+    private void toggleSelected(Entry e) {
+        String p = pathOf(e.file);
+        if (!selectedPaths.remove(p)) {
+            selectedPaths.add(p);
+        }
+        updateSelCount();
+        adapter.notifyDataSetChanged();
+    }
+
+    private void selectAll() {
+        for (Entry e : shown) {
+            selectedPaths.add(pathOf(e.file));
+        }
+        updateSelCount();
+        adapter.notifyDataSetChanged();
+    }
+
+    private List<File> selectedFiles() {
+        List<File> out = new ArrayList<File>();
+        for (String p : selectedPaths) {
+            out.add(new File(p));
+        }
+        return out;
+    }
+
+    private void copySelected(boolean move) {
+        List<File> picked = selectedFiles();
+        if (picked.isEmpty()) {
+            toast("还没有选中任何项目");
             return;
         }
-        if (!e.dir) {
-            if (index == i++) {
-                try {
-                    activity.openTerminalAt(e.file.getParentFile());
-                } catch (Throwable t) {
-                    toast("无法打开终端");
+        clipSources.clear();
+        clipSources.addAll(picked);
+        clipMove = move;
+        renderClipboard();
+        setMultiMode(false);
+        toast((move ? "已选择移动 " : "已选择复制 ") + picked.size()
+                + " 项，到目标文件夹点「粘贴」");
+    }
+
+    private void confirmDeleteSelected() {
+        final List<File> picked = selectedFiles();
+        if (picked.isEmpty()) {
+            toast("还没有选中任何项目");
+            return;
+        }
+        new AlertDialog.Builder(act)
+                .setTitle("删除 " + picked.size() + " 项？")
+                .setMessage("选中的文件和文件夹会被永久删除，无法恢复。")
+                .setPositiveButton("删除", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        deleteSelected(picked);
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void deleteSelected(final List<File> picked) {
+        final ProgressDialog pd = new ProgressDialog(act);
+        pd.setMessage("正在删除…");
+        pd.setCancelable(false);
+        pd.show();
+        new Thread(new Runnable() {
+            public void run() {
+                final int[] done = {0};
+                for (File f : picked) {
+                    try {
+                        if (f.isDirectory() ? deleteRecursive(f) : f.delete()) {
+                            done[0]++;
+                        }
+                    } catch (Throwable ignored) {
+                    }
                 }
+                main.post(new Runnable() {
+                    public void run() {
+                        try {
+                            pd.dismiss();
+                        } catch (Throwable ignored) {
+                        }
+                        toast("已删除 " + done[0] + " / " + picked.size() + " 项");
+                        setMultiMode(false);
+                        load();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    // ------------------------------------------------------------ copy / move
+
+    private void setClipboard(Entry e, boolean move) {
+        clipSources.clear();
+        clipSources.add(e.file);
+        clipMove = move;
+        renderClipboard();
+        toast((move ? "已选择移动「" : "已选择复制「") + e.name + "」，到目标文件夹点「粘贴」");
+    }
+
+    private void clearClipboard() {
+        clipSources.clear();
+        clipMove = false;
+        renderClipboard();
+    }
+
+    private void renderClipboard() {
+        if (pasteBtn == null) {
+            return;
+        }
+        pasteBtn.setVisibility(clipSources.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    private void confirmPaste() {
+        final List<File> sources = topLevelSources(clipSources);
+        if (sources.isEmpty()) {
+            toast("没有待粘贴的内容");
+            return;
+        }
+        for (File src : sources) {
+            if (!src.exists()) {
+                toast("源文件已不存在");
+                clearClipboard();
                 return;
             }
         }
-        if (index == i) {
-            confirmDelete(e);
+        final File dir = currentDir;
+        if (dir == null || !dir.isDirectory()) {
+            toast("目标文件夹不可用");
+            return;
+        }
+        if (clipMove) {
+            for (File src : sources) {
+                if (isUnder(dir, src)) {
+                    toast("不能把文件夹移动进它自己");
+                    return;
+                }
+            }
+        }
+
+        String body;
+        if (sources.size() == 1) {
+            File src = sources.get(0);
+            body = "「" + src.getName() + "」" + (clipMove ? " 移动至 " : " 复制至 ") + dir.getAbsolutePath();
+            String name = uniqueName(dir, src.getName());
+            if (!name.equals(src.getName())) {
+                body += "\n同名，将改名为「" + name + "」";
+            }
+        } else {
+            body = sources.size() + " 项" + (clipMove ? " 移动至 " : " 复制至 ") + dir.getAbsolutePath();
+            int clash = 0;
+            for (File src : sources) {
+                if (!uniqueName(dir, src.getName()).equals(src.getName())) {
+                    clash++;
+                }
+            }
+            if (clash > 0) {
+                body += "\n其中 " + clash + " 项同名，将自动改名";
+            }
+        }
+        final boolean move = clipMove;
+        new AlertDialog.Builder(act)
+                .setTitle(move ? "移动到此" : "复制到此")
+                .setMessage(body)
+                .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        performPaste(sources, dir, move);
+                    }
+                })
+                .setNeutralButton("清空剪贴板", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        clearClipboard();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    /** A selected folder plus one of its children would paste the child twice. */
+    private static List<File> topLevelSources(List<File> files) {
+        List<File> out = new ArrayList<File>();
+        for (File f : files) {
+            boolean nested = false;
+            for (File other : files) {
+                if (other != f && isUnder(f, other)) {
+                    nested = true;
+                    break;
+                }
+            }
+            if (!nested) {
+                out.add(f);
+            }
+        }
+        return out;
+    }
+
+    /** True when {@code child} is {@code parent} or sits somewhere under it. */
+    private static boolean isUnder(File child, File parent) {
+        try {
+            String c = child.getCanonicalPath();
+            String p = parent.getCanonicalPath();
+            return c.equals(p) || c.startsWith(p + File.separator);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Never overwrite: append " (2)", " (3)" before the extension when needed. */
+    private static String uniqueName(File dir, String name) {
+        if (!new File(dir, name).exists()) {
+            return name;
+        }
+        int dot = name.lastIndexOf('.');
+        String base = dot > 0 ? name.substring(0, dot) : name;
+        String ext = dot > 0 ? name.substring(dot) : "";
+        for (int i = 2; i < 1000; i++) {
+            String candidate = base + " (" + i + ")" + ext;
+            if (!new File(dir, candidate).exists()) {
+                return candidate;
+            }
+        }
+        return name + " (" + System.currentTimeMillis() + ")";
+    }
+
+    private void performPaste(final List<File> sources, final File dir, final boolean move) {
+        final ProgressDialog pd = new ProgressDialog(act);
+        pd.setMessage("正在" + (move ? "移动" : "复制") + " 1/" + sources.size() + "…");
+        pd.setCancelable(false);
+        pd.show();
+        new Thread(new Runnable() {
+            public void run() {
+                final int[] done = {0, 0, 0}; // ok · failed · copied-but-source-left
+                for (final File src : sources) {
+                    final File dest = new File(dir, uniqueName(dir, src.getName()));
+                    int r = 0;
+                    try {
+                        if (move) {
+                            r = src.renameTo(dest) ? 1 : 0;
+                            if (r == 0 && copyRecursive(src, dest)) {
+                                r = deleteRecursive(src) ? 1 : 3;
+                            }
+                        } else {
+                            r = copyRecursive(src, dest) ? 1 : 0;
+                        }
+                    } catch (Throwable t) {
+                        r = 0;
+                    }
+                    if (r == 1) {
+                        done[0]++;
+                    } else if (r == 3) {
+                        done[2]++;
+                    } else {
+                        done[1]++;
+                    }
+                    final int n = done[0] + done[1] + done[2];
+                    main.post(new Runnable() {
+                        public void run() {
+                            pd.setMessage("正在" + (move ? "移动" : "复制")
+                                    + " " + (n + 1) + "/" + sources.size() + "…");
+                        }
+                    });
+                }
+                main.post(new Runnable() {
+                    public void run() {
+                        try {
+                            pd.dismiss();
+                        } catch (Throwable ignored) {
+                        }
+                        String verb = move ? "已移动 " : "已复制 ";
+                        if (done[1] > 0 || done[2] > 0) {
+                            toast(verb + done[0] + " 项，失败 " + done[1] + " 项"
+                                    + (done[2] > 0 ? "，另有 " + done[2] + " 项原文件未能删除" : ""));
+                        } else {
+                            toast(verb + done[0] + " 项");
+                        }
+                        if (move) {
+                            clearClipboard();
+                        }
+                        load();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private static boolean copyRecursive(File src, File dest) {
+        if (src.isDirectory()) {
+            if (!dest.exists() && !dest.mkdirs()) {
+                return false;
+            }
+            File[] kids = src.listFiles();
+            if (kids == null) {
+                return false;
+            }
+            for (File kid : kids) {
+                if (!copyRecursive(kid, new File(dest, kid.getName()))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        // fifo / socket / device nodes have no useful byte stream to copy
+        if (!src.isFile()) {
+            return true;
+        }
+        FileInputStream in = null;
+        FileOutputStream out = null;
+        try {
+            in = new FileInputStream(src);
+            out = new FileOutputStream(dest);
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+            }
+            out.flush();
+            return true;
+        } catch (Throwable t) {
+            return false;
+        } finally {
+            try {
+                if (out != null) out.close();
+            } catch (Throwable ignored) {
+            }
+            try {
+                if (in != null) in.close();
+            } catch (Throwable ignored) {
+            }
         }
     }
 
@@ -1430,15 +1902,19 @@ public class UxFilesView extends UxBasePage {
     private void paintChips(TextView[] chips, int selected) {
         for (int i = 0; i < chips.length; i++) {
             boolean on = i == selected;
-            chips[i].setTextColor(on ? Color.WHITE : textMain);
-            GradientDrawable bg = round(on ? accent : inputBg, 10, 0, 0);
+            chips[i].setTextColor(on ? UxTokens.ON_INK : UxTokens.INK);
+            chips[i].setTypeface(on ? UxTokens.titleFace() : UxTokens.bodyFace());
+            GradientDrawable bg = on
+                    ? UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL)
+                    : UxTokens.solid(act, UxTokens.SURFACE_2, UxTokens.RADIUS_PILL);
             chips[i].setBackground(new RippleDrawable(
-                    ColorStateList.valueOf(on ? 0x33FFFFFF : (accent & 0x00FFFFFF) | 0x22000000), bg, null));
+                    ColorStateList.valueOf(on ? 0x22FFFFFF : 0x14000000), bg, null));
         }
     }
 
     private void overflowMenu() {
         final List<String> items = new ArrayList<String>();
+        items.add("多选");
         items.add("排序方式");
         items.add(showHidden ? "隐藏隐藏文件" : "显示隐藏文件");
         items.add("复制当前路径");
@@ -1446,30 +1922,28 @@ public class UxFilesView extends UxBasePage {
         new AlertDialog.Builder(act)
                 .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
-                        switch (which) {
-                            case 0:
-                                sortDialog();
-                                break;
-                            case 1:
-                                showHidden = !showHidden;
-                                savePrefs();
-                                applyFilter(true);
-                                break;
-                            case 2:
-                                if (currentDir == null) {
-                                    toast("当前没有打开的目录");
-                                } else {
-                                    try {
-                                        activity.copyToClipboard(currentDir.getAbsolutePath());
-                                        toast("已复制路径");
-                                    } catch (Throwable t) {
-                                        toast(currentDir.getAbsolutePath());
-                                    }
+                        String action = items.get(which);
+                        if ("多选".equals(action)) {
+                            setMultiMode(true);
+                        } else if ("排序方式".equals(action)) {
+                            sortDialog();
+                        } else if ("隐藏隐藏文件".equals(action) || "显示隐藏文件".equals(action)) {
+                            showHidden = !showHidden;
+                            savePrefs();
+                            applyFilter(true);
+                        } else if ("复制当前路径".equals(action)) {
+                            if (currentDir == null) {
+                                toast("当前没有打开的目录");
+                            } else {
+                                try {
+                                    activity.copyToClipboard(currentDir.getAbsolutePath());
+                                    toast("已复制路径");
+                                } catch (Throwable t) {
+                                    toast(currentDir.getAbsolutePath());
                                 }
-                                break;
-                            default:
-                                requestStorage();
-                                break;
+                            }
+                        } else {
+                            requestStorage();
                         }
                     }
                 })
@@ -1524,8 +1998,15 @@ public class UxFilesView extends UxBasePage {
                 row = new LinearLayout(act);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(dp(10), dp(9), dp(8), dp(9));
+                row.setPadding(dp(12), dp(12), dp(10), dp(12));
                 h = new Holder();
+
+                h.check = new TextView(act);
+                h.check.setTextSize(18f);
+                h.check.setGravity(Gravity.CENTER);
+                h.check.setIncludeFontPadding(false);
+                h.check.setVisibility(View.GONE);
+                row.addView(h.check, new LinearLayout.LayoutParams(dp(24), dp(24)));
 
                 h.badge = new FrameLayout(act);
                 Glyph icon = new Glyph(act, Glyph.FILE, accent);
@@ -1537,8 +2018,8 @@ public class UxFilesView extends UxBasePage {
                 LinearLayout col = new LinearLayout(act);
                 col.setOrientation(LinearLayout.VERTICAL);
                 h.name = new TextView(act);
-                h.name.setTextSize(14.5f);
-                h.name.setTextColor(textMain);
+                h.name.setTextSize(15f);
+                h.name.setTextColor(UxTokens.INK);
                 h.name.setSingleLine(true);
                 h.name.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
                 h.name.setIncludeFontPadding(false);
@@ -1571,24 +2052,30 @@ public class UxFilesView extends UxBasePage {
             }
 
             final Entry e = shown.get(pos);
+            final boolean picked = multiMode && isSelected(e);
             int color = kindColor(e.kind);
-            h.badge.setBackground(round(withAlpha(color, dark ? 0x2E : 0x1F), 12, 0, 0));
+            h.check.setVisibility(multiMode ? View.VISIBLE : View.GONE);
+            h.check.setText(picked ? "●" : "○");
+            h.check.setTextColor(picked ? UxTokens.INK : UxTokens.MUTED);
+            h.badge.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_CTL, 0, 0));
             h.icon.setKind("dir".equals(e.kind) ? Glyph.FOLDER : Glyph.FILE);
             h.icon.setGlyphColor(color);
             h.name.setText(e.name);
             h.meta.setText(metaOf(e));
-            h.chevron.setVisibility(e.dir ? View.VISIBLE : View.GONE);
-            h.more.setVisibility(e.dir ? View.GONE : View.VISIBLE);
+            h.chevron.setVisibility(e.dir && !multiMode ? View.VISIBLE : View.GONE);
+            h.more.setVisibility(!e.dir && !multiMode ? View.VISIBLE : View.GONE);
             h.more.setTag(e);
             h.name.setTextColor(textMain);
             row.setBackground(new RippleDrawable(
                     ColorStateList.valueOf((accent & 0x00FFFFFF) | (dark ? 0x2A000000 : 0x1A000000)),
-                    round(cardBg, 13, 1, stroke), null));
+                    round(picked ? UxTokens.SURFACE_2 : cardBg, 13, 1,
+                            picked ? UxTokens.MUTED : stroke), null));
             return row;
         }
     }
 
     static final class Holder {
+        TextView check;
         FrameLayout badge;
         Glyph icon;
         TextView name;
@@ -1715,7 +2202,8 @@ public class UxFilesView extends UxBasePage {
         }
 
         private void drawGlyph(Canvas canvas, float s) {
-            strokePaint.setStrokeWidth(Math.max(1.4f, s * 0.11f));
+            float dens = getResources().getDisplayMetrics().density;
+            strokePaint.setStrokeWidth(Math.max(1.4f * dens, s * 0.062f));
             switch (kind) {
                 case SEARCH:
                     canvas.drawCircle(s * 0.44f, s * 0.44f, s * 0.27f, strokePaint);
@@ -1737,7 +2225,8 @@ public class UxFilesView extends UxBasePage {
                     canvas.drawLine(s * 0.5f, s * 0.40f, s * 0.5f, s * 0.82f, strokePaint);
                     break;
                 case SORT:
-                    strokePaint.setStrokeWidth(Math.max(1.6f, s * 0.12f));
+                    float dens2 = getResources().getDisplayMetrics().density;
+                    strokePaint.setStrokeWidth(Math.max(1.4f * dens2, s * 0.062f));
                     canvas.drawLine(s * 0.18f, s * 0.30f, s * 0.86f, s * 0.30f, strokePaint);
                     canvas.drawLine(s * 0.18f, s * 0.52f, s * 0.64f, s * 0.52f, strokePaint);
                     canvas.drawLine(s * 0.18f, s * 0.74f, s * 0.44f, s * 0.74f, strokePaint);
@@ -1895,30 +2384,9 @@ public class UxFilesView extends UxBasePage {
         return "*/*";
     }
 
-    /** Accent colour per file kind, tuned for both light and dark palettes. */
+    /** File kind tint: ink for folders, muted grey for everything else. */
     private int kindColor(String kind) {
-        if ("dir".equals(kind)) {
-            return dark ? 0xFF7FB0FF : 0xFF3D7EFF;
-        }
-        if ("image".equals(kind)) {
-            return dark ? 0xFF5FD07A : 0xFF2FA84F;
-        }
-        if ("video".equals(kind)) {
-            return dark ? 0xFFC08BFF : 0xFF8B45D6;
-        }
-        if ("music".equals(kind)) {
-            return dark ? 0xFFFF8FB4 : 0xFFD6457B;
-        }
-        if ("text".equals(kind)) {
-            return dark ? 0xFFB3BECD : 0xFF6B7686;
-        }
-        if ("code".equals(kind)) {
-            return dark ? 0xFF5AD1DC : 0xFF1C9AA6;
-        }
-        if ("archive".equals(kind)) {
-            return dark ? 0xFFFFC061 : 0xFFCC8420;
-        }
-        return dark ? 0xFF9AA0AA : 0xFF7C8698;
+        return "dir".equals(kind) ? UxTokens.INK : UxTokens.MUTED;
     }
 
     private String safeSymbolic(File f) {

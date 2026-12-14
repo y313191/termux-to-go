@@ -407,14 +407,12 @@
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 131
-    const/high16 v3, 0x41900000    # 18.0f
+    const/high16 v3, 0x41880000    # 17.0f
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 132
-    const-string v3, "sans-serif"
-
-    invoke-static {v3, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v3
 
@@ -524,95 +522,91 @@
     .line 149
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->content:Landroid/widget/LinearLayout;
 
-    iget-object v2, v7, Lcom/termux/app/ux/UxSshView;->listBox:Landroid/widget/LinearLayout;
+    iget-object v1, v7, Lcom/termux/app/ux/UxSshView;->listBox:Landroid/widget/LinearLayout;
 
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 151
     new-instance v0, Landroid/widget/TextView;
 
-    iget-object v2, v7, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v1, v7, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v0, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     iput-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
     .line 152
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
-    const-string v2, "\u8fd8\u6ca1\u6709\u4fdd\u5b58\u7684\u4e3b\u673a\uff0c\u70b9\u4e0b\u9762\u7684\u6309\u94ae\u6dfb\u52a0"
+    const-string v1, "\u8fd8\u6ca1\u6709\u4fdd\u5b58\u7684\u4e3b\u673a\uff0c\u70b9\u4e0b\u9762\u7684\u6309\u94ae\u6dfb\u52a0"
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 153
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
-    const/high16 v2, 0x41500000    # 13.0f
+    const/high16 v1, 0x41500000    # 13.0f
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 154
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
-    iget v2, v7, Lcom/termux/app/ux/UxSshView;->textDim:I
+    iget v1, v7, Lcom/termux/app/ux/UxSshView;->textDim:I
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 155
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
-    const/16 v2, 0x11
+    const/16 v1, 0x11
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 156
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
-    iget v3, v7, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iget-object v2, v7, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const/16 v4, 0x10
+    invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->cardBg(Landroid/content/Context;)Landroid/graphics/drawable/LayerDrawable;
 
-    iget v6, v7, Lcom/termux/app/ux/UxSshView;->stroke:I
+    move-result-object v2
 
-    invoke-direct {p0, v3, v4, v1, v6}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 157
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
-    const/high16 v3, 0x41600000    # 14.0f
+    const/high16 v2, 0x41600000    # 14.0f
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
-    move-result v4
+    move-result v3
 
-    const/high16 v6, 0x41a00000    # 20.0f
+    const/high16 v4, 0x41a00000    # 20.0f
 
-    invoke-direct {p0, v6}, Lcom/termux/app/ux/UxSshView;->dp(F)I
-
-    move-result v8
-
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
-
-    move-result v9
-
-    invoke-direct {p0, v6}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
     move-result v6
 
-    invoke-virtual {v0, v4, v8, v9, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result v8
+
+    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result v4
+
+    invoke-virtual {v0, v3, v6, v8, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 158
     iget-object v0, v7, Lcom/termux/app/ux/UxSshView;->content:Landroid/widget/LinearLayout;
 
-    iget-object v4, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
+    iget-object v3, v7, Lcom/termux/app/ux/UxSshView;->emptyHint:Landroid/widget/TextView;
 
     const/4 v12, 0x0
 
@@ -620,67 +614,61 @@
 
     const/4 v8, -0x1
 
-    const/4 v9, -0x2
-
     const/4 v10, 0x0
 
     const/16 v11, 0x8
 
     invoke-direct/range {v7 .. v13}, Lcom/termux/app/ux/UxSshView;->marginLp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v6
+    move-result-object v4
 
-    invoke-virtual {v0, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 161
     new-instance v0, Landroid/widget/TextView;
 
-    iget-object v4, v7, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v3, v7, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v0, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 162
-    const-string v4, "\uff0b  \u65b0\u5efa SSH \u4e3b\u673a"
+    const-string v3, "\uff0b  \u65b0\u5efa SSH \u4e3b\u673a"
 
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 163
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 164
-    const-string v3, "sans-serif-medium"
+    const-string v2, "sans-serif-medium"
 
-    invoke-static {v3, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v2, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 165
-    iget v3, v7, Lcom/termux/app/ux/UxSshView;->accent:I
+    iget v2, v7, Lcom/termux/app/ux/UxSshView;->accent:I
 
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 166
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 167
     invoke-virtual {v0, v5, v5, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 168
-    iget v2, v7, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iget-object v1, v7, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const/16 v3, 0xe
-
-    iget v4, v7, Lcom/termux/app/ux/UxSshView;->stroke:I
-
-    invoke-direct {p0, v2, v3, v1, v4}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v1}, Lcom/termux/app/ux/UxTokens;->cardBg(Landroid/content/Context;)Landroid/graphics/drawable/LayerDrawable;
 
     move-result-object v1
 
-    const/high16 v2, 0x33000000
+    const/high16 v2, 0x14000000
 
-    invoke-direct {p0, v1, v2}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/GradientDrawable;I)Landroid/graphics/drawable/RippleDrawable;
+    invoke-direct {p0, v1, v2}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/RippleDrawable;
 
     move-result-object v1
 
@@ -744,13 +732,9 @@
     .line 184
     iget-object v1, p0, Lcom/termux/app/ux/UxSshView;->formCard:Landroid/widget/LinearLayout;
 
-    iget v2, p0, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iget-object v2, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    const/16 v3, 0x10
-
-    iget v4, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
-
-    invoke-direct {p0, v2, v3, v7, v4}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v2}, Lcom/termux/app/ux/UxTokens;->cardBg(Landroid/content/Context;)Landroid/graphics/drawable/LayerDrawable;
 
     move-result-object v2
 
@@ -805,16 +789,14 @@
     .line 190
     iget-object v1, p0, Lcom/termux/app/ux/UxSshView;->formTitle:Landroid/widget/TextView;
 
-    const/high16 v2, 0x41700000    # 15.0f
+    const/high16 v2, 0x41880000    # 17.0f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 191
     iget-object v1, p0, Lcom/termux/app/ux/UxSshView;->formTitle:Landroid/widget/TextView;
 
-    const-string v2, "sans-serif"
-
-    invoke-static {v2, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v2
 
@@ -1106,9 +1088,9 @@
     invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 227
-    iget v2, p0, Lcom/termux/app/ux/UxSshView;->inputBg:I
+    const v2, -0x111112
 
-    const/16 v3, 0xc
+    const/16 v3, 0x3e7
 
     invoke-direct {p0, v2, v3, v9, v9}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
 
@@ -1350,7 +1332,7 @@
     .line 263
     iget v2, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
 
-    iget v3, p0, Lcom/termux/app/ux/UxSshView;->textMain:I
+    const v3, -0xf5f5f6
 
     const-string v4, "\u53d6\u6d88"
 
@@ -1635,7 +1617,7 @@
 .method private dp(F)I
     .locals 1
 
-    .line 869
+    .line 870
     iget-object v0, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -1648,7 +1630,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    mul-float p1, p1, v0
+    mul-float/2addr p1, v0
 
     const/high16 v0, 0x3f000000    # 0.5f
 
@@ -1702,9 +1684,9 @@
     invoke-virtual {v0, p2}, Landroid/widget/EditText;->setInputType(I)V
 
     .line 788
-    iget p1, p0, Lcom/termux/app/ux/UxSshView;->inputBg:I
+    const p1, -0x111112
 
-    const/16 p2, 0xc
+    const/16 p2, 0xa
 
     const/4 p3, 0x0
 
@@ -1786,231 +1768,221 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 416
-    const/high16 v3, 0x41400000    # 12.0f
+    const/high16 v2, 0x41400000    # 12.0f
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
     move-result v4
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
     move-result v5
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
     move-result v6
 
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
-
-    move-result v7
-
-    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v0, v3, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 417
-    iget v4, p0, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iget-object v3, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    iget v5, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
+    invoke-static {v3}, Lcom/termux/app/ux/UxTokens;->cardBg(Landroid/content/Context;)Landroid/graphics/drawable/LayerDrawable;
 
-    const/4 v6, 0x1
+    move-result-object v3
 
-    invoke-direct {p0, v4, v2, v6, v5}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    const/high16 v4, 0x14000000
 
-    move-result-object v2
+    invoke-direct {p0, v3, v4}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/RippleDrawable;
 
-    const/high16 v4, 0x22000000
+    move-result-object v3
 
-    invoke-direct {p0, v2, v4}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/GradientDrawable;I)Landroid/graphics/drawable/RippleDrawable;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 418
-    invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->setClickable(Z)V
+    const/4 v3, 0x1
+
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
     .line 419
-    new-instance v2, Lcom/termux/app/ux/UxSshView$7;
+    new-instance v4, Lcom/termux/app/ux/UxSshView$7;
 
-    invoke-direct {v2, p0, p1}, Lcom/termux/app/ux/UxSshView$7;-><init>(Lcom/termux/app/ux/UxSshView;Lcom/termux/app/ux/UxSshView$Host;)V
+    invoke-direct {v4, p0, p1}, Lcom/termux/app/ux/UxSshView$7;-><init>(Lcom/termux/app/ux/UxSshView;Lcom/termux/app/ux/UxSshView$Host;)V
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 424
-    new-instance v2, Lcom/termux/app/ux/UxSshView$8;
+    new-instance v4, Lcom/termux/app/ux/UxSshView$8;
 
-    invoke-direct {v2, p0, p1}, Lcom/termux/app/ux/UxSshView$8;-><init>(Lcom/termux/app/ux/UxSshView;Lcom/termux/app/ux/UxSshView$Host;)V
+    invoke-direct {v4, p0, p1}, Lcom/termux/app/ux/UxSshView$8;-><init>(Lcom/termux/app/ux/UxSshView;Lcom/termux/app/ux/UxSshView$Host;)V
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+    invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
     .line 431
-    new-instance v2, Landroid/widget/TextView;
-
-    iget-object v4, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 432
-    const-string v4, ">_"
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 433
-    const/high16 v4, 0x41500000    # 13.0f
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 434
-    const-string v4, "monospace"
-
-    invoke-static {v4, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v4
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 435
-    iget v4, p0, Lcom/termux/app/ux/UxSshView;->accent:I
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 436
-    const/16 v4, 0x11
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 437
-    iget v4, p0, Lcom/termux/app/ux/UxSshView;->accent:I
-
-    const/16 v5, 0x22
-
-    invoke-direct {p0, v4, v5}, Lcom/termux/app/ux/UxSshView;->withAlpha(II)I
-
-    move-result v4
-
-    const/16 v5, 0xd
-
-    invoke-direct {p0, v4, v5, v1, v1}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v4
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 438
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v5, 0x42280000    # 42.0f
-
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxSshView;->dp(F)I
-
-    move-result v7
-
-    invoke-direct {p0, v5}, Lcom/termux/app/ux/UxSshView;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {v4, v7, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 440
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    iget-object v4, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
-
-    invoke-direct {v2, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 441
-    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 442
     new-instance v4, Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 443
-    iget-object v5, p1, Lcom/termux/app/ux/UxSshView$Host;->name:Ljava/lang/String;
+    .line 432
+    const-string v5, ">_"
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 444
-    const/high16 v5, 0x41680000    # 14.5f
+    .line 433
+    const/high16 v5, 0x41500000    # 13.0f
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 445
-    iget v5, p0, Lcom/termux/app/ux/UxSshView;->textMain:I
+    .line 434
+    const-string v5, "monospace"
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 446
-    const-string v5, "sans-serif-medium"
-
-    invoke-static {v5, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v5, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 447
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setSingleLine(Z)V
+    .line 435
+    iget v5, p0, Lcom/termux/app/ux/UxSshView;->accent:I
 
-    .line 448
-    sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    .line 436
+    const/16 v5, 0x11
 
-    .line 449
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 450
-    new-instance v4, Landroid/widget/TextView;
+    .line 437
+    const v5, -0x111112
+
+    const/16 v6, 0xa
+
+    invoke-direct {p0, v5, v6, v1, v1}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 438
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v6, 0x42280000    # 42.0f
+
+    invoke-direct {p0, v6}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {p0, v6}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {v5, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 440
+    new-instance v4, Landroid/widget/LinearLayout;
 
     iget-object v5, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 441
+    invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 442
+    new-instance v5, Landroid/widget/TextView;
+
+    iget-object v6, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 443
+    iget-object v6, p1, Lcom/termux/app/ux/UxSshView$Host;->name:Ljava/lang/String;
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 444
+    const/high16 v6, 0x41700000    # 15.0f
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 445
+    iget v6, p0, Lcom/termux/app/ux/UxSshView;->textMain:I
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 446
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 447
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 448
+    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 449
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 450
+    new-instance v5, Landroid/widget/TextView;
+
+    iget-object v6, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 451
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
     iget-object v7, p1, Lcom/termux/app/ux/UxSshView$Host;->user:Ljava/lang/String;
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
     const-string v7, "@"
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
     iget-object v7, p1, Lcom/termux/app/ux/UxSshView$Host;->host:Ljava/lang/String;
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
     const-string v7, ":"
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
     iget-object v7, p1, Lcom/termux/app/ux/UxSshView$Host;->port:Ljava/lang/String;
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
     const-string v7, " \u00b7 "
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
     .line 452
     const-string v7, "key"
@@ -2031,34 +2003,34 @@
     const-string v7, "\u5bc6\u7801"
 
     :goto_0
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v6
 
     .line 451
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 453
-    const/high16 v5, 0x41380000    # 11.5f
+    const/high16 v6, 0x41380000    # 11.5f
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 454
-    iget v5, p0, Lcom/termux/app/ux/UxSshView;->textDim:I
+    iget v6, p0, Lcom/termux/app/ux/UxSshView;->textDim:I
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 455
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 456
-    sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 457
     const/4 v12, 0x0
@@ -2077,46 +2049,46 @@
 
     invoke-direct/range {v7 .. v13}, Lcom/termux/app/ux/UxSshView;->marginLp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v2, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 458
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v5, 0x3f800000    # 1.0f
+    const/high16 v6, 0x3f800000    # 1.0f
 
     const/4 v8, -0x2
 
-    invoke-direct {v4, v1, v8, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v5, v1, v8, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 459
-    invoke-direct {p0, v3}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
     move-result v1
 
-    iput v1, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v1, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 460
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxSshView;->dp(F)I
 
-    move-result v3
+    move-result v2
 
-    iput v3, v4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v2, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 461
-    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 463
     iget v2, v7, Lcom/termux/app/ux/UxSshView;->accent:I
 
-    const/4 v3, -0x1
+    const/4 v4, -0x1
 
-    const-string v4, "\u8fde\u63a5"
+    const-string v5, "\u8fde\u63a5"
 
-    invoke-direct {p0, v4, v2, v3, v6}, Lcom/termux/app/ux/UxSshView;->pill(Ljava/lang/String;IIZ)Landroid/widget/TextView;
+    invoke-direct {p0, v5, v2, v4, v3}, Lcom/termux/app/ux/UxSshView;->pill(Ljava/lang/String;IIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -2724,12 +2696,12 @@
 .method private marginLp(IIIIII)Landroid/widget/LinearLayout$LayoutParams;
     .locals 1
 
-    .line 844
+    .line 845
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, p1, p2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 845
+    .line 846
     int-to-float p1, p3
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxSshView;->dp(F)I
@@ -2756,7 +2728,7 @@
 
     invoke-virtual {v0, p1, p2, p3, p4}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 846
+    .line 847
     return-object v0
 .end method
 
@@ -2961,7 +2933,7 @@
 .method private parseInt(Ljava/lang/String;I)I
     .locals 0
 
-    .line 874
+    .line 875
     :try_start_0
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2975,11 +2947,11 @@
 
     return p1
 
-    .line 875
+    .line 876
     :catchall_0
     move-exception p1
 
-    .line 876
+    .line 877
     return p2
 .end method
 
@@ -3123,89 +3095,104 @@
 .end method
 
 .method private pill(Ljava/lang/String;IIZ)Landroid/widget/TextView;
-    .locals 2
+    .locals 1
 
     .line 827
-    new-instance v0, Landroid/widget/TextView;
+    new-instance p2, Landroid/widget/TextView;
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
+    iget-object v0, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 828
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 829
     const/high16 p1, 0x41580000    # 13.5f
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 830
     const/16 p1, 0x11
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 831
     const/4 p1, 0x1
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 832
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
     .line 833
-    invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 834
     const-string p3, "sans-serif-medium"
 
-    invoke-static {p3, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {p3, p1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    move-result-object p3
+    move-result-object p1
 
-    invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 835
-    const/16 p3, 0xc
+    const/16 p1, 0x3e7
 
     if-eqz p4, :cond_0
 
     .line 836
-    invoke-direct {p0, p2, p3, v1, v1}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    iget-object p3, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
+
+    const p4, -0xf5f5f6
+
+    invoke-static {p3, p4, p1}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object p1
 
-    const p2, 0x33ffffff
+    const p3, 0x22ffffff
 
-    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/GradientDrawable;I)Landroid/graphics/drawable/RippleDrawable;
+    invoke-direct {p0, p1, p3}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/RippleDrawable;
 
     move-result-object p1
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 837
+    const/high16 p1, 0x40000000    # 2.0f
+
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result p1
+
+    int-to-float p1, p1
+
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setElevation(F)V
 
     goto :goto_0
 
-    .line 838
+    .line 839
     :cond_0
-    iget p4, p0, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iget-object p3, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-direct {p0, p4, p3, p1, p2}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object p1
-
-    const/high16 p2, 0x22000000
-
-    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/GradientDrawable;I)Landroid/graphics/drawable/RippleDrawable;
+    invoke-static {p3, p1}, Lcom/termux/app/ux/UxTokens;->outline(Landroid/content/Context;I)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object p1
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/high16 p3, 0x14000000
 
-    .line 840
+    invoke-direct {p0, p1, p3}, Lcom/termux/app/ux/UxSshView;->ripple(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/RippleDrawable;
+
+    move-result-object p1
+
+    invoke-virtual {p2, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 841
     :goto_0
-    return-object v0
+    return-object p2
 .end method
 
 .method private probe(Ljava/lang/String;I)Ljava/lang/String;
@@ -3535,96 +3522,96 @@
     :cond_0
     if-eqz p2, :cond_1
 
-    iget v0, p0, Lcom/termux/app/ux/UxSshView;->accent:I
+    const/4 v0, -0x1
 
     goto :goto_0
 
     :cond_1
-    iget v0, p0, Lcom/termux/app/ux/UxSshView;->textDim:I
+    const v0, -0x757576
 
     :goto_0
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 331
-    const-string v0, "sans-serif"
+    if-eqz p2, :cond_2
 
-    invoke-static {v0, p2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->titleFace()Landroid/graphics/Typeface;
 
     move-result-object v0
 
+    goto :goto_1
+
+    :cond_2
+    invoke-static {}, Lcom/termux/app/ux/UxTokens;->bodyFace()Landroid/graphics/Typeface;
+
+    move-result-object v0
+
+    :goto_1
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 333
-    if-eqz p2, :cond_2
+    if-eqz p2, :cond_3
 
     .line 334
-    iget p2, p0, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iget-object v0, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
-    iget v0, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
+    const v1, -0xf5f5f6
 
-    const/16 v1, 0xff
+    const/16 v2, 0x3e7
 
-    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->withAlpha(II)I
+    invoke-static {v0, v1, v2}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result v0
+    move-result-object v0
 
-    const/16 v1, 0x9
+    goto :goto_2
 
-    const/4 v2, 0x1
+    .line 336
+    :cond_3
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-direct {p0, p2, v1, v2, v0}, Lcom/termux/app/ux/UxSshView;->round(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 337
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 338
+    const v1, 0x4479c000    # 999.0f
+
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxSshView;->dp(F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 340
+    :goto_2
+    new-instance v1, Landroid/graphics/drawable/RippleDrawable;
+
+    .line 341
+    if-eqz p2, :cond_4
+
+    const p2, 0x22ffffff
+
+    goto :goto_3
+
+    :cond_4
+    const/high16 p2, 0x14000000
+
+    :goto_3
+    invoke-static {p2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object p2
 
-    goto :goto_1
-
-    .line 336
-    :cond_2
-    new-instance p2, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {p2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 337
-    const/4 v0, 0x0
-
-    invoke-virtual {p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    .line 338
-    const/high16 v0, 0x41100000    # 9.0f
-
-    invoke-direct {p0, v0}, Lcom/termux/app/ux/UxSshView;->dp(F)I
-
-    move-result v0
-
-    int-to-float v0, v0
-
-    invoke-virtual {p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    .line 340
-    :goto_1
-    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
-
-    iget v1, p0, Lcom/termux/app/ux/UxSshView;->accent:I
-
-    const v2, 0xffffff
-
-    and-int/2addr v1, v2
-
-    const/high16 v2, 0x22000000
-
-    or-int/2addr v1, v2
-
-    .line 341
-    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v1
-
     const/4 v2, 0x0
 
-    invoke-direct {v0, v1, p2, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v1, p2, v0, v2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     .line 340
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 342
     return-void
@@ -3660,7 +3647,7 @@
 
     if-eqz v1, :cond_1
 
-    const/4 v1, 0x0
+    move v1, v2
 
     goto :goto_0
 
@@ -3671,7 +3658,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     .line 406
-    const/4 v0, 0x0
+    move v0, v2
 
     :goto_1
     iget-object v1, p0, Lcom/termux/app/ux/UxSshView;->hosts:Ljava/util/List;
@@ -3700,14 +3687,14 @@
 
     if-nez v0, :cond_2
 
-    const/4 v9, 0x0
+    move v9, v2
 
     goto :goto_2
 
     :cond_2
     const/16 v4, 0xa
 
-    const/16 v9, 0xa
+    move v9, v4
 
     :goto_2
     const/4 v10, 0x0
@@ -3754,129 +3741,67 @@
 
     iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
 
-    and-int/lit8 v0, v0, 0x30
-
-    const/16 v1, 0x20
-
-    if-ne v0, v1, :cond_0
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x0
-
     .line 748
-    :goto_0
-    if-eqz v0, :cond_1
+    const-string v0, "uxBg"
 
-    const v1, -0xf1efed
+    const v1, -0xa0a0b
 
-    goto :goto_1
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
-    :cond_1
-    const v1, -0xa0908
+    move-result v0
 
-    :goto_1
-    const-string v2, "uxBg"
-
-    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
-
-    move-result v1
-
-    iput v1, p0, Lcom/termux/app/ux/UxSshView;->pageBg:I
+    iput v0, p0, Lcom/termux/app/ux/UxSshView;->pageBg:I
 
     .line 749
-    if-eqz v0, :cond_2
+    const-string v0, "uxSurface"
 
-    const v1, -0xe8e5e1
-
-    goto :goto_2
-
-    :cond_2
     const/4 v1, -0x1
 
-    :goto_2
-    const-string v2, "uxSurface"
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
-    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
+    move-result v0
 
-    move-result v1
-
-    iput v1, p0, Lcom/termux/app/ux/UxSshView;->cardBg:I
+    iput v0, p0, Lcom/termux/app/ux/UxSshView;->cardBg:I
 
     .line 750
-    if-eqz v0, :cond_3
+    const-string v0, "uxDivider"
 
-    const v1, -0xd9d4cd
+    const v1, -0x1b1b19
 
-    goto :goto_3
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
-    :cond_3
-    const v1, -0x191714
+    move-result v0
 
-    :goto_3
-    const-string v2, "uxDivider"
-
-    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
-
-    move-result v1
-
-    iput v1, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
+    iput v0, p0, Lcom/termux/app/ux/UxSshView;->stroke:I
 
     .line 751
-    if-eqz v0, :cond_4
+    const-string v0, "uxText"
 
-    const v1, -0xd0b09
+    const v1, -0xf5f5f6
 
-    goto :goto_4
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
-    :cond_4
-    const v1, -0xeeebe8
+    move-result v0
 
-    :goto_4
-    const-string v2, "uxText"
-
-    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
-
-    move-result v1
-
-    iput v1, p0, Lcom/termux/app/ux/UxSshView;->textMain:I
+    iput v0, p0, Lcom/termux/app/ux/UxSshView;->textMain:I
 
     .line 752
-    if-eqz v0, :cond_5
+    const-string v0, "uxTextSecondary"
 
-    const v1, -0x675d4d
+    const v2, -0x757576
 
-    goto :goto_5
+    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
-    :cond_5
-    const v1, -0x948d80
+    move-result v0
 
-    :goto_5
-    const-string v2, "uxTextSecondary"
-
-    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
-
-    move-result v1
-
-    iput v1, p0, Lcom/termux/app/ux/UxSshView;->textDim:I
+    iput v0, p0, Lcom/termux/app/ux/UxSshView;->textDim:I
 
     .line 753
-    if-eqz v0, :cond_6
+    const-string v0, "uxInputBg"
 
-    const v0, -0xe1dcd6
+    const v2, -0x111112
 
-    goto :goto_6
-
-    :cond_6
-    const v0, -0xe0c0a
-
-    :goto_6
-    const-string v1, "uxInputBg"
-
-    invoke-direct {p0, v1, v0}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v0, v2}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
     move-result v0
 
@@ -3884,8 +3809,6 @@
 
     .line 754
     const-string v0, "colorPrimary"
-
-    const v1, -0xc47d0a
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxSshView;->themeColor(Ljava/lang/String;I)I
 
@@ -3897,10 +3820,10 @@
     return-void
 .end method
 
-.method private ripple(Landroid/graphics/drawable/GradientDrawable;I)Landroid/graphics/drawable/RippleDrawable;
+.method private ripple(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/RippleDrawable;
     .locals 3
 
-    .line 860
+    .line 861
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
     iget v1, p0, Lcom/termux/app/ux/UxSshView;->accent:I
@@ -3911,7 +3834,7 @@
 
     or-int/2addr p2, v1
 
-    .line 861
+    .line 862
     invoke-static {p2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object p2
@@ -3920,22 +3843,22 @@
 
     invoke-direct {v0, p2, p1, v1}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    .line 860
+    .line 861
     return-object v0
 .end method
 
 .method private round(IIII)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 850
+    .line 851
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 851
+    .line 852
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 852
+    .line 853
     int-to-float p1, p2
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxSshView;->dp(F)I
@@ -3946,10 +3869,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 853
+    .line 854
     if-lez p3, :cond_0
 
-    .line 854
+    .line 855
     int-to-float p1, p3
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxSshView;->dp(F)I
@@ -3958,7 +3881,7 @@
 
     invoke-virtual {v0, p1, p4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 856
+    .line 857
     :cond_0
     return-object v0
 .end method
@@ -4804,12 +4727,12 @@
 
     if-eqz p1, :cond_1
 
-    const/16 v3, 0x8
+    move v3, v1
 
     goto :goto_1
 
     :cond_1
-    const/4 v3, 0x0
+    move v3, v2
 
     :goto_1
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
@@ -4819,12 +4742,12 @@
 
     if-eqz p1, :cond_2
 
-    const/16 v3, 0x8
+    move v3, v1
 
     goto :goto_2
 
     :cond_2
-    const/4 v3, 0x0
+    move v3, v2
 
     :goto_2
     invoke-virtual {v0, v3}, Landroid/widget/EditText;->setVisibility(I)V
@@ -4834,12 +4757,12 @@
 
     if-eqz p1, :cond_3
 
-    const/4 v3, 0x0
+    move v3, v2
 
     goto :goto_3
 
     :cond_3
-    const/16 v3, 0x8
+    move v3, v1
 
     :goto_3
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
@@ -4849,7 +4772,7 @@
 
     if-eqz p1, :cond_4
 
-    const/4 v1, 0x0
+    move v1, v2
 
     :cond_4
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
@@ -5053,7 +4976,7 @@
 .method private toast(Ljava/lang/String;)V
     .locals 1
 
-    .line 882
+    .line 883
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxSshView;->act:Lcom/termux/app/ux/UxShellActivity;
 
@@ -5061,14 +4984,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 884
+    .line 885
     goto :goto_0
 
-    .line 883
+    .line 884
     :catchall_0
     move-exception p1
 
-    .line 885
+    .line 886
     :goto_0
     return-void
 .end method
@@ -5182,7 +5105,7 @@
 .method private withAlpha(II)I
     .locals 1
 
-    .line 865
+    .line 866
     const v0, 0xffffff
 
     and-int/2addr p1, v0

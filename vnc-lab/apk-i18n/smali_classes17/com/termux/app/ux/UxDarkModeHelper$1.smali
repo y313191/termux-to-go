@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxDarkModeHelper;->buildRow(Landroid/app/Activity;Landroid/view/ViewGroup;)V
+    value = Lcom/termux/app/ux/UxDarkModeHelper;->showMenu(Landroid/app/Activity;Landroid/view/View;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,15 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$desc:Landroid/widget/TextView;
+.field final synthetic val$after:Ljava/lang/Runnable;
 
-.field final synthetic val$pill:Landroid/widget/TextView;
+.field final synthetic val$pw:Landroid/widget/PopupWindow;
+
+.field final synthetic val$which:I
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Landroid/widget/TextView;Landroid/widget/TextView;)V
+.method constructor <init>(Landroid/app/Activity;ILandroid/widget/PopupWindow;Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,12 +36,14 @@
         }
     .end annotation
 
-    .line 167
+    .line 222
     iput-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$act:Landroid/app/Activity;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$pill:Landroid/widget/TextView;
+    iput p2, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$which:I
 
-    iput-object p3, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$desc:Landroid/widget/TextView;
+    iput-object p3, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$pw:Landroid/widget/PopupWindow;
+
+    iput-object p4, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$after:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,19 +53,42 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 1
 
-    .line 169
+    .line 224
     iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$act:Landroid/app/Activity;
 
-    iget-object v0, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$pill:Landroid/widget/TextView;
+    iget v0, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$which:I
 
-    new-instance v1, Lcom/termux/app/ux/UxDarkModeHelper$1$1;
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxDarkModeHelper;->access$000(Landroid/content/Context;I)V
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxDarkModeHelper$1$1;-><init>(Lcom/termux/app/ux/UxDarkModeHelper$1;)V
+    .line 226
+    :try_start_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$pw:Landroid/widget/PopupWindow;
 
-    invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxDarkModeHelper;->access$400(Landroid/app/Activity;Landroid/view/View;Ljava/lang/Runnable;)V
+    invoke-virtual {p1}, Landroid/widget/PopupWindow;->dismiss()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 176
+    .line 228
+    goto :goto_0
+
+    .line 227
+    :catchall_0
+    move-exception p1
+
+    .line 229
+    :goto_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$after:Ljava/lang/Runnable;
+
+    if-eqz p1, :cond_0
+
+    .line 230
+    iget-object p1, p0, Lcom/termux/app/ux/UxDarkModeHelper$1;->val$after:Ljava/lang/Runnable;
+
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+
+    .line 232
+    :cond_0
     return-void
 .end method

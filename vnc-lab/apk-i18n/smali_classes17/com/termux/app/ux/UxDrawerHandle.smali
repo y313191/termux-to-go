@@ -136,7 +136,7 @@
     .line 77
     const/high16 v1, 0x41600000    # 14.0f
 
-    mul-float v1, v1, p2
+    mul-float/2addr v1, p2
 
     iput v1, p0, Lcom/termux/app/ux/UxDrawerHandle;->corner:F
 
@@ -186,7 +186,7 @@
 
     const v1, 0x3ff33333    # 1.9f
 
-    mul-float p2, p2, v1
+    mul-float/2addr p2, v1
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
@@ -268,7 +268,7 @@
 
     iget v2, p0, Lcom/termux/app/ux/UxDrawerHandle;->frac:F
 
-    mul-float v1, v1, v2
+    mul-float/2addr v1, v2
 
     add-float/2addr v0, v1
 
@@ -366,7 +366,7 @@
 
     const/high16 v3, 0x40000000    # 2.0f
 
-    mul-float v0, v0, v3
+    mul-float/2addr v0, v3
 
     div-float/2addr v2, v0
 
@@ -590,7 +590,7 @@
 .end method
 
 .method private openDrawer()V
-    .locals 8
+    .locals 5
 
     .line 322
     invoke-direct {p0}, Lcom/termux/app/ux/UxDrawerHandle;->findDrawerLayout()Landroid/view/View;
@@ -615,33 +615,29 @@
     .line 328
     const-string v2, "openDrawer"
 
-    const/4 v3, 0x0
-
-    const/4 v4, 0x1
-
     if-eqz v1, :cond_1
 
     .line 329
     :try_start_1
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v5
+    move-result-object v3
 
-    new-array v6, v4, [Ljava/lang/Class;
+    const-class v4, Landroid/view/View;
 
-    const-class v7, Landroid/view/View;
+    filled-new-array {v4}, [Ljava/lang/Class;
 
-    aput-object v7, v6, v3
+    move-result-object v4
 
-    invoke-virtual {v5, v2, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v3, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v2
 
-    new-array v4, v4, [Ljava/lang/Object;
+    filled-new-array {v1}, [Ljava/lang/Object;
 
-    aput-object v1, v4, v3
+    move-result-object v1
 
-    invoke-virtual {v2, v0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, v0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 330
     return-void
@@ -652,13 +648,13 @@
 
     move-result-object v1
 
-    new-array v5, v4, [Ljava/lang/Class;
+    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    filled-new-array {v3}, [Ljava/lang/Class;
 
-    aput-object v6, v5, v3
+    move-result-object v3
 
-    invoke-virtual {v1, v2, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
@@ -669,11 +665,11 @@
 
     move-result-object v2
 
-    new-array v4, v4, [Ljava/lang/Object;
+    filled-new-array {v2}, [Ljava/lang/Object;
 
-    aput-object v2, v4, v3
+    move-result-object v2
 
-    invoke-virtual {v1, v0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -703,96 +699,58 @@
 
     iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
 
-    and-int/lit8 v0, v0, 0x30
-
-    const/16 v1, 0x20
-
-    if-ne v0, v1, :cond_0
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x0
-
     .line 199
-    :goto_0
-    if-eqz v0, :cond_1
+    const-string v0, "uxSurface"
 
-    const v1, -0xe8e5e1
-
-    goto :goto_1
-
-    :cond_1
     const/4 v1, -0x1
 
-    :goto_1
-    const-string v2, "uxSurface"
+    invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
 
-    invoke-direct {p0, v2, v1}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
+    move-result v0
+
+    .line 200
+    const-string v1, "uxDivider"
+
+    const v2, -0x1b1b19
+
+    invoke-direct {p0, v1, v2}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 200
-    if-eqz v0, :cond_2
+    .line 201
+    const-string v2, "uxTextSecondary"
 
-    const v2, -0xd9d4cd
+    const v3, -0x757576
 
-    goto :goto_2
-
-    :cond_2
-    const v2, -0x191714
-
-    :goto_2
-    const-string v3, "uxDivider"
-
-    invoke-direct {p0, v3, v2}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
+    invoke-direct {p0, v2, v3}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
 
     move-result v2
-
-    .line 201
-    if-eqz v0, :cond_3
-
-    const v0, -0x675d4d
-
-    goto :goto_3
-
-    :cond_3
-    const v0, -0x948d80
-
-    :goto_3
-    const-string v3, "uxTextSecondary"
-
-    invoke-direct {p0, v3, v0}, Lcom/termux/app/ux/UxDrawerHandle;->themeColor(Ljava/lang/String;I)I
-
-    move-result v0
 
     .line 202
     iget-object v3, p0, Lcom/termux/app/ux/UxDrawerHandle;->fill:Landroid/graphics/Paint;
 
     const/16 v4, 0xf2
 
-    invoke-static {v1, v4}, Lcom/termux/app/ux/UxDrawerHandle;->withAlpha(II)I
+    invoke-static {v0, v4}, Lcom/termux/app/ux/UxDrawerHandle;->withAlpha(II)I
 
-    move-result v1
+    move-result v0
 
-    invoke-virtual {v3, v1}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v3, v0}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 203
-    iget-object v1, p0, Lcom/termux/app/ux/UxDrawerHandle;->stroke:Landroid/graphics/Paint;
+    iget-object v0, p0, Lcom/termux/app/ux/UxDrawerHandle;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 204
-    iget-object v1, p0, Lcom/termux/app/ux/UxDrawerHandle;->glyph:Landroid/graphics/Paint;
+    iget-object v0, p0, Lcom/termux/app/ux/UxDrawerHandle;->glyph:Landroid/graphics/Paint;
 
-    invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 205
-    iget-object v1, p0, Lcom/termux/app/ux/UxDrawerHandle;->dot:Landroid/graphics/Paint;
+    iget-object v0, p0, Lcom/termux/app/ux/UxDrawerHandle;->dot:Landroid/graphics/Paint;
 
-    invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
     .line 206
     return-void
@@ -965,7 +923,7 @@
     .line 168
     const/high16 v1, 0x40000000    # 2.0f
 
-    mul-float v0, v0, v1
+    mul-float/2addr v0, v1
 
     return v0
 .end method
@@ -1103,15 +1061,15 @@
     .line 244
     const/high16 v2, 0x3f000000    # 0.5f
 
-    mul-float v0, v0, v2
+    mul-float/2addr v0, v2
 
     .line 245
-    mul-float v2, v2, v1
+    mul-float/2addr v2, v1
 
     .line 246
     const v3, 0x3d8f5c29    # 0.07f
 
-    mul-float v1, v1, v3
+    mul-float/2addr v1, v3
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxDrawerHandle;->getResources()Landroid/content/res/Resources;
 
@@ -1125,7 +1083,7 @@
 
     const/high16 v4, 0x40b00000    # 5.5f
 
-    mul-float v3, v3, v4
+    mul-float/2addr v3, v4
 
     invoke-static {v1, v3}, Ljava/lang/Math;->min(FF)F
 
@@ -1141,7 +1099,7 @@
 
     const v4, 0x3f0ccccd    # 0.55f
 
-    mul-float v4, v4, v1
+    mul-float/2addr v4, v1
 
     sub-float v5, v0, v4
 
@@ -1184,12 +1142,12 @@
     .line 255
     const v4, 0x3f933333    # 1.15f
 
-    mul-float v4, v4, v3
+    mul-float/2addr v4, v3
 
     .line 256
     const/high16 v5, 0x41000000    # 8.0f
 
-    mul-float v3, v3, v5
+    mul-float/2addr v3, v5
 
     add-float/2addr v1, v3
 

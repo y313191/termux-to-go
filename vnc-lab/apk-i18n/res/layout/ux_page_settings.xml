@@ -3,8 +3,13 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <LinearLayout android:orientation="vertical" android:paddingBottom="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
         <LinearLayout android:orientation="vertical" android:paddingTop="22.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="4.0dip">
-            <TextView android:text="@string/ux_settings_title" style="@style/UxPageTitle" />
-            <TextView android:text="@string/ux_settings_subtitle" style="@style/UxPageSubtitle" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@id/ux_settings_back" android:src="@drawable/ux_ic_back" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dip" android:contentDescription="返回" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginEnd="10.0dip" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:text="@string/ux_settings_title" style="@style/UxPageTitle" />
+                    <TextView android:text="@string/ux_settings_subtitle" style="@style/UxPageSubtitle" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
         <TextView android:layout_marginTop="16.0dip" android:layout_marginBottom="8.0dip" android:text="@string/ux_settings_appearance" android:layout_marginStart="4.0dip" style="@style/UxSectionLabel" />
         <LinearLayout android:orientation="vertical" android:background="@drawable/ux_card_bg" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
@@ -42,6 +47,17 @@
             </LinearLayout>
             <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ux_ic_forward" android:tint="?uxTextSecondary" android:contentDescription="@null" />
         </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ux_hosts_card" android:background="@drawable/ux_card_bg" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:text="Hosts 管理" style="@style/UxCardTitle" />
+                <TextView android:text="自动获取 / 手动维护域名-IP 映射，写入 Termux 私有 hosts（proot 内生效）" style="@style/UxCardBody" />
+            </LinearLayout>
+            <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ux_ic_forward" android:tint="?uxTextSecondary" android:contentDescription="@null" />
+        </LinearLayout>
+        <!-- 顺序说明：UxEnvRebuildHelper 会把「环境重建」卡片动态插到 ux_settings_version 之前。
+             把版本号放这里、软件更新标题和卡片放其后，检查更新卡片才会落在整页最底部。 -->
         <TextView android:textSize="11.0sp" android:textColor="?uxTextSecondary" android:gravity="center" android:id="@id/ux_settings_version" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" />
+        <TextView android:layout_marginTop="22.0dip" android:layout_marginBottom="8.0dip" android:text="软件更新" android:layout_marginStart="4.0dip" style="@style/UxSectionLabel" />
+        <com.termux.app.ux.UxUpdateCard android:layout_width="fill_parent" android:layout_height="wrap_content" />
     </LinearLayout>
 </ScrollView>

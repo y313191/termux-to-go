@@ -195,15 +195,15 @@ public final class UxPermissionGuide {
             setClickable(true);
             setFocusable(true);
 
-            dark = (getResources().getConfiguration().uiMode
-                    & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-            cBg = dark ? 0xFF0E1013 : 0xFFF5F6F9;
-            cCard = dark ? 0xFF1A1D22 : 0xFFFFFFFF;
-            cStroke = dark ? 0xFF2A2F36 : 0xFFE6E9EF;
-            cText = dark ? 0xFFECEEF2 : 0xFF11141A;
-            cDim = dark ? 0xFF98A0AC : 0xFF6C7480;
-            cAccent = themeColor("uxAccent", 0xFF3D7EFF);
-            cOk = dark ? 0xFF35D07F : 0xFF16A34A;
+            // Light-only monochrome palette (the system has no dark variant).
+            dark = false;
+            cBg = UxTokens.BG;
+            cCard = UxTokens.SURFACE;
+            cStroke = UxTokens.BORDER;
+            cText = UxTokens.INK;
+            cDim = UxTokens.MUTED;
+            cAccent = themeColor("uxAccent", UxTokens.INK);
+            cOk = UxTokens.INK;
 
             build();
         }
@@ -270,9 +270,8 @@ public final class UxPermissionGuide {
             col.addView(hero, heroLp);
 
             View halo = new View(act);
-            GradientDrawable haloBg = new GradientDrawable(
-                    GradientDrawable.Orientation.TL_BR,
-                    new int[]{withAlpha(cAccent, dark ? 0x38 : 0x26), withAlpha(cAccent, 0x08)});
+            GradientDrawable haloBg = new GradientDrawable();
+            haloBg.setColor(UxTokens.SURFACE_2);
             haloBg.setShape(GradientDrawable.OVAL);
             halo.setBackground(haloBg);
             hero.addView(halo, new FrameLayout.LayoutParams(-1, -1));
@@ -352,10 +351,7 @@ public final class UxPermissionGuide {
 
             // ---- fixed bottom action bar ----
             View fade = new View(act);
-            GradientDrawable fadeBg = new GradientDrawable(
-                    GradientDrawable.Orientation.BOTTOM_TOP,
-                    new int[]{cBg, withAlpha(cBg, 0)});
-            fade.setBackground(fadeBg);
+            fade.setBackgroundColor(cBg);
             shell.addView(fade, new LinearLayout.LayoutParams(-1, dp(18)));
 
             LinearLayout bottom = new LinearLayout(act);
@@ -371,11 +367,11 @@ public final class UxPermissionGuide {
             go.setGravity(Gravity.CENTER);
             go.setTextColor(Color.WHITE);
             go.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-            GradientDrawable goBg = new GradientDrawable(
-                    GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{cAccent, blend(cAccent, Color.WHITE, 0.22f)});
-            goBg.setCornerRadius(dp(16));
+            GradientDrawable goBg = new GradientDrawable();
+            goBg.setColor(UxTokens.INK);
+            goBg.setCornerRadius(dp(999));
             go.setBackground(goBg);
+            go.setElevation(dp(2));
             go.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     onDone();

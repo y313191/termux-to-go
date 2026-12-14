@@ -1,14 +1,11 @@
 .class Lcom/termux/app/ux/UxClickService$11;
-.super Ljava/lang/Object;
+.super Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;
 .source "UxClickService.java"
-
-# interfaces
-.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxClickService;->inject(Landroid/graphics/Path;III)Z
+    value = Lcom/termux/app/ux/UxClickService;->dispatch(Landroid/accessibilityservice/GestureDescription$Builder;IIILjava/lang/Runnable;)Z
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,75 +17,49 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxClickService;
 
+.field final synthetic val$after:Ljava/lang/Runnable;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxClickService;)V
+.method constructor <init>(Lcom/termux/app/ux/UxClickService;Ljava/lang/Runnable;)V
     .locals 0
 
-    .line 1288
+    .line 1553
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput-object p2, p0, Lcom/termux/app/ux/UxClickService$11;->val$after:Ljava/lang/Runnable;
+
+    invoke-direct {p0}, Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public run()V
-    .locals 2
+.method public onCancelled(Landroid/accessibilityservice/GestureDescription;)V
+    .locals 1
 
-    .line 1291
-    iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
+    .line 1561
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->val$after:Ljava/lang/Runnable;
 
-    move-result-object v0
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickService;->access$2700(Lcom/termux/app/ux/UxClickService;Ljava/lang/Runnable;)V
 
-    if-nez v0, :cond_0
-
-    .line 1292
+    .line 1562
     return-void
+.end method
 
-    .line 1296
-    :cond_0
-    iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
+.method public onCompleted(Landroid/accessibilityservice/GestureDescription;)V
+    .locals 1
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$1800(Lcom/termux/app/ux/UxClickService;)Z
+    .line 1556
+    iget-object p1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
 
-    move-result v0
+    iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->val$after:Ljava/lang/Runnable;
 
-    if-nez v0, :cond_2
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickService;->access$2700(Lcom/termux/app/ux/UxClickService;Ljava/lang/Runnable;)V
 
-    iget-object v0, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$500(Lcom/termux/app/ux/UxClickService;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    goto :goto_0
-
-    :cond_1
-    const/4 v0, 0x0
-
-    goto :goto_1
-
-    :cond_2
-    :goto_0
-    const/4 v0, 0x1
-
-    .line 1297
-    :goto_1
-    iget-object v1, p0, Lcom/termux/app/ux/UxClickService$11;->this$0:Lcom/termux/app/ux/UxClickService;
-
-    invoke-static {v1}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Lcom/termux/app/ux/UxClickOverlay;->setMarkerTouchThrough(Z)V
-
-    .line 1298
+    .line 1557
     return-void
 .end method

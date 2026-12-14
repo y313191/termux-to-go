@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 166
+    .line 208
     iput-object p1, p0, Lcom/termux/app/ux/UxAskAi$1;->val$input:Landroid/widget/EditText;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxAskAi$1;->val$preset:[Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 168
+    .line 210
     iget-object p1, p0, Lcom/termux/app/ux/UxAskAi$1;->val$input:Landroid/widget/EditText;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAskAi$1;->val$preset:[Ljava/lang/String;
@@ -58,7 +58,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 169
+    .line 211
     iget-object p1, p0, Lcom/termux/app/ux/UxAskAi$1;->val$input:Landroid/widget/EditText;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxAskAi$1;->val$input:Landroid/widget/EditText;
@@ -73,6 +73,6 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setSelection(I)V
 
-    .line 170
+    .line 212
     return-void
 .end method

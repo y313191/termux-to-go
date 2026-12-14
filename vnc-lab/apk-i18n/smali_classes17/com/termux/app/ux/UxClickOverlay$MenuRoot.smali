@@ -22,13 +22,13 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/content/Context;)V
     .locals 0
 
-    .line 1979
+    .line 1980
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$MenuRoot;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
-    .line 1980
+    .line 1981
     invoke-direct {p0, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1981
+    .line 1982
     return-void
 .end method
 
@@ -37,18 +37,18 @@
 .method public onWindowFocusChanged(Z)V
     .locals 0
 
-    .line 1985
+    .line 1986
     invoke-super {p0, p1}, Landroid/widget/LinearLayout;->onWindowFocusChanged(Z)V
 
-    .line 1986
+    .line 1987
     if-eqz p1, :cond_0
 
-    .line 1987
+    .line 1988
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$MenuRoot;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$4200(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1989
+    .line 1990
     :cond_0
     return-void
 .end method

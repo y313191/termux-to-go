@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 1175
+    .line 1228
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,23 +43,23 @@
 .method public run()V
     .locals 9
 
-    .line 1178
+    .line 1231
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/termux/app/ux/ServerRoot;->init(Landroid/content/Context;)V
 
-    .line 1179
+    .line 1232
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/termux/app/ux/FrpClient;->init(Landroid/content/Context;)V
 
-    .line 1180
+    .line 1233
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/termux/app/ux/BoreTunnel;->init(Landroid/content/Context;)V
 
-    .line 1181
+    .line 1234
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
     const-string v1, "filesvc"
@@ -70,45 +70,45 @@
 
     move-result-object v0
 
-    .line 1182
+    .line 1235
     const-string v1, "web"
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v1
 
-    .line 1183
+    .line 1236
     const-string v3, "ftp"
 
     invoke-interface {v0, v3, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v3
 
-    .line 1184
+    .line 1237
     const-string v4, "tunnel_engine"
 
     invoke-interface {v0, v4, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v4
 
-    .line 1185
+    .line 1238
     const-string v5, "tunnel_on"
 
     invoke-interface {v0, v5, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v0
 
-    .line 1186
+    .line 1239
     if-nez v1, :cond_0
 
     if-nez v3, :cond_0
 
     if-nez v0, :cond_0
 
-    .line 1187
+    .line 1240
     return-void
 
-    .line 1189
+    .line 1242
     :cond_0
     iget-object v5, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
@@ -122,14 +122,14 @@
 
     if-nez v5, :cond_1
 
-    const/4 v5, 0x1
+    move v5, v6
 
     goto :goto_0
 
     :cond_1
-    const/4 v5, 0x0
+    move v5, v2
 
-    .line 1191
+    .line 1244
     :goto_0
     invoke-static {v2}, Lcom/termux/app/ux/ServerRoot;->mode(I)I
 
@@ -142,15 +142,15 @@
     goto :goto_1
 
     :cond_2
-    const/4 v7, 0x0
+    move v7, v2
 
     goto :goto_2
 
     :cond_3
     :goto_1
-    const/4 v7, 0x1
+    move v7, v6
 
-    .line 1193
+    .line 1246
     :goto_2
     invoke-static {v6}, Lcom/termux/app/ux/ServerRoot;->mode(I)I
 
@@ -161,34 +161,34 @@
     if-eqz v5, :cond_5
 
     :cond_4
-    const/4 v2, 0x1
+    move v2, v6
 
-    .line 1195
+    .line 1248
     :cond_5
     if-eqz v1, :cond_6
 
     if-eqz v7, :cond_6
 
-    .line 1196
+    .line 1249
     invoke-static {}, Lcom/termux/app/ux/HttpFileServer;->startServer()Ljava/lang/String;
 
-    .line 1198
+    .line 1251
     :cond_6
     if-eqz v3, :cond_7
 
     if-eqz v2, :cond_7
 
-    .line 1199
+    .line 1252
     invoke-static {}, Lcom/termux/app/ux/FtpServer;->startServer()I
 
-    .line 1201
+    .line 1254
     :cond_7
     if-eqz v0, :cond_a
 
-    .line 1202
+    .line 1255
     if-ne v4, v6, :cond_8
 
-    .line 1203
+    .line 1256
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->host()Ljava/lang/String;
 
     move-result-object v0
@@ -199,28 +199,28 @@
 
     if-nez v0, :cond_a
 
-    .line 1204
+    .line 1257
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/termux/app/ux/FrpClient;->start(Landroid/content/Context;)Z
 
     goto :goto_3
 
-    .line 1206
+    .line 1259
     :cond_8
     if-eqz v7, :cond_a
 
-    .line 1208
+    .line 1261
     invoke-static {}, Lcom/termux/app/ux/HttpFileServer;->isRunning()Z
 
     move-result v0
 
     if-nez v0, :cond_9
 
-    .line 1209
+    .line 1262
     invoke-static {}, Lcom/termux/app/ux/HttpFileServer;->startServer()Ljava/lang/String;
 
-    .line 1211
+    .line 1264
     :cond_9
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$19;->val$a:Landroid/app/Activity;
 
@@ -228,16 +228,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1215
+    .line 1268
     :cond_a
     :goto_3
     goto :goto_4
 
-    .line 1214
+    .line 1267
     :catchall_0
     move-exception v0
 
-    .line 1216
+    .line 1269
     :goto_4
     return-void
 .end method

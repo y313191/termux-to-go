@@ -82,22 +82,23 @@ public class UxRemotePage extends UxBasePage {
 
         TextView title = new TextView(c);
         title.setText("远程");
-        title.setTextSize(24f);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        title.setTextColor(textMain);
+        title.setTextSize(UxTokens.FS_H1);
+        title.setTypeface(UxTokens.titleFace());
+        title.setLetterSpacing(-0.01f);
+        title.setTextColor(UxTokens.INK);
         title.setIncludeFontPadding(false);
         head.addView(title);
 
         TextView sub = new TextView(c);
         sub.setText("连接桌面与主机");
-        sub.setTextSize(12.5f);
-        sub.setTextColor(textDim);
-        sub.setPadding(0, dp(4), 0, 0);
+        sub.setTextSize(UxTokens.FS_SMALL);
+        sub.setTextColor(UxTokens.MUTED);
+        sub.setPadding(0, dp(5), 0, 0);
         head.addView(sub);
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.leftMargin = dp(16);
-        lp.rightMargin = dp(16);
+        lp.leftMargin = dp(UxTokens.PAGE_PAD);
+        lp.rightMargin = dp(UxTokens.PAGE_PAD);
         pageRoot.addView(head, lp);
         headerView = head;
     }
@@ -106,7 +107,7 @@ public class UxRemotePage extends UxBasePage {
         LinearLayout bar = new LinearLayout(c);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setPadding(dp(4), dp(4), dp(4), dp(4));
-        bar.setBackground(round(inputBg, 16, 0, 0));
+        bar.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_PILL, 0, 0));
         bar.setTag("ux_remote_segments");
 
         String[] names = {"VNC", "SSH"};
@@ -130,7 +131,7 @@ public class UxRemotePage extends UxBasePage {
         }
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(dp(16), dp(8), dp(16), 0);
+        lp.setMargins(dp(UxTokens.PAGE_PAD), dp(10), dp(UxTokens.PAGE_PAD), 0);
         pageRoot.addView(bar, lp);
         segmentsView = bar;
     }
@@ -155,18 +156,18 @@ public class UxRemotePage extends UxBasePage {
                 continue;
             }
             boolean on = i == mode;
-            t.setTextColor(on ? accent : textDim);
-            t.setTypeface(Typeface.create("sans-serif", on ? Typeface.BOLD : Typeface.NORMAL));
+            t.setTextColor(on ? UxTokens.ON_INK : UxTokens.MUTED);
+            t.setTypeface(on ? UxTokens.titleFace() : UxTokens.bodyFace());
             GradientDrawable bg;
             if (on) {
-                bg = round(cardBg, 12, 1, stroke);
+                bg = UxTokens.solid(activity, UxTokens.INK, UxTokens.RADIUS_PILL);
             } else {
                 bg = new GradientDrawable();
                 bg.setColor(Color.TRANSPARENT);
-                bg.setCornerRadius(dp(11));
+                bg.setCornerRadius(dp(999));
             }
             t.setBackground(new RippleDrawable(
-                    ColorStateList.valueOf((accent & 0x00FFFFFF) | 0x22000000), bg, null));
+                    ColorStateList.valueOf(on ? 0x22FFFFFF : 0x14000000), bg, null));
         }
     }
 
@@ -243,13 +244,13 @@ public class UxRemotePage extends UxBasePage {
     private void resolveTheme() {
         boolean dark = (activity.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        pageBg = themeColor("uxBg", dark ? 0xFF0E1013 : 0xFFF5F6F8);
-        cardBg = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
-        textMain = themeColor("uxText", dark ? 0xFFF2F4F7 : 0xFF111418);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
-        inputBg = themeColor("uxInputBg", dark ? 0xFF1E232A : 0xFFF1F3F6);
-        accent = themeColor("colorPrimary", 0xFF3B82F6);
+        pageBg = themeColor("uxBg", UxTokens.BG);
+        cardBg = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
+        textMain = themeColor("uxText", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
+        inputBg = themeColor("uxInputBg", UxTokens.SURFACE_2);
+        accent = themeColor("colorPrimary", UxTokens.INK);
     }
 
     private int themeColor(String attrName, int fallback) {

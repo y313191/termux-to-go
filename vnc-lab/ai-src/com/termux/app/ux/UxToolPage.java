@@ -85,7 +85,9 @@ public class UxToolPage extends UxBasePage {
             closeDetail();
             return true;
         }
-        return false;
+        // 工具页现为「更多」下的二级页，返回键回更多页
+        activity.switchTo(UxTabNav.MORE_PAGE);
+        return true;
     }
 
     // ------------------------------------------------------------------ list
@@ -98,26 +100,54 @@ public class UxToolPage extends UxBasePage {
 
         listContent = new LinearLayout(activity);
         listContent.setOrientation(LinearLayout.VERTICAL);
-        listContent.setPadding(dp(16), 0, dp(16), dp(30));
+        listContent.setPadding(dp(UxTokens.PAGE_PAD), 0, dp(UxTokens.PAGE_PAD), dp(30));
         listScroll.addView(listContent, new ViewGroup.LayoutParams(-1, -2));
 
         LinearLayout head = new LinearLayout(activity);
-        head.setOrientation(LinearLayout.VERTICAL);
-        head.setPadding(dp(4), dp(22), dp(4), dp(4));
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(0), dp(18), dp(4), dp(4));
+
+        // 返回按钮：从「更多」页进入时可见，点击回更多页
+        ImageView back = new ImageView(activity);
+        int bres = activity.getResources().getIdentifier("ux_ic_back", "drawable",
+                activity.getPackageName());
+        if (bres != 0) {
+            back.setImageResource(bres);
+        }
+        back.setColorFilter(textMain);
+        back.setPadding(dp(8), dp(8), dp(8), dp(8));
+        back.setBackground(UxTokens.pill(activity, false));
+        back.setClickable(true);
+        back.setContentDescription("返回");
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                activity.switchTo(UxTabNav.MORE_PAGE);
+            }
+        });
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(40), dp(40));
+        blp.rightMargin = dp(10);
+        head.addView(back, blp);
+
+        LinearLayout titleCol = new LinearLayout(activity);
+        titleCol.setOrientation(LinearLayout.VERTICAL);
+        head.addView(titleCol, new LinearLayout.LayoutParams(0, -2, 1f));
 
         TextView title = new TextView(activity);
         title.setText("工具");
-        title.setTextSize(24f);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        title.setTextSize(UxTokens.FS_H1);
+        title.setTypeface(UxTokens.titleFace());
+        title.setLetterSpacing(-0.01f);
         title.setTextColor(textMain);
-        head.addView(title);
+        titleCol.addView(title);
 
         TextView sub = new TextView(activity);
         sub.setText("自动化与小工具");
-        sub.setTextSize(12.5f);
-        sub.setTextColor(textDim);
-        sub.setPadding(0, dp(4), 0, 0);
-        head.addView(sub);
+        sub.setTextSize(UxTokens.FS_SMALL);
+        sub.setTextColor(UxTokens.MUTED);
+        sub.setPadding(0, dp(5), 0, 0);
+        titleCol.addView(sub);
         listContent.addView(head);
 
         listContent.addView(sectionLabel("自动化"));
@@ -135,17 +165,15 @@ public class UxToolPage extends UxBasePage {
                         openAdSkip();
                     }
                 }));
-
-        listContent.addView(sectionLabel("屏幕"));
-        listContent.addView(screenInfoCard());
     }
 
     private View toolCard(String name, String desc, String tag, View.OnClickListener click) {
         LinearLayout card = new LinearLayout(activity);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
-        card.setPadding(dp(14), dp(14), dp(12), dp(14));
+        card.setBackground(UxTokens.cardBg(activity));
+        card.setElevation(dp(1));
+        card.setPadding(dp(16), dp(16), dp(14), dp(16));
         card.setTag(tag);
         card.setClickable(true);
         card.setOnClickListener(click);
@@ -159,16 +187,16 @@ public class UxToolPage extends UxBasePage {
 
         TextView t = new TextView(activity);
         t.setText(name);
-        t.setTextSize(14.5f);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTextSize(UxTokens.FS_H2);
+        t.setTypeface(UxTokens.titleFace());
         t.setTextColor(textMain);
         mid.addView(t);
 
         TextView d = new TextView(activity);
         d.setText(desc);
-        d.setTextSize(11.5f);
-        d.setTextColor(textDim);
-        d.setPadding(0, dp(3), 0, 0);
+        d.setTextSize(UxTokens.FS_SMALL);
+        d.setTextColor(UxTokens.MUTED);
+        d.setPadding(0, dp(4), 0, 0);
         mid.addView(d);
 
         ImageView chevron = new ImageView(activity);
@@ -182,44 +210,6 @@ public class UxToolPage extends UxBasePage {
         clp.leftMargin = dp(8);
         card.addView(chevron, clp);
         return card;
-    }
-
-    private View screenInfoCard() {
-        LinearLayout card = new LinearLayout(activity);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
-        card.setPadding(dp(14), dp(14), dp(14), dp(14));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = dp(8);
-        card.setLayoutParams(lp);
-
-        int[] real = UxClickOverlay.realScreenSize(activity);
-        android.util.DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-        int w = Math.max(dm.widthPixels, dm.heightPixels);
-        int h = Math.min(dm.widthPixels, dm.heightPixels);
-
-        TextView name = new TextView(activity);
-        name.setText("屏幕信息");
-        name.setTextSize(14.5f);
-        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        name.setTextColor(textMain);
-        card.addView(name);
-
-        TextView body = new TextView(activity);
-        body.setText("分辨率 " + real[0] + " × " + real[1]
-                + "\n可用区 " + dm.widthPixels + " × " + dm.heightPixels
-                + "\n密度 " + dm.density + " · " + dm.densityDpi + " dpi"
-                + "\n参考尺寸 " + pxToDp(w, dm) + " × " + pxToDp(h, dm) + " dp");
-        body.setTextSize(12f);
-        body.setTextColor(textDim);
-        body.setLineSpacing(dp(2), 1f);
-        body.setPadding(0, dp(6), 0, 0);
-        card.addView(body);
-        return card;
-    }
-
-    private String pxToDp(int px, android.util.DisplayMetrics dm) {
-        return String.valueOf(Math.round(px / dm.density));
     }
 
     // ------------------------------------------------------------------ detail
@@ -291,12 +281,12 @@ public class UxToolPage extends UxBasePage {
     private void resolveTheme() {
         boolean dark = (activity.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        pageBg = themeColor("uxBg", dark ? 0xFF0E1013 : 0xFFF5F6F8);
-        cardBg = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
-        textMain = themeColor("uxText", dark ? 0xFFF2F4F7 : 0xFF111418);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
-        accent = themeColor("colorPrimary", 0xFF3B82F6);
+        pageBg = themeColor("uxBg", UxTokens.BG);
+        cardBg = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
+        textMain = themeColor("uxText", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
+        accent = themeColor("colorPrimary", UxTokens.INK);
     }
 
     private int themeColor(String attrName, int fallback) {
@@ -323,10 +313,11 @@ public class UxToolPage extends UxBasePage {
     private TextView sectionLabel(String text) {
         TextView t = new TextView(activity);
         t.setText(text);
-        t.setTextSize(12f);
-        t.setTextColor(textDim);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        t.setPadding(dp(4), dp(20), dp(4), dp(6));
+        t.setTextSize(UxTokens.FS_SMALL);
+        t.setTextColor(UxTokens.MUTED);
+        t.setTypeface(UxTokens.titleFace());
+        t.setLetterSpacing(0.06f);
+        t.setPadding(dp(4), dp(22), dp(4), dp(8));
         return t;
     }
 

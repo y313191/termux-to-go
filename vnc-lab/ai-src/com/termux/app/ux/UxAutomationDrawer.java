@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.util.AttributeSet;
@@ -48,16 +49,6 @@ public class UxAutomationDrawer extends ScrollView {
     private LinearLayout content;
     private TextView ocSubtitle;
     private TextView ocBadge;
-    private TextView qlSubtitle;
-    private TextView qlBadge;
-    /** 运行中出现的操作行：停止 + 看日志。非运行态隐藏。 */
-    private View qlActions;
-    private TextView qlStop;
-    private TextView qlLog;
-    /** 上次探测到的青龙状态；null = 还没探测过。 */
-    private Boolean qlUp;
-    /** 探测序号，用来丢掉过期的异步结果。 */
-    private int qlProbe;
 
     public UxAutomationDrawer(Context context) {
         super(context);
@@ -94,8 +85,8 @@ public class UxAutomationDrawer extends ScrollView {
 
         TextView title = new TextView(getContext());
         title.setText("自动化");
-        title.setTextSize(15f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTextSize(UxTokens.FS_H2);
+        title.setTypeface(UxTokens.titleFace());
         title.setTextColor(textMain);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
 
@@ -106,10 +97,6 @@ public class UxAutomationDrawer extends ScrollView {
         View card = openCodeCard();
         LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(-1, -2);
         content.addView(card, cardLp);
-
-        // ---- 服务面板
-        content.addView(sectionLabel("服务面板"));
-        content.addView(qinglongCard(), new LinearLayout.LayoutParams(-1, -2));
 
         // ---- 后续功能占位
         TextView more = new TextView(getContext());
@@ -129,7 +116,7 @@ public class UxAutomationDrawer extends ScrollView {
         box.setClickable(true);
         box.setFocusable(true);
 
-        GradientDrawable bg = round(withAlpha(surface, 0xE6), 15, stroke);
+        Drawable bg = UxTokens.cardBg(getContext());
         box.setBackground(new RippleDrawable(
                 ColorStateList.valueOf(withAlpha(accent, 0x33)), bg, null));
 
@@ -180,161 +167,7 @@ public class UxAutomationDrawer extends ScrollView {
         return box;
     }
 
-    /** 青龙面板入口卡片：结构与 OpenCode 卡一致（图标 + 名称 + 状态胶囊 + 副标题）。 */
-    private View qinglongCard() {
-        LinearLayout box = new LinearLayout(getContext());
-        box.setOrientation(LinearLayout.HORIZONTAL);
-        box.setGravity(Gravity.CENTER_VERTICAL);
-        box.setPadding(dp(10), dp(10), dp(10), dp(10));
-        box.setClickable(true);
-        box.setFocusable(true);
-
-        GradientDrawable bg = round(withAlpha(surface, 0xE6), 15, stroke);
-        box.setBackground(new RippleDrawable(
-                ColorStateList.valueOf(withAlpha(accent, 0x33)), bg, null));
-
-        UxQinglongIcon logo = new UxQinglongIcon(getContext());
-        box.addView(logo, new LinearLayout.LayoutParams(dp(38), dp(38)));
-
-        LinearLayout mid = new LinearLayout(getContext());
-        mid.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams midLp = new LinearLayout.LayoutParams(0, -2, 1f);
-        midLp.leftMargin = dp(11);
-        box.addView(mid, midLp);
-
-        LinearLayout titleRow = new LinearLayout(getContext());
-        titleRow.setOrientation(LinearLayout.HORIZONTAL);
-        titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        mid.addView(titleRow);
-
-        TextView name = new TextView(getContext());
-        name.setText("青龙面板");
-        name.setTextSize(13.5f);
-        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        name.setTextColor(textMain);
-        titleRow.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
-
-        qlBadge = new TextView(getContext());
-        qlBadge.setTextSize(9.5f);
-        qlBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        qlBadge.setGravity(Gravity.CENTER);
-        qlBadge.setPadding(dp(7), dp(2), dp(7), dp(2));
-        titleRow.addView(qlBadge, new LinearLayout.LayoutParams(-2, -2));
-
-        qlSubtitle = new TextView(getContext());
-        qlSubtitle.setTextSize(10f);
-        qlSubtitle.setTextColor(withAlpha(textDim, 0xCC));
-        qlSubtitle.setPadding(0, dp(3), 0, 0);
-        qlSubtitle.setSingleLine(true);
-        qlSubtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        mid.addView(qlSubtitle);
-
-        // 运行中才出现的操作行：停止 + 看日志（平时 GONE，不占高）
-        qlActions = new LinearLayout(getContext());
-        ((LinearLayout) qlActions).setOrientation(LinearLayout.HORIZONTAL);
-        ((LinearLayout) qlActions).setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(-1, -2);
-        actLp.topMargin = dp(7);
-        mid.addView(qlActions, actLp);
-
-        qlStop = actionChip("停止");
-        qlStop.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                stopQinglong();
-            }
-        });
-        ((LinearLayout) qlActions).addView(qlStop, new LinearLayout.LayoutParams(-2, -2));
-
-        qlLog = actionChip("看日志");
-        qlLog.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                showQinglongLog();
-            }
-        });
-        LinearLayout.LayoutParams logLp = new LinearLayout.LayoutParams(-2, -2);
-        logLp.leftMargin = dp(8);
-        ((LinearLayout) qlActions).addView(qlLog, logLp);
-
-        box.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                tapQinglong();
-            }
-        });
-
-        refreshQinglong();
-        return box;
-    }
-
     // ------------------------------------------------------------------ actions
-
-    /**
-     * 三态：运行中 → 直接开浏览器；已部署 → 新标签启动；未部署 → 解包脚本再部署。
-     * 部署本身在终端里跑（几步 apt/npm，5-15 分钟），抽屉不阻塞。
-     */
-    private void tapQinglong() {
-        if (Boolean.TRUE.equals(qlUp)) {
-            UxQinglong.openPanel(getContext());
-            return;
-        }
-        closeDrawer();
-        String error;
-        if (UxQinglong.installed()) {
-            if (qlBadge != null) {
-                qlBadge.setText("启动中");
-                qlBadge.setTextColor(0xFFFFFFFF);
-                qlBadge.setBackground(round(accent, 99, 0));
-            }
-            error = UxSessionLauncher.start("青龙面板", UxQinglong.runCommand());
-        } else {
-            error = UxQinglong.extractInstaller(getContext());
-            if (error != null) {
-                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-                refreshQinglong();
-                return;
-            }
-            if (qlBadge != null) {
-                qlBadge.setText("部署中");
-                qlBadge.setTextColor(0xFFFFFFFF);
-                qlBadge.setBackground(round(accent, 99, 0));
-            }
-            error = UxSessionLauncher.start("青龙部署", UxQinglong.installCommand());
-        }
-        if (error != null) {
-            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-            refreshQinglong();
-            return;
-        }
-        postDelayed(new Runnable() {
-            public void run() {
-                refreshQinglong();
-            }
-        }, 15000L);
-    }
-
-    /** 停止面板：新开标签跑 stop.sh，结尾停住等回车。 */
-    private void stopQinglong() {
-        closeDrawer();
-        String error = UxSessionLauncher.start("停止青龙", UxQinglong.stopCommand());
-        if (error != null) {
-            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        // 停完刷新状态；给 stop.sh 足够时间（kill + sleep 1）
-        postDelayed(new Runnable() {
-            public void run() {
-                refreshQinglong();
-            }
-        }, 4000L);
-    }
-
-    /** 看日志：新开标签 tail -f，Ctrl-C 退出。 */
-    private void showQinglongLog() {
-        closeDrawer();
-        String error = UxSessionLauncher.start("青龙日志", UxQinglong.logCommand());
-        if (error != null) {
-            Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-        }
-    }
 
     private void installOpenCode() {
         closeDrawer();
@@ -405,70 +238,8 @@ public class UxAutomationDrawer extends ScrollView {
         boolean installed = openCodeInstalled();
         ocBadge.setText(installed ? "已安装" : "安装");
         ocBadge.setTextColor(installed ? withAlpha(textDim, 0xFF) : 0xFFFFFFFF);
-        ocBadge.setBackground(round(installed ? withAlpha(stroke, 0xFF) : accent, 99, 0));
+        ocBadge.setBackground(round(installed ? UxTokens.SURFACE_2 : UxTokens.INK, 99, 0));
         ocSubtitle.setText(installed ? "已安装，点击可重装" : "一键安装 AI 编程助手");
-    }
-
-    private void refreshQinglong() {
-        if (qlBadge == null || qlSubtitle == null) {
-            return;
-        }
-        paintQinglong(Boolean.TRUE.equals(qlUp));
-        probeQinglong();
-    }
-
-    /**
-     * 端口探测必须离开主线程（连一次本机端口，最长 350ms）。
-     * 先按上次结果画一版，探到结果再改，抽屉不会卡住。
-     */
-    private void probeQinglong() {
-        final int token = ++qlProbe;
-        new Thread(new Runnable() {
-            public void run() {
-                final boolean up = UxQinglong.httpAlive();
-                post(new Runnable() {
-                    public void run() {
-                        if (token != qlProbe) {
-                            return;
-                        }
-                        android.util.Log.i("UxAutomationDrawer", "ql probe -> " + up);
-                        qlUp = up;
-                        paintQinglong(up);
-                    }
-                });
-            }
-        }, "ql-probe").start();
-    }
-
-    private void paintQinglong(boolean up) {
-        if (qlBadge == null || qlSubtitle == null) {
-            return;
-        }
-        if (up) {
-            qlBadge.setText("运行中");
-            qlBadge.setTextColor(0xFFFFFFFF);
-            qlBadge.setBackground(round(0xFF16A34A, 99, 0));
-            qlSubtitle.setText("127.0.0.1:5700 · 点击卡片打开面板");
-            if (qlActions != null) {
-                qlActions.setVisibility(View.VISIBLE);
-            }
-        } else if (UxQinglong.installed()) {
-            qlBadge.setText("启动");
-            qlBadge.setTextColor(0xFFFFFFFF);
-            qlBadge.setBackground(round(accent, 99, 0));
-            qlSubtitle.setText("已部署，点击启动面板");
-            if (qlActions != null) {
-                qlActions.setVisibility(View.GONE);
-            }
-        } else {
-            qlBadge.setText("部署");
-            qlBadge.setTextColor(0xFFFFFFFF);
-            qlBadge.setBackground(round(accent, 99, 0));
-            qlSubtitle.setText("按需部署 · 定时任务面板");
-            if (qlActions != null) {
-                qlActions.setVisibility(View.GONE);
-            }
-        }
     }
 
     private boolean openCodeInstalled() {
@@ -484,7 +255,6 @@ public class UxAutomationDrawer extends ScrollView {
         super.onWindowVisibilityChanged(visibility);
         if (visibility == View.VISIBLE) {
             refreshOpenCode();
-            refreshQinglong();
         }
     }
 
@@ -497,21 +267,6 @@ public class UxAutomationDrawer extends ScrollView {
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setTextColor(withAlpha(textDim, 0xA8));
         t.setPadding(dp(4), dp(15), dp(4), dp(7));
-        return t;
-    }
-
-    /** 小操作按钮（停止 / 看日志），描边胶囊样式。 */
-    private TextView actionChip(String text) {
-        TextView t = new TextView(getContext());
-        t.setText(text);
-        t.setTextSize(10f);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(10), dp(3), dp(10), dp(3));
-        t.setTextColor(accent);
-        t.setBackground(round(withAlpha(accent, 0x14), 99, 0));
-        t.setClickable(true);
-        t.setFocusable(true);
         return t;
     }
 
@@ -561,11 +316,11 @@ public class UxAutomationDrawer extends ScrollView {
     private void resolveTheme() {
         boolean dark = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        textMain = themeColor("termuxActivityDrawerImageTint", dark ? 0xFFF2F4F7 : 0xFF111418);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
-        accent = themeColor("colorPrimary", 0xFF3B82F6);
-        surface = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
+        textMain = themeColor("termuxActivityDrawerImageTint", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
+        accent = themeColor("colorPrimary", UxTokens.INK);
+        surface = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
     }
 
     private int themeColor(String attrName, int fallback) {

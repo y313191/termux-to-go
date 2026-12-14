@@ -151,7 +151,7 @@
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
 
-    mul-float p1, p1, p0
+    mul-float/2addr p1, p0
 
     const/high16 p0, 0x3f000000    # 0.5f
 
@@ -378,7 +378,7 @@
 
     int-to-long v7, p2
 
-    mul-long v5, v5, v7
+    mul-long/2addr v5, v7
 
     add-long/2addr v3, v5
 

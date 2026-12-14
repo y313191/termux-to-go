@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxAdSkipPanel;)V
     .locals 0
 
-    .line 200
+    .line 201
     iput-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel$3;->this$0:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 203
+    .line 204
     iget-object p1, p0, Lcom/termux/app/ux/UxAdSkipPanel$3;->this$0:Lcom/termux/app/ux/UxAdSkipPanel;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxAdSkipPanel;->access$300(Lcom/termux/app/ux/UxAdSkipPanel;)Lcom/termux/app/ux/UxShellActivity;
@@ -47,6 +47,6 @@
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickService;->openSettings(Landroid/content/Context;)V
 
-    .line 204
+    .line 205
     return-void
 .end method

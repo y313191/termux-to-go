@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 952
+    .line 983
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$15;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput-object p2, p0, Lcom/termux/app/ux/ServicePanelView$15;->val$local:[I
@@ -59,7 +59,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
 
-    .line 954
+    .line 985
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$15;->val$local:[I
 
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$15;->val$localVals:[I
@@ -72,15 +72,15 @@
 
     aput v0, p1, v1
 
-    .line 955
-    const/4 p1, 0x0
+    .line 986
+    move p1, v1
 
     :goto_0
     const/4 v0, 0x2
 
     if-ge p1, v0, :cond_1
 
-    .line 956
+    .line 987
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$15;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iget-object v2, p0, Lcom/termux/app/ux/ServicePanelView$15;->val$locals:[Landroid/widget/TextView;
@@ -102,17 +102,17 @@
     goto :goto_1
 
     :cond_0
-    const/4 v3, 0x0
+    move v3, v1
 
     :goto_1
-    invoke-static {v0, v2, v3}, Lcom/termux/app/ux/ServicePanelView;->access$2000(Lcom/termux/app/ux/ServicePanelView;Landroid/widget/TextView;Z)V
+    invoke-static {v0, v2, v3}, Lcom/termux/app/ux/ServicePanelView;->access$2100(Lcom/termux/app/ux/ServicePanelView;Landroid/widget/TextView;Z)V
 
-    .line 955
+    .line 986
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_0
 
-    .line 958
+    .line 989
     :cond_1
     return-void
 .end method

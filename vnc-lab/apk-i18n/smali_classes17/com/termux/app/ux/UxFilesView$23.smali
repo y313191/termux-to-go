@@ -3,12 +3,12 @@
 .source "UxFilesView.java"
 
 # interfaces
-.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxFilesView;->sortDialog()V
+    value = Lcom/termux/app/ux/UxFilesView;->confirmDeleteSelected()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxFilesView;
 
-.field final synthetic val$hidden:[Z
+.field final synthetic val$picked:Ljava/util/List;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxFilesView;[Z)V
+.method constructor <init>(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +32,10 @@
         }
     .end annotation
 
-    .line 1387
+    .line 1392
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$23;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxFilesView$23;->val$hidden:[Z
+    iput-object p2, p0, Lcom/termux/app/ux/UxFilesView$23;->val$picked:Ljava/util/List;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,16 +44,16 @@
 
 
 # virtual methods
-.method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
-    .locals 1
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .locals 0
 
-    .line 1389
-    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$23;->val$hidden:[Z
+    .line 1394
+    iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$23;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    const/4 v0, 0x0
+    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$23;->val$picked:Ljava/util/List;
 
-    aput-boolean p2, p1, v0
+    invoke-static {p1, p2}, Lcom/termux/app/ux/UxFilesView;->access$3900(Lcom/termux/app/ux/UxFilesView;Ljava/util/List;)V
 
-    .line 1390
+    .line 1395
     return-void
 .end method

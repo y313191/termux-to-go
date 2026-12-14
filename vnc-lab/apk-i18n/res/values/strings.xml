@@ -500,6 +500,8 @@ Report is too large to view here. Use `Save To File` option from options menu (3
     <string name="ux_tab_services">服务</string>
     <string name="ux_tab_vnc">远程</string>
     <string name="ux_tab_tools">工具</string>
+    <string name="ux_tab_browse">浏览</string>
+    <string name="ux_tab_more">更多</string>
     <string name="ux_click_service_label">Termux 自动化服务</string>
     <string name="ux_click_service_desc">为自动点击器和跳开屏广告提供模拟点击能力。自动点击只在你点开始时执行；跳开屏广告可在工具页单独开关，随时可关闭。</string>
     <string name="ux_untitled_session">会话</string>

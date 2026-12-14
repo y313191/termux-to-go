@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxToolPage;)V
     .locals 0
 
-    .line 263
+    .line 239
     iput-object p1, p0, Lcom/termux/app/ux/UxToolPage$5;->this$0:Lcom/termux/app/ux/UxToolPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .locals 1
 
-    .line 266
+    .line 242
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage$5;->this$0:Lcom/termux/app/ux/UxToolPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxToolPage;->access$300(Lcom/termux/app/ux/UxToolPage;)V
+    invoke-static {v0}, Lcom/termux/app/ux/UxToolPage;->access$200(Lcom/termux/app/ux/UxToolPage;)V
 
-    .line 267
+    .line 243
     return-void
 .end method

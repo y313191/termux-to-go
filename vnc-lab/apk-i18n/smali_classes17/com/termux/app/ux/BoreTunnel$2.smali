@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 305
+    .line 341
     iput-object p1, p0, Lcom/termux/app/ux/BoreTunnel$2;->val$p:Ljava/lang/Process;
 
     iput-object p2, p0, Lcom/termux/app/ux/BoreTunnel$2;->val$c:Landroid/content/Context;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 308
+    .line 344
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/BoreTunnel$2;->val$p:Ljava/lang/Process;
 
@@ -55,22 +55,22 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 310
+    .line 346
     goto :goto_0
 
-    .line 309
+    .line 345
     :catchall_0
     move-exception v0
 
-    .line 311
+    .line 347
     :goto_0
     const-class v0, Lcom/termux/app/ux/BoreTunnel;
 
     monitor-enter v0
 
-    .line 312
+    .line 348
     :try_start_1
-    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$600()Ljava/lang/Process;
+    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$800()Ljava/lang/Process;
 
     move-result-object v1
 
@@ -78,39 +78,51 @@
 
     if-ne v1, v2, :cond_0
 
-    .line 313
+    .line 349
     const/4 v1, 0x0
 
-    invoke-static {v1}, Lcom/termux/app/ux/BoreTunnel;->access$602(Ljava/lang/Process;)Ljava/lang/Process;
+    invoke-static {v1}, Lcom/termux/app/ux/BoreTunnel;->access$802(Ljava/lang/Process;)Ljava/lang/Process;
 
-    .line 315
+    .line 351
     :cond_0
     monitor-exit v0
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_2
 
-    .line 316
+    .line 352
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/termux/app/ux/BoreTunnel;->access$102(I)I
 
-    .line 317
-    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$700()Z
+    .line 353
+    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$900()Z
 
     move-result v0
 
     if-nez v0, :cond_1
 
-    .line 318
+    .line 354
     return-void
 
-    .line 320
+    .line 356
     :cond_1
+    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$400()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    const-string v0, "\u8fde\u63a5\u5931\u8d25\uff0c\u81ea\u52a8\u91cd\u8bd5\u4e2d\u2026"
+
+    goto :goto_1
+
+    :cond_2
     const-string v0, "\u5df2\u65ad\u5f00\uff0c\u91cd\u8fde\u4e2d\u2026"
 
+    :goto_1
     invoke-static {v0}, Lcom/termux/app/ux/BoreTunnel;->access$202(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 322
+    .line 358
     const-wide/16 v0, 0xbb8
 
     :try_start_2
@@ -118,46 +130,75 @@
     :try_end_2
     .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 325
+    .line 361
     nop
 
-    .line 326
-    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$700()Z
+    .line 362
+    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$900()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_4
 
-    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$600()Ljava/lang/Process;
+    .line 363
+    const-class v0, Lcom/termux/app/ux/BoreTunnel;
 
-    move-result-object v0
+    monitor-enter v0
 
-    if-nez v0, :cond_2
+    .line 364
+    :try_start_3
+    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$900()Z
 
-    .line 327
-    iget-object v0, p0, Lcom/termux/app/ux/BoreTunnel$2;->val$c:Landroid/content/Context;
+    move-result v1
 
-    invoke-static {v0}, Lcom/termux/app/ux/BoreTunnel;->start(Landroid/content/Context;)Z
+    if-eqz v1, :cond_3
 
-    .line 329
-    :cond_2
-    return-void
+    invoke-static {}, Lcom/termux/app/ux/BoreTunnel;->access$800()Ljava/lang/Process;
 
-    .line 323
-    :catch_0
-    move-exception v0
+    move-result-object v1
 
-    .line 324
-    return-void
+    if-nez v1, :cond_3
 
-    .line 315
+    .line 365
+    iget-object v1, p0, Lcom/termux/app/ux/BoreTunnel$2;->val$c:Landroid/content/Context;
+
+    invoke-static {v1}, Lcom/termux/app/ux/BoreTunnel;->access$1000(Landroid/content/Context;)Z
+
+    .line 367
+    :cond_3
+    monitor-exit v0
+
+    goto :goto_2
+
     :catchall_1
     move-exception v1
 
-    :try_start_3
     monitor-exit v0
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    throw v1
+
+    .line 369
+    :cond_4
+    :goto_2
+    return-void
+
+    .line 359
+    :catch_0
+    move-exception v0
+
+    .line 360
+    return-void
+
+    .line 351
+    :catchall_2
+    move-exception v1
+
+    :try_start_4
+    monitor-exit v0
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
     throw v1
 .end method

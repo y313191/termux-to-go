@@ -7,8 +7,8 @@
 #   3) 都失败才 ADB_UNAVAILABLE（exit 9）。
 # 走 mDNS 连上后，会把 mdns 表里的真实 ip:port 回填到 D=，下次直接走快路径。
 ADB=/home/yi/WorkBuddy/2026-11-26-15-36-06/android-sdk/platform-tools/adb
-D=192.168.10.11:37171
-MDNS=adb-aacfcca3-I5oJAZ._adb-tls-connect._tcp
+D=192.168.10.12:42625
+MDNS=adb-aacfcca3-ORn648._adb-tls-connect._tcp
 SELF=$(readlink -f "$0")
 
 $ADB start-server >/dev/null 2>&1

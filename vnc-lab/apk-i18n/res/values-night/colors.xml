@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ux_accent">#ff5b93ff</color>
-    <color name="ux_accent_light">#ff1e2a44</color>
+    <color name="ux_accent">#ff0a0a0a</color>
+    <color name="ux_accent_light">#ff0a0a0a</color>
+    <color name="ux_danger">#ffff6b35</color>
 </resources>

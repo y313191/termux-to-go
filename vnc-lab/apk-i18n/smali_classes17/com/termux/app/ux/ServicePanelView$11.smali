@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/ServicePanelView;)V
     .locals 0
 
-    .line 561
+    .line 565
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$11;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public run()V
     .locals 3
 
-    .line 563
+    .line 567
     invoke-static {}, Lcom/termux/app/ux/HttpFileServer;->startServer()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 564
+    .line 568
     invoke-static {}, Lcom/termux/app/ux/ServicePanelView;->access$100()Landroid/os/Handler;
 
     move-result-object v1
@@ -54,6 +54,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 576
+    .line 580
     return-void
 .end method

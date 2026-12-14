@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/ServicePanelView;)V
     .locals 0
 
-    .line 69
+    .line 71
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$1;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public run()V
     .locals 3
 
-    .line 71
+    .line 73
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$1;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-static {v0}, Lcom/termux/app/ux/ServicePanelView;->access$000(Lcom/termux/app/ux/ServicePanelView;)V
 
-    .line 72
+    .line 74
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$1;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/ServicePanelView;->isAttachedToWindow()Z
@@ -52,7 +52,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 73
+    .line 75
     invoke-static {}, Lcom/termux/app/ux/ServicePanelView;->access$100()Landroid/os/Handler;
 
     move-result-object v0
@@ -61,7 +61,7 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 75
+    .line 77
     :cond_0
     return-void
 .end method

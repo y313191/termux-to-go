@@ -68,7 +68,7 @@
     nop
 
     .line 125
-    const/4 v0, 0x0
+    move v0, v1
 
     :goto_0
     array-length v2, p0
@@ -207,7 +207,7 @@
 .end method
 
 .method private static install(Landroid/app/Activity;)V
-    .locals 7
+    .locals 4
 
     .line 70
     :try_start_0
@@ -220,43 +220,35 @@
     .line 71
     const-string v1, "setupBootstrapIfNeeded"
 
-    const/4 v2, 0x2
+    const-class v2, Landroid/app/Activity;
 
-    new-array v3, v2, [Ljava/lang/Class;
+    const-class v3, Ljava/lang/Runnable;
 
-    const-class v4, Landroid/app/Activity;
+    filled-new-array {v2, v3}, [Ljava/lang/Class;
 
-    const/4 v5, 0x0
+    move-result-object v2
 
-    aput-object v4, v3, v5
-
-    const-class v4, Ljava/lang/Runnable;
-
-    const/4 v6, 0x1
-
-    aput-object v4, v3, v6
-
-    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
     .line 73
-    invoke-virtual {v0, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
     .line 74
     new-instance v1, Lcom/termux/app/ux/UxBootstrapGate$2;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBootstrapGate$2;-><init>(Landroid/app/Activity;)V
 
-    new-array v2, v2, [Ljava/lang/Object;
+    filled-new-array {p0, v1}, [Ljava/lang/Object;
 
-    aput-object p0, v2, v5
+    move-result-object p0
 
-    aput-object v1, v2, v6
+    const/4 v1, 0x0
 
-    const/4 p0, 0x0
-
-    invoke-virtual {v0, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -406,7 +398,7 @@
     if-eqz p0, :cond_3
 
     .line 160
-    const/4 v3, 0x0
+    move v3, v0
 
     :goto_1
     array-length v4, p0

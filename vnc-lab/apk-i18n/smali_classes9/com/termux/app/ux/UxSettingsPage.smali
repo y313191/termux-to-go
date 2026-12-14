@@ -722,5 +722,31 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxEnvRebuildHelper;->install(Landroid/app/Activity;Landroid/view/View;)V
 
+    .line 100
+    iget-object v0, p0, Lcom/termux/app/ux/UxSettingsPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxSettingsPage;->root:Landroid/view/View;
+
+    invoke-static {v0, v1}, Lcom/termux/app/ux/UxHostsEntry;->install(Landroid/app/Activity;Landroid/view/View;)V
+
+    .line 101
+    iget-object v0, p0, Lcom/termux/app/ux/UxSettingsPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxSettingsPage;->root:Landroid/view/View;
+
+    invoke-static {v0, v1}, Lcom/termux/app/ux/UxBackNav;->installBack(Landroid/app/Activity;Landroid/view/View;)V
+
     return-void
+.end method
+
+.method public onBackPressed()Z
+    .locals 1
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxSettingsPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    invoke-static {v0}, Lcom/termux/app/ux/UxBackNav;->goMore(Landroid/app/Activity;)V
+
+    const/4 v0, 0x1
+
+    return v0
 .end method

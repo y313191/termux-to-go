@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/HomeDashboardView$Ring;)V
     .locals 0
 
-    .line 652
+    .line 655
     iput-object p1, p0, Lcom/termux/app/ux/HomeDashboardView$Ring$1;->this$0:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,17 +38,17 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 1
 
-    .line 654
+    .line 657
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
 
-    .line 655
+    .line 658
     instance-of v0, p1, Ljava/lang/Float;
 
     if-eqz v0, :cond_0
 
-    .line 656
+    .line 659
     iget-object v0, p0, Lcom/termux/app/ux/HomeDashboardView$Ring$1;->this$0:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     check-cast p1, Ljava/lang/Float;
@@ -59,12 +59,12 @@
 
     invoke-static {v0, p1}, Lcom/termux/app/ux/HomeDashboardView$Ring;->access$402(Lcom/termux/app/ux/HomeDashboardView$Ring;F)F
 
-    .line 657
+    .line 660
     iget-object p1, p0, Lcom/termux/app/ux/HomeDashboardView$Ring$1;->this$0:Lcom/termux/app/ux/HomeDashboardView$Ring;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/HomeDashboardView$Ring;->invalidate()V
 
-    .line 659
+    .line 662
     :cond_0
     return-void
 .end method

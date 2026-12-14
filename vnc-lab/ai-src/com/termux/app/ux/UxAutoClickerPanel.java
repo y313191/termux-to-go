@@ -152,8 +152,9 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
 
         TextView title = new TextView(act);
         title.setText("自动点击器");
-        title.setTextSize(24f);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        title.setTextSize(UxTokens.FS_H1);
+        title.setTypeface(UxTokens.titleFace());
+        title.setLetterSpacing(-0.01f);
         title.setTextColor(textMain);
         title.setPadding(dp(8), 0, 0, 0);
         titleRow.addView(title, new LinearLayout.LayoutParams(-2, -2));
@@ -179,7 +180,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
     private LinearLayout buildStatusCard() {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(12), dp(14), dp(12));
 
         // row 1: accessibility
@@ -258,7 +259,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
     private LinearLayout buildStartBlock() {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 18, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(14), dp(14), dp(12));
         card.setTag("ux_clicker_controller_card");
 
@@ -324,10 +325,9 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         stopBtn.setText("停止当前任务");
         stopBtn.setTextSize(13f);
         stopBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        stopBtn.setTextColor(0xFFE5484D);
+        stopBtn.setTextColor(UxTokens.INK);
         stopBtn.setGravity(Gravity.CENTER);
-        stopBtn.setBackground(round(withAlpha(0xFFE5484D, 0x14), 12,
-                withAlpha(0xFFE5484D, 0x4D)));
+        stopBtn.setBackground(UxTokens.outline(act, UxTokens.RADIUS_PILL));
         stopBtn.setPadding(0, dp(9), 0, dp(9));
         stopBtn.setVisibility(View.GONE);
         stopBtn.setOnClickListener(new View.OnClickListener() {
@@ -369,7 +369,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         guide.setText("使用说明");
         guide.setTextSize(11.5f);
         guide.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        guide.setTextColor(accent);
+        guide.setTextColor(UxTokens.INK);
         guide.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
         guide.setPadding(dp(8), dp(4), 0, dp(4));
         guide.setContentDescription("打开使用说明");
@@ -394,14 +394,14 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         badge.setContentDescription("悬浮控制器的四宫格按钮");
 
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(withAlpha(accent, 0x24));
+        bg.setColor(UxTokens.SURFACE_2);
         bg.setCornerRadius(dp(14));
-        bg.setStroke(Math.max(1, dp(1)), withAlpha(accent, 0x38));
+        bg.setStroke(Math.max(1, dp(1)), UxTokens.BORDER);
         badge.setBackground(bg);
 
         int tile = dp(10);
         int gap = dp(4);
-        int[] colors = new int[]{0xFFF5B93A, accent, 0x8098A2B3, accent};
+        int[] colors = new int[]{0xFF0A0A0A, 0xFF8A8A8A, 0xFFC9C9C9, 0xFF1A1A1A};
         for (int r = 0; r < 2; r++) {
             LinearLayout lineRow = new LinearLayout(act);
             lineRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -605,7 +605,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
             empty.setTextSize(12.5f);
             empty.setTextColor(textDim);
             empty.setGravity(Gravity.CENTER);
-            empty.setBackground(round(cardBg, 16, stroke));
+            empty.setBackground(UxTokens.cardBg(act));
             empty.setPadding(dp(14), dp(20), dp(14), dp(20));
             LinearLayout.LayoutParams emptyLp = new LinearLayout.LayoutParams(-1, -2);
             emptyLp.topMargin = dp(8);
@@ -622,7 +622,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
     private View scriptCard(final UxClickStore.Script s, boolean last) {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(12), dp(10), dp(12));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = last ? 0 : dp(8);
@@ -659,7 +659,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         btns.setPadding(dp(8), 0, 0, 0);
         top.addView(btns);
 
-        TextView once = pill("▶ 一次", withAlpha(accent, 0x22), accent);
+        TextView once = pill("一 次", UxTokens.SURFACE_2, UxTokens.INK);
         once.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -668,7 +668,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         });
         btns.addView(once);
 
-        TextView loop = pill("∞ 循环", accent, Color.WHITE);
+        TextView loop = pill("循 环", UxTokens.INK, UxTokens.ON_INK);
         LinearLayout.LayoutParams loopLp = new LinearLayout.LayoutParams(-2, -2);
         loopLp.leftMargin = dp(6);
         loop.setLayoutParams(loopLp);
@@ -700,7 +700,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         boolean ready = enabled && svc != null;
 
         if (statusDot != null) {
-            statusDot.setTextColor(ready ? 0xFF2FA84F : 0xFFE03131);
+            statusDot.setTextColor(ready ? UxTokens.DANGER : UxTokens.MUTED);
         }
         if (statusText != null) {
             statusText.setText(ready ? "无障碍服务已开启"
@@ -712,7 +712,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
 
         boolean canDraw = UxClickOverlay.canDrawOverlays(act);
         if (overlayDot != null) {
-            overlayDot.setTextColor(canDraw ? 0xFF2FA84F : 0xFFE03131);
+            overlayDot.setTextColor(canDraw ? UxTokens.DANGER : UxTokens.MUTED);
         }
         if (overlayText != null) {
             overlayText.setText(canDraw ? "悬浮窗权限已开启" : "缺少悬浮窗权限");
@@ -751,10 +751,10 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
             } else {
                 overlayState.setText("已启动 · 待命");
             }
-            overlayState.setTextColor(running ? 0xFF2FA84F : textDim);
+            overlayState.setTextColor(running ? UxTokens.DANGER : textDim);
         }
         if (ctlDot != null) {
-            ctlDot.setTextColor(running ? 0xFF2FA84F
+            ctlDot.setTextColor(running ? UxTokens.DANGER
                     : (visible ? accent : withAlpha(textDim, 0x59)));
         }
     }
@@ -776,12 +776,12 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
     private void resolveTheme() {
         boolean dark = (act.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        pageBg = themeColor("uxBg", dark ? 0xFF0E1013 : 0xFFF5F6F8);
-        cardBg = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
-        textMain = themeColor("uxText", dark ? 0xFFF2F4F7 : 0xFF111418);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
-        accent = themeColor("colorPrimary", 0xFF3B82F6);
+        pageBg = themeColor("uxBg", UxTokens.BG);
+        cardBg = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
+        textMain = themeColor("uxText", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
+        accent = themeColor("colorPrimary", UxTokens.INK);
     }
 
     private int themeColor(String attrName, int fallback) {
@@ -822,7 +822,7 @@ public class UxAutoClickerPanel implements UxClickService.Ui {
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setTextColor(fgColor);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(round(bgColor, 14, 0));
+        t.setBackground(round(bgColor, 999, 0));
         t.setPadding(dp(10), dp(7), dp(10), dp(7));
         return t;
     }

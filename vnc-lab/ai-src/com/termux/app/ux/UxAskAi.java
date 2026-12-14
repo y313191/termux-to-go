@@ -13,9 +13,11 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,17 +30,23 @@ import java.io.FileOutputStream;
 /**
  * 终端里长按选中文本 → 「问 AI」。
  *
- * <p>点菜单先弹一个输入框（预填上次用过的提问，可改），确认后把选中内容与提问分别写成文件，
- * 再把一条 {@code sh ~/.ux-ask-ai.sh} 敲进**当前**终端会话：回答就地打印，结束回到原来的
- * {@code $}，不开新标签。
+ * <p>点菜单先弹一个输入框（预填上次的提问，可改；带「接着上次对话」勾选框和附件路径栏），
+ * 确认后把选中内容、提问、附件清单写成文件，再把一条 {@code sh ~/.ux-ask-ai.sh} 敲进
+ * <b>当前</b>终端会话：回答就地逐字打印，结束回到原来的 {@code $}，不开新标签。
  *
- * <p>两条关键设计：
+ * <p>三条关键设计：
  * <ul>
- *   <li>内容与提问都走文件（{@code --file} + {@code "$(cat 提问文件)"}），选中文本里的
+ *   <li>流式靠 {@code opencode serve} + {@code POST /api/session/:id/prompt}，再读
+ *       {@code /api/event} 的 {@code session.text.delta} 增量打印。{@code opencode run}
+ *       在非 tty 下会攒完整段再吐（pty 也一样），所以不走 run；</li>
+ *   <li>内容与提问都走文件（{@code files[].uri} + 提问写 JSON 转义），选中文本里的
  *       引号、反引号、换行、$ 都不用转义，也不会撞命令行长度上限；</li>
- *   <li>opencode 会在 stderr 打 {@code > build · <模型>} 这类横幅，终端里看着像噪音。
- *       包装脚本把 stderr 收进临时文件，只有退出码非 0 才把它翻出来，正常时终端里只剩回答。</li>
+ *   <li>多轮：勾选「接着上次对话」就复用 {@code .sid} 里上次的 sessionID，
+ *       服务端会话历史自动带上下文。</li>
  * </ul>
+ *
+ * <p>客户端脚本放在 APK assets（{@code ux-ask-ai.sh}），每次下发时释放到
+ * {@code $HOME/.ux-ask-ai.sh}，改脚本不用重新写 Java 字符串。
  */
 public final class UxAskAi {
 
@@ -48,14 +56,21 @@ public final class UxAskAi {
     private static final String HOME = "/data/data/com.termux/files/home";
     private static final String OPENCODE = PREFIX + "/bin/opencode";
 
-    /** 会话物：.ux-ask-ai.in 选中内容 / .q 提问 / .err stderr / .sh 包装脚本。 */
+    /**
+     * 会话物：.in 选中内容 / .q 提问 / .files 附加文件 / .cont 是否续聊 /
+     * .sid 上次会话 ID / .sh 流式客户端脚本。
+     */
     private static final String BASE = HOME + "/.ux-ask-ai";
     private static final String SELECTION_FILE = BASE + ".in";
     private static final String PROMPT_FILE = BASE + ".q";
+    private static final String FILES_FILE = BASE + ".files";
+    private static final String CONT_FILE = BASE + ".cont";
     private static final String WRAPPER_FILE = BASE + ".sh";
+    private static final String WRAPPER_ASSET = "ux-ask-ai.sh";
 
     private static final String PREFS = "ux_ask_ai";
     private static final String KEY_PROMPT = "last_prompt";
+    private static final String KEY_CONTINUE = "continue_context";
 
     /** opencode 配置：定义一个禁用全部工具的 ask agent，避免它自己 grep/读文件刷屏。 */
     private static final String OPENCODE_CONFIG = HOME + "/.config/opencode/opencode.json";
@@ -76,6 +91,8 @@ public final class UxAskAi {
 
     public static void ask(String selectedText) {
         final TermuxActivity activity = TermuxActivity.getLastInstance();
+        Log.i(TAG, "ask: activity=" + (activity != null)
+                + " len=" + (selectedText == null ? -1 : selectedText.length()));
         if (activity == null) {
             return;
         }
@@ -105,12 +122,8 @@ public final class UxAskAi {
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         input.setMinLines(3);
         input.setMaxLines(6);
-        GradientDrawable inputBg = new GradientDrawable();
-        inputBg.setCornerRadius(dp(activity, 10));
-        inputBg.setColor(0x0F888888);
-        inputBg.setStroke(dp(activity, 1), 0x33888888);
-        input.setBackground(inputBg);
-        input.setPadding(dp(activity, 10), dp(activity, 8), dp(activity, 10), dp(activity, 8));
+        input.setBackground(UxTokens.field(activity));
+        input.setPadding(dp(activity, 12), dp(activity, 10), dp(activity, 12), dp(activity, 10));
 
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -119,21 +132,20 @@ public final class UxAskAi {
 
         TextView meta = new TextView(activity);
         meta.setText("已选中 " + lineCount(selection) + " 行 · " + selection.length() + " 字");
-        meta.setTextSize(11f);
-        meta.setAlpha(0.6f);
+        meta.setTextSize(UxTokens.FS_SMALL);
+        meta.setTextColor(UxTokens.MUTED);
         box.addView(meta, new LinearLayout.LayoutParams(-1, -2));
 
         // 摘录选中内容，确认一下选对了没有（长内容压成一行 + 省略号）
         TextView preview = new TextView(activity);
         preview.setText(excerpt(selection));
-        preview.setTextSize(11f);
-        preview.setAlpha(0.75f);
+        preview.setTextSize(UxTokens.FS_SMALL);
+        preview.setTextColor(UxTokens.INK_2);
+        preview.setAlpha(1f);
         preview.setMaxLines(2);
         preview.setEllipsize(TextUtils.TruncateAt.END);
-        preview.setPadding(dp(activity, 8), dp(activity, 6), dp(activity, 8), dp(activity, 6));
-        GradientDrawable previewBg = new GradientDrawable();
-        previewBg.setCornerRadius(dp(activity, 8));
-        previewBg.setColor(0x0F888888);
+        preview.setPadding(dp(activity, 10), dp(activity, 8), dp(activity, 10), dp(activity, 8));
+        GradientDrawable previewBg = UxTokens.solid(activity, UxTokens.SURFACE_2, UxTokens.RADIUS_CTL);
         preview.setBackground(previewBg);
         LinearLayout.LayoutParams previewLp = new LinearLayout.LayoutParams(-1, -2);
         previewLp.topMargin = dp(activity, 8);
@@ -143,10 +155,42 @@ public final class UxAskAi {
         inputLp.topMargin = dp(activity, 10);
         box.addView(input, inputLp);
 
+        final CheckBox cont = new CheckBox(activity);
+        cont.setText("接着上次对话（多轮）");
+        cont.setTextSize(UxTokens.FS_SMALL);
+        cont.setTextColor(UxTokens.INK_2);
+        cont.setChecked(continueLast(context));
+        LinearLayout.LayoutParams contLp = new LinearLayout.LayoutParams(-1, -2);
+        contLp.topMargin = dp(activity, 2);
+        box.addView(cont, contLp);
+
+        TextView fileLabel = new TextView(activity);
+        fileLabel.setText("附加文件（可选，每行一个路径）");
+        fileLabel.setTextSize(UxTokens.FS_SMALL);
+        fileLabel.setTextColor(UxTokens.MUTED);
+        LinearLayout.LayoutParams fileLabelLp = new LinearLayout.LayoutParams(-1, -2);
+        fileLabelLp.topMargin = dp(activity, 10);
+        box.addView(fileLabel, fileLabelLp);
+
+        final EditText files = new EditText(activity);
+        files.setTextSize(UxTokens.FS_BODY);
+        files.setTextColor(UxTokens.INK);
+        files.setHintTextColor(UxTokens.MUTED);
+        files.setHint("/sdcard/Download/a.txt");
+        files.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        files.setMinLines(1);
+        files.setMaxLines(3);
+        files.setBackground(UxTokens.field(activity));
+        files.setPadding(dp(activity, 12), dp(activity, 10), dp(activity, 12), dp(activity, 10));
+        LinearLayout.LayoutParams filesLp = new LinearLayout.LayoutParams(-1, -2);
+        filesLp.topMargin = dp(activity, 5);
+        box.addView(files, filesLp);
+
         TextView hint = new TextView(activity);
         hint.setText("常用问法");
-        hint.setTextSize(11f);
-        hint.setAlpha(0.55f);
+        hint.setTextSize(UxTokens.FS_SMALL);
+        hint.setTextColor(UxTokens.MUTED);
         LinearLayout.LayoutParams hintLp = new LinearLayout.LayoutParams(-1, -2);
         hintLp.topMargin = dp(activity, 12);
         box.addView(hint, hintLp);
@@ -156,13 +200,11 @@ public final class UxAskAi {
         for (final String[] preset : PRESETS) {
             TextView chip = new TextView(activity);
             chip.setText(preset[0]);
-            chip.setTextSize(12f);
+            chip.setTextSize(UxTokens.FS_SMALL);
+            chip.setTextColor(UxTokens.INK);
             chip.setGravity(Gravity.CENTER);
-            chip.setPadding(dp(activity, 11), dp(activity, 6), dp(activity, 11), dp(activity, 6));
-            GradientDrawable bg = new GradientDrawable();
-            bg.setCornerRadius(dp(activity, 14));
-            bg.setColor(0x1F888888);
-            chip.setBackground(bg);
+            chip.setPadding(dp(activity, 12), dp(activity, 7), dp(activity, 12), dp(activity, 7));
+            chip.setBackground(UxTokens.solid(activity, UxTokens.SURFACE_2, UxTokens.RADIUS_PILL));
             chip.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     input.setText(preset[1]);
@@ -181,16 +223,21 @@ public final class UxAskAi {
         scrollLp.topMargin = dp(activity, 6);
         box.addView(scroll, scrollLp);
 
+        // 字段变多后小屏 + 键盘可能顶出屏幕，套一层滚动
+        ScrollView scroller = new ScrollView(activity);
+        scroller.addView(box);
+
         AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle("问 AI")
-                .setView(box)
+                .setView(scroller)
                 .setPositiveButton("发送", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dlg, int which) {
                         String prompt = input.getText().toString().trim();
                         if (prompt.isEmpty()) {
                             prompt = DEFAULT_PROMPT;
                         }
-                        send(activity, context, selection, prompt);
+                        send(activity, context, selection, prompt,
+                                cont.isChecked(), files.getText().toString());
                     }
                 })
                 .setNegativeButton("取消", null)
@@ -202,9 +249,10 @@ public final class UxAskAi {
         dialog.show();
     }
 
-    /** 写入内容/提问/包装脚本，然后把入口命令敲进当前会话。 */
+    /** 写入内容/提问/附件/包装脚本，然后把入口命令敲进当前会话。 */
     private static void send(TermuxActivity activity, Context context,
-                             String selection, String prompt) {
+                             String selection, String prompt,
+                             boolean keepContext, String files) {
         if (!writeFile(SELECTION_FILE, selection)) {
             toast(context, "写入选中内容失败");
             return;
@@ -213,12 +261,25 @@ public final class UxAskAi {
             toast(context, "写入提问失败");
             return;
         }
-        if (!writeFile(WRAPPER_FILE, wrapperScript())) {
-            toast(context, "写入执行脚本失败");
+        if (!writeFile(FILES_FILE, normalizeFiles(files))) {
+            toast(context, "写入附件路径失败");
+            return;
+        }
+        if (!writeFile(CONT_FILE, keepContext ? "1" : "0")) {
+            toast(context, "写入会话状态失败");
+            return;
+        }
+        String wrapper = readAsset(context, WRAPPER_ASSET);
+        if (wrapper == null || wrapper.length() == 0) {
+            toast(context, "读取问 AI 脚本失败");
+            return;
+        }
+        if (!writeFile(WRAPPER_FILE, wrapper)) {
+            toast(context, "写入包装脚本失败");
             return;
         }
         ensureAskAgent();
-        saveLastPrompt(context, prompt);
+        saveLastPrompt(context, prompt, keepContext);
 
         TerminalSession session = activity.getCurrentSession();
         if (session == null || !session.isRunning()) {
@@ -235,42 +296,21 @@ public final class UxAskAi {
         }
     }
 
-    /**
-     * 包装脚本，做两件事：
-     * <ol>
-     *   <li>用禁用工具的 {@code ask} agent —— 默认的 build agent 会自己去 grep / 读目录，
-     *       终端里刷一堆工具输出，而且慢；</li>
-     *   <li>把 stderr（{@code > build · <模型>} 这类横幅与日志）收进文件，正常退出就丢掉，
-     *       只有失败才把尾部吐出来。</li>
-     * </ol>
-     */
-    private static String wrapperScript() {
-        return "#!/data/data/com.termux/files/usr/bin/sh\n"
-                + "# 由 UxAskAi 生成，删了会自动重建。\n"
-                + "D=" + BASE + "\n"
-                + "[ -s \"$D.q\" ] || printf '%s' '" + DEFAULT_PROMPT + "' > \"$D.q\"\n"
-                + "A=\n"
-                + "if [ -f " + OPENCODE_CONFIG + " ] && grep -q '\"ask\"' " + OPENCODE_CONFIG + "; then\n"
-                + "  A=\"--agent ask\"\n"
-                + "fi\n"
-                // 用 tee 一边打印一边留一份，才能判断"一个字都没回"这种静默失败。
-                // 退出码要自己存：$PREFIX/bin/sh 是 dash，没有 PIPESTATUS。
-                // 代价是 stdout 变成管道，opencode 不再逐字流式，所以先给一行状态，别让人干等。
-                + "printf '\\033[2m询问中…（Ctrl+C 可中断）\\033[0m\\n'\n"
-                + "{\n"
-                + "  opencode run $A --file \"$D.in\" \"$(cat \"$D.q\")\" 2>\"$D.err\"\n"
-                + "  echo $? > \"$D.rc\"\n"
-                + "} | tee \"$D.out\"\n"
-                + "rc=$(cat \"$D.rc\" 2>/dev/null)\n"
-                + "if [ \"${rc:-0}\" -ne 0 ]; then\n"
-                + "  printf '\\n\\033[31mopencode 退出码 %s\\033[0m\\n' \"$rc\"\n"
-                + "  sed -e 's/^/    /' \"$D.err\" 2>/dev/null | tail -n 30\n"
-                + "elif [ ! -s \"$D.out\" ]; then\n"
-                + "  printf '\\n\\033[33mAI 没有返回任何内容\\033[0m（可能额度用完或网络异常，重试或换模型）\\n'\n"
-                // 横幅（"> ask · big-pickle"）对用户没意义，过滤掉
-                + "  sed -e 's/^/    /' \"$D.err\" 2>/dev/null | grep -v '^ *> ' | tail -n 12\n"
-                + "fi\n"
-                + "rm -f \"$D.out\" \"$D.err\" \"$D.rc\"\n";
+    /** 附件路径整理：一行一个，去掉空行和首尾空白，末尾补换行（方便脚本逐行读）。 */
+    private static String normalizeFiles(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        String[] lines = raw.replace("\r", "").split("\n");
+        for (int i = 0; i < lines.length; i++) {
+            String path = lines[i].trim();
+            if (path.isEmpty()) {
+                continue;
+            }
+            sb.append(path).append('\n');
+        }
+        return sb.toString();
     }
 
     /**
@@ -296,8 +336,8 @@ public final class UxAskAi {
                 + "    \"ask\": {\n"
                 + "      \"description\": \"只回答用户问题，不使用任何工具（终端里选中文本提问用）\",\n"
                 + "      \"mode\": \"primary\",\n"
-                + "      \"prompt\": \"你是终端里的问答助手，用户会用 --file 附加一段材料。"
-                + "只依据这段材料回答用户的问题：不要读取其它文件、不要联网搜索、不要执行命令。"
+                + "      \"prompt\": \"你是终端里的问答助手，用户会用 --file 附加一段或多段材料。"
+                + "只依据这些材料和本会话之前的对话回答：不要读取其它文件、不要联网搜索、不要执行命令。"
                 + "用中文直接作答，先给结论再解释，不要罗列你的工作过程。\",\n"
                 + "      \"tools\": {\n"
                 + "        \"bash\": false,\n"
@@ -321,6 +361,38 @@ public final class UxAskAi {
                 + "  }\n"
                 + "}\n";
         writeFile(OPENCODE_CONFIG, json);
+    }
+
+    /** 从 APK assets 读取随包分发的流式客户端脚本。 */
+    private static String readAsset(Context context, String name) {
+        java.io.InputStream in = null;
+        java.io.ByteArrayOutputStream out = null;
+        try {
+            in = context.getAssets().open(name);
+            out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+            }
+            return new String(out.toByteArray(), "UTF-8");
+        } catch (Throwable t) {
+            Log.e(TAG, "read asset failed: " + name, t);
+            return null;
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (Throwable ignored) {
+                }
+            }
+            if (out != null) {
+                try {
+                    out.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
     }
 
     private static String readFile(File file) {
@@ -386,11 +458,21 @@ public final class UxAskAi {
         return DEFAULT_PROMPT;
     }
 
-    private static void saveLastPrompt(Context context, String prompt) {
+    private static boolean continueLast(Context context) {
+        try {
+            return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .getBoolean(KEY_CONTINUE, true);
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
+    private static void saveLastPrompt(Context context, String prompt, boolean keepContext) {
         try {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                     .edit()
                     .putString(KEY_PROMPT, prompt)
+                    .putBoolean(KEY_CONTINUE, keepContext)
                     .apply();
         } catch (Throwable ignored) {
         }

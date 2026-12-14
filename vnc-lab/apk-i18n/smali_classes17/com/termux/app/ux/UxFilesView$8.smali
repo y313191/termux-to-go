@@ -3,12 +3,12 @@
 .source "UxFilesView.java"
 
 # interfaces
-.implements Landroid/widget/AdapterView$OnItemClickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxFilesView;->addList()V
+    value = Lcom/termux/app/ux/UxFilesView;->addSelectionBar()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 669
+    .line 662
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$8;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,35 +35,16 @@
 
 
 # virtual methods
-.method public onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/widget/AdapterView<",
-            "*>;",
-            "Landroid/view/View;",
-            "IJ)V"
-        }
-    .end annotation
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    .line 671
+    .line 664
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$8;->this$0:Lcom/termux/app/ux/UxFilesView;
 
-    iget-object p2, p0, Lcom/termux/app/ux/UxFilesView$8;->this$0:Lcom/termux/app/ux/UxFilesView;
+    const/4 v0, 0x0
 
-    invoke-static {p2}, Lcom/termux/app/ux/UxFilesView;->access$1300(Lcom/termux/app/ux/UxFilesView;)Ljava/util/List;
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxFilesView;->access$1100(Lcom/termux/app/ux/UxFilesView;Z)V
 
-    move-result-object p2
-
-    invoke-interface {p2, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Lcom/termux/app/ux/UxFilesView$Entry;
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxFilesView;->access$1400(Lcom/termux/app/ux/UxFilesView;Lcom/termux/app/ux/UxFilesView$Entry;)V
-
-    .line 672
+    .line 665
     return-void
 .end method

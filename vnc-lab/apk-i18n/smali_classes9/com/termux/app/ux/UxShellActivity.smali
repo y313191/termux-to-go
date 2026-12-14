@@ -247,7 +247,7 @@
 
     aput-object v2, v1, v6
 
-    const-string v2, "ux_tab_tools"
+    const-string v2, "ux_tab_browse"
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/ServicePanelView;->id(Landroid/app/Activity;Ljava/lang/String;)I
 
@@ -263,7 +263,7 @@
 
     aput-object v2, v1, v6
 
-    const-string v2, "ux_tab_settings"
+    const-string v2, "ux_tab_more"
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/ServicePanelView;->id(Landroid/app/Activity;Ljava/lang/String;)I
 
@@ -348,7 +348,7 @@
 
     aput-object v2, v1, v6
 
-    const-string v2, "ux_tab_tools_icon"
+    const-string v2, "ux_tab_browse_icon"
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/ServicePanelView;->id(Landroid/app/Activity;Ljava/lang/String;)I
 
@@ -364,7 +364,7 @@
 
     aput-object v2, v1, v6
 
-    const-string v2, "ux_tab_settings_icon"
+    const-string v2, "ux_tab_more_icon"
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/ServicePanelView;->id(Landroid/app/Activity;Ljava/lang/String;)I
 
@@ -449,7 +449,7 @@
 
     aput-object v2, v0, v6
 
-    const-string v2, "ux_tab_tools_label"
+    const-string v2, "ux_tab_browse_label"
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/ServicePanelView;->id(Landroid/app/Activity;Ljava/lang/String;)I
 
@@ -465,7 +465,7 @@
 
     aput-object v2, v0, v6
 
-    const-string v2, "ux_tab_settings_label"
+    const-string v2, "ux_tab_more_label"
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/ServicePanelView;->id(Landroid/app/Activity;Ljava/lang/String;)I
 
@@ -917,7 +917,7 @@
 .end method
 
 .method private showPage(I)V
-    .locals 7
+    .locals 8
     .param p1, "page"    # I
 
     .line 139
@@ -1036,6 +1036,10 @@
     const/4 v3, 0x0
 
     .local v3, "i":I
+    invoke-static {p1}, Lcom/termux/app/ux/UxTabNav;->pageToTab(I)I
+
+    move-result v7
+
     :goto_2
     iget-object v4, p0, Lcom/termux/app/ux/UxShellActivity;->mTabs:[Landroid/widget/LinearLayout;
 
@@ -1044,7 +1048,7 @@
     if-ge v3, v4, :cond_8
 
     .line 156
-    if-ne v3, p1, :cond_5
+    if-ne v3, v7, :cond_5
 
     const/4 v4, 0x1
 
@@ -1652,7 +1656,7 @@
     .param p2, "v"    # Landroid/view/View;
 
     .line 134
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxShellActivity;->showPage(I)V
+    invoke-static {p0, p1}, Lcom/termux/app/ux/UxTabNav;->onTabClick(Landroid/app/Activity;I)V
 
     return-void
 .end method
@@ -1921,7 +1925,7 @@
     invoke-direct {p0}, Lcom/termux/app/ux/UxShellActivity;->ensureServiceConnected()V
 
     .line 93
-    const/16 v0, 0x6
+    const/16 v0, 0x8
 
     new-array v0, v0, [Lcom/termux/app/ux/UxPage;
 
@@ -1970,6 +1974,22 @@
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxSettingsPage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
 
     const/4 v2, 0x5
+
+    aput-object v1, v0, v2
+
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
+
+    const/4 v2, 0x6
+
+    aput-object v1, v0, v2
+
+    new-instance v1, Lcom/termux/app/ux/UxMorePage;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxMorePage;-><init>(Lcom/termux/app/ux/UxShellActivity;)V
+
+    const/4 v2, 0x7
 
     aput-object v1, v0, v2
 

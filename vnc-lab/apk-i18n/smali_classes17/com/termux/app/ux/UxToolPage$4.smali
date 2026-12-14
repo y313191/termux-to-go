@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxToolPage;->openAdSkip()V
+    value = Lcom/termux/app/ux/UxToolPage;->openClicker()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxToolPage;)V
     .locals 0
 
-    .line 249
+    .line 220
     iput-object p1, p0, Lcom/termux/app/ux/UxToolPage$4;->this$0:Lcom/termux/app/ux/UxToolPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .locals 1
 
-    .line 252
+    .line 223
     iget-object v0, p0, Lcom/termux/app/ux/UxToolPage$4;->this$0:Lcom/termux/app/ux/UxToolPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxToolPage;->access$200(Lcom/termux/app/ux/UxToolPage;)V
 
-    .line 253
+    .line 224
     return-void
 .end method

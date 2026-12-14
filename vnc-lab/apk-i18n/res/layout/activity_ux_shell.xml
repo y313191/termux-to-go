@@ -20,13 +20,13 @@
             <ImageView android:id="@id/ux_tab_services_icon" android:src="@drawable/ux_ic_services" android:contentDescription="@string/ux_tab_services" style="@style/UxBottomTabIcon" />
             <TextView android:id="@id/ux_tab_services_label" android:text="@string/ux_tab_services" style="@style/UxBottomTabLabel" />
         </LinearLayout>
-        <LinearLayout android:id="@id/ux_tab_tools" style="@style/UxBottomTab">
-            <ImageView android:id="@id/ux_tab_tools_icon" android:src="@drawable/ux_ic_tools" android:contentDescription="@string/ux_tab_tools" style="@style/UxBottomTabIcon" />
-            <TextView android:id="@id/ux_tab_tools_label" android:text="@string/ux_tab_tools" style="@style/UxBottomTabLabel" />
+        <LinearLayout android:id="@id/ux_tab_browse" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_browse_icon" android:src="@drawable/ux_ic_browse" android:contentDescription="@string/ux_tab_browse" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_browse_label" android:text="@string/ux_tab_browse" style="@style/UxBottomTabLabel" />
         </LinearLayout>
-        <LinearLayout android:id="@id/ux_tab_settings" style="@style/UxBottomTab">
-            <ImageView android:id="@id/ux_tab_settings_icon" android:src="@drawable/ux_ic_settings" android:contentDescription="@string/ux_tab_settings" style="@style/UxBottomTabIcon" />
-            <TextView android:id="@id/ux_tab_settings_label" android:text="@string/ux_tab_settings" style="@style/UxBottomTabLabel" />
+        <LinearLayout android:id="@id/ux_tab_more" style="@style/UxBottomTab">
+            <ImageView android:id="@id/ux_tab_more_icon" android:src="@drawable/ux_ic_more" android:contentDescription="@string/ux_tab_more" style="@style/UxBottomTabIcon" />
+            <TextView android:id="@id/ux_tab_more_label" android:text="@string/ux_tab_more" style="@style/UxBottomTabLabel" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

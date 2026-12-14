@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxPermissionGuide$Guide;)V
     .locals 0
 
-    .line 747
+    .line 743
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$6;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 2
 
-    .line 749
+    .line 745
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$6;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->getParent()Landroid/view/ViewParent;
@@ -47,15 +47,15 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 750
+    .line 746
     if-eqz v0, :cond_0
 
-    .line 751
+    .line 747
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$6;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 753
+    .line 749
     :cond_0
     return-void
 .end method

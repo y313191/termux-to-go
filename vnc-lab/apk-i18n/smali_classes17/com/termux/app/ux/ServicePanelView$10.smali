@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/ServicePanelView;)V
     .locals 0
 
-    .line 512
+    .line 516
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$10;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
     .locals 0
 
-    .line 514
+    .line 518
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$10;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/ServicePanelView;->access$900(Lcom/termux/app/ux/ServicePanelView;Z)V
 
-    .line 515
+    .line 519
     return-void
 .end method

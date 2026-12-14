@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 494
+    .line 513
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$4;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     iput p2, p0, Lcom/termux/app/ux/UxFilesView$4;->val$idx:I
@@ -47,13 +47,13 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 496
+    .line 515
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$4;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     iget v0, p0, Lcom/termux/app/ux/UxFilesView$4;->val$idx:I
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxFilesView;->access$400(Lcom/termux/app/ux/UxFilesView;I)V
 
-    .line 497
+    .line 516
     return-void
 .end method

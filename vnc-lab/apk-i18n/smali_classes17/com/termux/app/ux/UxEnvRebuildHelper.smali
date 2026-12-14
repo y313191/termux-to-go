@@ -209,7 +209,7 @@
     .line 102
     const-string v2, "uxDivider"
 
-    const v3, -0x191714
+    const v3, -0x1b1b19
 
     invoke-static {p0, v2, v3}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -218,29 +218,27 @@
     .line 103
     const-string v3, "uxText"
 
-    const v4, -0xeeebe8
+    const v4, -0xf5f5f6
 
     invoke-static {p0, v3, v4}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
     move-result v3
 
     .line 104
-    const-string v4, "uxTextSecondary"
+    const-string v5, "uxTextSecondary"
 
-    const v5, -0x948d80
-
-    invoke-static {p0, v4, v5}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
-
-    move-result v4
-
-    .line 105
-    const-string v5, "colorPrimary"
-
-    const v6, -0xc47d0a
+    const v6, -0x757576
 
     invoke-static {p0, v5, v6}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
     move-result v5
+
+    .line 105
+    const-string v6, "colorPrimary"
+
+    invoke-static {p0, v6, v4}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
+
+    move-result v4
 
     .line 106
     nop
@@ -333,7 +331,7 @@
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 123
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 124
     const/4 v3, 0x3
@@ -344,16 +342,16 @@
 
     int-to-float v3, v3
 
-    const/high16 v4, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v0, v3, v5}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
     .line 125
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v4, -0x2
+    const/4 v5, -0x2
 
-    invoke-direct {v3, v1, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v1, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 126
     const/4 v1, 0x4
@@ -379,13 +377,13 @@
     .line 130
     new-instance v0, Lcom/termux/app/ux/UxEnvRebuildHelper$1;
 
-    invoke-direct {v0, p0, v5}, Lcom/termux/app/ux/UxEnvRebuildHelper$1;-><init>(Landroid/app/Activity;I)V
+    invoke-direct {v0, p0, v4}, Lcom/termux/app/ux/UxEnvRebuildHelper$1;-><init>(Landroid/app/Activity;I)V
 
     const-string v1, "\u91cd\u88c5\u57fa\u7840\u73af\u5883"
 
     const-string v3, "\u91cd\u89e3\u538b\u81ea\u5e26 bootstrap\uff0c\u4fee\u590d\u547d\u4ee4\u4e22\u5931\u4e0e pkg \u635f\u574f"
 
-    invoke-static {p0, v1, v3, v5, v0}, Lcom/termux/app/ux/UxEnvRebuildHelper;->row(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
+    invoke-static {p0, v1, v3, v4, v0}, Lcom/termux/app/ux/UxEnvRebuildHelper;->row(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
 
     move-result-object v0
 
@@ -401,13 +399,13 @@
     .line 147
     new-instance v0, Lcom/termux/app/ux/UxEnvRebuildHelper$2;
 
-    invoke-direct {v0, p0, v5}, Lcom/termux/app/ux/UxEnvRebuildHelper$2;-><init>(Landroid/app/Activity;I)V
+    invoke-direct {v0, p0, v4}, Lcom/termux/app/ux/UxEnvRebuildHelper$2;-><init>(Landroid/app/Activity;I)V
 
     const-string v1, "\u6e05\u7406\u7ec8\u7aef\u914d\u7f6e"
 
     const-string v3, "\u5220\u9664 dotfiles \u4e0e\u5386\u53f2\uff0c\u6062\u590d\u9ed8\u8ba4\u7ec8\u7aef\u914d\u7f6e"
 
-    invoke-static {p0, v1, v3, v5, v0}, Lcom/termux/app/ux/UxEnvRebuildHelper;->row(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
+    invoke-static {p0, v1, v3, v4, v0}, Lcom/termux/app/ux/UxEnvRebuildHelper;->row(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
 
     move-result-object v0
 
@@ -423,13 +421,13 @@
     .line 167
     new-instance v0, Lcom/termux/app/ux/UxEnvRebuildHelper$3;
 
-    invoke-direct {v0, p0, v5}, Lcom/termux/app/ux/UxEnvRebuildHelper$3;-><init>(Landroid/app/Activity;I)V
+    invoke-direct {v0, p0, v4}, Lcom/termux/app/ux/UxEnvRebuildHelper$3;-><init>(Landroid/app/Activity;I)V
 
     const-string v1, "\u4fee\u590d\u8f6f\u4ef6\u5305\u73af\u5883"
 
     const-string v3, "\u6e05\u7406 apt \u7f13\u5b58\u4e0e dpkg \u9501"
 
-    invoke-static {p0, v1, v3, v5, v0}, Lcom/termux/app/ux/UxEnvRebuildHelper;->row(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
+    invoke-static {p0, v1, v3, v4, v0}, Lcom/termux/app/ux/UxEnvRebuildHelper;->row(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
 
     move-result-object v0
 
@@ -445,7 +443,7 @@
     .line 187
     new-instance v0, Lcom/termux/app/ux/UxEnvRebuildHelper$4;
 
-    const v1, -0x1ab7b3
+    const v1, -0x94cb
 
     invoke-direct {v0, p0, v1}, Lcom/termux/app/ux/UxEnvRebuildHelper$4;-><init>(Landroid/app/Activity;I)V
 
@@ -486,9 +484,9 @@
     .line 368
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    move v2, v1
 
-    const/4 v3, 0x0
+    move v3, v2
 
     :goto_0
     sget-object v4, Lcom/termux/app/ux/UxEnvRebuildHelper;->SHELL_CONFIG:[Ljava/lang/String;
@@ -753,7 +751,7 @@
     nop
 
     .line 570
-    const/4 v1, 0x0
+    move v1, v0
 
     :goto_0
     array-length v2, p0
@@ -1327,7 +1325,7 @@
     .line 430
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    move v1, v0
 
     :goto_0
     sget-object v2, Lcom/termux/app/ux/UxEnvRebuildHelper;->KEEP_IN_HOME:[Ljava/lang/String;
@@ -1714,7 +1712,7 @@
     .line 415
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
     array-length v3, v0
@@ -1877,7 +1875,7 @@
     .line 210
     const-string v0, "uxText"
 
-    const v1, -0xeeebe8
+    const v1, -0xf5f5f6
 
     invoke-static {p0, v0, v1}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 
@@ -1886,7 +1884,7 @@
     .line 211
     const-string v1, "uxTextSecondary"
 
-    const v2, -0x948d80
+    const v2, -0x757576
 
     invoke-static {p0, v1, v2}, Lcom/termux/app/ux/UxEnvRebuildHelper;->themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
 

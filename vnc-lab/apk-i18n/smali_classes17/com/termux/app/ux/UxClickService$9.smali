@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 927
+    .line 957
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     iput p2, p0, Lcom/termux/app/ux/UxClickService$9;->val$w:I
@@ -55,26 +55,26 @@
 .method public onNameCancelled()V
     .locals 2
 
-    .line 952
+    .line 982
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     const-string v1, "\u5df2\u4e22\u5f03\u5f55\u5236"
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxClickService;->access$700(Lcom/termux/app/ux/UxClickService;Ljava/lang/String;)V
 
-    .line 953
+    .line 983
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$1200(Lcom/termux/app/ux/UxClickService;)V
 
-    .line 954
+    .line 984
     return-void
 .end method
 
 .method public onNameConfirmed(Ljava/lang/String;)V
     .locals 4
 
-    .line 930
+    .line 960
     if-nez p1, :cond_0
 
     const-string p1, ""
@@ -86,7 +86,7 @@
 
     move-result-object p1
 
-    .line 931
+    .line 961
     :goto_0
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
@@ -94,7 +94,7 @@
 
     if-nez v0, :cond_1
 
-    .line 932
+    .line 962
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -125,45 +125,45 @@
 
     move-result-object p1
 
-    .line 934
+    .line 964
     :cond_1
     new-instance v0, Lcom/termux/app/ux/UxClickStore$Script;
 
     invoke-direct {v0}, Lcom/termux/app/ux/UxClickStore$Script;-><init>()V
 
-    .line 935
+    .line 965
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
     iput-wide v1, v0, Lcom/termux/app/ux/UxClickStore$Script;->id:J
 
-    .line 936
+    .line 966
     iput-object p1, v0, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
 
-    .line 937
+    .line 967
     iget v1, p0, Lcom/termux/app/ux/UxClickService$9;->val$w:I
 
     iput v1, v0, Lcom/termux/app/ux/UxClickStore$Script;->w:I
 
-    .line 938
+    .line 968
     iget v1, p0, Lcom/termux/app/ux/UxClickService$9;->val$h:I
 
     iput v1, v0, Lcom/termux/app/ux/UxClickStore$Script;->h:I
 
-    .line 939
+    .line 969
     iget-object v1, v0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxClickService$9;->val$points:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 940
+    .line 970
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v1, v0}, Lcom/termux/app/ux/UxClickStore;->add(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Script;)V
 
-    .line 941
+    .line 971
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxClickService;->access$000(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickStore$Settings;
@@ -172,7 +172,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 942
+    .line 972
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxClickService;->access$000(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickStore$Settings;
@@ -183,7 +183,7 @@
 
     iput-wide v2, v1, Lcom/termux/app/ux/UxClickStore$Settings;->selectedConfigId:J
 
-    .line 943
+    .line 973
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
@@ -194,13 +194,13 @@
 
     invoke-static {v1, v2}, Lcom/termux/app/ux/UxClickStore;->saveSettings(Landroid/content/Context;Lcom/termux/app/ux/UxClickStore$Settings;)V
 
-    .line 945
+    .line 975
     :cond_2
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v1, v0}, Lcom/termux/app/ux/UxClickService;->access$202(Lcom/termux/app/ux/UxClickService;Lcom/termux/app/ux/UxClickStore$Script;)Lcom/termux/app/ux/UxClickStore$Script;
 
-    .line 946
+    .line 976
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -223,11 +223,11 @@
 
     invoke-static {v0, p1}, Lcom/termux/app/ux/UxClickService;->access$700(Lcom/termux/app/ux/UxClickService;Ljava/lang/String;)V
 
-    .line 947
+    .line 977
     iget-object p1, p0, Lcom/termux/app/ux/UxClickService$9;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickService;->access$1200(Lcom/termux/app/ux/UxClickService;)V
 
-    .line 948
+    .line 978
     return-void
 .end method

@@ -3246,6 +3246,9 @@
     <public type="drawable" name="ux_quick_term_bg" id="0x7f070112" />
     <public type="drawable" name="ux_ripple_round" id="0x7f070113" />
     <public type="drawable" name="ux_term_panel_bg" id="0x7f070114" />
+    <public type="drawable" name="ux_ic_browse" id="0x7f070115" />
+    <public type="drawable" name="ux_ic_external" id="0x7f070116" />
+    <public type="drawable" name="ic_generic_file" id="0x7f070117" />
     <public type="id" name="ALT" id="0x7f080000" />
     <public type="id" name="BOTTOM_END" id="0x7f080001" />
     <public type="id" name="BOTTOM_START" id="0x7f080002" />
@@ -3819,6 +3822,7 @@
     <public type="id" name="ux_settings_restore" id="0x7f08023a" />
     <public type="id" name="ux_settings_theme_container" id="0x7f08023b" />
     <public type="id" name="ux_settings_version" id="0x7f08023c" />
+    <public type="id" name="ux_hosts_card" id="0x7f08025f" />
     <public type="id" name="ux_tab_files" id="0x7f08023d" />
     <public type="id" name="ux_tab_files_icon" id="0x7f08023e" />
     <public type="id" name="ux_tab_files_label" id="0x7f08023f" />
@@ -3850,6 +3854,13 @@
     <public type="id" name="withinBounds" id="0x7f080259" />
     <public type="id" name="wrap" id="0x7f08025a" />
     <public type="id" name="wrap_content" id="0x7f08025b" />
+    <public type="id" name="ux_tab_browse" id="0x7f08025c" />
+    <public type="id" name="ux_tab_browse_icon" id="0x7f08025d" />
+    <public type="id" name="ux_tab_browse_label" id="0x7f08025e" />
+    <public type="id" name="ux_tab_more" id="0x7f080260" />
+    <public type="id" name="ux_tab_more_icon" id="0x7f080261" />
+    <public type="id" name="ux_tab_more_label" id="0x7f080262" />
+    <public type="id" name="ux_settings_back" id="0x7f080263" />
     <public type="integer" name="abc_config_activityDefaultDur" id="0x7f090000" />
     <public type="integer" name="abc_config_activityShortDur" id="0x7f090001" />
     <public type="integer" name="app_bar_elevation_anim_duration" id="0x7f090002" />
@@ -4592,6 +4603,8 @@
     <public type="string" name="ux_vnc_title" id="0x7f1101eb" />
     <public type="string" name="v7_preference_off" id="0x7f1101ec" />
     <public type="string" name="v7_preference_on" id="0x7f1101ed" />
+    <public type="string" name="ux_tab_browse" id="0x7f1101ee" />
+    <public type="string" name="ux_tab_more" id="0x7f1101ef" />
     <public type="style" name="AlertDialog.AppCompat" id="0x7f120000" />
     <public type="style" name="AlertDialog.AppCompat.Light" id="0x7f120001" />
     <public type="style" name="Animation.AppCompat.Dialog" id="0x7f120002" />

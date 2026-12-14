@@ -103,130 +103,46 @@
     .line 196
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->setFocusable(Z)V
 
-    .line 198
-    invoke-virtual {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
-
-    move-result-object v0
-
-    iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
-
-    and-int/lit8 v0, v0, 0x30
-
-    const/16 v1, 0x20
-
-    if-ne v0, v1, :cond_0
-
-    goto :goto_0
-
-    :cond_0
+    .line 199
     const/4 p1, 0x0
 
-    :goto_0
     iput-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
 
     .line 200
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
+    const p1, -0xa0a0b
 
-    if-eqz p1, :cond_1
-
-    const p1, -0xf1efed
-
-    goto :goto_1
-
-    :cond_1
-    const p1, -0xa0907
-
-    :goto_1
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cBg:I
 
     .line 201
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
-
-    if-eqz p1, :cond_2
-
-    const p1, -0xe5e2de
-
-    goto :goto_2
-
-    :cond_2
     const/4 p1, -0x1
 
-    :goto_2
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cCard:I
 
     .line 202
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
+    const p1, -0x1b1b19
 
-    if-eqz p1, :cond_3
-
-    const p1, -0xd5d0ca
-
-    goto :goto_3
-
-    :cond_3
-    const p1, -0x191611
-
-    :goto_3
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cStroke:I
 
     .line 203
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
+    const p1, -0xf5f5f6
 
-    if-eqz p1, :cond_4
-
-    const p1, -0x13110e
-
-    goto :goto_4
-
-    :cond_4
-    const p1, -0xeeebe6
-
-    :goto_4
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cText:I
 
     .line 204
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
+    const v0, -0x757576
 
-    if-eqz p1, :cond_5
-
-    const p1, -0x675f54
-
-    goto :goto_5
-
-    :cond_5
-    const p1, -0x938b80
-
-    :goto_5
-    iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
+    iput v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
     .line 205
-    const-string p1, "uxAccent"
+    const-string v0, "uxAccent"
 
-    const v0, -0xc28101
+    invoke-direct {p0, v0, p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->themeColor(Ljava/lang/String;I)I
 
-    invoke-direct {p0, p1, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->themeColor(Ljava/lang/String;I)I
+    move-result v0
 
-    move-result p1
-
-    iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
+    iput v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
     .line 206
-    iget-boolean p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
-
-    if-eqz p1, :cond_6
-
-    const p1, -0xca2f81
-
-    goto :goto_6
-
-    :cond_6
-    const p1, -0xe95cb6
-
-    :goto_6
     iput p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cOk:I
 
     .line 208
@@ -333,12 +249,12 @@
 .method private addRow(Landroid/widget/LinearLayout;ILjava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxPermissionGuide$Row;
     .locals 10
 
-    .line 419
+    .line 415
     new-instance v0, Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     invoke-direct {v0}, Lcom/termux/app/ux/UxPermissionGuide$Row;-><init>()V
 
-    .line 421
+    .line 417
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v1
@@ -351,14 +267,14 @@
 
     if-lez v1, :cond_0
 
-    .line 422
+    .line 418
     new-instance v1, Landroid/view/View;
 
     iget-object v5, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 423
+    .line 419
     iget v5, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cStroke:I
 
     const/16 v6, 0xcc
@@ -369,7 +285,7 @@
 
     invoke-virtual {v1, v5}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 424
+    .line 420
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const v6, 0x3f333333    # 0.7f
@@ -384,24 +300,24 @@
 
     invoke-direct {v5, v2, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 425
+    .line 421
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v6
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 426
+    .line 422
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v6
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 427
+    .line 423
     invoke-virtual {p1, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 430
+    .line 426
     :cond_0
     new-instance v1, Landroid/widget/LinearLayout;
 
@@ -409,17 +325,17 @@
 
     invoke-direct {v1, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 431
+    .line 427
     const/4 v5, 0x0
 
     invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 432
+    .line 428
     const/16 v6, 0x10
 
     invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 433
+    .line 429
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v6
@@ -440,17 +356,17 @@
 
     invoke-virtual {v1, v6, v8, v4, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 434
+    .line 430
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 435
+    .line 431
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->pressable()Landroid/graphics/drawable/StateListDrawable;
 
     move-result-object v4
 
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 436
+    .line 432
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v6, -0x2
@@ -459,10 +375,10 @@
 
     invoke-virtual {p1, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 437
+    .line 433
     iput-object v1, v0, Lcom/termux/app/ux/UxPermissionGuide$Row;->box:Landroid/widget/LinearLayout;
 
-    .line 439
+    .line 435
     new-instance p1, Lcom/termux/app/ux/UxPermissionGuide$IconView;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
@@ -471,7 +387,7 @@
 
     invoke-direct {p1, v4, p2, v7}, Lcom/termux/app/ux/UxPermissionGuide$IconView;-><init>(Landroid/content/Context;II)V
 
-    .line 440
+    .line 436
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x42200000    # 40.0f
@@ -486,27 +402,27 @@
 
     invoke-direct {v4, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 441
+    .line 437
     invoke-virtual {v1, p1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 443
+    .line 439
     new-instance p1, Landroid/widget/LinearLayout;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {p1, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 444
+    .line 440
     invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 445
+    .line 441
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x3f800000    # 1.0f
 
     invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 446
+    .line 442
     const/high16 v8, 0x41500000    # 13.0f
 
     invoke-direct {p0, v8}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -521,17 +437,17 @@
 
     invoke-virtual {v4, v8, v5, v9, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 447
+    .line 443
     invoke-virtual {v1, p1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 449
+    .line 445
     new-instance v4, Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 450
+    .line 446
     if-eqz p5, :cond_1
 
     goto :goto_0
@@ -558,17 +474,17 @@
     :goto_0
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 451
+    .line 447
     iget p3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cText:I
 
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 452
+    .line 448
     const/high16 p3, 0x41680000    # 14.5f
 
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 453
+    .line 449
     const-string p3, "sans-serif"
 
     invoke-static {p3, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -577,30 +493,30 @@
 
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 454
+    .line 450
     invoke-virtual {p1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 456
+    .line 452
     new-instance p3, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {p3, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 457
+    .line 453
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 458
+    .line 454
     iget p4, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 459
+    .line 455
     const/high16 p4, 0x41380000    # 11.5f
 
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 460
+    .line 456
     const/high16 v3, 0x40000000    # 2.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -611,12 +527,12 @@
 
     invoke-virtual {p3, v3, v7}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 461
+    .line 457
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v2, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 462
+    .line 458
     const/high16 v2, 0x40400000    # 3.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -625,25 +541,25 @@
 
     iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 463
+    .line 459
     invoke-virtual {p1, p3, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 465
+    .line 461
     new-instance p1, Landroid/widget/TextView;
 
     iget-object p3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {p1, p3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 466
+    .line 462
     invoke-virtual {p1, p4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 467
+    .line 463
     const/16 p3, 0x11
 
     invoke-virtual {p1, p3}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 468
+    .line 464
     const/high16 p3, 0x41300000    # 11.0f
 
     invoke-direct {p0, p3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -666,49 +582,49 @@
 
     invoke-virtual {p1, p4, v3, p3, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 469
+    .line 465
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p3, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, p1, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 470
+    .line 466
     iput-object p1, v0, Lcom/termux/app/ux/UxPermissionGuide$Row;->state:Landroid/widget/TextView;
 
-    .line 471
+    .line 467
     iput p2, v0, Lcom/termux/app/ux/UxPermissionGuide$Row;->type:I
 
-    .line 472
+    .line 468
     iput-boolean p5, v0, Lcom/termux/app/ux/UxPermissionGuide$Row;->essential:Z
 
-    .line 474
+    .line 470
     new-instance p1, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;
 
     invoke-direct {p1, p0, p2}, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;-><init>(Lcom/termux/app/ux/UxPermissionGuide$Guide;I)V
 
     invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 483
+    .line 479
     return-object v0
 .end method
 
 .method private applyState(Landroid/widget/TextView;ZZ)V
     .locals 2
 
-    .line 606
+    .line 602
     if-nez p1, :cond_0
 
-    .line 607
+    .line 603
     return-void
 
-    .line 609
+    .line 605
     :cond_0
     new-instance p3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 610
+    .line 606
     const/high16 v0, 0x41100000    # 9.0f
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -719,20 +635,20 @@
 
     invoke-virtual {p3, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 611
+    .line 607
     if-eqz p2, :cond_2
 
-    .line 612
+    .line 608
     const-string p2, "\u5df2\u5f00\u542f"
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 613
+    .line 609
     iget p2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cOk:I
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 614
+    .line 610
     iget p2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cOk:I
 
     iget-boolean v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
@@ -755,18 +671,18 @@
 
     goto :goto_2
 
-    .line 616
+    .line 612
     :cond_2
     const-string p2, "\u53bb\u5f00\u542f"
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 617
+    .line 613
     iget p2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 618
+    .line 614
     iget p2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
     iget-boolean v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
@@ -787,7 +703,7 @@
 
     invoke-virtual {p3, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 619
+    .line 615
     const p2, 0x3f4ccccd    # 0.8f
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -810,18 +726,18 @@
 
     invoke-virtual {p3, p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 621
+    .line 617
     :goto_2
     invoke-virtual {p1, p3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 622
+    .line 618
     return-void
 .end method
 
 .method private static blend(IIF)I
     .locals 4
 
-    .line 521
+    .line 517
     invoke-static {p0}, Landroid/graphics/Color;->red(I)I
 
     move-result v0
@@ -840,13 +756,13 @@
 
     int-to-float v1, v1
 
-    mul-float v1, v1, p2
+    mul-float/2addr v1, p2
 
     add-float/2addr v0, v1
 
     float-to-int v0, v0
 
-    .line 522
+    .line 518
     invoke-static {p0}, Landroid/graphics/Color;->green(I)I
 
     move-result v1
@@ -865,13 +781,13 @@
 
     int-to-float v2, v2
 
-    mul-float v2, v2, p2
+    mul-float/2addr v2, p2
 
     add-float/2addr v1, v2
 
     float-to-int v1, v1
 
-    .line 523
+    .line 519
     invoke-static {p0}, Landroid/graphics/Color;->blue(I)I
 
     move-result v2
@@ -890,13 +806,13 @@
 
     int-to-float p0, p1
 
-    mul-float p0, p0, p2
+    mul-float/2addr p0, p2
 
     add-float/2addr v2, p0
 
     float-to-int p0, v2
 
-    .line 524
+    .line 520
     invoke-static {v0, v1, p0}, Landroid/graphics/Color;->rgb(III)I
 
     move-result p0
@@ -905,7 +821,7 @@
 .end method
 
 .method private build()V
-    .locals 20
+    .locals 19
 
     .line 245
     move-object/from16 v0, p0
@@ -1063,391 +979,363 @@
     .line 273
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
-    sget-object v5, Landroid/graphics/drawable/GradientDrawable$Orientation;->TL_BR:Landroid/graphics/drawable/GradientDrawable$Orientation;
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    iget v15, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
+    .line 274
+    const v5, -0x111112
+
+    invoke-virtual {v3, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 275
-    iget-boolean v12, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
-
-    if-eqz v12, :cond_0
-
-    const/16 v12, 0x38
-
-    goto :goto_0
-
-    :cond_0
-    const/16 v12, 0x26
-
-    :goto_0
-    invoke-static {v15, v12}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->withAlpha(II)I
-
-    move-result v12
-
-    iget v15, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
-
-    const/16 v11, 0x8
-
-    invoke-static {v15, v11}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->withAlpha(II)I
-
-    move-result v11
-
-    filled-new-array {v12, v11}, [I
-
-    move-result-object v11
-
-    invoke-direct {v3, v5, v11}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
-
-    .line 276
     invoke-virtual {v3, v7}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 277
+    .line 276
     invoke-virtual {v2, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 278
+    .line 277
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v3, v8, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 280
+    .line 279
     new-instance v2, Lcom/termux/app/ux/UxPermissionGuide$IconView;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     const/4 v5, 0x5
 
-    iget v11, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
+    iget v15, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
-    invoke-direct {v2, v3, v5, v11}, Lcom/termux/app/ux/UxPermissionGuide$IconView;-><init>(Landroid/content/Context;II)V
+    invoke-direct {v2, v3, v5, v15}, Lcom/termux/app/ux/UxPermissionGuide$IconView;-><init>(Landroid/content/Context;II)V
 
-    .line 281
+    .line 280
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
     const/high16 v5, 0x41f00000    # 30.0f
 
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
-    move-result v11
+    move-result v15
 
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v5
 
-    invoke-direct {v3, v11, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v15, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    .line 281
+    const/16 v15, 0x11
+
+    iput v15, v3, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
     .line 282
-    const/16 v11, 0x11
-
-    iput v11, v3, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
-
-    .line 283
     invoke-virtual {v1, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 285
+    .line 284
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 286
+    .line 285
     const-string v2, "\u5148\u5f00\u542f\u51e0\u4e2a\u6743\u9650"
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 287
+    .line 286
     iget v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cText:I
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 288
+    .line 287
     const/high16 v2, 0x41c80000    # 25.0f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 289
-    const-string v12, "sans-serif"
+    .line 288
+    const-string v2, "sans-serif"
 
-    invoke-static {v12, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 290
-    const v2, -0x43dc28f6    # -0.01f
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setLetterSpacing(F)V
-
-    .line 291
-    const/16 v2, 0x14
-
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v2, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v3
 
-    invoke-virtual {v10, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 293
-    new-instance v1, Landroid/widget/TextView;
+    .line 289
+    const v3, -0x43dc28f6    # -0.01f
 
-    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    .line 290
+    const/16 v3, 0x14
 
-    .line 294
-    const-string v3, "\u6587\u4ef6\u670d\u52a1\u3001\u7ec8\u7aef\u4f1a\u8bdd\u3001\u540e\u53f0\u4efb\u52a1\u4e0e\u81ea\u52a8\u70b9\u51fb\u9700\u8981\u4e0b\u9762\u8fd9\u4e9b\u6388\u6743\u3002\n\u968f\u65f6\u53ef\u4ee5\u5728\u7cfb\u7edf\u8bbe\u7f6e\u91cc\u6539\u56de\u6765\u3002"
-
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 295
-    iget v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
-
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 296
-    const/high16 v3, 0x41580000    # 13.5f
-
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 297
-    const/high16 v3, 0x40800000    # 4.0f
-
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
-
-    move-result v5
-
-    int-to-float v5, v5
-
-    invoke-virtual {v1, v5, v14}, Landroid/widget/TextView;->setLineSpacing(FF)V
-
-    .line 298
-    const/16 v5, 0x9
-
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
     invoke-virtual {v10, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 301
+    .line 292
+    new-instance v1, Landroid/widget/TextView;
+
+    iget-object v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+
+    invoke-direct {v1, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 293
+    const-string v5, "\u6587\u4ef6\u670d\u52a1\u3001\u7ec8\u7aef\u4f1a\u8bdd\u3001\u540e\u53f0\u4efb\u52a1\u4e0e\u81ea\u52a8\u70b9\u51fb\u9700\u8981\u4e0b\u9762\u8fd9\u4e9b\u6388\u6743\u3002\n\u968f\u65f6\u53ef\u4ee5\u5728\u7cfb\u7edf\u8bbe\u7f6e\u91cc\u6539\u56de\u6765\u3002"
+
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 294
+    iget v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
+
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 295
+    const/high16 v5, 0x41580000    # 13.5f
+
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 296
+    const/high16 v5, 0x40800000    # 4.0f
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+
+    move-result v12
+
+    int-to-float v12, v12
+
+    invoke-virtual {v1, v12, v14}, Landroid/widget/TextView;->setLineSpacing(FF)V
+
+    .line 297
+    const/16 v12, 0x9
+
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v12
+
+    invoke-virtual {v10, v1, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 300
     new-instance v1, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+    iget-object v12, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    invoke-direct {v1, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v12}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 302
+    .line 301
     invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
+    .line 302
+    const/16 v12, 0x10
+
+    invoke-virtual {v1, v12}, Landroid/widget/LinearLayout;->setGravity(I)V
+
     .line 303
-    const/16 v5, 0x10
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+    move-result-object v3
 
-    .line 304
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v10, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result-object v2
+    .line 305
+    new-instance v3, Landroid/widget/LinearLayout;
 
-    invoke-virtual {v10, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iget-object v12, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+
+    invoke-direct {v3, v12}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    iput-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
     .line 306
-    new-instance v2, Landroid/widget/LinearLayout;
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
-
-    invoke-direct {v2, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
+    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 307
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    iget v12, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cStroke:I
+
+    const/4 v11, 0x4
+
+    invoke-direct {v0, v12, v11}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v12
+
+    invoke-virtual {v3, v12}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 308
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
-
-    iget v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cStroke:I
-
-    const/4 v15, 0x4
-
-    invoke-direct {v0, v5, v15}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v5
-
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 309
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v4
 
-    invoke-direct {v2, v9, v4, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v3, v9, v4, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 310
+    .line 309
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v1, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 312
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
+    .line 311
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     new-instance v4, Landroid/view/View;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+    iget-object v12, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    invoke-direct {v4, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v12}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    aput-object v4, v2, v9
+    aput-object v4, v3, v9
 
-    .line 313
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
+    .line 312
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
-    aget-object v2, v2, v9
+    aget-object v3, v3, v9
 
     iget v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
-    invoke-direct {v0, v4, v15}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(II)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v4, v11}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v4
 
-    invoke-virtual {v2, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 314
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
+    .line 313
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     new-instance v4, Landroid/view/View;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+    iget-object v12, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    invoke-direct {v4, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, v12}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    aput-object v4, v2, v7
+    aput-object v4, v3, v7
 
-    .line 315
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
+    .line 314
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     aget-object v4, v4, v9
 
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/16 v17, 0x4
+    move/from16 v16, v11
 
-    const/4 v15, 0x0
+    const/4 v11, 0x0
 
-    invoke-direct {v5, v9, v8, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v12, v9, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v2, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v4, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 316
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
+    .line 315
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     aget-object v4, v4, v7
 
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v9, v8, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v12, v9, v8, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v2, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v4, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 317
+    new-instance v3, Landroid/widget/TextView;
+
+    iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+
+    invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
 
     .line 318
-    new-instance v2, Landroid/widget/TextView;
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
 
-    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+    iget v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
-    invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 319
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
 
-    iget v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
+    const/high16 v12, 0x41400000    # 12.0f
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 320
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v3, 0x41400000    # 12.0f
-
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-direct {v3, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 321
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v2, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 322
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v4
 
-    invoke-virtual {v2, v4, v9, v9, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+    invoke-virtual {v3, v4, v9, v9, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 323
+    .line 322
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
 
-    invoke-virtual {v1, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 326
+    .line 325
     new-instance v1, Landroid/widget/LinearLayout;
 
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 327
+    .line 326
     invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 328
-    iget v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cCard:I
+    .line 327
+    iget v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cCard:I
 
     const/16 v4, 0x16
 
     iget v5, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cStroke:I
 
-    invoke-direct {v0, v2, v4, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v3, v4, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 329
-    const/16 v2, 0x12
+    .line 328
+    const/16 v3, 0x12
 
-    invoke-direct {v0, v2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->topLp(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-virtual {v10, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v10, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 331
-    iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
+    .line 330
+    iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     const-string v4, "\u8bfb\u53d6\u76f8\u518c\u3001\u6587\u6863\u4e0e Download \u91cc\u7684\u6587\u4ef6"
 
     const/4 v5, 0x1
 
-    move-object/from16 v18, v2
+    move-object/from16 v17, v2
 
     const/4 v2, 0x0
 
-    const/high16 v19, 0x41400000    # 12.0f
+    move-object/from16 v18, v3
 
     const-string v3, "\u6587\u4ef6\u4e0e\u5b58\u50a8"
 
-    const/high16 v14, 0x41400000    # 12.0f
+    move-object/from16 v14, v17
 
     invoke-direct/range {v0 .. v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->addRow(Landroid/widget/LinearLayout;ILjava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxPermissionGuide$Row;
 
@@ -1455,7 +1343,7 @@
 
     aput-object v2, v18, v9
 
-    .line 333
+    .line 332
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     const-string v4, "\u524d\u53f0\u670d\u52a1\u4e0e\u7ec8\u7aef\u4f1a\u8bdd\u7684\u5e38\u9a7b\u901a\u77e5"
@@ -1474,7 +1362,7 @@
 
     aput-object v2, v18, v7
 
-    .line 335
+    .line 334
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     const-string v4, "\u5173\u6389\u7535\u6c60\u4f18\u5316\uff0c\u670d\u52a1\u4e0d\u88ab\u7cfb\u7edf\u4f11\u7720\u6253\u65ad"
@@ -1495,7 +1383,7 @@
 
     aput-object v2, v18, v3
 
-    .line 337
+    .line 336
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     const-string v4, "\u5728\u5176\u4ed6\u5e94\u7528\u4e0a\u5c42\u663e\u793a\u6d6e\u5c42\u4e0e\u8fdc\u7a0b\u753b\u9762"
@@ -1518,7 +1406,7 @@
 
     aput-object v2, v18, v3
 
-    .line 339
+    .line 338
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     const-string v4, "\u5f00\u542f\u65e0\u969c\u788d\u670d\u52a1\uff0c\u7528\u4e8e\u6a21\u62df\u70b9\u51fb\u4e0e\u60ac\u6d6e\u63a7\u5236"
@@ -1535,29 +1423,29 @@
 
     move-result-object v1
 
-    aput-object v1, v18, v17
+    aput-object v1, v18, v16
 
-    .line 342
+    .line 341
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 343
+    .line 342
     const-string v2, "\u6388\u6743\u540e\u56de\u5230\u8fd9\u91cc\u4f1a\u81ea\u52a8\u6253\u52fe"
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 344
+    .line 343
     const/high16 v2, 0x41380000    # 11.5f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 345
-    invoke-virtual {v1, v11}, Landroid/widget/TextView;->setGravity(I)V
+    .line 344
+    invoke-virtual {v1, v15}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 346
+    .line 345
     iget v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
     const/16 v4, 0xcc
@@ -1568,12 +1456,12 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 347
+    .line 346
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v8, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 348
+    .line 347
     const/high16 v4, 0x41600000    # 14.0f
 
     invoke-direct {v0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -1582,10 +1470,10 @@
 
     iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 349
+    .line 348
     invoke-virtual {v10, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 351
+    .line 350
     new-instance v1, Landroid/view/View;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
@@ -1600,76 +1488,58 @@
 
     invoke-virtual {v10, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 354
+    .line 353
     new-instance v1, Landroid/view/View;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
+    .line 354
+    iget v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cBg:I
+
+    invoke-virtual {v1, v3}, Landroid/view/View;->setBackgroundColor(I)V
+
     .line 355
-    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
-
-    sget-object v5, Landroid/graphics/drawable/GradientDrawable$Orientation;->BOTTOM_TOP:Landroid/graphics/drawable/GradientDrawable$Orientation;
-
-    iget v10, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cBg:I
-
-    iget v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cBg:I
-
-    .line 357
-    invoke-static {v4, v9}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->withAlpha(II)I
-
-    move-result v4
-
-    filled-new-array {v10, v4}, [I
-
-    move-result-object v4
-
-    invoke-direct {v3, v5, v4}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
-
-    .line 358
-    invoke-virtual {v1, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 359
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v4, 0x41900000    # 18.0f
+    const/high16 v5, 0x41900000    # 18.0f
 
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
-    move-result v4
+    move-result v5
 
-    invoke-direct {v3, v8, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v8, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v6, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 361
+    .line 357
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 362
+    .line 358
     invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 363
+    .line 359
     iget v3, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cBg:I
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 364
+    .line 360
     const/high16 v3, 0x41b00000    # 22.0f
 
     invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
+    move-result v5
+
+    const/high16 v10, 0x41200000    # 10.0f
+
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+
     move-result v4
-
-    const/high16 v5, 0x41200000    # 10.0f
-
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
-
-    move-result v10
 
     invoke-direct {v0, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
@@ -1679,75 +1549,63 @@
 
     move-result v16
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v18
 
-    add-int v5, v16, v18
+    add-int v10, v16, v18
 
-    invoke-virtual {v1, v4, v10, v3, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v1, v5, v4, v3, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 365
+    .line 361
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v8, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v6, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 368
+    .line 364
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 369
+    .line 365
     const-string v4, "\u5f00\u59cb\u4f7f\u7528"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 370
+    .line 366
     const/high16 v4, 0x41780000    # 15.5f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 371
-    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setGravity(I)V
+    .line 367
+    invoke-virtual {v3, v15}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 372
+    .line 368
     invoke-virtual {v3, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 373
-    invoke-static {v12, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    .line 369
+    invoke-static {v14, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 374
+    .line 370
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
 
-    sget-object v5, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
+    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    iget v6, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
+    .line 371
+    const v5, -0xf5f5f6
 
-    iget v7, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 376
-    const v10, 0x3e6147ae    # 0.22f
-
-    invoke-static {v7, v8, v10}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->blend(IIF)I
-
-    move-result v7
-
-    filled-new-array {v6, v7}, [I
-
-    move-result-object v6
-
-    invoke-direct {v4, v5, v6}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
-
-    .line 377
-    const/high16 v5, 0x41800000    # 16.0f
+    .line 372
+    const v5, 0x4479c000    # 999.0f
 
     invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
@@ -1757,17 +1615,28 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 378
+    .line 373
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 379
+    .line 374
+    const/high16 v4, 0x40000000    # 2.0f
+
+    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setElevation(F)V
+
+    .line 375
     new-instance v4, Lcom/termux/app/ux/UxPermissionGuide$Guide$2;
 
     invoke-direct {v4, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide$2;-><init>(Lcom/termux/app/ux/UxPermissionGuide$Guide;)V
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 384
+    .line 380
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x42500000    # 52.0f
@@ -1780,77 +1649,77 @@
 
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 386
+    .line 382
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 387
+    .line 383
     const-string v4, "\u7a0d\u540e\u518d\u8bf4"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 388
+    .line 384
     const/high16 v4, 0x41500000    # 13.0f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 389
-    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setGravity(I)V
+    .line 385
+    invoke-virtual {v3, v15}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 390
+    .line 386
     iget v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 391
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+    .line 387
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v4
 
-    const/high16 v5, 0x41200000    # 10.0f
+    const/high16 v10, 0x41200000    # 10.0f
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
 
     move-result v5
 
     invoke-virtual {v3, v9, v4, v9, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 392
+    .line 388
     new-instance v4, Lcom/termux/app/ux/UxPermissionGuide$Guide$3;
 
     invoke-direct {v4, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide$3;-><init>(Lcom/termux/app/ux/UxPermissionGuide$Guide;)V
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 397
+    .line 393
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v4, v8, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 399
+    .line 395
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 400
+    .line 396
     const-string v4, "\u8fd9\u4e9b\u6743\u9650\u53ea\u7528\u4e8e\u672c\u673a\u529f\u80fd\uff0c\u4e0d\u4f1a\u4e0a\u4f20\u4efb\u4f55\u6570\u636e"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 401
+    .line 397
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 402
-    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setGravity(I)V
+    .line 398
+    invoke-virtual {v3, v15}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 403
+    .line 399
     iget v2, v0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cDim:I
 
     const/16 v4, 0xb0
@@ -1861,17 +1730,17 @@
 
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 404
+    .line 400
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v8, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 406
-    invoke-virtual {v0, v15}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->setAlpha(F)V
+    .line 402
+    invoke-virtual {v0, v11}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->setAlpha(F)V
 
-    .line 407
+    .line 403
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-direct {v0, v1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -1882,7 +1751,7 @@
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->setTranslationY(F)V
 
-    .line 408
+    .line 404
     invoke-virtual {v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
@@ -1893,7 +1762,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1, v15}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v1, v11}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
@@ -1905,20 +1774,20 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 409
+    .line 405
     return-void
 .end method
 
 .method private doneCount()I
     .locals 3
 
-    .line 555
+    .line 551
     nop
 
-    .line 556
+    .line 552
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    move v1, v0
 
     :goto_0
     iget-object v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
@@ -1927,7 +1796,7 @@
 
     if-ge v0, v2, :cond_1
 
-    .line 557
+    .line 553
     iget-object v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     aget-object v2, v2, v0
@@ -1946,16 +1815,16 @@
 
     if-eqz v2, :cond_0
 
-    .line 558
+    .line 554
     add-int/lit8 v1, v1, 0x1
 
-    .line 556
+    .line 552
     :cond_0
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 561
+    .line 557
     :cond_1
     return v1
 .end method
@@ -1974,7 +1843,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    mul-float p1, p1, v0
+    mul-float/2addr p1, v0
 
     invoke-static {p1}, Ljava/lang/Math;->round(F)I
 
@@ -1986,12 +1855,12 @@
 .method private finishGuide()V
     .locals 4
 
-    .line 741
+    .line 737
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->finished:Z
 
-    .line 743
+    .line 739
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2017,14 +1886,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 745
+    .line 741
     goto :goto_0
 
-    .line 744
+    .line 740
     :catchall_0
     move-exception v0
 
-    .line 746
+    .line 742
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->main:Landroid/os/Handler;
 
@@ -2032,7 +1901,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 747
+    .line 743
     invoke-virtual {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -2057,20 +1926,20 @@
 
     move-result-object v0
 
-    .line 754
+    .line 750
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 755
+    .line 751
     return-void
 .end method
 
 .method private isOk(I)Z
     .locals 0
 
-    .line 540
+    .line 536
     packed-switch p1, :pswitch_data_0
 
-    .line 550
+    .line 546
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxPermissionGuide;->access$1400(Landroid/content/Context;)Z
@@ -2079,7 +1948,7 @@
 
     return p1
 
-    .line 548
+    .line 544
     :pswitch_0
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2089,7 +1958,7 @@
 
     return p1
 
-    .line 546
+    .line 542
     :pswitch_1
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2099,7 +1968,7 @@
 
     return p1
 
-    .line 544
+    .line 540
     :pswitch_2
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2109,7 +1978,7 @@
 
     return p1
 
-    .line 542
+    .line 538
     :pswitch_3
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2173,25 +2042,25 @@
 .method private onDone()V
     .locals 4
 
-    .line 718
+    .line 714
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->doneCount()I
 
     move-result v0
 
-    .line 719
+    .line 715
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     array-length v1, v1
 
     if-lt v0, v1, :cond_0
 
-    .line 720
+    .line 716
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->finishGuide()V
 
-    .line 721
+    .line 717
     return-void
 
-    .line 723
+    .line 719
     :cond_0
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
@@ -2229,12 +2098,12 @@
 
     move-result-object v0
 
-    .line 724
+    .line 720
     invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 725
+    .line 721
     const-string v1, "\u8df3\u8fc7\u7684\u8bdd\uff0c\u6587\u4ef6\u670d\u52a1\u53ef\u80fd\u8bfb\u4e0d\u5230\u624b\u673a\u91cc\u7684\u6587\u4ef6\uff0c\u540e\u53f0\u4efb\u52a1\u53ef\u80fd\u88ab\u7cfb\u7edf\u6e05\u7406\uff0c\u81ea\u52a8\u70b9\u51fb\u5668\u4e5f\u65e0\u6cd5\u4f7f\u7528\u3002"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
@@ -2245,14 +2114,14 @@
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide$5;-><init>(Lcom/termux/app/ux/UxPermissionGuide$Guide;)V
 
-    .line 727
+    .line 723
     const-string v2, "\u4ecd\u7136\u5f00\u59cb"
 
     invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 732
+    .line 728
     const-string v1, "\u7ee7\u7eed\u8bbe\u7f6e"
 
     const/4 v2, 0x0
@@ -2261,86 +2130,86 @@
 
     move-result-object v0
 
-    .line 733
+    .line 729
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 734
+    .line 730
     return-void
 .end method
 
 .method private onSkip()V
     .locals 0
 
-    .line 737
+    .line 733
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->finishGuide()V
 
-    .line 738
+    .line 734
     return-void
 .end method
 
 .method private open(I)V
     .locals 0
 
-    .line 628
+    .line 624
     packed-switch p1, :pswitch_data_0
 
-    .line 642
+    .line 638
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     goto :goto_0
 
-    .line 639
+    .line 635
     :pswitch_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->openOverlay()V
 
-    .line 640
+    .line 636
     goto :goto_1
 
-    .line 636
+    .line 632
     :pswitch_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->openBattery()V
 
-    .line 637
+    .line 633
     goto :goto_1
 
-    .line 633
+    .line 629
     :pswitch_2
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->openNotif()V
 
-    .line 634
+    .line 630
     goto :goto_1
 
-    .line 630
+    .line 626
     :pswitch_3
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->openStorage()V
 
-    .line 631
+    .line 627
     goto :goto_1
 
-    .line 645
+    .line 641
     :catchall_0
     move-exception p1
 
     goto :goto_2
 
-    .line 642
+    .line 638
     :goto_0
     invoke-static {p1}, Lcom/termux/app/ux/UxClickService;->openSettings(Landroid/content/Context;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 647
+    .line 643
     :goto_1
     goto :goto_3
 
-    .line 646
+    .line 642
     :goto_2
     const-string p1, "\u6253\u4e0d\u5f00\u7cfb\u7edf\u8bbe\u7f6e\uff0c\u8bf7\u624b\u52a8\u5230\u8bbe\u7f6e\u91cc\u5f00\u542f"
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->toast(Ljava/lang/String;)V
 
-    .line 648
+    .line 644
     :goto_3
     return-void
 
@@ -2356,18 +2225,10 @@
 .method private openBattery()V
     .locals 3
 
-    .line 692
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 688
+    nop
 
-    const/16 v1, 0x17
-
-    if-ge v0, v1, :cond_0
-
-    .line 693
-    return-void
-
-    .line 695
-    :cond_0
+    .line 691
     new-instance v0, Landroid/content/Intent;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2382,7 +2243,7 @@
 
     iget-object v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    .line 696
+    .line 692
     invoke-virtual {v2}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
@@ -2403,7 +2264,7 @@
 
     invoke-direct {v0, v2, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 698
+    .line 694
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2411,14 +2272,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 701
+    .line 697
     goto :goto_0
 
-    .line 699
+    .line 695
     :catchall_0
     move-exception v0
 
-    .line 700
+    .line 696
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     new-instance v1, Landroid/content/Intent;
@@ -2429,15 +2290,15 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 702
+    .line 698
     :goto_0
     return-void
 .end method
 
 .method private openNotif()V
-    .locals 4
+    .locals 3
 
-    .line 674
+    .line 670
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x21
@@ -2446,7 +2307,7 @@
 
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    .line 675
+    .line 671
     const-string v1, "android.permission.POST_NOTIFICATIONS"
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->checkSelfPermission(Ljava/lang/String;)I
@@ -2455,7 +2316,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 677
+    .line 673
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     filled-new-array {v1}, [Ljava/lang/String;
@@ -2466,10 +2327,10 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/app/Activity;->requestPermissions([Ljava/lang/String;I)V
 
-    .line 679
+    .line 675
     return-void
 
-    .line 681
+    .line 677
     :cond_0
     new-instance v0, Landroid/content/Intent;
 
@@ -2479,7 +2340,7 @@
 
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    .line 682
+    .line 678
     invoke-virtual {v1}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v1
@@ -2490,84 +2351,25 @@
 
     move-result-object v0
 
-    .line 683
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 679
+    nop
 
-    const/16 v2, 0x1a
-
-    if-lt v1, v2, :cond_1
-
-    .line 684
+    .line 680
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-virtual {v1, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    goto :goto_0
-
-    .line 686
-    :cond_1
-    iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
-
-    new-instance v1, Landroid/content/Intent;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "package:"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
-
-    .line 687
-    invoke-virtual {v3}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v2
-
-    const-string v3, "android.settings.APPLICATION_DETAILS_SETTINGS"
-
-    invoke-direct {v1, v3, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    .line 686
-    invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    .line 689
-    :goto_0
+    .line 685
     return-void
 .end method
 
 .method private openOverlay()V
     .locals 6
 
-    .line 705
+    .line 701
     const-string v0, "package:"
 
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v2, 0x17
-
-    if-ge v1, v2, :cond_0
-
-    .line 706
-    return-void
-
-    .line 709
-    :cond_0
+    .line 705
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2585,7 +2387,7 @@
 
     iget-object v5, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    .line 710
+    .line 706
     invoke-virtual {v5}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v5
@@ -2604,19 +2406,19 @@
 
     invoke-direct {v2, v3, v4}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 709
+    .line 705
     invoke-virtual {v1, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 714
+    .line 710
     goto :goto_0
 
-    .line 711
+    .line 707
     :catchall_0
     move-exception v1
 
-    .line 712
+    .line 708
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     new-instance v2, Landroid/content/Intent;
@@ -2631,7 +2433,7 @@
 
     iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    .line 713
+    .line 709
     invoke-virtual {v3}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v3
@@ -2652,18 +2454,18 @@
 
     invoke-direct {v2, v3, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 712
+    .line 708
     invoke-virtual {v1, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 715
+    .line 711
     :goto_0
     return-void
 .end method
 
 .method private openStorage()V
-    .locals 4
+    .locals 3
 
-    .line 651
+    .line 647
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
@@ -2672,23 +2474,23 @@
 
     iget v0, v0, Landroid/content/pm/ApplicationInfo;->targetSdkVersion:I
 
-    .line 652
+    .line 648
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const-string v2, "package:"
+    const/16 v2, 0x1e
 
-    const/16 v3, 0x1e
+    if-lt v1, v2, :cond_0
 
-    if-lt v1, v3, :cond_0
+    if-lt v0, v2, :cond_0
 
-    if-lt v0, v3, :cond_0
-
-    .line 653
+    .line 649
     new-instance v0, Landroid/content/Intent;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "package:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2696,7 +2498,7 @@
 
     iget-object v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
-    .line 654
+    .line 650
     invoke-virtual {v2}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
@@ -2717,7 +2519,7 @@
 
     invoke-direct {v0, v2, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 656
+    .line 652
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
@@ -2725,14 +2527,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 657
+    .line 653
     return-void
 
-    .line 658
+    .line 654
     :catchall_0
     move-exception v0
 
-    .line 660
+    .line 656
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     new-instance v1, Landroid/content/Intent;
@@ -2743,18 +2545,14 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 661
+    .line 657
     return-void
 
-    .line 663
+    .line 659
     :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    nop
 
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_1
-
-    .line 664
+    .line 660
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     const-string v1, "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -2769,67 +2567,24 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/app/Activity;->requestPermissions([Ljava/lang/String;I)V
 
-    goto :goto_0
-
-    .line 668
-    :cond_1
-    iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
-
-    new-instance v1, Landroid/content/Intent;
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
-
-    .line 669
-    invoke-virtual {v3}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v2
-
-    const-string v3, "android.settings.APPLICATION_DETAILS_SETTINGS"
-
-    invoke-direct {v1, v3, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    .line 668
-    invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    .line 671
-    :goto_0
+    .line 667
     return-void
 .end method
 
 .method private pressable()Landroid/graphics/drawable/StateListDrawable;
     .locals 4
 
-    .line 528
+    .line 524
     new-instance v0, Landroid/graphics/drawable/StateListDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
 
-    .line 530
+    .line 526
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 531
+    .line 527
     iget v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->cAccent:I
 
     iget-boolean v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dark:Z
@@ -2850,7 +2605,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 532
+    .line 528
     const v2, 0x10100a7
 
     filled-new-array {v2}, [I
@@ -2859,7 +2614,7 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    .line 533
+    .line 529
     const/4 v1, 0x0
 
     new-array v1, v1, [I
@@ -2870,22 +2625,22 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
 
-    .line 534
+    .line 530
     return-object v0
 .end method
 
 .method private refresh()V
     .locals 7
 
-    .line 565
+    .line 561
     nop
 
-    .line 566
+    .line 562
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    move v1, v0
 
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
     iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
@@ -2894,18 +2649,18 @@
 
     if-ge v1, v3, :cond_2
 
-    .line 567
+    .line 563
     iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     aget-object v3, v3, v1
 
-    .line 568
+    .line 564
     if-nez v3, :cond_0
 
-    .line 569
+    .line 565
     goto :goto_1
 
-    .line 571
+    .line 567
     :cond_0
     iget v4, v3, Lcom/termux/app/ux/UxPermissionGuide$Row;->type:I
 
@@ -2913,36 +2668,36 @@
 
     move-result v4
 
-    .line 572
+    .line 568
     if-eqz v4, :cond_1
 
-    .line 573
+    .line 569
     add-int/lit8 v2, v2, 0x1
 
-    .line 575
+    .line 571
     :cond_1
     iput-boolean v4, v3, Lcom/termux/app/ux/UxPermissionGuide$Row;->ok:Z
 
-    .line 576
+    .line 572
     iget-object v5, v3, Lcom/termux/app/ux/UxPermissionGuide$Row;->state:Landroid/widget/TextView;
 
     iget-boolean v3, v3, Lcom/termux/app/ux/UxPermissionGuide$Row;->essential:Z
 
     invoke-direct {p0, v5, v4, v3}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->applyState(Landroid/widget/TextView;ZZ)V
 
-    .line 566
+    .line 562
     :goto_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 578
+    .line 574
     :cond_2
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
 
     if-eqz v1, :cond_3
 
-    .line 579
+    .line 575
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressText:Landroid/widget/TextView;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2973,7 +2728,7 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 581
+    .line 577
     :cond_3
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->progressOuter:Landroid/widget/LinearLayout;
 
@@ -2985,52 +2740,52 @@
 
     if-eqz v1, :cond_6
 
-    .line 582
+    .line 578
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     aget-object v1, v1, v0
 
-    .line 583
+    .line 579
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
     check-cast v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 584
+    .line 580
     iget-object v3, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     const/4 v4, 0x1
 
     aget-object v3, v3, v4
 
-    .line 585
+    .line 581
     invoke-virtual {v3}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
 
     check-cast v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 586
+    .line 582
     nop
 
-    .line 587
+    .line 583
     iget-object v5, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->rows:[Lcom/termux/app/ux/UxPermissionGuide$Row;
 
     array-length v5, v5
 
     sub-int/2addr v5, v2
 
-    .line 588
+    .line 584
     if-nez v2, :cond_4
 
-    .line 589
+    .line 585
     nop
 
-    .line 590
+    .line 586
     nop
 
-    .line 591
+    .line 587
     iget-object v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     aget-object v2, v2, v0
@@ -3039,13 +2794,13 @@
 
     invoke-virtual {v2, v5}, Landroid/view/View;->setVisibility(I)V
 
-    const/4 v2, 0x1
+    move v5, v0
 
-    const/4 v5, 0x0
+    move v2, v4
 
     goto :goto_2
 
-    .line 593
+    .line 589
     :cond_4
     iget-object v6, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
@@ -3053,20 +2808,20 @@
 
     invoke-virtual {v6, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 595
+    .line 591
     :goto_2
     if-nez v5, :cond_5
 
-    .line 596
-    const/4 v5, 0x0
+    .line 592
+    move v5, v0
 
-    .line 598
+    .line 594
     :cond_5
     int-to-float v2, v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->weight:F
 
-    .line 599
+    .line 595
     invoke-static {v0, v5}, Ljava/lang/Math;->max(II)I
 
     move-result v2
@@ -3075,21 +2830,21 @@
 
     iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->weight:F
 
-    .line 600
+    .line 596
     iget-object v2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     aget-object v0, v2, v0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 601
+    .line 597
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->bars:[Landroid/view/View;
 
     aget-object v0, v0, v4
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 603
+    .line 599
     :cond_6
     return-void
 .end method
@@ -3097,15 +2852,15 @@
 .method private round(II)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 504
+    .line 500
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 505
+    .line 501
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 506
+    .line 502
     int-to-float p1, p2
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -3116,19 +2871,19 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 507
+    .line 503
     return-object v0
 .end method
 
 .method private round(III)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 511
+    .line 507
     invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->round(II)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object p1
 
-    .line 512
+    .line 508
     const p2, 0x3f4ccccd    # 0.8f
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -3143,7 +2898,7 @@
 
     invoke-virtual {p1, p2, p3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 513
+    .line 509
     return-object p1
 .end method
 
@@ -3274,33 +3029,33 @@
 .method private titleOf(I)Ljava/lang/String;
     .locals 0
 
-    .line 487
+    .line 483
     packed-switch p1, :pswitch_data_0
 
-    .line 497
+    .line 493
     const-string p1, "\u81ea\u52a8\u70b9\u51fb"
 
     return-object p1
 
-    .line 495
+    .line 491
     :pswitch_0
     const-string p1, "\u60ac\u6d6e\u7a97"
 
     return-object p1
 
-    .line 493
+    .line 489
     :pswitch_1
     const-string p1, "\u540e\u53f0\u8fd0\u884c"
 
     return-object p1
 
-    .line 491
+    .line 487
     :pswitch_2
     const-string p1, "\u901a\u77e5"
 
     return-object p1
 
-    .line 489
+    .line 485
     :pswitch_3
     const-string p1, "\u6587\u4ef6\u4e0e\u5b58\u50a8"
 
@@ -3318,7 +3073,7 @@
 .method private toast(Ljava/lang/String;)V
     .locals 2
 
-    .line 758
+    .line 754
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->act:Landroid/app/Activity;
 
     const/4 v1, 0x0
@@ -3329,14 +3084,14 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 759
+    .line 755
     return-void
 .end method
 
 .method private topLp(I)Landroid/widget/LinearLayout$LayoutParams;
     .locals 3
 
-    .line 412
+    .line 408
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -3345,7 +3100,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 413
+    .line 409
     int-to-float p1, p1
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->dp(F)I
@@ -3354,14 +3109,14 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 414
+    .line 410
     return-object v0
 .end method
 
 .method private static withAlpha(II)I
     .locals 1
 
-    .line 517
+    .line 513
     const v0, 0xffffff
 
     and-int/2addr p0, v0
@@ -3380,13 +3135,13 @@
 .method protected onAttachedToWindow()V
     .locals 4
 
-    .line 763
+    .line 759
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
 
-    .line 764
+    .line 760
     invoke-direct {p0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->refresh()V
 
-    .line 765
+    .line 761
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->ticker:Ljava/lang/Runnable;
@@ -3395,23 +3150,23 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 766
+    .line 762
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
     .locals 2
 
-    .line 770
+    .line 766
     iget-object v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide;->ticker:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 771
+    .line 767
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
 
-    .line 772
+    .line 768
     return-void
 .end method

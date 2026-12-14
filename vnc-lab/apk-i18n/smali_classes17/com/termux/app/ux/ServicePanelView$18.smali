@@ -48,7 +48,7 @@
         }
     .end annotation
 
-    .line 1001
+    .line 1032
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput-object p2, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eng:[I
@@ -79,7 +79,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 9
 
-    .line 1003
+    .line 1034
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iget-object p2, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eng:[I
@@ -88,16 +88,16 @@
 
     aget p2, p2, v0
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/ServicePanelView;->access$2100(Lcom/termux/app/ux/ServicePanelView;I)V
+    invoke-static {p1, p2}, Lcom/termux/app/ux/ServicePanelView;->access$2200(Lcom/termux/app/ux/ServicePanelView;I)V
 
-    .line 1004
+    .line 1035
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eng:[I
 
     aget p1, p1, v0
 
     if-nez p1, :cond_0
 
-    .line 1005
+    .line 1036
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-static {p1}, Lcom/termux/app/ux/ServicePanelView;->access$1500(Lcom/termux/app/ux/ServicePanelView;)Landroid/app/Activity;
@@ -114,7 +114,7 @@
 
     move-result-object p2
 
-    invoke-static {p2, v0}, Lcom/termux/app/ux/ServicePanelView;->access$2200(Ljava/lang/String;I)I
+    invoke-static {p2, v0}, Lcom/termux/app/ux/ServicePanelView;->access$2300(Ljava/lang/String;I)I
 
     move-result p2
 
@@ -122,7 +122,7 @@
 
     goto :goto_0
 
-    .line 1007
+    .line 1038
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
@@ -136,7 +136,7 @@
 
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eHost:Landroid/widget/EditText;
 
-    .line 1008
+    .line 1039
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p1
@@ -147,7 +147,7 @@
 
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$ePort:Landroid/widget/EditText;
 
-    .line 1009
+    .line 1040
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p1
@@ -158,13 +158,13 @@
 
     const/16 p2, 0x1b58
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/ServicePanelView;->access$2200(Ljava/lang/String;I)I
+    invoke-static {p1, p2}, Lcom/termux/app/ux/ServicePanelView;->access$2300(Ljava/lang/String;I)I
 
     move-result v4
 
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eToken:Landroid/widget/EditText;
 
-    .line 1010
+    .line 1041
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p1
@@ -175,7 +175,7 @@
 
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eUser:Landroid/widget/EditText;
 
-    .line 1011
+    .line 1042
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p1
@@ -190,7 +190,7 @@
 
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->val$eRemote:Landroid/widget/EditText;
 
-    .line 1013
+    .line 1044
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p1
@@ -199,24 +199,24 @@
 
     move-result-object p1
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/ServicePanelView;->access$2200(Ljava/lang/String;I)I
+    invoke-static {p1, v0}, Lcom/termux/app/ux/ServicePanelView;->access$2300(Ljava/lang/String;I)I
 
     move-result v8
 
-    .line 1007
+    .line 1038
     invoke-static/range {v1 .. v8}, Lcom/termux/app/ux/FrpClient;->save(Landroid/content/Context;ILjava/lang/String;ILjava/lang/String;Ljava/lang/String;II)V
 
-    .line 1015
+    .line 1046
     :goto_0
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
-    invoke-static {p1}, Lcom/termux/app/ux/ServicePanelView;->access$2300(Lcom/termux/app/ux/ServicePanelView;)Z
+    invoke-static {p1}, Lcom/termux/app/ux/ServicePanelView;->access$2400(Lcom/termux/app/ux/ServicePanelView;)Z
 
     move-result p1
 
     if-eqz p1, :cond_1
 
-    .line 1016
+    .line 1047
     new-instance p1, Ljava/lang/Thread;
 
     new-instance p2, Lcom/termux/app/ux/ServicePanelView$18$1;
@@ -227,19 +227,19 @@
 
     invoke-direct {p1, p2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1036
+    .line 1067
     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
 
-    .line 1037
+    .line 1068
     goto :goto_1
 
-    .line 1038
+    .line 1069
     :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$18;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-static {p1}, Lcom/termux/app/ux/ServicePanelView;->access$000(Lcom/termux/app/ux/ServicePanelView;)V
 
-    .line 1040
+    .line 1071
     :goto_1
     return-void
 .end method

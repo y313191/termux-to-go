@@ -4540,36 +4540,39 @@
         <item name="android:tint">?uxTextSecondary</item>
     </style>
     <style name="UxBottomTabLabel">
-        <item name="android:textSize">10.0sp</item>
+        <item name="android:textSize">10.5sp</item>
         <item name="android:textColor">?uxTextSecondary</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">3.0dip</item>
+        <item name="android:layout_marginTop">4.0dip</item>
     </style>
     <style name="UxCardBody">
         <item name="android:textSize">12.0sp</item>
         <item name="android:textColor">?uxTextSecondary</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2.0dip</item>
+        <item name="android:layout_marginTop">3.0dip</item>
     </style>
     <style name="UxCardTitle">
-        <item name="android:textSize">15.0sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">17.0sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">?uxText</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="UxPageSubtitle">
-        <item name="android:textSize">12.5sp</item>
+        <item name="android:textSize">12.0sp</item>
         <item name="android:textColor">?uxTextSecondary</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">3.0dip</item>
+        <item name="android:layout_marginTop">4.0dip</item>
     </style>
     <style name="UxPageTitle">
-        <item name="android:textSize">24.0sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">26.0sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
         <item name="android:textColor">?uxText</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

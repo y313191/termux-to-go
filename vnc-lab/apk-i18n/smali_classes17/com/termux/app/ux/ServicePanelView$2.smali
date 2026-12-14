@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/ServicePanelView;)V
     .locals 0
 
-    .line 249
+    .line 256
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$2;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 251
+    .line 258
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$2;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-static {p1}, Lcom/termux/app/ux/ServicePanelView;->access$200(Lcom/termux/app/ux/ServicePanelView;)V
 
-    .line 252
+    .line 259
     return-void
 .end method

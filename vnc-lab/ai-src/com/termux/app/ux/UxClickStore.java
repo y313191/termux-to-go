@@ -92,6 +92,26 @@ public class UxClickStore {
         /** Swipe duration in ms; ignored for taps. */
         public int dur = 300;
 
+        /**
+         * Optional dense trajectory of a swipe: flat [x0,y0,x1,y1,...] in absolute screen pixels,
+         * sampled while the finger moved (including {@link android.view.MotionEvent} historical
+         * points). When present the replay draws a smooth curve through these points instead of a
+         * straight line, which is what makes a recorded gesture look natural instead of stiff.
+         *
+         * <p>Null when the recording came from an older build or the finger barely moved, in which
+         * case replay falls back to the straight {@code (x,y)->(ex,ey)} line. Keeping it nullable
+         * and only writing it when non-empty means old scripts stay byte-identical and a downgrade
+         * still reads them.
+         */
+        public int[] trail;
+
+        /**
+         * Optional multi-finger trajectory: one flat [x,y,...] array per pointer. Only used by
+         * multi-touch sweeps; a single-finger swipe uses {@link #trail} instead. Null = single
+         * finger. Replay dispatches one stroke per entry, all starting at the same time.
+         */
+        public int[][] multiTrail;
+
         public Point(int x, int y, int d) {
             this.x = x;
             this.y = y;
@@ -108,6 +128,16 @@ public class UxClickStore {
 
         public boolean isSwipe() {
             return type == TYPE_SWIPE;
+        }
+
+        /** True when a dense single-finger trajectory is available for this swipe. */
+        public boolean hasTrail() {
+            return trail != null && trail.length >= 4;
+        }
+
+        /** True when this point is a multi-finger sweep with at least two captured fingers. */
+        public boolean hasMultiTrail() {
+            return multiTrail != null && multiTrail.length >= 2;
         }
     }
 
@@ -308,6 +338,26 @@ public class UxClickStore {
                     po.put("ey", p.ey);
                     po.put("dur", p.dur);
                 }
+                // Dense trajectory, only when captured. Old scripts have no such field and replay
+                // as a straight line, exactly like before.
+                if (p.hasTrail()) {
+                    JSONArray tr = new JSONArray();
+                    for (int v : p.trail) {
+                        tr.put(v);
+                    }
+                    po.put("trail", tr);
+                }
+                if (p.hasMultiTrail()) {
+                    JSONArray mt = new JSONArray();
+                    for (int[] finger : p.multiTrail) {
+                        JSONArray fa = new JSONArray();
+                        for (int v : finger) {
+                            fa.put(v);
+                        }
+                        mt.put(fa);
+                    }
+                    po.put("mt", mt);
+                }
                 pts.put(po);
             }
             o.put("points", pts);
@@ -333,9 +383,38 @@ public class UxClickStore {
                 if (po == null) {
                     continue;
                 }
-                s.points.add(new Point(po.optInt("x", 0), po.optInt("y", 0), po.optInt("d", 300),
+                Point p = new Point(po.optInt("x", 0), po.optInt("y", 0), po.optInt("d", 300),
                         po.optInt("t", Point.TYPE_TAP), po.optInt("ex", 0), po.optInt("ey", 0),
-                        po.optInt("dur", 300)));
+                        po.optInt("dur", 300));
+                JSONArray tr = po.optJSONArray("trail");
+                if (tr != null && tr.length() >= 4) {
+                    int[] arr = new int[tr.length()];
+                    for (int k = 0; k < arr.length; k++) {
+                        arr[k] = tr.optInt(k, 0);
+                    }
+                    p.trail = arr;
+                }
+                JSONArray mt = po.optJSONArray("mt");
+                if (mt != null && mt.length() >= 2) {
+                    int[][] fingers = new int[mt.length()][];
+                    boolean ok = true;
+                    for (int k = 0; k < mt.length(); k++) {
+                        JSONArray fa = mt.optJSONArray(k);
+                        if (fa == null || fa.length() < 4) {
+                            ok = false;
+                            break;
+                        }
+                        int[] arr = new int[fa.length()];
+                        for (int j = 0; j < arr.length; j++) {
+                            arr[j] = fa.optInt(j, 0);
+                        }
+                        fingers[k] = arr;
+                    }
+                    if (ok) {
+                        p.multiTrail = fingers;
+                    }
+                }
+                s.points.add(p);
             }
         }
         return s;

@@ -299,15 +299,11 @@
     const-wide/16 v1, 0x64
 
     iput-wide v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->notificationTimeout:J
-
-    .line 148
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    const/16 v2, 0x1a
-
-    if-lt v1, v2, :cond_0
+    .line 148
+    nop
 
     .line 152
     :try_start_1
@@ -335,7 +331,6 @@
     move-exception v1
 
     .line 158
-    :cond_0
     :goto_0
     :try_start_2
     invoke-virtual {p0, v0}, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V
@@ -563,7 +558,7 @@
     invoke-virtual {v1, v2}, Ljava/util/ArrayDeque;->add(Ljava/lang/Object;)Z
 
     .line 428
-    const/4 v2, 0x0
+    move v2, p1
 
     .line 429
     :goto_0
@@ -624,7 +619,7 @@
     if-ge v5, v6, :cond_3
 
     .line 442
-    const/4 v6, 0x0
+    move v6, p1
 
     :goto_1
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChildCount()I
@@ -688,7 +683,7 @@
     .line 607
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    move v1, v0
 
     :goto_0
     sget-object v2, Lcom/termux/app/ux/UxAdSkipEngine;->IGNORED:[Ljava/lang/String;
@@ -786,7 +781,7 @@
 
     if-eqz p1, :cond_2
 
-    const/4 v0, 0x1
+    move v0, v2
 
     :cond_2
     return v0
@@ -812,7 +807,7 @@
     .line 292
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
     sget-object v3, Lcom/termux/app/ux/UxAdSkipEngine;->SPLASH_ACTIVITY_HINTS:[Ljava/lang/String;
@@ -892,7 +887,7 @@
     move-result-object v2
 
     .line 302
-    const/4 v3, 0x0
+    move v3, v1
 
     :goto_1
     const/16 v4, 0x16
@@ -960,7 +955,7 @@
     :catchall_0
     move-exception v0
 
-    const/4 v0, 0x0
+    move v0, v1
 
     .line 581
     :goto_0
@@ -1176,9 +1171,9 @@
     .line 351
     iget-wide v4, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
-    cmp-long v6, v2, v4
+    cmp-long v4, v2, v4
 
-    if-ltz v6, :cond_1
+    if-ltz v4, :cond_1
 
     .line 352
     iget-object v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->handler:Landroid/os/Handler;
@@ -1243,7 +1238,7 @@
     if-eqz v6, :cond_7
 
     .line 369
-    const/4 v8, 0x0
+    move v8, v1
 
     :goto_1
     invoke-interface {v6}, Ljava/util/List;->size()I
@@ -1721,7 +1716,7 @@
     .line 489
     const/4 v8, 0x0
 
-    const/4 v9, 0x0
+    move v9, v8
 
     :goto_1
     sget-object v10, Lcom/termux/app/ux/UxAdSkipEngine;->BLOCK_WORDS:[Ljava/lang/String;
@@ -1790,7 +1785,7 @@
     nop
 
     .line 498
-    const/4 v10, 0x0
+    move v10, v8
 
     :goto_4
     sget-object v11, Lcom/termux/app/ux/UxAdSkipEngine;->SKIP_WORDS:[Ljava/lang/String;
@@ -1850,7 +1845,7 @@
 
     .line 498
     :cond_c
-    const/4 v1, 0x0
+    move v1, v8
 
     .line 506
     :goto_6
@@ -2110,7 +2105,7 @@
 
     const v4, 0x3eb33333    # 0.35f
 
-    mul-float v4, v4, p1
+    mul-float/2addr v4, p1
 
     cmpl-float v3, v3, v4
 
@@ -2150,20 +2145,20 @@
 
     const v6, 0x3ee66666    # 0.45f
 
-    mul-float v6, v6, v2
-
-    const/4 v7, 0x1
+    mul-float/2addr v6, v2
 
     cmpg-float v6, v5, v6
 
+    const/4 v7, 0x1
+
     if-gez v6, :cond_4
 
-    const/4 v6, 0x1
+    move v6, v7
 
     goto :goto_0
 
     :cond_4
-    const/4 v6, 0x0
+    move v6, v1
 
     .line 560
     :goto_0
@@ -2171,24 +2166,24 @@
 
     const v8, 0x3f1eb852    # 0.62f
 
-    mul-float v8, v8, p1
+    mul-float/2addr v8, p1
 
     cmpl-float v8, v3, v8
 
     if-lez v8, :cond_5
 
-    const/4 v8, 0x1
+    move v8, v7
 
     goto :goto_1
 
     :cond_5
-    const/4 v8, 0x0
+    move v8, v1
 
     .line 565
     :goto_1
     const v9, 0x3f333333    # 0.7f
 
-    mul-float v9, v9, v2
+    mul-float/2addr v9, v2
 
     cmpl-float v5, v5, v9
 
@@ -2196,7 +2191,7 @@
 
     const/high16 v5, 0x3e800000    # 0.25f
 
-    mul-float v5, v5, p1
+    mul-float/2addr v5, p1
 
     cmpg-float v5, v3, v5
 
@@ -2204,7 +2199,7 @@
 
     const/high16 v5, 0x3f400000    # 0.75f
 
-    mul-float v5, v5, p1
+    mul-float/2addr v5, p1
 
     cmpl-float v3, v3, v5
 
@@ -2218,7 +2213,7 @@
 
     int-to-float v3, v3
 
-    mul-float p1, p1, v4
+    mul-float/2addr p1, v4
 
     cmpg-float p1, v3, p1
 
@@ -2232,18 +2227,18 @@
 
     const v0, 0x3dcccccd    # 0.1f
 
-    mul-float v2, v2, v0
+    mul-float/2addr v2, v0
 
     cmpg-float p1, p1, v2
 
     if-gez p1, :cond_7
 
-    const/4 p1, 0x1
+    move p1, v7
 
     goto :goto_2
 
     :cond_7
-    const/4 p1, 0x0
+    move p1, v1
 
     .line 567
     :goto_2
@@ -2254,7 +2249,7 @@
     if-eqz p1, :cond_9
 
     :cond_8
-    const/4 v1, 0x1
+    move v1, v7
 
     :cond_9
     return v1
@@ -2411,9 +2406,9 @@
 
     iget-wide v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->selfClickUntil:J
 
-    cmp-long v4, v2, v0
+    cmp-long v0, v2, v0
 
-    if-ltz v4, :cond_4
+    if-ltz v0, :cond_4
 
     iget-boolean v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->pressedThisWindow:Z
 
@@ -2421,9 +2416,9 @@
 
     iget-wide v0, p0, Lcom/termux/app/ux/UxAdSkipEngine;->scanUntil:J
 
-    cmp-long v4, v2, v0
+    cmp-long v0, v2, v0
 
-    if-gez v4, :cond_4
+    if-gez v0, :cond_4
 
     .line 194
     new-instance v0, Ljava/lang/StringBuilder;

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickService;)V
     .locals 0
 
-    .line 492
+    .line 493
     iput-object p1, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 5
 
-    .line 495
+    .line 496
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$500(Lcom/termux/app/ux/UxClickService;)Z
@@ -57,7 +57,7 @@
 
     goto/16 :goto_2
 
-    .line 501
+    .line 502
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
@@ -81,7 +81,7 @@
 
     goto/16 :goto_1
 
-    .line 505
+    .line 506
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
@@ -91,7 +91,7 @@
 
     iget v0, v0, Lcom/termux/app/ux/UxClickStore$Settings;->markerX:I
 
-    .line 506
+    .line 507
     iget-object v1, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxClickService;->access$000(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickStore$Settings;
@@ -100,7 +100,7 @@
 
     iget v1, v1, Lcom/termux/app/ux/UxClickStore$Settings;->markerY:I
 
-    .line 509
+    .line 510
     iget-object v2, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v2}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
@@ -109,7 +109,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 510
+    .line 511
     iget-object v2, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v2}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
@@ -120,7 +120,7 @@
 
     move-result v2
 
-    .line 511
+    .line 512
     iget-object v3, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v3}, Lcom/termux/app/ux/UxClickService;->access$300(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickOverlay;
@@ -131,20 +131,20 @@
 
     move-result v3
 
-    .line 512
+    .line 513
     if-ltz v2, :cond_2
 
     if-ltz v3, :cond_2
 
-    .line 513
+    .line 514
     nop
 
-    .line 514
+    .line 515
     move v0, v2
 
     move v1, v3
 
-    .line 517
+    .line 518
     :cond_2
     if-ltz v0, :cond_5
 
@@ -152,18 +152,20 @@
 
     goto :goto_0
 
-    .line 521
+    .line 522
     :cond_3
     iget-object v2, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
-    invoke-static {v2, v0, v1}, Lcom/termux/app/ux/UxClickService;->access$100(Lcom/termux/app/ux/UxClickService;II)Z
+    const/4 v3, 0x0
 
-    .line 522
+    invoke-static {v2, v0, v1, v3}, Lcom/termux/app/ux/UxClickService;->access$100(Lcom/termux/app/ux/UxClickService;IILjava/lang/Runnable;)Z
+
+    .line 523
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$608(Lcom/termux/app/ux/UxClickService;)I
 
-    .line 523
+    .line 524
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickService;->access$000(Lcom/termux/app/ux/UxClickService;)Lcom/termux/app/ux/UxClickStore$Settings;
@@ -190,12 +192,12 @@
 
     if-lt v0, v1, :cond_4
 
-    .line 524
+    .line 525
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
 
-    .line 525
+    .line 526
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -230,10 +232,10 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxClickService;->access$700(Lcom/termux/app/ux/UxClickService;Ljava/lang/String;)V
 
-    .line 526
+    .line 527
     return-void
 
-    .line 528
+    .line 529
     :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
@@ -257,30 +259,30 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 529
+    .line 530
     return-void
 
-    .line 518
+    .line 519
     :cond_5
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
 
-    .line 519
+    .line 520
     return-void
 
-    .line 502
+    .line 503
     :cond_6
     :goto_1
     iget-object v0, p0, Lcom/termux/app/ux/UxClickService$2;->this$0:Lcom/termux/app/ux/UxClickService;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxClickService;->stopRun()V
 
-    .line 503
+    .line 504
     return-void
 
-    .line 496
+    .line 497
     :cond_7
     :goto_2
     return-void

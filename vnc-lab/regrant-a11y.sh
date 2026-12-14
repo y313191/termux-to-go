@@ -6,6 +6,13 @@
 # 必须走系统 UI：无障碍列表 -> Termux 自动化服务 -> 打开开关 -> 风险对话框「允许」。
 #
 # 坐标基于 Redmi Note 8（1080×2340）；换设备先截图核对再改。
+#
+# !! 12-03 实测：本机是 1080×2248，下面这组固定坐标已失效——会点进「移动数据和 WLAN」
+#    并空点，settings 值仍是 null。正确做法（已手工验证可行）：
+#    1) am force-stop com.android.settings && am start -a android.settings.ACCESSIBILITY_SETTINGS
+#    2) uiautomator dump 找「Termux 自动化服务」条目坐标 → input tap 进详情
+#    3) dump 找 Switch 坐标（本机 [838,311][981,443]）→ tap 打开
+#    4) 风险对话框点「允许」（本机 [71,1526][1009,1680]）
 set -u
 ROOT=/home/yi/WorkBuddy/2026-11-26-15-36-06
 A=$ROOT/vnc-lab/tmp/adbp.sh

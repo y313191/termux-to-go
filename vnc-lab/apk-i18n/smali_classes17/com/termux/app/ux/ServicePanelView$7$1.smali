@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/ServicePanelView$7;)V
     .locals 0
 
-    .line 486
+    .line 490
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$7$1;->this$1:Lcom/termux/app/ux/ServicePanelView$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public run()V
     .locals 1
 
-    .line 488
+    .line 492
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$7$1;->this$1:Lcom/termux/app/ux/ServicePanelView$7;
 
     iget-object v0, v0, Lcom/termux/app/ux/ServicePanelView$7;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/ServicePanelView;->refresh()V
 
-    .line 489
+    .line 493
     return-void
 .end method

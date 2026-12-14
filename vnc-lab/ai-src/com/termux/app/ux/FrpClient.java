@@ -121,6 +121,11 @@ public final class FrpClient {
         return proc != null;
     }
 
+    /** True while the user wants the tunnel up, including between retries. */
+    public static boolean isWanted() {
+        return wanted;
+    }
+
     public static boolean isConnected() {
         return connected;
     }

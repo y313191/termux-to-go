@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxFilesView;)V
     .locals 0
 
-    .line 578
+    .line 597
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$5;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 580
+    .line 599
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$5;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxFilesView;->access$500(Lcom/termux/app/ux/UxFilesView;)Z
@@ -47,7 +47,7 @@
 
     if-eqz p1, :cond_0
 
-    .line 581
+    .line 600
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$5;->this$0:Lcom/termux/app/ux/UxFilesView;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$5;->this$0:Lcom/termux/app/ux/UxFilesView;
@@ -64,7 +64,7 @@
 
     goto :goto_0
 
-    .line 583
+    .line 602
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxFilesView$5;->this$0:Lcom/termux/app/ux/UxFilesView;
 
@@ -72,7 +72,7 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxFilesView;->access$800(Lcom/termux/app/ux/UxFilesView;Ljava/lang/String;)V
 
-    .line 585
+    .line 604
     :goto_0
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 474
+    .line 470
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     iput p2, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;->val$type:I
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 476
+    .line 472
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     iget v0, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;->val$type:I
@@ -58,7 +58,7 @@
 
     if-eqz p1, :cond_0
 
-    .line 477
+    .line 473
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -89,10 +89,10 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->access$800(Lcom/termux/app/ux/UxPermissionGuide$Guide;Ljava/lang/String;)V
 
-    .line 478
+    .line 474
     return-void
 
-    .line 480
+    .line 476
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$4;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
@@ -100,6 +100,6 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->access$900(Lcom/termux/app/ux/UxPermissionGuide$Guide;I)V
 
-    .line 481
+    .line 477
     return-void
 .end method

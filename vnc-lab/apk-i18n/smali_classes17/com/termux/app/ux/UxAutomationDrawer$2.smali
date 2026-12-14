@@ -3,12 +3,12 @@
 .source "UxAutomationDrawer.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxAutomationDrawer;->qinglongCard()Landroid/view/View;
+    value = Lcom/termux/app/ux/UxAutomationDrawer;->installOpenCode()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxAutomationDrawer;)V
     .locals 0
 
-    .line 241
+    .line 186
     iput-object p1, p0, Lcom/termux/app/ux/UxAutomationDrawer$2;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,14 +35,14 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 0
+.method public run()V
+    .locals 1
 
-    .line 243
-    iget-object p1, p0, Lcom/termux/app/ux/UxAutomationDrawer$2;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
+    .line 188
+    iget-object v0, p0, Lcom/termux/app/ux/UxAutomationDrawer$2;->this$0:Lcom/termux/app/ux/UxAutomationDrawer;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxAutomationDrawer;->access$100(Lcom/termux/app/ux/UxAutomationDrawer;)V
+    invoke-static {v0}, Lcom/termux/app/ux/UxAutomationDrawer;->access$100(Lcom/termux/app/ux/UxAutomationDrawer;)V
 
-    .line 244
+    .line 189
     return-void
 .end method

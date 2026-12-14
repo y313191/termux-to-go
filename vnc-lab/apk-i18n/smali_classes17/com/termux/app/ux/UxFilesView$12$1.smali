@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 849
+    .line 851
     iput-object p1, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iput-boolean p2, p0, Lcom/termux/app/ux/UxFilesView$12$1;->val$success:Z
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 3
 
-    .line 851
+    .line 853
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iget v0, v0, Lcom/termux/app/ux/UxFilesView$12;->val$seq:I
@@ -66,10 +66,10 @@
 
     if-eq v0, v1, :cond_0
 
-    .line 852
+    .line 854
     return-void
 
-    .line 854
+    .line 856
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
@@ -79,7 +79,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxFilesView;->access$1902(Lcom/termux/app/ux/UxFilesView;Z)Z
 
-    .line 855
+    .line 857
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxFilesView$12;->this$0:Lcom/termux/app/ux/UxFilesView;
@@ -90,7 +90,7 @@
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 856
+    .line 858
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxFilesView$12;->this$0:Lcom/termux/app/ux/UxFilesView;
@@ -103,7 +103,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 857
+    .line 859
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxFilesView$12;->this$0:Lcom/termux/app/ux/UxFilesView;
@@ -114,7 +114,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 858
+    .line 860
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxFilesView$12;->this$0:Lcom/termux/app/ux/UxFilesView;
@@ -127,7 +127,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 860
+    .line 862
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
@@ -147,7 +147,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/termux/app/ux/UxFilesView;->access$2202(Lcom/termux/app/ux/UxFilesView;J)J
 
-    .line 861
+    .line 863
     iget-object v0, p0, Lcom/termux/app/ux/UxFilesView$12$1;->this$1:Lcom/termux/app/ux/UxFilesView$12;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxFilesView$12;->this$0:Lcom/termux/app/ux/UxFilesView;
@@ -156,6 +156,6 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxFilesView;->access$1100(Lcom/termux/app/ux/UxFilesView;Z)V
 
-    .line 862
+    .line 864
     return-void
 .end method

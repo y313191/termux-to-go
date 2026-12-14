@@ -144,8 +144,9 @@ public class UxAdSkipPanel {
 
         TextView title = new TextView(act);
         title.setText("跳开屏广告");
-        title.setTextSize(24f);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        title.setTextSize(UxTokens.FS_H1);
+        title.setTypeface(UxTokens.titleFace());
+        title.setLetterSpacing(-0.01f);
         title.setTextColor(textMain);
         title.setPadding(dp(8), 0, 0, 0);
         titleRow.addView(title, new LinearLayout.LayoutParams(-2, -2));
@@ -176,7 +177,7 @@ public class UxAdSkipPanel {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(12), dp(12), dp(12));
 
         dot = new TextView(act);
@@ -210,7 +211,7 @@ public class UxAdSkipPanel {
     private View buildSwitchCard() {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(12), dp(14), dp(12));
 
         TextView desc = new TextView(act);
@@ -239,7 +240,7 @@ public class UxAdSkipPanel {
     private View buildSettingsCard() {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(10), dp(14), dp(10));
         addSettingRow(card, row("扫描时长", "开屏后持续寻找按钮的时间", new View.OnClickListener() {
             @Override
@@ -279,7 +280,7 @@ public class UxAdSkipPanel {
     private View buildStatsCard() {
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(round(cardBg, 16, stroke));
+        card.setBackground(UxTokens.cardBg(act));
         card.setPadding(dp(14), dp(14), dp(14), dp(14));
 
         TextView countLabel = new TextView(act);
@@ -295,9 +296,11 @@ public class UxAdSkipPanel {
 
         countVal = new TextView(act);
         countVal.setText("0");
-        countVal.setTextSize(30f);
-        countVal.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        countVal.setTextColor(accent);
+        countVal.setTextSize(UxTokens.FS_HERO);
+        countVal.setTypeface(UxTokens.figureFace());
+        countVal.setTextColor(UxTokens.INK);
+        countVal.setLetterSpacing(0.01f);
+        UxTokens.tabular(countVal);
         numberRow.addView(countVal);
 
         TextView unit = new TextView(act);
@@ -328,7 +331,7 @@ public class UxAdSkipPanel {
         lastTimeVal = new TextView(act);
         lastTimeVal.setTextSize(11f);
         lastTimeVal.setTextColor(textDim);
-        lastTimeVal.setBackground(round(withAlpha(accent, 0x14), 8, 0));
+        lastTimeVal.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_CTL, 0));
         lastTimeVal.setPadding(dp(8), dp(3), dp(8), dp(3));
         lastTimeVal.setVisibility(View.GONE);
         recentHead.addView(lastTimeVal);
@@ -371,7 +374,7 @@ public class UxAdSkipPanel {
         LinearLayout row = new LinearLayout(act);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(round(withAlpha(accent, 0x14), 12, 0));
+        row.setBackground(round(UxTokens.SURFACE_2, UxTokens.RADIUS_CTL, 0));
         row.setPadding(dp(12), dp(10), dp(12), dp(10));
         row.setOnClickListener(click);
 
@@ -394,7 +397,7 @@ public class UxAdSkipPanel {
 
         TextView value = new TextView(act);
         value.setTextSize(12.5f);
-        value.setTextColor(accent);
+        value.setTextColor(UxTokens.INK);
         value.setSingleLine(true);
         value.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         value.setMaxWidth(dp(120));
@@ -513,15 +516,17 @@ public class UxAdSkipPanel {
 
     private void refresh() {
         boolean enabled = UxClickService.isEnabled(act);
-        dot.setTextColor(enabled ? 0xFF2FA84F : 0xFFE03131);
+        dot.setTextColor(enabled ? UxTokens.DANGER : UxTokens.MUTED);
         status.setText(enabled ? "无障碍服务 · 已开启" : "无障碍服务 · 未开启");
         enableBtn.setVisibility(enabled ? View.GONE : View.VISIBLE);
 
         cfg = UxAdSkipStore.load(act);
         boolean on = cfg.enabled && enabled;
         switchBtn.setText(on ? "关闭自动跳广告" : "开启自动跳广告");
-        switchBtn.setTextColor(Color.WHITE);
-        switchBtn.setBackground(round(on ? withAlpha(0xFFDC2626, 0xFF) : accent, 14, 0));
+        switchBtn.setTextColor(on ? UxTokens.INK : UxTokens.ON_INK);
+        switchBtn.setBackground(on
+                ? UxTokens.outline(act, UxTokens.RADIUS_PILL)
+                : UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL));
 
         windowVal.setText(String.format(Locale.US, "%d 毫秒", cfg.scanWindowMs));
         intervalVal.setText(String.format(Locale.US, "%d 毫秒", cfg.scanIntervalMs));
@@ -572,12 +577,12 @@ public class UxAdSkipPanel {
     private void resolveTheme() {
         boolean dark = (act.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        pageBg = themeColor("uxBg", dark ? 0xFF0E1013 : 0xFFF5F6F8);
-        cardBg = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
-        textMain = themeColor("uxText", dark ? 0xFFF2F4F7 : 0xFF111418);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
-        accent = themeColor("colorPrimary", 0xFF3B82F6);
+        pageBg = themeColor("uxBg", UxTokens.BG);
+        cardBg = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
+        textMain = themeColor("uxText", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
+        accent = themeColor("colorPrimary", UxTokens.INK);
     }
 
     private int themeColor(String attrName, int fallback) {
@@ -618,7 +623,7 @@ public class UxAdSkipPanel {
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setTextColor(fgColor);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(round(bgColor, 14, 0));
+        t.setBackground(round(bgColor, 999, 0));
         t.setPadding(dp(10), dp(7), dp(10), dp(7));
         return t;
     }
@@ -630,7 +635,7 @@ public class UxAdSkipPanel {
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setTextColor(Color.WHITE);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(round(accent, 14, 0));
+        t.setBackground(UxTokens.solid(act, UxTokens.INK, UxTokens.RADIUS_PILL));
         t.setPadding(0, dp(11), 0, dp(11));
         return t;
     }

@@ -504,11 +504,11 @@ public class UxClickOverlay {
                 if (tag instanceof Long && (Long) tag == selectedId) {
                     TextView t = (TextView) v;
                     t.setTextColor(0xFFFFFFFF);
-                    t.setBackground(round(0x993B82F6, 9, 0x883B82F6));
+                    t.setBackground(UxTokens.solid(ctx, UxTokens.INK, UxTokens.RADIUS_PILL));
                 } else {
                     TextView t = (TextView) v;
-                    t.setTextColor(0xFFD6DEEB);
-                    t.setBackground(round(0x1FFFFFFF, 9, 0));
+                    t.setTextColor(0xFF8A8A8A);
+                    t.setBackground(UxTokens.solid(ctx, UxTokens.SURFACE_2, UxTokens.RADIUS_PILL));
                 }
             }
         }
@@ -541,7 +541,7 @@ public class UxClickOverlay {
         refreshRunLabel();
         if (statusLine != null) {
             statusLine.setText(running ? "运行中" : "");
-            statusLine.setTextColor(running ? 0xFF6EE7B7 : 0xB3FFFFFF);
+            statusLine.setTextColor(running ? 0xFFFF6B35 : 0xFF8A8A8A);
         }
         // The marker sits exactly on the click target, so it must let gestures through while
         // running. The menu is kept touchable (collapsed to the narrow strip) so the user can
@@ -639,7 +639,7 @@ public class UxClickOverlay {
         v.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        bg.setColor(0xCC3B82F6);
+        bg.setColor(UxTokens.INK);
         bg.setStroke(dp(1), 0x66FFFFFF);
         v.setBackground(bg);
         v.setContentDescription("点击位置标记");
@@ -857,10 +857,11 @@ public class UxClickOverlay {
         GridIconView(Context c) {
             super(c);
             GradientDrawable bg = new GradientDrawable();
-            bg.setColor(0xC4161A21);
-            bg.setCornerRadius(dp(16));
-            bg.setStroke(dp(1), 0x40FFFFFF);
+            bg.setColor(0xF7FFFFFF);
+            bg.setCornerRadius(dp(UxTokens.RADIUS_CARD));
+            bg.setStroke(dp(1), UxTokens.BORDER);
             setBackground(bg);
+            setElevation(dp(4));
         }
 
         @Override
@@ -882,14 +883,12 @@ public class UxClickOverlay {
             float x1 = x0 + cell;
             float y1 = y0 + cell;
 
-            // top-left: yellow
-            tile(canvas, x0, y0, x1, y1, 0xFFFFBB12, radius);
-            // top-right: blue
-            tile(canvas, x1 + gap, y0, x1 + gap + cell, y1, 0xFF2E77ED, radius);
-            // bottom-left: grey
-            tile(canvas, x0, y1 + gap, x1, y1 + gap + cell, 0xFF7A7A7A, radius);
-            // bottom-right: blue
-            tile(canvas, x1 + gap, y1 + gap, x1 + gap + cell, y1 + gap + cell, 0xFF2E77ED, radius);
+            // Four grey steps, darkest on the diagonal - the tile shape alone carries the
+            // "menu" reading, so no colour is needed.
+            tile(canvas, x0, y0, x1, y1, UxTokens.INK_2, radius);
+            tile(canvas, x1 + gap, y0, x1 + gap + cell, y1, UxTokens.INK, radius);
+            tile(canvas, x0, y1 + gap, x1, y1 + gap + cell, 0xFFC9C9C9, radius);
+            tile(canvas, x1 + gap, y1 + gap, x1 + gap + cell, y1 + gap + cell, UxTokens.INK, radius);
         }
 
         /** Draw one rounded tile of the 2x2 grid. */
@@ -1069,10 +1068,11 @@ public class UxClickOverlay {
         GradientDrawable bg = new GradientDrawable();
         // Opaque on purpose: at 85% the buttons of the app below bled through the panel and made
         // the form look dirty, which was half of the "messy" impression.
-        bg.setColor(0xFF161A21);
-        bg.setCornerRadius(dp(16));
-        bg.setStroke(dp(1), 0x33FFFFFF);
+        bg.setColor(UxTokens.SURFACE);
+        bg.setCornerRadius(dp(UxTokens.RADIUS_CARD));
+        bg.setStroke(Math.max(1, dp(1)), UxTokens.BORDER);
         panel.setBackground(bg);
+        panel.setElevation(dp(6));
         // One padding for the whole panel: every row then shares the same left and right guide
         // lines, which is what made the old version look ragged.
         panel.setPadding(dp(12), dp(8), dp(12), dp(12));
@@ -1094,7 +1094,7 @@ public class UxClickOverlay {
         panelTitle.setText("点击器");
         panelTitle.setTextSize(13.5f);
         panelTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        panelTitle.setTextColor(0xFFF2F4F7);
+        panelTitle.setTextColor(0xFF0A0A0A);
         panelTitle.setSingleLine(true);
         panelTitle.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
@@ -1106,7 +1106,7 @@ public class UxClickOverlay {
         // Empty until a run is actually going: the header is too narrow to waste on "就绪".
         statusLine.setText("");
         statusLine.setTextSize(10.5f);
-        statusLine.setTextColor(0xFF6EE7B7);
+        statusLine.setTextColor(0xFFFF6B35);
         statusLine.setSingleLine(true);
         statusLine.setMaxLines(1);
         statusLine.setEllipsize(TextUtils.TruncateAt.END);
@@ -1120,7 +1120,7 @@ public class UxClickOverlay {
         collapse.setTextSize(15f);
         collapse.setTextColor(0xE6FFFFFF);
         collapse.setGravity(Gravity.CENTER);
-        collapse.setBackground(round(0x1FFFFFFF, 13, 0));
+        collapse.setBackground(round(0xFFEEEEEE, 13, 0));
         collapse.setContentDescription("收起菜单");
         collapse.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1179,20 +1179,20 @@ public class UxClickOverlay {
         intervalInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         intervalInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
         intervalInput.setTextSize(14f);
-        intervalInput.setTextColor(0xFFF2F4F7);
+        intervalInput.setTextColor(0xFF0A0A0A);
         intervalInput.setHintTextColor(0x66FFFFFF);
         intervalInput.setSingleLine(true);
         intervalInput.setGravity(Gravity.CENTER_VERTICAL);
-        intervalInput.setBackground(round(0x1FFFFFFF, 10, 0));
+        intervalInput.setBackground(round(0xFFEEEEEE, 10, 0));
         intervalInput.setPadding(dp(10), 0, dp(10), 0);
         intervalInput.setText(formatInterval());
         iv.addView(intervalInput, new LinearLayout.LayoutParams(0, dp(34), 1f));
 
         unitToggle = new TextView(ctx);
         unitToggle.setTextSize(12.5f);
-        unitToggle.setTextColor(0xFFD6DEEB);
+        unitToggle.setTextColor(0xFF8A8A8A);
         unitToggle.setGravity(Gravity.CENTER);
-        unitToggle.setBackground(round(0x1FFFFFFF, 10, 0));
+        unitToggle.setBackground(round(0xFFEEEEEE, 10, 0));
         unitToggle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1240,7 +1240,7 @@ public class UxClickOverlay {
         LinearLayout markerRow = new LinearLayout(ctx);
         markerRow.setOrientation(LinearLayout.HORIZONTAL);
         markerRow.setGravity(Gravity.CENTER_VERTICAL);
-        markerRow.setBackground(round(0x1FFFFFFF, 10, 0));
+        markerRow.setBackground(round(0xFFEEEEEE, 10, 0));
         markerRow.setPadding(dp(8), 0, dp(8), 0);
         LinearLayout.LayoutParams mrl = new LinearLayout.LayoutParams(-1, dp(34));
         mrl.topMargin = dp(12);
@@ -1249,7 +1249,7 @@ public class UxClickOverlay {
         TextView markerCaption = new TextView(ctx);
         markerCaption.setText("点击标记");
         markerCaption.setTextSize(12f);
-        markerCaption.setTextColor(0xFFD6DEEB);
+        markerCaption.setTextColor(0xFF8A8A8A);
         // The row is 120dp wide: letting the caption wrap turned it into "点击标/记".
         markerCaption.setSingleLine(true);
         markerRow.addView(markerCaption, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -1286,9 +1286,9 @@ public class UxClickOverlay {
         TextView record = new TextView(ctx);
         record.setText("●  录制新配置");
         record.setTextSize(12.5f);
-        record.setTextColor(0xFFD6DEEB);
+        record.setTextColor(0xFF8A8A8A);
         record.setGravity(Gravity.CENTER);
-        record.setBackground(round(0x1FFFFFFF, 10, 0));
+        record.setBackground(round(0xFFEEEEEE, 10, 0));
         record.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1317,9 +1317,9 @@ public class UxClickOverlay {
 
         loopLabel = new TextView(ctx);
         loopLabel.setTextSize(12.5f);
-        loopLabel.setTextColor(0xFFD6DEEB);
+        loopLabel.setTextColor(0xFF8A8A8A);
         loopLabel.setGravity(Gravity.CENTER);
-        loopLabel.setBackground(round(0x1FFFFFFF, 10, 0));
+        loopLabel.setBackground(round(0xFFEEEEEE, 10, 0));
         loopLabel.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1334,10 +1334,10 @@ public class UxClickOverlay {
         countInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         countInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
         countInput.setTextSize(13f);
-        countInput.setTextColor(0xFFF2F4F7);
+        countInput.setTextColor(0xFF0A0A0A);
         countInput.setSingleLine(true);
         countInput.setGravity(Gravity.CENTER_VERTICAL);
-        countInput.setBackground(round(0x1FFFFFFF, 10, 0));
+        countInput.setBackground(round(0xFFEEEEEE, 10, 0));
         countInput.setPadding(dp(8), 0, dp(8), 0);
         countInput.setText(String.valueOf(loopCount));
         countInput.setOnClickListener(new View.OnClickListener() {
@@ -1369,7 +1369,7 @@ public class UxClickOverlay {
         runBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         runBtn.setTextColor(Color.WHITE);
         runBtn.setGravity(Gravity.CENTER);
-        runBtn.setBackground(round(0xCC3B82F6, 12, 0));
+        runBtn.setBackground(round(UxTokens.INK, UxTokens.RADIUS_CTL, 0));
         runBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1420,9 +1420,9 @@ public class UxClickOverlay {
     }
 
     private void styleSegment(TextView t, boolean selected) {
-        t.setTextColor(selected ? 0xFFFFFFFF : 0xB3FFFFFF);
+        t.setTextColor(selected ? 0xFFFFFFFF : 0xFF8A8A8A);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        t.setBackground(round(selected ? 0xCC2E77ED : 0x00000000, 8, 0));
+        t.setBackground(round(selected ? 0xFF0A0A0A : 0x00000000, 8, 0));
     }
 
     /** Show the content of the current mode and hide the other one. */
@@ -1465,7 +1465,7 @@ public class UxClickOverlay {
             return;
         }
         t.setText(markerShown ? "● 显示中" : "○ 已隐藏");
-        t.setTextColor(markerShown ? 0xFF93C5FD : 0xFF9CA3AF);
+        t.setTextColor(markerShown ? 0xFF0A0A0A : 0xFF8A8A8A);
     }
 
     /** The run button follows the mode: single point repeats, multi point replays. */
@@ -1475,11 +1475,11 @@ public class UxClickOverlay {
         }
         if (running) {
             runBtn.setText("■  停止");
-            runBtn.setBackground(round(0xCCDC2626, 12, 0));
+            runBtn.setBackground(round(UxTokens.INK, UxTokens.RADIUS_CTL, 0));
             return;
         }
         runBtn.setText(mode == MODE_MULTI ? "▶  播放" : "▶  开始");
-        runBtn.setBackground(round(0xCC3B82F6, 12, 0));
+        runBtn.setBackground(round(UxTokens.INK, UxTokens.RADIUS_CTL, 0));
     }
 
     /** Switch the menu to the given mode. */
@@ -1498,10 +1498,10 @@ public class UxClickOverlay {
         TextView t = new TextView(ctx);
         t.setText(s.name);
         t.setTextSize(12.5f);
-        t.setTextColor(active ? 0xFFFFFFFF : 0xFFD6DEEB);
+        t.setTextColor(active ? 0xFFFFFFFF : 0xFF8A8A8A);
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
-        t.setBackground(round(active ? 0x993B82F6 : 0x1FFFFFFF, 9, active ? 0x883B82F6 : 0));
+        t.setBackground(round(active ? 0xFF0A0A0A : 0xFFEEEEEE, 9, active ? 0x00000000 : 0));
         t.setPadding(dp(10), dp(8), dp(10), dp(8));
         t.setTag(Long.valueOf(s.id));
         t.setOnClickListener(new View.OnClickListener() {
@@ -1532,35 +1532,36 @@ public class UxClickOverlay {
         LinearLayout box = new LinearLayout(ctx);
         box.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xF2161A21);
-        bg.setCornerRadius(dp(16));
-        bg.setStroke(dp(1), 0x40FFFFFF);
+        bg.setColor(UxTokens.SURFACE);
+        bg.setCornerRadius(dp(UxTokens.RADIUS_CARD));
+        bg.setStroke(dp(1), UxTokens.BORDER);
         box.setBackground(bg);
+        box.setElevation(dp(6));
         box.setPadding(dp(16), dp(14), dp(16), dp(14));
 
         TextView title = new TextView(ctx);
         title.setText("保存配置");
         title.setTextSize(15f);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        title.setTextColor(0xFFF2F4F7);
+        title.setTextColor(0xFF0A0A0A);
         box.addView(title);
 
         TextView sub = new TextView(ctx);
         sub.setText("给这个配置起个名字");
-        sub.setTextSize(11.5f);
-        sub.setTextColor(0x8CFFFFFF);
+        sub.setTextSize(UxTokens.FS_SMALL);
+        sub.setTextColor(UxTokens.MUTED);
         sub.setPadding(0, dp(3), 0, dp(9));
         box.addView(sub);
 
         nameInput = new EditText(ctx);
         nameInput.setInputType(InputType.TYPE_CLASS_TEXT);
-        nameInput.setTextSize(14f);
-        nameInput.setTextColor(0xFFF2F4F7);
-        nameInput.setHintTextColor(0x66FFFFFF);
+        nameInput.setTextSize(UxTokens.FS_BODY);
+        nameInput.setTextColor(UxTokens.INK);
+        nameInput.setHintTextColor(UxTokens.MUTED);
         nameInput.setSingleLine(true);
         nameInput.setHint("例如：签到流程");
-        nameInput.setBackground(round(0x1FFFFFFF, 10, 0));
-        nameInput.setPadding(dp(10), dp(8), dp(10), dp(8));
+        nameInput.setBackground(UxTokens.field(ctx));
+        nameInput.setPadding(dp(12), dp(9), dp(12), dp(9));
         nameInput.setText(initial);
         nameInput.setSelection(initial.length());
         box.addView(nameInput);
@@ -1575,9 +1576,9 @@ public class UxClickOverlay {
         TextView cancel = new TextView(ctx);
         cancel.setText("取消");
         cancel.setTextSize(13f);
-        cancel.setTextColor(0xFFD6DEEB);
+        cancel.setTextColor(0xFF8A8A8A);
         cancel.setGravity(Gravity.CENTER);
-        cancel.setBackground(round(0x1FFFFFFF, 10, 0));
+        cancel.setBackground(round(0xFFEEEEEE, 10, 0));
         cancel.setPadding(dp(16), dp(9), dp(16), dp(9));
         cancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1594,7 +1595,7 @@ public class UxClickOverlay {
         ok.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         ok.setTextColor(Color.WHITE);
         ok.setGravity(Gravity.CENTER);
-        ok.setBackground(round(0xCC3B82F6, 10, 0));
+        ok.setBackground(round(UxTokens.INK, UxTokens.RADIUS_CTL, 0));
         ok.setPadding(dp(16), dp(9), dp(16), dp(9));
         LinearLayout.LayoutParams oklp = new LinearLayout.LayoutParams(-2, -2);
         oklp.leftMargin = dp(8);
@@ -1882,7 +1883,7 @@ public class UxClickOverlay {
 
     private View divider() {
         View v = new View(ctx);
-        v.setBackgroundColor(0x1FFFFFFF);
+        v.setBackgroundColor(0xFFEEEEEE);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(1));
         lp.topMargin = dp(6);
         v.setLayoutParams(lp);

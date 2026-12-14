@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 470
+    .line 474
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$7;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput p2, p0, Lcom/termux/app/ux/ServicePanelView$7;->val$svc:I
@@ -47,21 +47,21 @@
 .method public run()V
     .locals 2
 
-    .line 472
+    .line 476
     iget v0, p0, Lcom/termux/app/ux/ServicePanelView$7;->val$svc:I
 
     if-nez v0, :cond_0
 
-    .line 473
+    .line 477
     invoke-static {}, Lcom/termux/app/ux/HttpFileServer;->stopServer()V
 
     goto :goto_0
 
-    .line 475
+    .line 479
     :cond_0
     invoke-static {}, Lcom/termux/app/ux/FtpServer;->stopServer()V
 
-    .line 478
+    .line 482
     :goto_0
     const-wide/16 v0, 0x12c
 
@@ -70,29 +70,29 @@
     :try_end_0
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 480
+    .line 484
     goto :goto_1
 
-    .line 479
+    .line 483
     :catch_0
     move-exception v0
 
-    .line 481
+    .line 485
     :goto_1
     iget v0, p0, Lcom/termux/app/ux/ServicePanelView$7;->val$svc:I
 
     if-nez v0, :cond_1
 
-    .line 482
+    .line 486
     invoke-static {}, Lcom/termux/app/ux/HttpFileServer;->startServer()Ljava/lang/String;
 
     goto :goto_2
 
-    .line 484
+    .line 488
     :cond_1
     invoke-static {}, Lcom/termux/app/ux/FtpServer;->startServer()I
 
-    .line 486
+    .line 490
     :goto_2
     invoke-static {}, Lcom/termux/app/ux/ServicePanelView;->access$100()Landroid/os/Handler;
 
@@ -104,6 +104,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 491
+    .line 495
     return-void
 .end method

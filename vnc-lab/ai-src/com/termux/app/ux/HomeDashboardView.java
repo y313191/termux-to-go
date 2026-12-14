@@ -136,7 +136,7 @@ public final class HomeDashboardView extends LinearLayout {
                     .scaleY(1f)
                     .translationY(0f)
                     .setStartDelay(80L)
-                    .setDuration(420)
+                    .setDuration(190)
                     .setInterpolator(new DecelerateInterpolator(1.4f))
                     .start();
         } catch (Throwable ignored) {
@@ -151,8 +151,8 @@ public final class HomeDashboardView extends LinearLayout {
     }
 
     private boolean systemDark() {
-        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
+        // Light-only palette: the monochrome system has no dark variant.
+        return false;
     }
 
     private int themeColor(String attrName, int fallback) {
@@ -179,10 +179,10 @@ public final class HomeDashboardView extends LinearLayout {
 
     private void resolveTheme() {
         boolean dark = systemDark();
-        cardBg = themeColor("uxSurface", dark ? 0xFF1C1E22 : 0xFFFFFFFF);
-        stroke = themeColor("uxDivider", dark ? 0xFF2A2D33 : 0xFFE9EBEF);
-        textMain = themeColor("uxText", dark ? 0xFFE6E8EA : 0xFF16181D);
-        textDim = themeColor("uxTextSecondary", dark ? 0xFF9AA0AA : 0xFF7C8698);
+        cardBg = themeColor("uxSurface", UxTokens.SURFACE);
+        stroke = themeColor("uxDivider", UxTokens.BORDER);
+        textMain = themeColor("uxText", UxTokens.INK);
+        textDim = themeColor("uxTextSecondary", UxTokens.MUTED);
     }
 
     private int dp(int v) {
@@ -191,25 +191,22 @@ public final class HomeDashboardView extends LinearLayout {
 
     private void buildUi() {
         removeAllViews();
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(cardBg);
-        bg.setCornerRadius(dp(16));
-        bg.setStroke(dp(1), stroke);
-        setBackground(bg);
-        setPadding(dp(8), dp(16), dp(8), dp(14));
+        setBackground(UxTokens.cardBg(getContext()));
+        setElevation(dp(1));
+        setPadding(dp(10), dp(18), dp(10), dp(16));
 
         LinearLayout row = new LinearLayout(getContext());
         row.setOrientation(HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
-        int trackColor = (textDim & 0x00FFFFFF) | 0x33000000;
+        int trackColor = UxTokens.TRACK;
 
         storageRing = new Ring(getContext());
-        storageRing.setColors(0xFF3D7EFF, trackColor, textMain);
+        storageRing.setColors(UxTokens.INK, trackColor, textMain);
         memRing = new Ring(getContext());
-        memRing.setColors(0xFFFF9F43, trackColor, textMain);
+        memRing.setColors(UxTokens.INK, trackColor, textMain);
         cpuRing = new Ring(getContext());
-        cpuRing.setColors(0xFF26C6A6, trackColor, textMain);
+        cpuRing.setColors(UxTokens.INK, trackColor, textMain);
 
         storageLabel = column(row, storageRing, "存储 --");
         memLabel = column(row, memRing, "内存 --");
@@ -222,13 +219,14 @@ public final class HomeDashboardView extends LinearLayout {
         LinearLayout col = new LinearLayout(getContext());
         col.setOrientation(VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.addView(ring, new LinearLayout.LayoutParams(dp(84), dp(84)));
+        col.addView(ring, new LinearLayout.LayoutParams(dp(94), dp(94)));
         TextView t = new TextView(getContext());
         t.setText(label);
-        t.setTextSize(12);
-        t.setTextColor(textDim);
+        t.setTextSize(UxTokens.FS_SMALL);
+        t.setTextColor(UxTokens.MUTED);
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
+        t.setLetterSpacing(0.02f);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = dp(8);
         col.addView(t, lp);
@@ -600,7 +598,7 @@ public final class HomeDashboardView extends LinearLayout {
         private float fraction;
         private float target;
         private ValueAnimator animator;
-        private int color = 0xFF3D7EFF;
+        private int color = UxTokens.INK;
         private int trackColor = 0x33000000;
         private int textColor = 0xFFFFFFFF;
 
@@ -610,8 +608,13 @@ public final class HomeDashboardView extends LinearLayout {
             trackPaint.setStrokeCap(Paint.Cap.BUTT);
             progPaint.setStyle(Paint.Style.STROKE);
             progPaint.setStrokeCap(Paint.Cap.ROUND);
+            trackPaint.setStrokeCap(Paint.Cap.ROUND);
             textPaint.setTextAlign(Paint.Align.CENTER);
-            textPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            textPaint.setTypeface(UxTokens.figureFace());
+            try {
+                textPaint.setFontFeatureSettings("tnum");
+            } catch (Throwable ignored) {
+            }
         }
 
         void setColors(int c, int track, int text) {
@@ -674,7 +677,7 @@ public final class HomeDashboardView extends LinearLayout {
             int h = MeasureSpec.getSize(heightMeasureSpec);
             int size = Math.min(w, h);
             if (size <= 0) {
-                size = (int) (84 * getResources().getDisplayMetrics().density);
+                size = (int) (94 * getResources().getDisplayMetrics().density);
             }
             setMeasuredDimension(size, size);
         }
@@ -685,7 +688,7 @@ public final class HomeDashboardView extends LinearLayout {
             if (size <= 0) {
                 return;
             }
-            float stroke = size * 0.105f;
+            float stroke = size * 0.072f;
             if (stroke < 1f) {
                 stroke = 1f;
             }
@@ -699,14 +702,14 @@ public final class HomeDashboardView extends LinearLayout {
                 canvas.drawArc(oval, -90f, 360f * fraction, false, progPaint);
             }
 
-            textPaint.setTextSize(size * 0.24f);
+            textPaint.setTextSize(size * 0.235f);
             String t;
             if (fraction >= 0.0045f && fraction < 0.01f) {
                 t = "<1%";
             } else {
                 t = Math.round(fraction * 100) + "%";
             }
-            textPaint.setTextSize(t.length() >= 4 ? size * 0.2f : size * 0.24f);
+            textPaint.setTextSize(t.length() >= 4 ? size * 0.185f : size * 0.235f);
             float baseline = size / 2f - (textPaint.descent() + textPaint.ascent()) / 2f;
             canvas.drawText(t, size / 2f, baseline, textPaint);
         }

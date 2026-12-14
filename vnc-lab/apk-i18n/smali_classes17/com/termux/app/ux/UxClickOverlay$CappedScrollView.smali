@@ -24,16 +24,16 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/content/Context;I)V
     .locals 0
 
-    .line 1966
+    .line 1967
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$CappedScrollView;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
-    .line 1967
+    .line 1968
     invoke-direct {p0, p2}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 1968
+    .line 1969
     iput p3, p0, Lcom/termux/app/ux/UxClickOverlay$CappedScrollView;->maxPx:I
 
-    .line 1969
+    .line 1970
     return-void
 .end method
 
@@ -42,7 +42,7 @@
 .method protected onMeasure(II)V
     .locals 1
 
-    .line 1973
+    .line 1974
     iget p2, p0, Lcom/termux/app/ux/UxClickOverlay$CappedScrollView;->maxPx:I
 
     const/high16 v0, -0x80000000
@@ -51,9 +51,9 @@
 
     move-result p2
 
-    .line 1974
+    .line 1975
     invoke-super {p0, p1, p2}, Landroid/widget/ScrollView;->onMeasure(II)V
 
-    .line 1975
+    .line 1976
     return-void
 .end method

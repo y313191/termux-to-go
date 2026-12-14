@@ -38,15 +38,15 @@
 .method public constructor <init>()V
     .locals 1
 
-    .line 114
+    .line 144
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 116
+    .line 146
     const-string v0, ""
 
     iput-object v0, p0, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
 
-    .line 119
+    .line 149
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -61,10 +61,10 @@
 .method public duration()I
     .locals 4
 
-    .line 141
+    .line 171
     nop
 
-    .line 142
+    .line 172
     iget-object v0, p0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -86,7 +86,7 @@
 
     check-cast v2, Lcom/termux/app/ux/UxClickStore$Point;
 
-    .line 143
+    .line 173
     invoke-virtual {v2}, Lcom/termux/app/ux/UxClickStore$Point;->isSwipe()Z
 
     move-result v3
@@ -103,10 +103,10 @@
     :goto_1
     add-int/2addr v1, v2
 
-    .line 144
+    .line 174
     goto :goto_0
 
-    .line 145
+    .line 175
     :cond_1
     invoke-virtual {p0}, Lcom/termux/app/ux/UxClickStore$Script;->totalDelay()I
 
@@ -120,10 +120,10 @@
 .method public swipes()I
     .locals 3
 
-    .line 130
+    .line 160
     nop
 
-    .line 131
+    .line 161
     iget-object v0, p0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -145,21 +145,21 @@
 
     check-cast v2, Lcom/termux/app/ux/UxClickStore$Point;
 
-    .line 132
+    .line 162
     invoke-virtual {v2}, Lcom/termux/app/ux/UxClickStore$Point;->isSwipe()Z
 
     move-result v2
 
     if-eqz v2, :cond_0
 
-    .line 133
+    .line 163
     add-int/lit8 v1, v1, 0x1
 
-    .line 135
+    .line 165
     :cond_0
     goto :goto_0
 
-    .line 136
+    .line 166
     :cond_1
     return v1
 .end method
@@ -167,10 +167,10 @@
 .method public totalDelay()I
     .locals 3
 
-    .line 122
+    .line 152
     nop
 
-    .line 123
+    .line 153
     iget-object v0, p0, Lcom/termux/app/ux/UxClickStore$Script;->points:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -192,15 +192,15 @@
 
     check-cast v2, Lcom/termux/app/ux/UxClickStore$Point;
 
-    .line 124
+    .line 154
     iget v2, v2, Lcom/termux/app/ux/UxClickStore$Point;->d:I
 
     add-int/2addr v1, v2
 
-    .line 125
+    .line 155
     goto :goto_0
 
-    .line 126
+    .line 156
     :cond_0
     return v1
 .end method

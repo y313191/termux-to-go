@@ -765,7 +765,7 @@
 
     int-to-float v1, v1
 
-    mul-float v2, v2, v1
+    mul-float/2addr v2, v1
 
     int-to-float v0, v0
 
@@ -780,7 +780,7 @@
 
     int-to-float v3, v3
 
-    mul-float v3, v3, v0
+    mul-float/2addr v3, v0
 
     div-float/2addr v3, v1
 
@@ -820,25 +820,25 @@
 .method private addWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
     .locals 1
 
-    .line 1910
+    .line 1911
     :try_start_0
     invoke-virtual {p1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1911
+    .line 1912
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
     invoke-interface {v0, p1, p2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1914
+    .line 1915
     goto :goto_0
 
-    .line 1912
+    .line 1913
     :catchall_0
     move-exception p1
 
-    .line 1915
+    .line 1916
     :goto_0
     return-void
 .end method
@@ -846,18 +846,18 @@
 .method private addWindowChecked(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)Z
     .locals 2
 
-    .line 1923
+    .line 1924
     const/4 v0, 0x0
 
     :try_start_0
     invoke-virtual {p1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1924
+    .line 1925
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
     invoke-interface {v1, p1, p2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1925
+    .line 1926
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object p1
@@ -871,11 +871,11 @@
     :cond_0
     return v0
 
-    .line 1926
+    .line 1927
     :catchall_0
     move-exception p1
 
-    .line 1927
+    .line 1928
     return v0
 .end method
 
@@ -990,7 +990,7 @@
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
+    move v0, v1
 
     .line 1431
     :goto_0
@@ -1005,12 +1005,12 @@
 
     if-eqz v0, :cond_1
 
-    const/4 v4, 0x0
+    move v4, v1
 
     goto :goto_1
 
     :cond_1
-    const/16 v4, 0x8
+    move v4, v3
 
     :goto_1
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
@@ -1029,7 +1029,7 @@
     goto :goto_2
 
     :cond_3
-    const/4 v3, 0x0
+    move v3, v1
 
     :goto_2
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
@@ -1163,7 +1163,7 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
     .line 642
-    const v3, -0x33c47d0a    # -4.9155032E7f
+    const v3, -0xf5f5f6
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
@@ -1506,7 +1506,7 @@
 .method private buildPanel()Landroid/widget/LinearLayout;
     .locals 16
 
-    .line 1066
+    .line 1065
     move-object/from16 v0, p0
 
     new-instance v1, Landroid/widget/LinearLayout;
@@ -1515,355 +1515,368 @@
 
     invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1067
+    .line 1066
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1068
+    .line 1067
     const-string v3, "ux_click_panel"
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 1069
+    .line 1068
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1072
-    const v4, -0xe9e5df
+    .line 1071
+    const/4 v4, -0x1
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1073
-    const/high16 v4, 0x41800000    # 16.0f
+    .line 1072
+    const/high16 v5, 0x41800000    # 16.0f
 
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    .line 1074
-    const/high16 v4, 0x3f800000    # 1.0f
-
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v5
 
-    const v6, 0x33ffffff
+    int-to-float v5, v5
 
-    invoke-virtual {v3, v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {v3, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1075
+    .line 1073
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v6
+
+    invoke-static {v2, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v6
+
+    const v7, -0x1b1b19
+
+    invoke-virtual {v3, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    .line 1074
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1078
-    const/high16 v3, 0x41400000    # 12.0f
+    .line 1075
+    const/high16 v3, 0x40c00000    # 6.0f
 
     invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v5
+    move-result v6
 
-    const/high16 v6, 0x41000000    # 8.0f
+    int-to-float v6, v6
+
+    invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setElevation(F)V
+
+    .line 1078
+    const/high16 v6, 0x41400000    # 12.0f
 
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v7
 
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    const/high16 v8, 0x41000000    # 8.0f
 
-    move-result v8
-
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v9
 
-    invoke-virtual {v1, v5, v7, v8, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v10
+
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v11
+
+    invoke-virtual {v1, v7, v9, v10, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1079
     iput-object v1, v0, Lcom/termux/app/ux/UxClickOverlay;->panel:Landroid/widget/LinearLayout;
 
     .line 1083
-    new-instance v5, Landroid/widget/LinearLayout;
+    new-instance v7, Landroid/widget/LinearLayout;
 
-    iget-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v7, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 1084
-    const/4 v7, 0x0
+    const/4 v9, 0x0
 
-    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1085
-    const/16 v8, 0x10
+    const/16 v10, 0x10
 
-    invoke-virtual {v5, v8}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 1086
-    const/high16 v9, 0x40000000    # 2.0f
+    const/high16 v11, 0x40000000    # 2.0f
 
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v10
+    move-result v12
 
-    invoke-direct {v0, v9}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v9
+    move-result v11
 
-    invoke-virtual {v5, v7, v10, v7, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v7, v9, v12, v9, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1088
     invoke-direct {v0}, Lcom/termux/app/ux/UxClickOverlay;->menuDragListener()Landroid/view/View$OnTouchListener;
 
-    move-result-object v9
+    move-result-object v11
 
-    invoke-virtual {v5, v9}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-virtual {v7, v11}, Landroid/widget/LinearLayout;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 1091
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v10, 0x42080000    # 34.0f
+    const/high16 v12, 0x42080000    # 34.0f
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v11
+    move-result v13
 
-    const/4 v12, -0x1
+    invoke-direct {v11, v4, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-direct {v9, v12, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v7, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1093
-    new-instance v9, Landroid/widget/TextView;
+    new-instance v11, Landroid/widget/TextView;
 
-    iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v13, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v9, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v11, v13}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+    iput-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
 
     .line 1094
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
-
-    const-string v11, "\u70b9\u51fb\u5668"
-
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 1095
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
-
-    const/high16 v11, 0x41580000    # 13.5f
-
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 1096
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
-
-    const-string v13, "sans-serif-medium"
-
-    invoke-static {v13, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v14
-
-    invoke-virtual {v9, v14}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 1097
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
-
-    const v14, -0xd0b09
-
-    invoke-virtual {v9, v14}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 1098
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
-
-    invoke-virtual {v9, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 1099
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
-
-    sget-object v15, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v9, v15}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    .line 1100
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v15, -0x2
-
-    invoke-direct {v9, v7, v15, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 1102
-    iput v7, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 1103
     iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
 
-    invoke-virtual {v5, v11, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const-string v13, "\u70b9\u51fb\u5668"
+
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1095
+    iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+
+    const/high16 v13, 0x41580000    # 13.5f
+
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 1096
+    iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+
+    const-string v14, "sans-serif-medium"
+
+    invoke-static {v14, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v15
+
+    invoke-virtual {v11, v15}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 1097
+    iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+
+    const v15, -0xf5f5f6
+
+    invoke-virtual {v11, v15}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1098
+    iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+
+    invoke-virtual {v11, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 1099
+    iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+
+    sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v11, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 1100
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v13, -0x2
+
+    invoke-direct {v11, v9, v13, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 1102
+    iput v9, v11, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 1103
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->panelTitle:Landroid/widget/TextView;
+
+    invoke-virtual {v7, v6, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1105
-    new-instance v9, Landroid/widget/TextView;
+    new-instance v6, Landroid/widget/TextView;
 
     iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v9, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iput-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
     .line 1107
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
     const-string v11, ""
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1108
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
     const/high16 v11, 0x41280000    # 10.5f
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1109
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
-    const v11, -0x911849
+    const v11, -0x94cb
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1110
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
-    invoke-virtual {v9, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v6, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1111
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
-    invoke-virtual {v9, v2}, Landroid/widget/TextView;->setMaxLines(I)V
+    invoke-virtual {v6, v2}, Landroid/widget/TextView;->setMaxLines(I)V
 
     .line 1112
-    iget-object v9, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
     sget-object v11, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
     .line 1113
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v9, v15, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v6, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1114
-    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v11
 
-    iput v11, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v11, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1115
-    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v8}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v11
 
-    iput v11, v9, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v11, v6, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 1116
     iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->statusLine:Landroid/widget/TextView;
 
-    invoke-virtual {v5, v11, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v11, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1118
-    new-instance v9, Landroid/widget/TextView;
+    new-instance v6, Landroid/widget/TextView;
 
     iget-object v11, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v9, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1119
     const-string v11, "\u2039"
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1120
     const/high16 v11, 0x41700000    # 15.0f
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1121
     const v11, -0x19000001
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1122
     const/16 v11, 0x11
 
-    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1123
-    const/16 v15, 0xd
+    const/16 v13, 0xd
 
-    const v3, 0x1fffffff
+    const v8, -0x111112
 
-    invoke-direct {v0, v3, v15, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v13, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v15
+    move-result-object v13
 
-    invoke-virtual {v9, v15}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1124
-    const-string v15, "\u6536\u8d77\u83dc\u5355"
+    const-string v13, "\u6536\u8d77\u83dc\u5355"
 
-    invoke-virtual {v9, v15}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 1125
-    new-instance v15, Lcom/termux/app/ux/UxClickOverlay$5;
+    new-instance v13, Lcom/termux/app/ux/UxClickOverlay$5;
 
-    invoke-direct {v15, v0}, Lcom/termux/app/ux/UxClickOverlay$5;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v13, v0}, Lcom/termux/app/ux/UxClickOverlay$5;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v9, v15}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1131
-    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v6, 0x41d00000    # 26.0f
+    const/high16 v3, 0x41d00000    # 26.0f
 
-    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v11
 
-    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v6
+    move-result v3
 
-    invoke-direct {v15, v11, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v13, v11, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v5, v9, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v6, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1136
-    new-instance v5, Landroid/widget/LinearLayout;
+    new-instance v3, Landroid/widget/LinearLayout;
 
     iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 1137
-    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1138
     const v6, 0x14ffffff
 
-    const/16 v9, 0xa
+    const/16 v7, 0xa
 
-    invoke-direct {v0, v6, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v6, v7, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v6
 
-    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1139
     const/high16 v6, 0x40400000    # 3.0f
@@ -1874,109 +1887,109 @@
 
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v15
+    move-result v13
 
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v10
+    move-result v12
 
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v3
+    move-result v7
 
-    invoke-virtual {v5, v11, v15, v10, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v3, v11, v13, v12, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1140
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v10, 0x42000000    # 32.0f
+    const/high16 v11, 0x42000000    # 32.0f
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v10
-
-    invoke-direct {v3, v12, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 1141
-    const/high16 v10, 0x41200000    # 10.0f
-
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v11
 
-    iput v11, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-direct {v7, v4, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 1141
+    const/high16 v11, 0x41200000    # 10.0f
+
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v12
+
+    iput v12, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 1142
-    invoke-virtual {v1, v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1144
-    const-string v3, "\u5355\u70b9"
+    const-string v7, "\u5355\u70b9"
 
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->segment(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxClickOverlay;->segment(Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v3
+    move-result-object v7
 
-    iput-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->segSingle:Landroid/widget/TextView;
+    iput-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->segSingle:Landroid/widget/TextView;
 
     .line 1145
-    const-string v3, "\u591a\u70b9"
+    const-string v7, "\u591a\u70b9"
 
-    invoke-direct {v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->segment(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {v0, v7}, Lcom/termux/app/ux/UxClickOverlay;->segment(Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v3
+    move-result-object v7
 
-    iput-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->segMulti:Landroid/widget/TextView;
+    iput-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->segMulti:Landroid/widget/TextView;
 
     .line 1146
-    iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->segSingle:Landroid/widget/TextView;
+    iget-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->segSingle:Landroid/widget/TextView;
 
-    new-instance v11, Lcom/termux/app/ux/UxClickOverlay$6;
+    new-instance v12, Lcom/termux/app/ux/UxClickOverlay$6;
 
-    invoke-direct {v11, v0}, Lcom/termux/app/ux/UxClickOverlay$6;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v12, v0}, Lcom/termux/app/ux/UxClickOverlay$6;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v12}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1154
-    iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->segMulti:Landroid/widget/TextView;
+    iget-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->segMulti:Landroid/widget/TextView;
 
-    new-instance v11, Lcom/termux/app/ux/UxClickOverlay$7;
+    new-instance v12, Lcom/termux/app/ux/UxClickOverlay$7;
 
-    invoke-direct {v11, v0}, Lcom/termux/app/ux/UxClickOverlay$7;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v12, v0}, Lcom/termux/app/ux/UxClickOverlay$7;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v12}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1162
-    iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->segSingle:Landroid/widget/TextView;
+    iget-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->segSingle:Landroid/widget/TextView;
 
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v11, v7, v12, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v12, v9, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v5, v3, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v7, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1163
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v7, v12, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v7, v9, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 1164
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v6
 
-    iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v6, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1165
     iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->segMulti:Landroid/widget/TextView;
 
-    invoke-virtual {v5, v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1168
     new-instance v3, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->singleBox:Landroid/widget/LinearLayout;
 
@@ -1993,376 +2006,378 @@
     .line 1172
     iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->singleBox:Landroid/widget/LinearLayout;
 
-    const-string v5, "\u95f4\u9694"
+    const-string v6, "\u95f4\u9694"
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->section(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->section(Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1173
     new-instance v3, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
-
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 1174
-    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 1175
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->singleBox:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1177
-    new-instance v5, Landroid/widget/EditText;
-
     iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v6}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    .line 1174
+    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 1175
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->singleBox:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 1177
+    new-instance v6, Landroid/widget/EditText;
+
+    iget-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+
+    invoke-direct {v6, v7}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+
+    iput-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
     .line 1179
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    const/16 v6, 0x2002
+    const/16 v7, 0x2002
 
-    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setInputType(I)V
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setInputType(I)V
 
     .line 1180
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    const/4 v6, 0x6
+    const/4 v7, 0x6
 
-    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setImeOptions(I)V
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setImeOptions(I)V
 
     .line 1181
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    const/high16 v6, 0x41600000    # 14.0f
+    const/high16 v7, 0x41600000    # 14.0f
 
-    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setTextSize(F)V
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setTextSize(F)V
 
     .line 1182
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    invoke-virtual {v5, v14}, Landroid/widget/EditText;->setTextColor(I)V
+    invoke-virtual {v6, v15}, Landroid/widget/EditText;->setTextColor(I)V
 
     .line 1183
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    const v6, 0x66ffffff
+    const v7, 0x66ffffff
 
-    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setHintTextColor(I)V
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setHintTextColor(I)V
 
     .line 1184
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    invoke-virtual {v5, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
+    invoke-virtual {v6, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
 
     .line 1185
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    invoke-virtual {v5, v8}, Landroid/widget/EditText;->setGravity(I)V
+    invoke-virtual {v6, v10}, Landroid/widget/EditText;->setGravity(I)V
 
     .line 1186
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    const v6, 0x1fffffff
+    const/16 v7, 0xa
 
-    invoke-direct {v0, v6, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v7, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v11
+    move-result-object v12
 
-    invoke-virtual {v5, v11}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v6, v12}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1187
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v6
+    move-result v7
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v10
+    move-result v11
 
-    invoke-virtual {v5, v6, v7, v10, v7}, Landroid/widget/EditText;->setPadding(IIII)V
+    invoke-virtual {v6, v7, v9, v11, v9}, Landroid/widget/EditText;->setPadding(IIII)V
 
     .line 1188
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
     invoke-direct {v0}, Lcom/termux/app/ux/UxClickOverlay;->formatInterval()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v7
 
-    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v7}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     .line 1189
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v10, 0x42080000    # 34.0f
+    const/high16 v11, 0x42080000    # 34.0f
 
-    invoke-direct {v0, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v11
+    move-result v12
 
-    invoke-direct {v6, v7, v11, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v7, v9, v12, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v3, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1191
-    new-instance v5, Landroid/widget/TextView;
+    new-instance v6, Landroid/widget/TextView;
 
-    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v7, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v7}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iput-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
     .line 1192
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
-    const/high16 v6, 0x41480000    # 12.5f
+    const/high16 v7, 0x41480000    # 12.5f
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1193
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
-    const v10, -0x292115
+    const v11, -0x757576
 
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1194
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
-    const/16 v11, 0x11
+    const/16 v12, 0x11
 
-    invoke-virtual {v5, v11}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1195
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
-    const v11, 0x1fffffff
+    const/16 v12, 0xa
 
-    invoke-direct {v0, v11, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v12, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v15
+    move-result-object v13
 
-    invoke-virtual {v5, v15}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v6, v13}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1196
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
-    new-instance v11, Lcom/termux/app/ux/UxClickOverlay$8;
+    new-instance v12, Lcom/termux/app/ux/UxClickOverlay$8;
 
-    invoke-direct {v11, v0}, Lcom/termux/app/ux/UxClickOverlay$8;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v12, v0}, Lcom/termux/app/ux/UxClickOverlay$8;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v5, v11}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1210
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v11, 0x42380000    # 46.0f
+    const/high16 v12, 0x42380000    # 46.0f
 
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v11
+    move-result v12
 
-    const/high16 v15, 0x42080000    # 34.0f
+    const/high16 v13, 0x42080000    # 34.0f
 
-    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v14
+    move-result v15
 
-    invoke-direct {v5, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v6, v12, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1211
-    const/high16 v11, 0x40c00000    # 6.0f
+    const/high16 v12, 0x40c00000    # 6.0f
 
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v14
+    move-result v13
 
-    iput v14, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v13, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1212
-    iget-object v14, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
+    iget-object v12, v0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v14, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v12, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1214
     iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    new-instance v5, Lcom/termux/app/ux/UxClickOverlay$9;
+    new-instance v6, Lcom/termux/app/ux/UxClickOverlay$9;
 
-    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxClickOverlay$9;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v6, v0}, Lcom/termux/app/ux/UxClickOverlay$9;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v3, v5}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
+    invoke-virtual {v3, v6}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
     .line 1231
     iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
-    new-instance v5, Lcom/termux/app/ux/UxClickOverlay$10;
+    new-instance v6, Lcom/termux/app/ux/UxClickOverlay$10;
 
-    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxClickOverlay$10;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v6, v0}, Lcom/termux/app/ux/UxClickOverlay$10;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v3, v5}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v6}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1240
     new-instance v3, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 1241
-    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1242
-    invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 1243
-    const v5, 0x1fffffff
+    const/16 v12, 0xa
 
-    invoke-direct {v0, v5, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v12, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v14
+    move-result-object v6
 
-    invoke-virtual {v3, v14}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1244
-    const/high16 v5, 0x41000000    # 8.0f
+    const/high16 v6, 0x41000000    # 8.0f
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v14
+    move-result v12
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v15
+    move-result v13
 
-    invoke-virtual {v3, v14, v7, v15, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v3, v12, v9, v13, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1245
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v15, 0x42080000    # 34.0f
+    const/high16 v13, 0x42080000    # 34.0f
 
-    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v14
+    move-result v12
 
-    invoke-direct {v5, v12, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v6, v4, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1246
-    const/high16 v14, 0x41400000    # 12.0f
+    const/high16 v12, 0x41400000    # 12.0f
 
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v15
+    move-result v13
 
-    iput v15, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v13, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 1247
-    iget-object v14, v0, Lcom/termux/app/ux/UxClickOverlay;->singleBox:Landroid/widget/LinearLayout;
+    iget-object v12, v0, Lcom/termux/app/ux/UxClickOverlay;->singleBox:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v14, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v12, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1249
-    new-instance v5, Landroid/widget/TextView;
+    new-instance v6, Landroid/widget/TextView;
 
-    iget-object v14, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v12, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1250
-    const-string v14, "\u70b9\u51fb\u6807\u8bb0"
+    const-string v12, "\u70b9\u51fb\u6807\u8bb0"
 
-    invoke-virtual {v5, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1251
-    const/high16 v14, 0x41400000    # 12.0f
+    const/high16 v12, 0x41400000    # 12.0f
 
-    invoke-virtual {v5, v14}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1252
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1254
-    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v6, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1255
-    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v15, -0x2
+    const/4 v13, -0x2
 
-    invoke-direct {v14, v7, v15, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v12, v9, v13, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v3, v5, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1257
-    new-instance v5, Landroid/widget/TextView;
+    new-instance v6, Landroid/widget/TextView;
 
-    iget-object v14, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v12, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1260
-    iput-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->markerStateLabel:Landroid/widget/TextView;
+    iput-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->markerStateLabel:Landroid/widget/TextView;
 
     .line 1261
-    const/high16 v14, 0x41380000    # 11.5f
+    const/high16 v12, 0x41380000    # 11.5f
 
-    invoke-virtual {v5, v14}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1262
-    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v6, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1263
-    const v14, 0x800015
+    const v12, 0x800015
 
-    invoke-virtual {v5, v14}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1264
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->refreshMarkerToggle(Landroid/widget/TextView;)V
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->refreshMarkerToggle(Landroid/widget/TextView;)V
 
     .line 1265
-    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v15, -0x2
+    const/4 v13, -0x2
 
-    invoke-direct {v14, v15, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v13, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1267
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    const/high16 v13, 0x40c00000    # 6.0f
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v15
 
-    iput v15, v14, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1268
-    invoke-virtual {v3, v5, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1270
-    new-instance v14, Lcom/termux/app/ux/UxClickOverlay$11;
+    new-instance v12, Lcom/termux/app/ux/UxClickOverlay$11;
 
-    invoke-direct {v14, v0, v5}, Lcom/termux/app/ux/UxClickOverlay$11;-><init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/widget/TextView;)V
+    invoke-direct {v12, v0, v6}, Lcom/termux/app/ux/UxClickOverlay$11;-><init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/widget/TextView;)V
 
-    invoke-virtual {v3, v14}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v12}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1281
     new-instance v3, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
 
@@ -2379,135 +2394,135 @@
     .line 1285
     iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
 
-    const-string v5, "\u5f55\u5236"
+    const-string v6, "\u5f55\u5236"
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->section(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->section(Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1286
     new-instance v3, Landroid/widget/TextView;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v3, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1287
-    const-string v5, "\u25cf  \u5f55\u5236\u65b0\u914d\u7f6e"
+    const-string v6, "\u25cf  \u5f55\u5236\u65b0\u914d\u7f6e"
 
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1288
-    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1289
-    invoke-virtual {v3, v10}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1290
-    const/16 v5, 0x11
+    const/16 v12, 0x11
 
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1291
-    const v5, 0x1fffffff
+    const/16 v12, 0xa
 
-    invoke-direct {v0, v5, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v12, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v14
+    move-result-object v6
 
-    invoke-virtual {v3, v14}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1292
-    new-instance v5, Lcom/termux/app/ux/UxClickOverlay$12;
+    new-instance v6, Lcom/termux/app/ux/UxClickOverlay$12;
 
-    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxClickOverlay$12;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v6, v0}, Lcom/termux/app/ux/UxClickOverlay$12;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1298
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
 
-    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v15, 0x42100000    # 36.0f
+    const/high16 v13, 0x42100000    # 36.0f
 
-    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v15
+    move-result v13
 
-    invoke-direct {v14, v12, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v4, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v5, v3, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v3, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1300
     iget-object v3, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
 
-    const-string v5, "\u914d\u7f6e"
+    const-string v6, "\u914d\u7f6e"
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->section(Ljava/lang/String;)Landroid/widget/TextView;
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->section(Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1303
     new-instance v3, Lcom/termux/app/ux/UxClickOverlay$CappedScrollView;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    const/high16 v14, 0x42a80000    # 84.0f
+    const/high16 v12, 0x42a80000    # 84.0f
 
-    invoke-direct {v0, v14}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v14
+    move-result v12
 
-    invoke-direct {v3, v0, v5, v14}, Lcom/termux/app/ux/UxClickOverlay$CappedScrollView;-><init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/content/Context;I)V
+    invoke-direct {v3, v0, v6, v12}, Lcom/termux/app/ux/UxClickOverlay$CappedScrollView;-><init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/content/Context;I)V
 
     .line 1304
-    invoke-virtual {v3, v7}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
+    invoke-virtual {v3, v9}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
     .line 1305
-    new-instance v5, Landroid/widget/LinearLayout;
+    new-instance v6, Landroid/widget/LinearLayout;
 
-    iget-object v14, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v12, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v14}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v12}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
+    iput-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
 
     .line 1306
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v5, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1307
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
 
-    const-string v14, "ux_click_configs"
+    const-string v12, "ux_click_configs"
 
-    invoke-virtual {v5, v14}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {v6, v12}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
     .line 1308
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
 
-    new-instance v14, Landroid/view/ViewGroup$LayoutParams;
+    new-instance v12, Landroid/view/ViewGroup$LayoutParams;
 
-    const/4 v15, -0x2
+    const/4 v13, -0x2
 
-    invoke-direct {v14, v12, v15}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v4, v13}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v3, v5, v14}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v12}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1309
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->multiBox:Landroid/widget/LinearLayout;
 
-    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v14, v12, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v4, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v5, v3, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v3, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1312
     invoke-direct {v0}, Lcom/termux/app/ux/UxClickOverlay;->divider()Landroid/view/View;
@@ -2528,207 +2543,209 @@
     .line 1314
     new-instance v3, Landroid/widget/LinearLayout;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v3, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 1315
-    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v3, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 1316
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1318
-    new-instance v5, Landroid/widget/TextView;
+    new-instance v6, Landroid/widget/TextView;
 
-    iget-object v14, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v12, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v6, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iput-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
     .line 1319
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1320
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1321
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
-    const/16 v6, 0x11
+    const/16 v12, 0x11
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1322
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
-    const v6, 0x1fffffff
+    const/16 v12, 0xa
 
-    invoke-direct {v0, v6, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v12, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v10
+    move-result-object v7
 
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1323
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
-    new-instance v6, Lcom/termux/app/ux/UxClickOverlay$13;
+    new-instance v7, Lcom/termux/app/ux/UxClickOverlay$13;
 
-    invoke-direct {v6, v0}, Lcom/termux/app/ux/UxClickOverlay$13;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v7, v0}, Lcom/termux/app/ux/UxClickOverlay$13;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1331
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v15, 0x42080000    # 34.0f
+    const/high16 v13, 0x42080000    # 34.0f
 
-    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v10
+    move-result v11
 
-    invoke-direct {v6, v7, v10, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v7, v9, v11, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v3, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1333
-    new-instance v4, Landroid/widget/EditText;
+    new-instance v5, Landroid/widget/EditText;
 
-    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v6, v0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v4, v5}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+    invoke-direct {v5, v6}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    iput-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iput-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
     .line 1334
-    iget-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    const/4 v5, 0x2
+    const/4 v6, 0x2
 
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setInputType(I)V
+    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setInputType(I)V
 
     .line 1335
-    iget-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    const/4 v5, 0x6
+    const/4 v6, 0x6
 
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setImeOptions(I)V
+    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setImeOptions(I)V
 
     .line 1336
-    iget-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    const/high16 v5, 0x41500000    # 13.0f
+    const/high16 v6, 0x41500000    # 13.0f
 
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setTextSize(F)V
+    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setTextSize(F)V
 
     .line 1337
-    iget-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    const v5, -0xd0b09
+    const v6, -0xf5f5f6
 
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setTextColor(I)V
+    invoke-virtual {v5, v6}, Landroid/widget/EditText;->setTextColor(I)V
 
     .line 1338
-    iget-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    invoke-virtual {v4, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
+    invoke-virtual {v5, v2}, Landroid/widget/EditText;->setSingleLine(Z)V
 
     .line 1339
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    invoke-virtual {v2, v8}, Landroid/widget/EditText;->setGravity(I)V
+    invoke-virtual {v2, v10}, Landroid/widget/EditText;->setGravity(I)V
 
     .line 1340
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    const v5, 0x1fffffff
+    const/16 v12, 0xa
 
-    invoke-direct {v0, v5, v9, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v8, v12, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v4
+    move-result-object v5
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v2, v5}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1341
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    const/high16 v5, 0x41000000    # 8.0f
+    const/high16 v6, 0x41000000    # 8.0f
 
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v4
-
-    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v5
 
-    invoke-virtual {v2, v4, v7, v5, v7}, Landroid/widget/EditText;->setPadding(IIII)V
+    invoke-direct {v0, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v2, v5, v9, v6, v9}, Landroid/widget/EditText;->setPadding(IIII)V
 
     .line 1342
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    iget v4, v0, Lcom/termux/app/ux/UxClickOverlay;->loopCount:I
+    iget v5, v0, Lcom/termux/app/ux/UxClickOverlay;->loopCount:I
 
-    invoke-static {v4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    invoke-static {v5}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v5
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v5}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
     .line 1343
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    new-instance v4, Lcom/termux/app/ux/UxClickOverlay$14;
+    new-instance v5, Lcom/termux/app/ux/UxClickOverlay$14;
 
-    invoke-direct {v4, v0}, Lcom/termux/app/ux/UxClickOverlay$14;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxClickOverlay$14;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v5}, Landroid/widget/EditText;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1349
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    new-instance v4, Lcom/termux/app/ux/UxClickOverlay$15;
+    new-instance v5, Lcom/termux/app/ux/UxClickOverlay$15;
 
-    invoke-direct {v4, v0}, Lcom/termux/app/ux/UxClickOverlay$15;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
+    invoke-direct {v5, v0}, Lcom/termux/app/ux/UxClickOverlay$15;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    invoke-virtual {v2, v4}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
+    invoke-virtual {v2, v5}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
     .line 1360
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v4, 0x42500000    # 52.0f
+    const/high16 v5, 0x42500000    # 52.0f
 
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v4
-
-    const/high16 v15, 0x42080000    # 34.0f
-
-    invoke-direct {v0, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v5
 
-    invoke-direct {v2, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/high16 v13, 0x42080000    # 34.0f
+
+    invoke-direct {v0, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {v2, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1361
-    invoke-direct {v0, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    const/high16 v12, 0x40c00000    # 6.0f
 
-    move-result v4
+    invoke-direct {v0, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    iput v4, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    move-result v5
+
+    iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1362
-    iget-object v4, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
+    iget-object v5, v0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
-    invoke-virtual {v3, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v5, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1365
     invoke-direct {v0}, Lcom/termux/app/ux/UxClickOverlay;->divider()Landroid/view/View;
@@ -2763,7 +2780,7 @@
     .line 1369
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
 
-    invoke-static {v13, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v14, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v3
 
@@ -2772,23 +2789,23 @@
     .line 1370
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
 
-    invoke-virtual {v2, v12}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1371
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
 
-    const/16 v5, 0x11
+    const/16 v12, 0x11
 
-    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v2, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1372
     iget-object v2, v0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
 
-    const v3, -0x33c47d0a    # -4.9155032E7f
+    const v6, -0xf5f5f6
 
-    const/16 v4, 0xc
+    const/16 v12, 0xa
 
-    invoke-direct {v0, v3, v4, v7}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v0, v6, v12, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v3
 
@@ -2808,13 +2825,13 @@
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v4, 0x42200000    # 40.0f
+    const/high16 v5, 0x42200000    # 40.0f
 
-    invoke-direct {v0, v4}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v4
+    move-result v5
 
-    invoke-direct {v3, v12, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -2832,28 +2849,18 @@
 .end method
 
 .method public static canDrawOverlays(Landroid/content/Context;)Z
-    .locals 2
+    .locals 0
 
     .line 281
-    :try_start_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_0
+    nop
 
     .line 282
+    :try_start_0
     invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
 
     move-result p0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    return p0
-
-    .line 284
-    :cond_0
-    const/4 p0, 0x1
 
     return p0
 
@@ -2960,14 +2967,14 @@
 .method private clampMenu()V
     .locals 5
 
-    .line 905
+    .line 904
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickOverlay;->realScreenSize(Landroid/content/Context;)[I
 
     move-result-object v0
 
-    .line 906
+    .line 905
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     const/high16 v2, 0x42400000    # 48.0f
@@ -2990,7 +2997,7 @@
 
     goto :goto_0
 
-    .line 907
+    .line 906
     :cond_0
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
@@ -3013,7 +3020,7 @@
 
     move-result v1
 
-    .line 908
+    .line 907
     :goto_0
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
@@ -3035,7 +3042,7 @@
 
     goto :goto_1
 
-    .line 909
+    .line 908
     :cond_2
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
@@ -3058,21 +3065,21 @@
 
     move-result v2
 
-    .line 918
+    .line 917
     :goto_1
     nop
 
-    .line 919
+    .line 918
     iget v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
     const/4 v4, 0x0
 
     if-gez v3, :cond_4
 
-    .line 920
+    .line 919
     iput v4, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
-    .line 922
+    .line 921
     :cond_4
     aget v3, v0, v4
 
@@ -3082,24 +3089,24 @@
 
     move-result v1
 
-    .line 923
+    .line 922
     iget v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
     if-le v3, v1, :cond_5
 
-    .line 924
+    .line 923
     iput v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
-    .line 926
+    .line 925
     :cond_5
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
     if-gez v1, :cond_6
 
-    .line 927
+    .line 926
     iput v4, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
-    .line 929
+    .line 928
     :cond_6
     const/4 v1, 0x1
 
@@ -3111,15 +3118,15 @@
 
     move-result v0
 
-    .line 930
+    .line 929
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
     if-le v1, v0, :cond_7
 
-    .line 931
+    .line 930
     iput v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
-    .line 933
+    .line 932
     :cond_7
     return-void
 .end method
@@ -3127,28 +3134,28 @@
 .method private closeNamePrompt()V
     .locals 1
 
-    .line 1631
+    .line 1632
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->nameWin:Landroid/view/View;
 
     if-eqz v0, :cond_0
 
-    .line 1632
+    .line 1633
     invoke-direct {p0}, Lcom/termux/app/ux/UxClickOverlay;->hideKeyboard()V
 
-    .line 1633
+    .line 1634
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->nameWin:Landroid/view/View;
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickOverlay;->removeWindow(Landroid/view/View;)V
 
-    .line 1634
+    .line 1635
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->nameWin:Landroid/view/View;
 
-    .line 1635
+    .line 1636
     iput-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    .line 1637
+    .line 1638
     :cond_0
     return-void
 .end method
@@ -3156,7 +3163,7 @@
 .method private collapseMenu()V
     .locals 4
 
-    .line 1002
+    .line 1001
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_1
@@ -3171,38 +3178,38 @@
 
     goto :goto_0
 
-    .line 1005
+    .line 1004
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 1006
+    .line 1005
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 1007
+    .line 1006
     const/4 v3, 0x1
 
     invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 1008
+    .line 1007
     iput-boolean v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuExpanded:Z
 
-    .line 1009
+    .line 1008
     const/16 v3, 0x8
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1010
+    .line 1009
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1011
+    .line 1010
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     const/high16 v1, 0x42400000    # 48.0f
@@ -3213,7 +3220,7 @@
 
     iput v2, v0, Landroid/view/WindowManager$LayoutParams;->width:I
 
-    .line 1012
+    .line 1011
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
@@ -3222,41 +3229,41 @@
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->height:I
 
-    .line 1014
+    .line 1013
     iget v0, p0, Lcom/termux/app/ux/UxClickOverlay;->collapsedX:I
 
     iput v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
-    .line 1015
+    .line 1014
     iget v0, p0, Lcom/termux/app/ux/UxClickOverlay;->collapsedY:I
 
     iput v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
-    .line 1016
+    .line 1015
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    .line 1017
+    .line 1016
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    .line 1018
+    .line 1017
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->safeUpdate(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
 
-    .line 1019
+    .line 1018
     return-void
 
-    .line 1003
+    .line 1002
     :cond_1
     :goto_0
     return-void
@@ -3265,7 +3272,7 @@
 .method private commitCount()V
     .locals 3
 
-    .line 1855
+    .line 1856
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -3280,10 +3287,10 @@
 
     move-result-object v0
 
-    .line 1856
+    .line 1857
     nop
 
-    .line 1858
+    .line 1859
     :try_start_0
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -3291,36 +3298,36 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1860
+    .line 1861
     goto :goto_0
 
-    .line 1859
+    .line 1860
     :catchall_0
     move-exception v0
 
     const/4 v0, 0x0
 
-    .line 1861
+    .line 1862
     :goto_0
     if-gtz v0, :cond_0
 
-    .line 1862
+    .line 1863
     const/4 v0, 0x1
 
-    .line 1864
+    .line 1865
     :cond_0
     const v1, 0x1869f
 
     if-le v0, v1, :cond_1
 
-    .line 1865
-    const v0, 0x1869f
+    .line 1866
+    move v0, v1
 
-    .line 1867
+    .line 1868
     :cond_1
     iput v0, p0, Lcom/termux/app/ux/UxClickOverlay;->loopCount:I
 
-    .line 1868
+    .line 1869
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
     invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -3329,29 +3336,29 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1869
+    .line 1870
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->host:Lcom/termux/app/ux/UxClickOverlay$Host;
 
     iget-boolean v2, p0, Lcom/termux/app/ux/UxClickOverlay;->loopForever:Z
 
     invoke-interface {v1, v2, v0}, Lcom/termux/app/ux/UxClickOverlay$Host;->onLoopChanged(ZI)V
 
-    .line 1870
+    .line 1871
     return-void
 .end method
 
 .method private commitInterval()V
     .locals 5
 
-    .line 1830
+    .line 1831
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
     if-nez v0, :cond_0
 
-    .line 1831
+    .line 1832
     return-void
 
-    .line 1833
+    .line 1834
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
@@ -3367,10 +3374,10 @@
 
     move-result-object v0
 
-    .line 1834
+    .line 1835
     nop
 
-    .line 1836
+    .line 1837
     const-wide/16 v1, 0x0
 
     :try_start_0
@@ -3380,25 +3387,25 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1838
+    .line 1839
     goto :goto_0
 
-    .line 1837
+    .line 1838
     :catchall_0
     move-exception v0
 
     move-wide v3, v1
 
-    .line 1839
+    .line 1840
     :goto_0
     cmpg-double v0, v3, v1
 
     if-gtz v0, :cond_1
 
-    .line 1840
+    .line 1841
     const-wide/high16 v3, 0x3ff0000000000000L    # 1.0
 
-    .line 1842
+    .line 1843
     :cond_1
     iget-boolean v0, p0, Lcom/termux/app/ux/UxClickOverlay;->unitIsMs:Z
 
@@ -3409,24 +3416,24 @@
     :cond_2
     const-wide v0, 0x408f400000000000L    # 1000.0
 
-    mul-double v3, v3, v0
+    mul-double/2addr v3, v0
 
     :goto_1
     invoke-static {v3, v4}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v0
 
-    .line 1843
+    .line 1844
     const-wide/16 v2, 0xa
 
     cmp-long v4, v0, v2
 
     if-gez v4, :cond_3
 
-    .line 1844
+    .line 1845
     move-wide v0, v2
 
-    .line 1846
+    .line 1847
     :cond_3
     const-wide/32 v2, 0x36ee80
 
@@ -3434,14 +3441,14 @@
 
     if-lez v4, :cond_4
 
-    .line 1847
+    .line 1848
     move-wide v0, v2
 
-    .line 1849
+    .line 1850
     :cond_4
     iput-wide v0, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalMs:J
 
-    .line 1850
+    .line 1851
     iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxClickOverlay;->formatInterval()Ljava/lang/String;
@@ -3450,113 +3457,108 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1851
+    .line 1852
     iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->host:Lcom/termux/app/ux/UxClickOverlay$Host;
 
     invoke-interface {v2, v0, v1}, Lcom/termux/app/ux/UxClickOverlay$Host;->onIntervalChanged(J)V
 
-    .line 1852
+    .line 1853
     return-void
 .end method
 
 .method private configChip(Lcom/termux/app/ux/UxClickStore$Script;)Landroid/widget/TextView;
-    .locals 7
+    .locals 6
 
     .line 1497
     iget-wide v0, p1, Lcom/termux/app/ux/UxClickStore$Script;->id:J
 
     iget-wide v2, p0, Lcom/termux/app/ux/UxClickOverlay;->selectedId:J
 
-    const/4 v4, 0x1
+    cmp-long v0, v0, v2
 
-    const/4 v5, 0x0
+    const/4 v1, 0x1
 
-    cmp-long v6, v0, v2
+    const/4 v2, 0x0
 
-    if-nez v6, :cond_0
+    if-nez v0, :cond_0
 
-    const/4 v0, 0x1
+    move v0, v1
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
+    move v0, v2
 
     .line 1498
     :goto_0
-    new-instance v1, Landroid/widget/TextView;
+    new-instance v3, Landroid/widget/TextView;
 
-    iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v4, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v1, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1499
-    iget-object v2, p1, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
+    iget-object v4, p1, Lcom/termux/app/ux/UxClickStore$Script;->name:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1500
-    const/high16 v2, 0x41480000    # 12.5f
+    const/high16 v4, 0x41480000    # 12.5f
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1501
-    const/4 v2, -0x1
+    const/4 v4, -0x1
 
     if-eqz v0, :cond_1
 
-    const/4 v3, -0x1
+    move v5, v4
 
     goto :goto_1
 
     :cond_1
-    const v3, -0x292115
+    const v5, -0x757576
 
     :goto_1
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1502
-    const/16 v3, 0x11
+    const/16 v5, 0x11
 
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1503
-    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 1504
     if-eqz v0, :cond_2
 
-    const v3, -0x66c47d0a
+    const v0, -0xf5f5f6
 
     goto :goto_2
 
     :cond_2
-    const v3, 0x1fffffff
+    const v0, -0x111112
 
     :goto_2
-    if-eqz v0, :cond_3
+    const/16 v1, 0x9
 
-    const v5, -0x77c47d0a
-
-    :cond_3
-    const/16 v0, 0x9
-
-    invoke-direct {p0, v3, v0, v5}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {p0, v0, v1, v2}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1505
     const/high16 v0, 0x41200000    # 10.0f
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v3
+    move-result v1
 
-    const/high16 v4, 0x41000000    # 8.0f
+    const/high16 v2, 0x41000000    # 8.0f
 
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v5
 
@@ -3564,34 +3566,34 @@
 
     move-result v0
 
-    invoke-direct {p0, v4}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v4
+    move-result v2
 
-    invoke-virtual {v1, v3, v5, v0, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v3, v1, v5, v0, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 1506
-    iget-wide v3, p1, Lcom/termux/app/ux/UxClickStore$Script;->id:J
+    iget-wide v0, p1, Lcom/termux/app/ux/UxClickStore$Script;->id:J
 
-    invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v0
 
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
+    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
     .line 1507
     new-instance v0, Lcom/termux/app/ux/UxClickOverlay$17;
 
     invoke-direct {v0, p0, p1}, Lcom/termux/app/ux/UxClickOverlay$17;-><init>(Lcom/termux/app/ux/UxClickOverlay;Lcom/termux/app/ux/UxClickStore$Script;)V
 
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1514
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v0, -0x2
 
-    invoke-direct {p1, v2, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {p1, v4, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 1515
     const/high16 v0, 0x40800000    # 4.0f
@@ -3603,10 +3605,10 @@
     iput v0, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 1516
-    invoke-virtual {v1, p1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, p1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1517
-    return-object v1
+    return-object v3
 .end method
 
 .method private describe(Ljava/lang/Throwable;)Ljava/lang/String;
@@ -3644,19 +3646,19 @@
 .method private divider()Landroid/view/View;
     .locals 4
 
-    .line 1884
+    .line 1885
     new-instance v0, Landroid/view/View;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
     invoke-direct {v0, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1885
-    const v1, 0x1fffffff
+    .line 1886
+    const v1, -0x111112
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 1886
+    .line 1887
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x3f800000    # 1.0f
@@ -3669,7 +3671,7 @@
 
     invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1887
+    .line 1888
     const/high16 v2, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
@@ -3678,17 +3680,17 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1888
+    .line 1889
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1889
+    .line 1890
     return-object v0
 .end method
 
 .method private dp(F)I
     .locals 1
 
-    .line 1903
+    .line 1904
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -3701,7 +3703,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    mul-float p1, p1, v0
+    mul-float/2addr p1, v0
 
     const/high16 v0, 0x3f000000    # 0.5f
 
@@ -3715,12 +3717,12 @@
 .method private formatInterval()Ljava/lang/String;
     .locals 5
 
-    .line 1799
+    .line 1800
     iget-boolean v0, p0, Lcom/termux/app/ux/UxClickOverlay;->unitIsMs:Z
 
     if-eqz v0, :cond_0
 
-    .line 1800
+    .line 1801
     const-wide/16 v0, 0x1
 
     iget-wide v2, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalMs:J
@@ -3735,7 +3737,7 @@
 
     return-object v0
 
-    .line 1802
+    .line 1803
     :cond_0
     iget-wide v0, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalMs:J
 
@@ -3745,27 +3747,27 @@
 
     div-double/2addr v0, v2
 
-    .line 1803
+    .line 1804
     const-wide v2, 0x3f847ae147ae147bL    # 0.01
 
     cmpg-double v4, v0, v2
 
     if-gez v4, :cond_1
 
-    .line 1804
+    .line 1805
     move-wide v0, v2
 
-    .line 1806
+    .line 1807
     :cond_1
     invoke-static {v0, v1}, Ljava/lang/Math;->floor(D)D
 
     move-result-wide v2
 
-    cmpl-double v4, v0, v2
+    cmpl-double v2, v0, v2
 
-    if-nez v4, :cond_2
+    if-nez v2, :cond_2
 
-    .line 1807
+    .line 1808
     double-to-long v0, v0
 
     invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
@@ -3774,7 +3776,7 @@
 
     return-object v0
 
-    .line 1810
+    .line 1811
     :cond_2
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -3782,17 +3784,13 @@
 
     move-result-object v0
 
-    const/4 v1, 0x1
+    filled-new-array {v0}, [Ljava/lang/Object;
 
-    new-array v1, v1, [Ljava/lang/Object;
+    move-result-object v0
 
-    const/4 v3, 0x0
+    const-string v1, "%.1f"
 
-    aput-object v0, v1, v3
-
-    const-string v0, "%.1f"
-
-    invoke-static {v2, v0, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v2, v1, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -3802,7 +3800,7 @@
 .method private hideKeyboard()V
     .locals 3
 
-    .line 1770
+    .line 1771
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
@@ -3814,17 +3812,17 @@
 
     check-cast v0, Landroid/view/inputmethod/InputMethodManager;
 
-    .line 1772
+    .line 1773
     if-nez v0, :cond_0
 
-    .line 1773
+    .line 1774
     return-void
 
-    .line 1775
+    .line 1776
     :cond_0
     nop
 
-    .line 1776
+    .line 1777
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
     if-eqz v1, :cond_1
@@ -3837,12 +3835,12 @@
 
     if-eqz v1, :cond_1
 
-    .line 1777
+    .line 1778
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
     goto :goto_0
 
-    .line 1778
+    .line 1779
     :cond_1
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
@@ -3856,12 +3854,12 @@
 
     if-eqz v1, :cond_2
 
-    .line 1779
+    .line 1780
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->intervalInput:Landroid/widget/EditText;
 
     goto :goto_0
 
-    .line 1780
+    .line 1781
     :cond_2
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
@@ -3875,12 +3873,12 @@
 
     if-eqz v1, :cond_3
 
-    .line 1781
+    .line 1782
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->countInput:Landroid/widget/EditText;
 
     goto :goto_0
 
-    .line 1783
+    .line 1784
     :cond_3
     const/4 v1, 0x0
 
@@ -3889,14 +3887,14 @@
 
     if-eqz v1, :cond_4
 
-    .line 1784
+    .line 1785
     invoke-virtual {v1}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
 
     move-result-object v1
 
     invoke-virtual {v0, v1, v2}, Landroid/view/inputmethod/InputMethodManager;->hideSoftInputFromWindow(Landroid/os/IBinder;I)Z
 
-    .line 1788
+    .line 1789
     :cond_4
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
@@ -3910,7 +3908,7 @@
 
     if-eqz v1, :cond_5
 
-    .line 1789
+    .line 1790
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
@@ -3921,15 +3919,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1792
+    .line 1793
     :cond_5
     goto :goto_1
 
-    .line 1791
+    .line 1792
     :catchall_0
     move-exception v0
 
-    .line 1793
+    .line 1794
     :goto_1
     return-void
 .end method
@@ -3937,27 +3935,27 @@
 .method private label(Ljava/lang/String;)Landroid/widget/TextView;
     .locals 3
 
-    .line 1875
+    .line 1876
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1876
+    .line 1877
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1877
+    .line 1878
     const/high16 p1, 0x41380000    # 11.5f
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1878
+    .line 1879
     const p1, -0x73000001
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1879
+    .line 1880
     const/high16 p1, 0x41000000    # 8.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
@@ -3974,14 +3972,14 @@
 
     invoke-virtual {v0, v2, p1, v2, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1880
+    .line 1881
     return-object v0
 .end method
 
 .method private menuDragListener()Landroid/view/View$OnTouchListener;
     .locals 1
 
-    .line 951
+    .line 950
     new-instance v0, Lcom/termux/app/ux/UxClickOverlay$4;
 
     invoke-direct {v0, p0}, Lcom/termux/app/ux/UxClickOverlay$4;-><init>(Lcom/termux/app/ux/UxClickOverlay;)V
@@ -3992,10 +3990,10 @@
 .method private onMenuWindowFocused()V
     .locals 5
 
-    .line 1994
+    .line 1995
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->focusedField:Landroid/view/View;
 
-    .line 1995
+    .line 1996
     if-eqz v0, :cond_1
 
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
@@ -4004,7 +4002,7 @@
 
     goto :goto_0
 
-    .line 1998
+    .line 1999
     :cond_0
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->handler:Landroid/os/Handler;
 
@@ -4016,10 +4014,10 @@
 
     invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 2006
+    .line 2007
     return-void
 
-    .line 1996
+    .line 1997
     :cond_1
     :goto_0
     return-void
@@ -4111,23 +4109,13 @@
 .end method
 
 .method private static overlayType()I
-    .locals 2
+    .locals 1
 
     .line 272
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x1a
-
-    if-lt v0, v1, :cond_0
+    nop
 
     .line 273
     const/16 v0, 0x7f6
-
-    return v0
-
-    .line 275
-    :cond_0
-    const/16 v0, 0x7d3
 
     return v0
 .end method
@@ -4135,7 +4123,7 @@
 .method private raiseKeyboard(Landroid/view/View;)V
     .locals 2
 
-    .line 1749
+    .line 1750
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
@@ -4147,30 +4135,30 @@
 
     check-cast v0, Landroid/view/inputmethod/InputMethodManager;
 
-    .line 1751
+    .line 1752
     if-eqz v0, :cond_0
 
     if-eqz p1, :cond_0
 
-    .line 1755
+    .line 1756
     invoke-virtual {v0, p1}, Landroid/view/inputmethod/InputMethodManager;->restartInput(Landroid/view/View;)V
 
-    .line 1756
+    .line 1757
     const/4 v1, 0x1
 
     invoke-virtual {v0, p1, v1}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1759
+    .line 1760
     :cond_0
     goto :goto_0
 
-    .line 1758
+    .line 1759
     :catchall_0
     move-exception p1
 
-    .line 1760
+    .line 1761
     :goto_0
     return-void
 .end method
@@ -4319,7 +4307,7 @@
 .end method
 
 .method private refreshConfigChips()V
-    .locals 9
+    .locals 7
 
     .line 497
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
@@ -4333,97 +4321,97 @@
     :cond_0
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
-
     :goto_0
-    iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    move-result v2
+    move-result v1
 
-    if-ge v1, v2, :cond_3
+    if-ge v0, v1, :cond_3
 
     .line 501
-    iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
+    iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->configRow:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v1
+
+    .line 502
+    instance-of v2, v1, Landroid/widget/TextView;
+
+    if-eqz v2, :cond_2
+
+    .line 503
+    invoke-virtual {v1}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 502
-    instance-of v3, v2, Landroid/widget/TextView;
-
-    if-eqz v3, :cond_2
-
-    .line 503
-    invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
-
-    move-result-object v3
-
     .line 504
-    instance-of v4, v3, Ljava/lang/Long;
+    instance-of v3, v2, Ljava/lang/Long;
 
-    const/16 v5, 0x9
+    const/16 v4, 0x3e7
 
-    if-eqz v4, :cond_1
+    if-eqz v3, :cond_1
 
-    check-cast v3, Ljava/lang/Long;
+    check-cast v2, Ljava/lang/Long;
 
-    invoke-virtual {v3}, Ljava/lang/Long;->longValue()J
+    invoke-virtual {v2}, Ljava/lang/Long;->longValue()J
 
-    move-result-wide v3
+    move-result-wide v2
 
-    iget-wide v6, p0, Lcom/termux/app/ux/UxClickOverlay;->selectedId:J
+    iget-wide v5, p0, Lcom/termux/app/ux/UxClickOverlay;->selectedId:J
 
-    cmp-long v8, v3, v6
+    cmp-long v2, v2, v5
 
-    if-nez v8, :cond_1
+    if-nez v2, :cond_1
 
     .line 505
-    check-cast v2, Landroid/widget/TextView;
+    check-cast v1, Landroid/widget/TextView;
 
     .line 506
-    const/4 v3, -0x1
+    const/4 v2, -0x1
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 507
-    const v3, -0x66c47d0a
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    const v4, -0x77c47d0a
+    const v3, -0xf5f5f6
 
-    invoke-direct {p0, v3, v5, v4}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v2, v3, v4}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 508
     goto :goto_1
 
     .line 509
     :cond_1
-    check-cast v2, Landroid/widget/TextView;
+    check-cast v1, Landroid/widget/TextView;
 
     .line 510
-    const v3, -0x292115
+    const v2, -0x757576
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 511
-    const v3, 0x1fffffff
+    iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {p0, v3, v5, v0}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    const v3, -0x111112
 
-    move-result-object v3
+    invoke-static {v2, v3, v4}, Lcom/termux/app/ux/UxTokens;->solid(Landroid/content/Context;II)Landroid/graphics/drawable/GradientDrawable;
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 500
     :cond_2
     :goto_1
-    add-int/lit8 v1, v1, 0x1
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
@@ -4435,12 +4423,12 @@
 .method private refreshLoopLabel()V
     .locals 3
 
-    .line 1820
+    .line 1821
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
     if-eqz v0, :cond_2
 
-    .line 1823
+    .line 1824
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->loopLabel:Landroid/widget/TextView;
 
     iget-boolean v1, p0, Lcom/termux/app/ux/UxClickOverlay;->loopForever:Z
@@ -4451,7 +4439,7 @@
 
     goto :goto_0
 
-    .line 1824
+    .line 1825
     :cond_0
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->mode:I
 
@@ -4466,11 +4454,11 @@
     :cond_1
     const-string v1, "\u91cd\u590d\u6b21\u6570"
 
-    .line 1823
+    .line 1824
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1826
+    .line 1827
     :cond_2
     return-void
 .end method
@@ -4505,12 +4493,12 @@
 
     if-eqz v0, :cond_2
 
-    const v0, -0x6c3a03
+    const v0, -0xf5f5f6
 
     goto :goto_1
 
     :cond_2
-    const v0, -0x635c51
+    const v0, -0x757576
 
     :goto_1
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
@@ -4520,7 +4508,7 @@
 .end method
 
 .method private refreshRunLabel()V
-    .locals 5
+    .locals 6
 
     .line 1473
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
@@ -4536,21 +4524,21 @@
 
     const/4 v1, 0x0
 
-    const/16 v2, 0xc
+    const/16 v2, 0xa
+
+    const v3, -0xf5f5f6
 
     if-eqz v0, :cond_1
 
     .line 1477
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
 
-    const-string v3, "\u25a0  \u505c\u6b62"
+    const-string v4, "\u25a0  \u505c\u6b62"
 
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1478
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
-
-    const v3, -0x3323d9da
 
     invoke-direct {p0, v3, v2, v1}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
@@ -4565,26 +4553,24 @@
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
 
-    iget v3, p0, Lcom/termux/app/ux/UxClickOverlay;->mode:I
+    iget v4, p0, Lcom/termux/app/ux/UxClickOverlay;->mode:I
 
-    const/4 v4, 0x1
+    const/4 v5, 0x1
 
-    if-ne v3, v4, :cond_2
+    if-ne v4, v5, :cond_2
 
-    const-string v3, "\u25b6  \u64ad\u653e"
+    const-string v4, "\u25b6  \u64ad\u653e"
 
     goto :goto_0
 
     :cond_2
-    const-string v3, "\u25b6  \u5f00\u59cb"
+    const-string v4, "\u25b6  \u5f00\u59cb"
 
     :goto_0
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1482
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->runBtn:Landroid/widget/TextView;
-
-    const v3, -0x33c47d0a    # -4.9155032E7f
 
     invoke-direct {p0, v3, v2, v1}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
 
@@ -4618,7 +4604,7 @@
 
     if-nez v0, :cond_1
 
-    const/4 v0, 0x1
+    move v0, v1
 
     goto :goto_0
 
@@ -4650,12 +4636,12 @@
 .method private refreshUnitLabel()V
     .locals 2
 
-    .line 1814
+    .line 1815
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
     if-eqz v0, :cond_1
 
-    .line 1815
+    .line 1816
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->unitToggle:Landroid/widget/TextView;
 
     iget-boolean v1, p0, Lcom/termux/app/ux/UxClickOverlay;->unitIsMs:Z
@@ -4672,7 +4658,7 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1817
+    .line 1818
     :cond_1
     return-void
 .end method
@@ -4741,7 +4727,7 @@
 .method private releaseKeyboard()V
     .locals 5
 
-    .line 1714
+    .line 1715
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_3
@@ -4752,7 +4738,7 @@
 
     goto :goto_3
 
-    .line 1720
+    .line 1721
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
@@ -4766,35 +4752,35 @@
 
     if-nez v0, :cond_1
 
-    const/4 v0, 0x1
+    move v0, v1
 
     goto :goto_0
 
     :cond_1
-    const/4 v0, 0x0
+    move v0, v2
 
-    .line 1721
+    .line 1722
     :goto_0
     iput-boolean v2, p0, Lcom/termux/app/ux/UxClickOverlay;->editing:Z
 
-    .line 1722
+    .line 1723
     const/4 v2, 0x0
 
     iput-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->focusedField:Landroid/view/View;
 
-    .line 1723
+    .line 1724
     iput-boolean v1, p0, Lcom/termux/app/ux/UxClickOverlay;->swappingFocus:Z
 
-    .line 1725
+    .line 1726
     const-wide/16 v1, 0x12c
 
     if-eqz v0, :cond_2
 
-    .line 1726
+    .line 1727
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
-    .line 1727
+    .line 1728
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iget v4, v3, Landroid/view/WindowManager$LayoutParams;->flags:I
@@ -4803,28 +4789,28 @@
 
     iput v4, v3, Landroid/view/WindowManager$LayoutParams;->flags:I
 
-    .line 1728
+    .line 1729
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     const/4 v4, 0x2
 
     iput v4, v3, Landroid/view/WindowManager$LayoutParams;->softInputMode:I
 
-    .line 1729
+    .line 1730
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxClickOverlay;->removeWindow(Landroid/view/View;)V
 
-    .line 1730
+    .line 1731
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     invoke-direct {p0, v0, v3}, Lcom/termux/app/ux/UxClickOverlay;->addWindowChecked(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)Z
 
-    .line 1735
+    .line 1736
     :cond_2
     invoke-direct {p0}, Lcom/termux/app/ux/UxClickOverlay;->hideKeyboard()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1738
+    .line 1739
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->handler:Landroid/os/Handler;
 
     new-instance v3, Lcom/termux/app/ux/UxClickOverlay$22;
@@ -4834,14 +4820,14 @@
     :goto_1
     invoke-virtual {v0, v3, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1744
+    .line 1745
     goto :goto_2
 
-    .line 1736
+    .line 1737
     :catchall_0
     move-exception v0
 
-    .line 1738
+    .line 1739
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->handler:Landroid/os/Handler;
 
     new-instance v3, Lcom/termux/app/ux/UxClickOverlay$22;
@@ -4850,11 +4836,11 @@
 
     goto :goto_1
 
-    .line 1745
+    .line 1746
     :goto_2
     return-void
 
-    .line 1715
+    .line 1716
     :cond_3
     :goto_3
     return-void
@@ -4863,7 +4849,7 @@
 .method private removeWindow(Landroid/view/View;)V
     .locals 1
 
-    .line 1933
+    .line 1934
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
@@ -4877,22 +4863,22 @@
 
     if-eqz v0, :cond_0
 
-    .line 1934
+    .line 1935
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
     invoke-interface {v0, p1}, Landroid/view/WindowManager;->removeViewImmediate(Landroid/view/View;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1937
+    .line 1938
     :cond_0
     goto :goto_0
 
-    .line 1936
+    .line 1937
     :catchall_0
     move-exception p1
 
-    .line 1938
+    .line 1939
     :goto_0
     return-void
 .end method
@@ -4900,7 +4886,7 @@
 .method private requestKeyboard(Landroid/view/View;)V
     .locals 5
 
-    .line 1658
+    .line 1659
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_3
@@ -4911,57 +4897,57 @@
 
     goto :goto_1
 
-    .line 1661
+    .line 1662
     :cond_0
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay;->focusedField:Landroid/view/View;
 
-    .line 1662
+    .line 1663
     iget-boolean v0, p0, Lcom/termux/app/ux/UxClickOverlay;->editing:Z
 
     if-nez v0, :cond_2
 
-    .line 1663
+    .line 1664
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxClickOverlay;->editing:Z
 
-    .line 1664
+    .line 1665
     iput-boolean v0, p0, Lcom/termux/app/ux/UxClickOverlay;->swappingFocus:Z
 
-    .line 1666
+    .line 1667
     const-wide/16 v0, 0x384
 
     :try_start_0
     iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
-    .line 1667
+    .line 1668
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iget v3, v3, Landroid/view/WindowManager$LayoutParams;->flags:I
 
     and-int/lit8 v3, v3, -0x9
 
-    .line 1668
+    .line 1669
     const v4, -0x20001
 
     and-int/2addr v3, v4
 
-    .line 1669
+    .line 1670
     iget-object v4, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iput v3, v4, Landroid/view/WindowManager$LayoutParams;->flags:I
 
-    .line 1670
+    .line 1671
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     const/16 v4, 0x15
 
     iput v4, v3, Landroid/view/WindowManager$LayoutParams;->softInputMode:I
 
-    .line 1672
+    .line 1673
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxClickOverlay;->removeWindow(Landroid/view/View;)V
 
-    .line 1673
+    .line 1674
     iget-object v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     invoke-direct {p0, v2, v3}, Lcom/termux/app/ux/UxClickOverlay;->addWindowChecked(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)Z
@@ -4970,19 +4956,19 @@
 
     if-nez v2, :cond_1
 
-    .line 1674
+    .line 1675
     const-string p1, "\u83dc\u5355\u7a97\u53e3\u65e0\u6cd5\u91cd\u65b0\u6dfb\u52a0"
 
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay;->lastError:Ljava/lang/String;
 
-    .line 1675
+    .line 1676
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/termux/app/ux/UxClickOverlay;->editing:Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1681
+    .line 1682
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay;->handler:Landroid/os/Handler;
 
     new-instance v2, Lcom/termux/app/ux/UxClickOverlay$20;
@@ -4991,10 +4977,10 @@
 
     invoke-virtual {p1, v2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1676
+    .line 1677
     return-void
 
-    .line 1681
+    .line 1682
     :cond_1
     iget-object v2, p0, Lcom/termux/app/ux/UxClickOverlay;->handler:Landroid/os/Handler;
 
@@ -5004,10 +4990,10 @@
 
     invoke-virtual {v2, v3, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1687
+    .line 1688
     goto :goto_0
 
-    .line 1681
+    .line 1682
     :catchall_0
     move-exception p1
 
@@ -5019,10 +5005,10 @@
 
     invoke-virtual {v2, v3, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1687
+    .line 1688
     throw p1
 
-    .line 1691
+    .line 1692
     :cond_2
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->handler:Landroid/os/Handler;
@@ -5035,10 +5021,10 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1706
+    .line 1707
     return-void
 
-    .line 1659
+    .line 1660
     :cond_3
     :goto_1
     return-void
@@ -5047,15 +5033,15 @@
 .method private round(III)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 1893
+    .line 1894
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1894
+    .line 1895
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1895
+    .line 1896
     int-to-float p1, p2
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
@@ -5066,10 +5052,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1896
+    .line 1897
     if-eqz p3, :cond_0
 
-    .line 1897
+    .line 1898
     const/high16 p1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
@@ -5084,7 +5070,7 @@
 
     invoke-virtual {v0, p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1899
+    .line 1900
     :cond_0
     return-object v0
 .end method
@@ -5092,7 +5078,7 @@
 .method private safeUpdate(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
     .locals 1
 
-    .line 1942
+    .line 1943
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
@@ -5106,29 +5092,29 @@
 
     if-eqz v0, :cond_0
 
-    .line 1943
+    .line 1944
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
     invoke-interface {v0, p1, p2}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1947
+    .line 1948
     :cond_0
     goto :goto_0
 
-    .line 1945
+    .line 1946
     :catchall_0
     move-exception p1
 
-    .line 1946
+    .line 1947
     const-string p2, "UxMenuDrag"
 
     const-string v0, "updateViewLayout failed"
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1948
+    .line 1949
     :goto_0
     return-void
 .end method
@@ -5136,12 +5122,12 @@
 .method private saveMenuPosition()V
     .locals 3
 
-    .line 941
+    .line 940
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->host:Lcom/termux/app/ux/UxClickOverlay$Host;
 
     if-eqz v0, :cond_0
 
-    .line 942
+    .line 941
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->host:Lcom/termux/app/ux/UxClickOverlay$Host;
 
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
@@ -5150,7 +5136,7 @@
 
     invoke-interface {v0, v1, v2}, Lcom/termux/app/ux/UxClickOverlay$Host;->onMenuMoved(II)V
 
-    .line 944
+    .line 943
     :cond_0
     return-void
 .end method
@@ -5253,7 +5239,7 @@
     goto :goto_0
 
     :cond_0
-    const v0, -0x4c000001
+    const v0, -0x757576
 
     :goto_0
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
@@ -5272,12 +5258,12 @@
     .line 1425
     if-eqz p2, :cond_1
 
-    const p2, -0x33d18813    # -4.573586E7f
+    const p2, -0xf5f5f6
 
     goto :goto_1
 
     :cond_1
-    const/4 p2, 0x0
+    move p2, v1
 
     :goto_1
     const/16 v0, 0x8
@@ -5295,7 +5281,7 @@
 .method private toggleMenu()V
     .locals 5
 
-    .line 1022
+    .line 1021
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_2
@@ -5306,60 +5292,60 @@
 
     goto :goto_0
 
-    .line 1025
+    .line 1024
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 1026
+    .line 1025
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 1027
+    .line 1026
     const/4 v3, 0x1
 
     invoke-virtual {v0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 1028
+    .line 1027
     iget-boolean v4, p0, Lcom/termux/app/ux/UxClickOverlay;->menuExpanded:Z
 
     if-eqz v4, :cond_1
 
-    .line 1029
+    .line 1028
     invoke-direct {p0}, Lcom/termux/app/ux/UxClickOverlay;->collapseMenu()V
 
-    .line 1030
+    .line 1029
     return-void
 
-    .line 1032
+    .line 1031
     :cond_1
     iput-boolean v3, p0, Lcom/termux/app/ux/UxClickOverlay;->menuExpanded:Z
 
-    .line 1033
+    .line 1032
     invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1034
+    .line 1033
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1037
+    .line 1036
     iget v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
     iput v0, p0, Lcom/termux/app/ux/UxClickOverlay;->collapsedX:I
 
-    .line 1038
+    .line 1037
     iget v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
     iput v0, p0, Lcom/termux/app/ux/UxClickOverlay;->collapsedY:I
 
-    .line 1041
+    .line 1040
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     const/high16 v1, 0x43100000    # 144.0f
@@ -5370,48 +5356,48 @@
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->width:I
 
-    .line 1042
+    .line 1041
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     const/4 v1, -0x2
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->height:I
 
-    .line 1043
+    .line 1042
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     const v1, 0x800035
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
-    .line 1046
+    .line 1045
     invoke-direct {p0}, Lcom/termux/app/ux/UxClickOverlay;->clampMenu()V
 
-    .line 1047
+    .line 1046
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuPosX:I
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    .line 1048
+    .line 1047
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     iget v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuTopY:I
 
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    .line 1049
+    .line 1048
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay;->menu:Landroid/view/View;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay;->menuLp:Landroid/view/WindowManager$LayoutParams;
 
     invoke-direct {p0, v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->safeUpdate(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;)V
 
-    .line 1050
+    .line 1049
     return-void
 
-    .line 1023
+    .line 1022
     :cond_2
     :goto_0
     return-void
@@ -5907,12 +5893,12 @@
 
     if-eqz p1, :cond_1
 
-    const v1, -0x911849
+    const v1, -0x94cb
 
     goto :goto_1
 
     :cond_1
-    const v1, -0x4c000001
+    const v1, -0x757576
 
     :goto_1
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
@@ -6262,47 +6248,54 @@
     invoke-direct {v5}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     .line 1535
-    const v6, -0xde9e5df
+    const/4 v6, -0x1
 
     invoke-virtual {v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 1536
-    const/high16 v6, 0x41800000    # 16.0f
-
-    invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v7
-
-    int-to-float v7, v7
-
-    invoke-virtual {v5, v7}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    .line 1537
-    const/high16 v7, 0x3f800000    # 1.0f
+    const/high16 v7, 0x41800000    # 16.0f
 
     invoke-direct {v1, v7}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v7
+    move-result v8
 
-    const v8, 0x40ffffff    # 7.9999995f
+    int-to-float v8, v8
 
-    invoke-virtual {v5, v7, v8}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+    invoke-virtual {v5, v8}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 1537
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-direct {v1, v8}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v8
+
+    const v9, -0x1b1b19
+
+    invoke-virtual {v5, v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     .line 1538
     invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1539
-    invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    const/high16 v5, 0x40c00000    # 6.0f
+
+    invoke-direct {v1, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v5
 
-    const/high16 v7, 0x41600000    # 14.0f
+    int-to-float v5, v5
 
+    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setElevation(F)V
+
+    .line 1540
     invoke-direct {v1, v7}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v8
+    move-result v5
 
-    invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-direct {v1, v8}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v9
 
@@ -6310,428 +6303,422 @@
 
     move-result v10
 
-    invoke-virtual {v2, v5, v8, v9, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-direct {v1, v8}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    .line 1541
-    new-instance v5, Landroid/widget/TextView;
+    move-result v11
 
-    iget-object v8, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
-
-    invoke-direct {v5, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v2, v5, v9, v10, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 1542
-    const-string v8, "\u4fdd\u5b58\u914d\u7f6e"
-
-    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 1543
-    const/high16 v8, 0x41700000    # 15.0f
-
-    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 1544
-    const-string v8, "sans-serif-medium"
-
-    const/4 v9, 0x0
-
-    invoke-static {v8, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v10
-
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 1545
-    const v10, -0xd0b09
-
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 1546
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1548
     new-instance v5, Landroid/widget/TextView;
 
-    iget-object v11, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v9, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v11}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v5, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1549
-    const-string v11, "\u7ed9\u8fd9\u4e2a\u914d\u7f6e\u8d77\u4e2a\u540d\u5b57"
+    .line 1543
+    const-string v9, "\u4fdd\u5b58\u914d\u7f6e"
 
-    invoke-virtual {v5, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v5, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1550
-    const/high16 v11, 0x41380000    # 11.5f
+    .line 1544
+    const/high16 v9, 0x41700000    # 15.0f
 
-    invoke-virtual {v5, v11}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v5, v9}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1551
-    const v11, -0x73000001
+    .line 1545
+    const-string v9, "sans-serif-medium"
+
+    const/4 v10, 0x0
+
+    invoke-static {v9, v10}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v11
+
+    invoke-virtual {v5, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 1546
+    const v11, -0xf5f5f6
 
     invoke-virtual {v5, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1552
-    const/high16 v11, 0x40400000    # 3.0f
-
-    invoke-direct {v1, v11}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v11
-
-    const/high16 v12, 0x41100000    # 9.0f
-
-    invoke-direct {v1, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v13
-
-    invoke-virtual {v5, v9, v11, v9, v13}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 1553
+    .line 1547
     invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1555
-    new-instance v5, Landroid/widget/EditText;
+    .line 1549
+    new-instance v5, Landroid/widget/TextView;
 
-    iget-object v11, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v12, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v5, v11}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
+    invoke-direct {v5, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    iput-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+    .line 1550
+    const-string v12, "\u7ed9\u8fd9\u4e2a\u914d\u7f6e\u8d77\u4e2a\u540d\u5b57"
 
-    .line 1556
-    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+    invoke-virtual {v5, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v5, v4}, Landroid/widget/EditText;->setInputType(I)V
+    .line 1551
+    const/high16 v12, 0x41400000    # 12.0f
 
-    .line 1557
-    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+    invoke-virtual {v5, v12}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-virtual {v5, v7}, Landroid/widget/EditText;->setTextSize(F)V
+    .line 1552
+    const v13, -0x757576
 
-    .line 1558
-    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+    invoke-virtual {v5, v13}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {v5, v10}, Landroid/widget/EditText;->setTextColor(I)V
+    .line 1553
+    const/high16 v14, 0x40400000    # 3.0f
 
-    .line 1559
-    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    const v7, 0x66ffffff
-
-    invoke-virtual {v5, v7}, Landroid/widget/EditText;->setHintTextColor(I)V
-
-    .line 1560
-    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    invoke-virtual {v5, v4}, Landroid/widget/EditText;->setSingleLine(Z)V
-
-    .line 1561
-    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    const-string v5, "\u4f8b\u5982\uff1a\u7b7e\u5230\u6d41\u7a0b"
-
-    invoke-virtual {v4, v5}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
-
-    .line 1562
-    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    const v5, 0x1fffffff
-
-    const/16 v7, 0xa
-
-    invoke-direct {v1, v5, v7, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v10
-
-    invoke-virtual {v4, v10}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 1563
-    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    const/high16 v10, 0x41200000    # 10.0f
-
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v11
-
-    const/high16 v13, 0x41000000    # 8.0f
-
-    invoke-direct {v1, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v1, v14}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v14
 
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v10
-
-    invoke-direct {v1, v13}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v15
-
-    invoke-virtual {v4, v11, v14, v10, v15}, Landroid/widget/EditText;->setPadding(IIII)V
-
-    .line 1564
-    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    move-object/from16 v10, p1
-
-    invoke-virtual {v4, v10}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
-    .line 1565
-    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    invoke-virtual {v4, v10}, Landroid/widget/EditText;->setSelection(I)V
-
-    .line 1566
-    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1568
-    new-instance v4, Landroid/widget/LinearLayout;
-
-    iget-object v10, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
-
-    invoke-direct {v4, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 1569
-    invoke-virtual {v4, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 1570
-    const v10, 0x800005
-
-    invoke-virtual {v4, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 1571
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v11, -0x1
-
-    const/4 v14, -0x2
-
-    invoke-direct {v10, v11, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 1572
-    const/high16 v15, 0x41400000    # 12.0f
+    const/high16 v15, 0x41100000    # 9.0f
 
     invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v15
+    move-result v3
 
-    iput v15, v10, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v5, v10, v14, v10, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1573
-    invoke-virtual {v2, v4, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 1554
+    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1575
-    new-instance v10, Landroid/widget/TextView;
+    .line 1556
+    new-instance v3, Landroid/widget/EditText;
 
-    iget-object v15, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
 
-    invoke-direct {v10, v15}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, v5}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 1576
-    const-string v15, "\u53d6\u6d88"
+    iput-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    invoke-virtual {v10, v15}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 1557
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    .line 1577
-    const/high16 v15, 0x41500000    # 13.0f
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setInputType(I)V
 
-    invoke-virtual {v10, v15}, Landroid/widget/TextView;->setTextSize(F)V
+    .line 1558
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    .line 1578
-    const v3, -0x292115
+    invoke-virtual {v3, v8}, Landroid/widget/EditText;->setTextSize(F)V
 
-    invoke-virtual {v10, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 1559
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    .line 1579
-    const/16 v3, 0x11
+    invoke-virtual {v3, v11}, Landroid/widget/EditText;->setTextColor(I)V
 
-    invoke-virtual {v10, v3}, Landroid/widget/TextView;->setGravity(I)V
+    .line 1560
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    .line 1580
-    invoke-direct {v1, v5, v7, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+    invoke-virtual {v3, v13}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    move-result-object v5
+    .line 1561
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
-    invoke-virtual {v10, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 1581
-    invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    .line 1562
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+
+    const-string v4, "\u4f8b\u5982\uff1a\u7b7e\u5230\u6d41\u7a0b"
+
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
+
+    .line 1563
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+
+    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+
+    invoke-static {v4}, Lcom/termux/app/ux/UxTokens;->field(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 1564
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+
+    invoke-direct {v1, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v4
+
+    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v5
 
     invoke-direct {v1, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v13
+    move-result v8
 
-    invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v14
 
+    invoke-virtual {v3, v4, v5, v8, v14}, Landroid/widget/EditText;->setPadding(IIII)V
+
+    .line 1565
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+
+    move-object/from16 v4, p1
+
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1566
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/EditText;->setSelection(I)V
+
+    .line 1567
+    iget-object v3, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
+
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 1569
+    new-instance v3, Landroid/widget/LinearLayout;
+
+    iget-object v4, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+
+    invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 1570
+    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 1571
+    const v4, 0x800005
+
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 1572
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x2
+
+    invoke-direct {v4, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 1573
     invoke-direct {v1, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
-    move-result v6
+    move-result v8
 
-    invoke-virtual {v10, v5, v13, v14, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+    iput v8, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 1574
+    invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 1576
+    new-instance v4, Landroid/widget/TextView;
+
+    iget-object v8, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+
+    invoke-direct {v4, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 1577
+    const-string v8, "\u53d6\u6d88"
+
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 1578
+    const/high16 v8, 0x41500000    # 13.0f
+
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 1579
+    invoke-virtual {v4, v13}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 1580
+    const/16 v12, 0x11
+
+    invoke-virtual {v4, v12}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 1581
+    const v13, -0x111112
+
+    const/16 v14, 0xa
+
+    invoke-direct {v1, v13, v14, v10}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v13
+
+    invoke-virtual {v4, v13}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 1582
+    invoke-direct {v1, v7}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v13
+
+    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v5
+
+    invoke-direct {v1, v7}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v7
+
+    invoke-virtual {v4, v13, v5, v11, v7}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 1583
     new-instance v5, Lcom/termux/app/ux/UxClickOverlay$18;
 
     invoke-direct {v5, v1, v0}, Lcom/termux/app/ux/UxClickOverlay$18;-><init>(Lcom/termux/app/ux/UxClickOverlay;Lcom/termux/app/ux/UxClickOverlay$NameListener;)V
 
-    invoke-virtual {v10, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1589
-    invoke-virtual {v4, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1591
-    new-instance v5, Landroid/widget/TextView;
-
-    iget-object v6, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
-
-    invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    .line 1590
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1592
-    const-string v6, "\u4fdd\u5b58"
+    new-instance v4, Landroid/widget/TextView;
 
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    iget-object v5, v1, Lcom/termux/app/ux/UxClickOverlay;->ctx:Landroid/content/Context;
+
+    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1593
-    invoke-virtual {v5, v15}, Landroid/widget/TextView;->setTextSize(F)V
+    const-string v5, "\u4fdd\u5b58"
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 1594
-    invoke-static {v8, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setTextSize(F)V
 
     .line 1595
-    invoke-virtual {v5, v11}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-static {v9, v10}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 1596
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 1597
-    const v6, -0x33c47d0a    # -4.9155032E7f
-
-    invoke-direct {v1, v6, v7, v9}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v4, v12}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 1598
-    const/high16 v6, 0x41800000    # 16.0f
+    const v5, -0xf5f5f6
 
-    invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v1, v5, v14, v10}, Lcom/termux/app/ux/UxClickOverlay;->round(III)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 1599
+    const/high16 v5, 0x41800000    # 16.0f
+
+    invoke-direct {v1, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v7
 
-    invoke-direct {v1, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+    invoke-direct {v1, v5}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
+
+    move-result v5
+
+    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v8
+
+    invoke-virtual {v4, v6, v7, v5, v8}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 1600
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v6, -0x2
+
+    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 1601
+    const/high16 v6, 0x41000000    # 8.0f
 
     invoke-direct {v1, v6}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
 
     move-result v6
 
-    invoke-direct {v1, v12}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v9
-
-    invoke-virtual {v5, v7, v8, v6, v9}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 1599
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v7, -0x2
-
-    invoke-direct {v6, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 1600
-    const/high16 v7, 0x41000000    # 8.0f
-
-    invoke-direct {v1, v7}, Lcom/termux/app/ux/UxClickOverlay;->dp(F)I
-
-    move-result v7
-
-    iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 1601
-    invoke-virtual {v4, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1602
-    new-instance v4, Lcom/termux/app/ux/UxClickOverlay$19;
+    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {v4, v1, v0}, Lcom/termux/app/ux/UxClickOverlay$19;-><init>(Lcom/termux/app/ux/UxClickOverlay;Lcom/termux/app/ux/UxClickOverlay$NameListener;)V
+    .line 1603
+    new-instance v3, Lcom/termux/app/ux/UxClickOverlay$19;
 
-    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-direct {v3, v1, v0}, Lcom/termux/app/ux/UxClickOverlay$19;-><init>(Lcom/termux/app/ux/UxClickOverlay;Lcom/termux/app/ux/UxClickOverlay$NameListener;)V
 
-    .line 1611
-    new-instance v6, Landroid/view/WindowManager$LayoutParams;
+    invoke-virtual {v4, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 1612
+    new-instance v5, Landroid/view/WindowManager$LayoutParams;
 
     invoke-static {}, Lcom/termux/app/ux/UxClickOverlay;->overlayType()I
 
-    move-result v9
+    move-result v8
 
-    const/16 v10, 0x120
+    const/16 v9, 0x120
 
-    const/4 v11, -0x3
+    const/4 v10, -0x3
+
+    const/4 v6, -0x2
 
     const/4 v7, -0x2
 
-    const/4 v8, -0x2
-
-    invoke-direct/range {v6 .. v11}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
-
-    .line 1617
-    iput v3, v6, Landroid/view/WindowManager$LayoutParams;->gravity:I
+    invoke-direct/range {v5 .. v10}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
 
     .line 1618
+    iput v12, v5, Landroid/view/WindowManager$LayoutParams;->gravity:I
+
+    .line 1619
     const/4 v0, 0x5
 
-    iput v0, v6, Landroid/view/WindowManager$LayoutParams;->softInputMode:I
+    iput v0, v5, Landroid/view/WindowManager$LayoutParams;->softInputMode:I
 
-    .line 1620
+    .line 1621
     iput-object v2, v1, Lcom/termux/app/ux/UxClickOverlay;->nameWin:Landroid/view/View;
 
-    .line 1622
+    .line 1623
     :try_start_0
     iget-object v0, v1, Lcom/termux/app/ux/UxClickOverlay;->wm:Landroid/view/WindowManager;
 
-    invoke-interface {v0, v2, v6}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-interface {v0, v2, v5}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1623
+    .line 1624
     iget-object v0, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
 
-    .line 1624
+    .line 1625
     iget-object v0, v1, Lcom/termux/app/ux/UxClickOverlay;->nameInput:Landroid/widget/EditText;
 
     invoke-direct {v1, v0}, Lcom/termux/app/ux/UxClickOverlay;->raiseKeyboard(Landroid/view/View;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1627
+    .line 1628
     goto :goto_0
 
-    .line 1625
+    .line 1626
     :catchall_0
     move-exception v0
 
-    .line 1626
+    .line 1627
     const/4 v2, 0x0
 
     iput-object v2, v1, Lcom/termux/app/ux/UxClickOverlay;->nameWin:Landroid/view/View;
 
-    .line 1628
+    .line 1629
     :goto_0
     return-void
 .end method

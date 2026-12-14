@@ -204,18 +204,18 @@
 .method private static addLog(Ljava/lang/String;)V
     .locals 2
 
-    .line 283
+    .line 288
     sget-object v0, Lcom/termux/app/ux/FrpClient;->LOG:Ljava/util/LinkedList;
 
     monitor-enter v0
 
-    .line 284
+    .line 289
     :try_start_0
     sget-object v1, Lcom/termux/app/ux/FrpClient;->LOG:Ljava/util/LinkedList;
 
     invoke-virtual {v1, p0}, Ljava/util/LinkedList;->add(Ljava/lang/Object;)Z
 
-    .line 285
+    .line 290
     :goto_0
     sget-object p0, Lcom/termux/app/ux/FrpClient;->LOG:Ljava/util/LinkedList;
 
@@ -227,21 +227,21 @@
 
     if-le p0, v1, :cond_0
 
-    .line 286
+    .line 291
     sget-object p0, Lcom/termux/app/ux/FrpClient;->LOG:Ljava/util/LinkedList;
 
     invoke-virtual {p0}, Ljava/util/LinkedList;->removeFirst()Ljava/lang/Object;
 
     goto :goto_0
 
-    .line 288
+    .line 293
     :cond_0
     monitor-exit v0
 
-    .line 289
+    .line 294
     return-void
 
-    .line 288
+    .line 293
     :catchall_0
     move-exception p0
 
@@ -276,7 +276,7 @@
 .method private static binFile(Landroid/content/Context;)Ljava/io/File;
     .locals 2
 
-    .line 155
+    .line 160
     new-instance v0, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
@@ -293,17 +293,17 @@
 .method private static brief(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    .line 354
+    .line 359
     nop
 
-    .line 355
+    .line 360
     const-string v0, "] "
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v1
 
-    .line 356
+    .line 361
     if-lez v1, :cond_0
 
     add-int/lit8 v1, v1, 0x2
@@ -314,18 +314,18 @@
 
     if-ge v1, v2, :cond_0
 
-    .line 357
+    .line 362
     invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 359
+    .line 364
     :cond_0
     invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 360
+    .line 365
     if-lez v0, :cond_1
 
     add-int/lit8 v0, v0, 0x2
@@ -336,12 +336,12 @@
 
     if-ge v0, v1, :cond_1
 
-    .line 361
+    .line 366
     invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 363
+    .line 368
     :cond_1
     const-string v0, "\n"
 
@@ -355,7 +355,7 @@
 
     move-result-object p0
 
-    .line 364
+    .line 369
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -364,7 +364,7 @@
 
     if-le v0, v1, :cond_2
 
-    .line 365
+    .line 370
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -389,7 +389,7 @@
 
     move-result-object p0
 
-    .line 367
+    .line 372
     :cond_2
     return-object p0
 .end method
@@ -397,7 +397,7 @@
 .method public static detailText()Ljava/lang/String;
     .locals 1
 
-    .line 133
+    .line 138
     sget-object v0, Lcom/termux/app/ux/FrpClient;->detail:Ljava/lang/String;
 
     return-object v0
@@ -410,7 +410,7 @@
 
     monitor-enter v0
 
-    .line 159
+    .line 164
     :try_start_0
     invoke-static {p0}, Lcom/termux/app/ux/FrpClient;->binFile(Landroid/content/Context;)Ljava/io/File;
 
@@ -418,7 +418,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 161
+    .line 166
     :try_start_1
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
@@ -438,17 +438,17 @@
 
     if-lez v2, :cond_0
 
-    .line 162
+    .line 167
     invoke-virtual {v1, v3, v3}, Ljava/io/File;->setExecutable(ZZ)Z
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 163
+    .line 168
     monitor-exit v0
 
     return-object v1
 
-    .line 165
+    .line 170
     :cond_0
     :try_start_2
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
@@ -461,17 +461,17 @@
 
     move-result-object p0
 
-    .line 166
+    .line 171
     new-instance v2, Ljava/io/FileOutputStream;
 
     invoke-direct {v2, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 167
+    .line 172
     const/high16 v4, 0x10000
 
     new-array v4, v4, [B
 
-    .line 169
+    .line 174
     :goto_0
     invoke-virtual {p0, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -479,29 +479,29 @@
 
     if-lez v5, :cond_1
 
-    .line 170
+    .line 175
     const/4 v6, 0x0
 
     invoke-virtual {v2, v4, v6, v5}, Ljava/io/OutputStream;->write([BII)V
 
     goto :goto_0
 
-    .line 172
+    .line 177
     :cond_1
     invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
 
-    .line 173
+    .line 178
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    .line 174
+    .line 179
     invoke-virtual {v1, v3, v3}, Ljava/io/File;->setReadable(ZZ)Z
 
-    .line 175
+    .line 180
     invoke-virtual {v1, v3, v3}, Ljava/io/File;->setExecutable(ZZ)Z
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 177
+    .line 182
     :try_start_3
     invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
 
@@ -527,30 +527,30 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 179
+    .line 184
     goto :goto_1
 
-    .line 178
+    .line 183
     :catchall_0
     move-exception p0
 
-    .line 180
+    .line 185
     :goto_1
     monitor-exit v0
 
     return-object v1
 
-    .line 181
+    .line 186
     :catchall_1
     move-exception p0
 
-    .line 182
+    .line 187
     :try_start_4
     const-string v1, "\u89e3\u5305 frpc \u5931\u8d25"
 
     sput-object v1, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
 
-    .line 183
+    .line 188
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -559,14 +559,14 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 184
+    .line 189
     monitor-exit v0
 
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 158
+    .line 163
     :catchall_2
     move-exception p0
 
@@ -628,7 +628,7 @@
 .method public static isConnected()Z
     .locals 1
 
-    .line 125
+    .line 130
     sget-boolean v0, Lcom/termux/app/ux/FrpClient;->connected:Z
 
     return v0
@@ -650,6 +650,15 @@
     const/4 v0, 0x0
 
     :goto_0
+    return v0
+.end method
+
+.method public static isWanted()Z
+    .locals 1
+
+    .line 126
+    sget-boolean v0, Lcom/termux/app/ux/FrpClient;->wanted:Z
+
     return v0
 .end method
 
@@ -677,18 +686,18 @@
 .method public static logText()Ljava/lang/String;
     .locals 5
 
-    .line 137
+    .line 142
     sget-object v0, Lcom/termux/app/ux/FrpClient;->LOG:Ljava/util/LinkedList;
 
     monitor-enter v0
 
-    .line 138
+    .line 143
     :try_start_0
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 139
+    .line 144
     sget-object v2, Lcom/termux/app/ux/FrpClient;->LOG:Ljava/util/LinkedList;
 
     invoke-virtual {v2}, Ljava/util/LinkedList;->iterator()Ljava/util/Iterator;
@@ -708,7 +717,7 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 140
+    .line 145
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -717,10 +726,10 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 141
+    .line 146
     goto :goto_0
 
-    .line 142
+    .line 147
     :cond_0
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -730,7 +739,7 @@
 
     return-object v1
 
-    .line 143
+    .line 148
     :catchall_0
     move-exception v1
 
@@ -806,7 +815,7 @@
 .method public static publicUrl()Ljava/lang/String;
     .locals 2
 
-    .line 148
+    .line 153
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->localPort()I
 
     move-result v0
@@ -822,7 +831,7 @@
     :cond_0
     const-string v0, "http://"
 
-    .line 149
+    .line 154
     :goto_0
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -864,7 +873,7 @@
 .method private static readLoop(Ljava/lang/Process;)V
     .locals 2
 
-    .line 292
+    .line 297
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/termux/app/ux/FrpClient$1;
@@ -875,15 +884,15 @@
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 317
+    .line 322
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 318
+    .line 323
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 319
+    .line 324
     return-void
 .end method
 
@@ -915,7 +924,7 @@
 
     const-wide v3, 0x40d3880000000000L    # 20000.0
 
-    mul-double v0, v0, v3
+    mul-double/2addr v0, v3
 
     double-to-int v0, v0
 
@@ -956,7 +965,7 @@
 
     const-wide v2, 0x40d3880000000000L    # 20000.0
 
-    mul-double v0, v0, v2
+    mul-double/2addr v0, v2
 
     double-to-int p7, v0
 
@@ -1095,35 +1104,35 @@
 
     monitor-enter v0
 
-    .line 217
+    .line 222
     :try_start_0
     invoke-static {p0}, Lcom/termux/app/ux/FrpClient;->init(Landroid/content/Context;)V
 
-    .line 218
+    .line 223
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/termux/app/ux/FrpClient;->wanted:Z
 
-    .line 219
+    .line 224
     sget-object v2, Lcom/termux/app/ux/FrpClient;->proc:Ljava/lang/Process;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
     if-eqz v2, :cond_0
 
-    .line 220
+    .line 225
     monitor-exit v0
 
     return v1
 
-    .line 222
+    .line 227
     :cond_0
     :try_start_1
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->host()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 223
+    .line 228
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -1132,32 +1141,12 @@
 
     if-eqz v3, :cond_1
 
-    .line 224
+    .line 229
     const-string p0, "\u8bf7\u5148\u586b\u5199\u670d\u52a1\u5668\u5730\u5740"
 
     sput-object p0, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_2
-
-    .line 225
-    monitor-exit v0
-
-    return v4
-
-    .line 227
-    :cond_1
-    :try_start_2
-    invoke-static {p0}, Lcom/termux/app/ux/FrpClient;->ensureBinary(Landroid/content/Context;)Ljava/io/File;
-
-    move-result-object v3
-
-    .line 228
-    if-nez v3, :cond_2
-
-    .line 229
-    sput-boolean v4, Lcom/termux/app/ux/FrpClient;->wanted:Z
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
     .line 230
     monitor-exit v0
@@ -1165,6 +1154,26 @@
     return v4
 
     .line 232
+    :cond_1
+    :try_start_2
+    invoke-static {p0}, Lcom/termux/app/ux/FrpClient;->ensureBinary(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v3
+
+    .line 233
+    if-nez v3, :cond_2
+
+    .line 234
+    sput-boolean v4, Lcom/termux/app/ux/FrpClient;->wanted:Z
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    .line 235
+    monitor-exit v0
+
+    return v4
+
+    .line 237
     :cond_2
     :try_start_3
     new-instance v5, Ljava/io/File;
@@ -1179,16 +1188,16 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
-    .line 234
+    .line 239
     :try_start_4
     invoke-static {p0, v5}, Lcom/termux/app/ux/FrpClient;->writeConfig(Landroid/content/Context;Ljava/io/File;)V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_1
 
-    .line 240
+    .line 245
     nop
 
-    .line 242
+    .line 247
     :try_start_5
     new-instance v6, Ljava/lang/ProcessBuilder;
 
@@ -1208,17 +1217,17 @@
 
     invoke-direct {v6, v3}, Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V
 
-    .line 243
+    .line 248
     invoke-virtual {v6, v1}, Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;
 
-    .line 244
+    .line 249
     invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
     move-result-object v3
 
     invoke-virtual {v6, v3}, Ljava/lang/ProcessBuilder;->directory(Ljava/io/File;)Ljava/lang/ProcessBuilder;
 
-    .line 245
+    .line 250
     invoke-virtual {v6}, Ljava/lang/ProcessBuilder;->environment()Ljava/util/Map;
 
     move-result-object v3
@@ -1235,28 +1244,28 @@
 
     invoke-interface {v3, v5, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 246
+    .line 251
     invoke-virtual {v6}, Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;
 
     move-result-object v3
 
-    .line 247
+    .line 252
     sput-object v3, Lcom/termux/app/ux/FrpClient;->proc:Ljava/lang/Process;
 
-    .line 248
+    .line 253
     sput-boolean v4, Lcom/termux/app/ux/FrpClient;->connected:Z
 
-    .line 249
+    .line 254
     const-string v5, "\u8fde\u63a5\u4e2d\u2026"
 
     sput-object v5, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
 
-    .line 250
+    .line 255
     const-string v5, ""
 
     sput-object v5, Lcom/termux/app/ux/FrpClient;->detail:Ljava/lang/String;
 
-    .line 251
+    .line 256
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->localPort()I
 
     move-result v5
@@ -1265,42 +1274,42 @@
 
     if-ne v5, v6, :cond_3
 
-    .line 252
+    .line 257
     invoke-static {v2}, Lcom/termux/app/ux/FtpServer;->setPasvHost(Ljava/lang/String;)V
 
-    .line 254
+    .line 259
     :cond_3
     invoke-static {v3}, Lcom/termux/app/ux/FrpClient;->readLoop(Ljava/lang/Process;)V
 
-    .line 255
+    .line 260
     invoke-static {v3, p0}, Lcom/termux/app/ux/FrpClient;->watch(Ljava/lang/Process;Landroid/content/Context;)V
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_0
 
-    .line 256
+    .line 261
     monitor-exit v0
 
     return v1
 
-    .line 257
+    .line 262
     :catchall_0
     move-exception p0
 
-    .line 258
+    .line 263
     const/4 v1, 0x0
 
     :try_start_6
     sput-object v1, Lcom/termux/app/ux/FrpClient;->proc:Ljava/lang/Process;
 
-    .line 259
+    .line 264
     sput-boolean v4, Lcom/termux/app/ux/FrpClient;->wanted:Z
 
-    .line 260
+    .line 265
     const-string v1, "\u542f\u52a8\u5931\u8d25"
 
     sput-object v1, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
 
-    .line 261
+    .line 266
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -1309,39 +1318,39 @@
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_2
 
-    .line 262
+    .line 267
     monitor-exit v0
 
     return v4
 
-    .line 235
+    .line 240
     :catchall_1
     move-exception p0
 
-    .line 236
+    .line 241
     :try_start_7
     const-string v1, "\u5199\u5165\u914d\u7f6e\u5931\u8d25"
 
     sput-object v1, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
 
-    .line 237
+    .line 242
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     sput-object p0, Lcom/termux/app/ux/FrpClient;->detail:Ljava/lang/String;
 
-    .line 238
+    .line 243
     sput-boolean v4, Lcom/termux/app/ux/FrpClient;->wanted:Z
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_2
 
-    .line 239
+    .line 244
     monitor-exit v0
 
     return v4
 
-    .line 216
+    .line 221
     :catchall_2
     move-exception p0
 
@@ -1356,7 +1365,7 @@
 .method public static statusText()Ljava/lang/String;
     .locals 1
 
-    .line 129
+    .line 134
     sget-object v0, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
 
     return-object v0
@@ -1369,42 +1378,42 @@
 
     monitor-enter v0
 
-    .line 267
+    .line 272
     const/4 v1, 0x0
 
     :try_start_0
     sput-boolean v1, Lcom/termux/app/ux/FrpClient;->wanted:Z
 
-    .line 268
+    .line 273
     sput-boolean v1, Lcom/termux/app/ux/FrpClient;->connected:Z
 
-    .line 269
+    .line 274
     sget-object v1, Lcom/termux/app/ux/FrpClient;->proc:Ljava/lang/Process;
 
-    .line 270
+    .line 275
     const/4 v2, 0x0
 
     sput-object v2, Lcom/termux/app/ux/FrpClient;->proc:Ljava/lang/Process;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 271
+    .line 276
     if-eqz v1, :cond_0
 
-    .line 273
+    .line 278
     :try_start_1
     invoke-virtual {v1}, Ljava/lang/Process;->destroy()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 275
+    .line 280
     goto :goto_0
 
-    .line 274
+    .line 279
     :catchall_0
     move-exception v1
 
-    .line 277
+    .line 282
     :cond_0
     :goto_0
     :try_start_2
@@ -1412,22 +1421,22 @@
 
     sput-object v1, Lcom/termux/app/ux/FrpClient;->status:Ljava/lang/String;
 
-    .line 278
+    .line 283
     const-string v1, ""
 
     sput-object v1, Lcom/termux/app/ux/FrpClient;->detail:Ljava/lang/String;
 
-    .line 279
+    .line 284
     invoke-static {v2}, Lcom/termux/app/ux/FtpServer;->setPasvHost(Ljava/lang/String;)V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 280
+    .line 285
     monitor-exit v0
 
     return-void
 
-    .line 266
+    .line 271
     :catchall_1
     move-exception v1
 
@@ -1488,7 +1497,7 @@
 .method private static watch(Ljava/lang/Process;Landroid/content/Context;)V
     .locals 2
 
-    .line 323
+    .line 328
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/termux/app/ux/FrpClient$2;
@@ -1499,15 +1508,15 @@
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 349
+    .line 354
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 350
+    .line 355
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 351
+    .line 356
     return-void
 .end method
 
@@ -1519,12 +1528,12 @@
         }
     .end annotation
 
-    .line 191
+    .line 196
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 192
+    .line 197
     const-string v0, "serverAddr = \""
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1543,7 +1552,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 193
+    .line 198
     const-string v0, "serverPort = "
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1562,12 +1571,12 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 194
+    .line 199
     const-string v0, "auth.method = \"token\"\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 195
+    .line 200
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->token()Ljava/lang/String;
 
     move-result-object v0
@@ -1578,7 +1587,7 @@
 
     if-nez v0, :cond_0
 
-    .line 196
+    .line 201
     const-string v0, "auth.token = \""
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1595,7 +1604,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 198
+    .line 203
     :cond_0
     invoke-static {}, Lcom/termux/app/ux/FrpClient;->user()Ljava/lang/String;
 
@@ -1607,7 +1616,7 @@
 
     if-nez v0, :cond_1
 
-    .line 199
+    .line 204
     const-string v0, "user = \""
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1624,28 +1633,28 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 201
+    .line 206
     :cond_1
     const-string v0, "loginFailExit = false\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 202
+    .line 207
     const-string v0, "log.level = \"info\"\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 203
+    .line 208
     const-string v0, "transport.tls.enable = false\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 204
+    .line 209
     const-string v0, "[[proxies]]\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 205
+    .line 210
     const-string v0, "name = \"tg-"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1672,17 +1681,17 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 206
+    .line 211
     const-string v0, "type = \"tcp\"\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 207
+    .line 212
     const-string v0, "localIP = \"127.0.0.1\"\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 208
+    .line 213
     const-string v0, "localPort = "
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1699,7 +1708,7 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 209
+    .line 214
     const-string v0, "remotePort = "
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1716,12 +1725,12 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 210
+    .line 215
     new-instance v0, Ljava/io/FileOutputStream;
 
     invoke-direct {v0, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 211
+    .line 216
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
@@ -1734,12 +1743,12 @@
 
     invoke-virtual {v0, p0}, Ljava/io/OutputStream;->write([B)V
 
-    .line 212
+    .line 217
     invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
 
-    .line 213
+    .line 218
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
 
-    .line 214
+    .line 219
     return-void
 .end method

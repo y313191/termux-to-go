@@ -196,9 +196,9 @@ public class UxDrawerHandle extends View {
     private void resolveTheme() {
         final boolean dark = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        final int surface = themeColor("uxSurface", dark ? 0xFF171A1F : 0xFFFFFFFF);
-        final int divider = themeColor("uxDivider", dark ? 0xFF262B33 : 0xFFE6E8EC);
-        final int ink = themeColor("uxTextSecondary", dark ? 0xFF98A2B3 : 0xFF6B7280);
+        final int surface = themeColor("uxSurface", UxTokens.SURFACE);
+        final int divider = themeColor("uxDivider", UxTokens.BORDER);
+        final int ink = themeColor("uxTextSecondary", UxTokens.MUTED);
         fill.setColor(withAlpha(surface, 0xF2));
         stroke.setColor(divider);
         glyph.setColor(ink);

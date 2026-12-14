@@ -44,7 +44,7 @@
         }
     .end annotation
 
-    .line 924
+    .line 955
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput-object p2, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$preset:[I
@@ -71,7 +71,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 4
 
-    .line 926
+    .line 957
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$preset:[I
 
     iget v0, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$idx:I
@@ -80,15 +80,15 @@
 
     aput v0, p1, v1
 
-    .line 927
-    const/4 p1, 0x0
+    .line 958
+    move p1, v1
 
     :goto_0
     const/4 v0, 0x3
 
     if-ge p1, v0, :cond_1
 
-    .line 928
+    .line 959
     iget-object v0, p0, Lcom/termux/app/ux/ServicePanelView$14;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iget-object v2, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$chips:[Landroid/widget/TextView;
@@ -106,23 +106,23 @@
     goto :goto_1
 
     :cond_0
-    const/4 v3, 0x0
+    move v3, v1
 
     :goto_1
-    invoke-static {v0, v2, v3}, Lcom/termux/app/ux/ServicePanelView;->access$2000(Lcom/termux/app/ux/ServicePanelView;Landroid/widget/TextView;Z)V
+    invoke-static {v0, v2, v3}, Lcom/termux/app/ux/ServicePanelView;->access$2100(Lcom/termux/app/ux/ServicePanelView;Landroid/widget/TextView;Z)V
 
-    .line 927
+    .line 958
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_0
 
-    .line 930
+    .line 961
     :cond_1
     iget p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$idx:I
 
     if-eqz p1, :cond_2
 
-    .line 931
+    .line 962
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$eHost:Landroid/widget/EditText;
 
     sget-object v0, Lcom/termux/app/ux/FrpClient;->PRESET_HOST:[Ljava/lang/String;
@@ -133,14 +133,14 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 932
+    .line 963
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$ePort:Landroid/widget/EditText;
 
     const-string v0, "7000"
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 933
+    .line 964
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$eToken:Landroid/widget/EditText;
 
     sget-object v0, Lcom/termux/app/ux/FrpClient;->PRESET_TOKEN:[Ljava/lang/String;
@@ -151,14 +151,14 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 934
+    .line 965
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$14;->val$eUser:Landroid/widget/EditText;
 
     const-string v0, ""
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 936
+    .line 967
     :cond_2
     return-void
 .end method

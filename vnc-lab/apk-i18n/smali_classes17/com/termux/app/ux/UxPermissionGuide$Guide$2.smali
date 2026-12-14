@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxPermissionGuide$Guide;)V
     .locals 0
 
-    .line 379
+    .line 375
     iput-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$2;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 381
+    .line 377
     iget-object p1, p0, Lcom/termux/app/ux/UxPermissionGuide$Guide$2;->this$0:Lcom/termux/app/ux/UxPermissionGuide$Guide;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxPermissionGuide$Guide;->access$400(Lcom/termux/app/ux/UxPermissionGuide$Guide;)V
 
-    .line 382
+    .line 378
     return-void
 .end method

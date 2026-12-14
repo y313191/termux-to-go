@@ -26,6 +26,7 @@ import java.util.LinkedList;
 public final class BoreTunnel {
 
     public static final String RELAY = "bore.pub";
+    public static final int RELAY_PORT = 7835;
 
     private static final String PREFS = "bore";
     private static final int LOG_MAX = 80;
@@ -37,6 +38,11 @@ public final class BoreTunnel {
     private static volatile int publicPort;
     private static volatile String status = "未运行";
     private static volatile String detail = "";
+    /** Relay IP resolved for the current attempt, shown in the failure hint. */
+    private static volatile String relayIp = "";
+    /** True once an attempt failed; stays set until a tunnel actually comes up. */
+    private static volatile boolean failed;
+    private static volatile int failCount;
 
     private BoreTunnel() {
     }
@@ -93,6 +99,11 @@ public final class BoreTunnel {
         return proc != null;
     }
 
+    /** True while the user wants the tunnel up, including between retries. */
+    public static boolean isWanted() {
+        return wanted;
+    }
+
     public static boolean isConnected() {
         return publicPort > 0;
     }
@@ -103,6 +114,15 @@ public final class BoreTunnel {
 
     public static String statusText() {
         return status;
+    }
+
+    /** True when the last attempt failed and the tunnel is not up. */
+    public static boolean isFailed() {
+        return failed && publicPort <= 0;
+    }
+
+    public static int failCount() {
+        return failCount;
     }
 
     public static String detailText() {
@@ -178,9 +198,18 @@ public final class BoreTunnel {
 
     // ---------------------------------------------------------------- process
 
+    /** User-initiated start: record the intent, then launch the client. */
     public static synchronized boolean start(Context c) {
-        init(c);
         wanted = true;
+        return startInternal(c);
+    }
+
+    /**
+     * Launch without touching {@link #wanted}, so a retry that races with
+     * {@link #stop()} cannot revive a tunnel the user just switched off.
+     */
+    private static synchronized boolean startInternal(Context c) {
+        init(c);
         if (proc != null) {
             return true;
         }
@@ -192,9 +221,13 @@ public final class BoreTunnel {
         String ip = relayIpv4();
         if (ip.isEmpty()) {
             status = "解析 bore.pub 失败";
+            failed = true;
+            failCount++;
+            detail = "域名 bore.pub 解析不到 IPv4，可能是 DNS 或网络问题";
             wanted = false;
             return false;
         }
+        relayIp = ip;
         try {
             java.util.List<String> cmd = new java.util.ArrayList<String>();
             cmd.add(bin.getAbsolutePath());
@@ -214,8 +247,7 @@ public final class BoreTunnel {
             Process np = pb.start();
             proc = np;
             publicPort = 0;
-            status = "连接中…";
-            detail = "";
+            status = failed ? "连接失败，重试中…" : "连接中…";
             readLoop(np);
             watch(np, c);
             return true;
@@ -231,6 +263,8 @@ public final class BoreTunnel {
     public static synchronized void stop() {
         wanted = false;
         publicPort = 0;
+        failed = false;
+        failCount = 0;
         Process p = proc;
         proc = null;
         if (p != null) {
@@ -267,6 +301,8 @@ public final class BoreTunnel {
                                     publicPort = Integer.parseInt(line.substring(i + 1).trim());
                                     status = "已连接";
                                     detail = "";
+                                    failed = false;
+                                    failCount = 0;
                                     saveWantedPort(publicPort);
                                 } catch (Throwable ignored) {
                                 }
@@ -289,8 +325,8 @@ public final class BoreTunnel {
                             return;
                         } else if (line.contains("connected to server")) {
                             status = "已连接中继，申请端口…";
-                        } else if (line.contains("Error")) {
-                            detail = brief(line);
+                        } else if (line.contains("Error") || line.contains("error")) {
+                            handleFailure(line);
                         }
                     }
                 } catch (Throwable ignored) {
@@ -317,19 +353,55 @@ public final class BoreTunnel {
                 if (!wanted) {
                     return;
                 }
-                status = "已断开，重连中…";
+                status = failed ? "连接失败，自动重试中…" : "已断开，重连中…";
                 try {
                     Thread.sleep(3000);
                 } catch (InterruptedException e) {
                     return;
                 }
-                if (wanted && proc == null) {
-                    start(c);
+                if (wanted) {
+                    synchronized (BoreTunnel.class) {
+                        if (wanted && proc == null) {
+                            startInternal(c);
+                        }
+                    }
                 }
             }
         }, "bore-watch");
         t.setDaemon(true);
         t.start();
+    }
+
+    /**
+     * A failed attempt is far more common than a real success here: the public
+     * relay has no SLA, so the status line must say plainly that the node is
+     * unreachable instead of leaving a raw "Error: ..." line behind.
+     */
+    private static void handleFailure(String line) {
+        String hint = failHint(line);
+        if (!detail.equals(hint)) {
+            failCount++;
+        }
+        failed = true;
+        status = "连接失败";
+        detail = hint;
+    }
+
+    private static String failHint(String line) {
+        String s = line.trim();
+        boolean netError = s.contains("could not connect")
+                || s.contains("Connection refused")
+                || s.contains("connection refused")
+                || s.contains("timed out")
+                || s.contains("unreachable")
+                || s.contains("os error 110")   // ETIMEDOUT
+                || s.contains("os error 111")   // ECONNREFUSED
+                || s.contains("os error 101");  // ENETUNREACH
+        if (netError) {
+            String host = relayIp.isEmpty() ? RELAY : relayIp;
+            return "连不上 bore.pub（" + host + ":" + RELAY_PORT + "），免费节点可能已失效";
+        }
+        return brief(s);
     }
 
     private static String brief(String line) {

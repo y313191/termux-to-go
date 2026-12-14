@@ -29,48 +29,42 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .locals 3
 
     .line 41
-    const/4 v0, 0x2
+    const-string v0, "lib/libpixman-1.so"
 
-    new-array v0, v0, [[Ljava/lang/String;
+    const-string v1, "libpixman"
 
-    const-string v1, "lib/libpixman-1.so"
+    filled-new-array {v0, v1}, [Ljava/lang/String;
 
-    const-string v2, "libpixman"
+    move-result-object v0
+
+    const-string v1, "lib/libacl.so"
+
+    const-string v2, "libacl"
 
     filled-new-array {v1, v2}, [Ljava/lang/String;
 
     move-result-object v1
 
-    const/4 v2, 0x0
+    filled-new-array {v0, v1}, [[Ljava/lang/String;
 
-    aput-object v1, v0, v2
-
-    const-string v1, "lib/libacl.so"
-
-    const-string v3, "libacl"
-
-    filled-new-array {v1, v3}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    const/4 v3, 0x1
-
-    aput-object v1, v0, v3
+    move-result-object v0
 
     sput-object v0, Lcom/termux/app/ux/UxDepSetup;->NEEDED:[[Ljava/lang/String;
 
     .line 49
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    invoke-direct {v0, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
 
     sput-object v0, Lcom/termux/app/ux/UxDepSetup;->sRunning:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     .line 50
-    sput-boolean v2, Lcom/termux/app/ux/UxDepSetup;->sOk:Z
+    sput-boolean v1, Lcom/termux/app/ux/UxDepSetup;->sOk:Z
 
     return-void
 .end method
@@ -104,7 +98,7 @@
 .end method
 
 .method private static appendLog(Ljava/lang/String;)V
-    .locals 6
+    .locals 5
 
     .line 212
     :try_start_0
@@ -127,9 +121,9 @@
 
     const-wide/32 v3, 0x40000
 
-    cmp-long v5, v1, v3
+    cmp-long v1, v1, v3
 
-    if-lez v5, :cond_0
+    if-lez v1, :cond_0
 
     .line 215
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
@@ -383,7 +377,7 @@
     .line 175
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
     sget-object v3, Lcom/termux/app/ux/UxDepSetup;->NEEDED:[[Ljava/lang/String;
@@ -451,7 +445,7 @@
     .line 160
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
     sget-object v3, Lcom/termux/app/ux/UxDepSetup;->NEEDED:[[Ljava/lang/String;

@@ -17,9 +17,9 @@ import android.view.View;
  */
 public class UxOpenCodeIcon extends View {
 
-    private static final int COLOR_BG = 0xFF131010;
-    private static final int COLOR_INNER = 0xFF5A5858;
-    private static final int COLOR_FRAME = 0xFFFFFFFF;
+    private static final int COLOR_BG = UxTokens.INK;
+    private static final int COLOR_INNER = UxTokens.MUTED;
+    private static final int COLOR_FRAME = UxTokens.ON_INK;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path clip = new Path();

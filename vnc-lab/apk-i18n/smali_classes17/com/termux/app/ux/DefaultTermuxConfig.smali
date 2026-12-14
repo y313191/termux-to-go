@@ -426,7 +426,7 @@
 .end method
 
 .method public static installIfNeeded(Landroid/content/Context;)V
-    .locals 10
+    .locals 9
 
     .line 34
     if-nez p0, :cond_0
@@ -552,7 +552,7 @@
 
     const/4 v2, 0x1
 
-    const/4 v3, 0x0
+    move v3, v0
 
     :goto_1
     sget-object v4, Lcom/termux/app/ux/DefaultTermuxConfig;->FILES:[Ljava/lang/String;
@@ -583,9 +583,9 @@
 
     const-wide/16 v7, 0x0
 
-    cmp-long v9, v5, v7
+    cmp-long v5, v5, v7
 
-    if-lez v9, :cond_6
+    if-lez v5, :cond_6
 
     .line 61
     goto :goto_2
@@ -670,7 +670,7 @@
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/DefaultTermuxConfig;->log(Landroid/content/Context;Ljava/lang/String;)V
 
-    const/4 v2, 0x0
+    move v2, v0
 
     .line 58
     :goto_2
@@ -718,7 +718,7 @@
 .end method
 
 .method public static installed(Landroid/content/Context;)Z
-    .locals 7
+    .locals 6
 
     .line 114
     const/4 v0, 0x0
@@ -743,7 +743,7 @@
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     .line 119
-    const/4 p0, 0x0
+    move p0, v0
 
     :goto_0
     sget-object v2, Lcom/termux/app/ux/DefaultTermuxConfig;->FILES:[Ljava/lang/String;
@@ -776,9 +776,9 @@
 
     const-wide/16 v4, 0x0
 
-    cmp-long v6, v2, v4
+    cmp-long v2, v2, v4
 
-    if-gtz v6, :cond_1
+    if-gtz v2, :cond_1
 
     goto :goto_1
 
@@ -945,7 +945,7 @@
     :cond_2
     const/4 v1, 0x1
 
-    const/4 v3, 0x0
+    move v3, v0
 
     :goto_0
     sget-object v4, Lcom/termux/app/ux/DefaultTermuxConfig;->FILES:[Ljava/lang/String;
@@ -994,7 +994,7 @@
     if-nez v4, :cond_3
 
     .line 102
-    const/4 v1, 0x0
+    move v1, v0
 
     .line 100
     :cond_3

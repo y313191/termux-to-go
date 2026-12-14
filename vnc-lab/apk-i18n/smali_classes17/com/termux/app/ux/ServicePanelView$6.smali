@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 434
+    .line 438
     iput-object p1, p0, Lcom/termux/app/ux/ServicePanelView$6;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iput p2, p0, Lcom/termux/app/ux/ServicePanelView$6;->val$svc:I
@@ -59,7 +59,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 436
+    .line 440
     iget-object p1, p0, Lcom/termux/app/ux/ServicePanelView$6;->this$0:Lcom/termux/app/ux/ServicePanelView;
 
     iget v0, p0, Lcom/termux/app/ux/ServicePanelView$6;->val$svc:I
@@ -74,6 +74,6 @@
 
     invoke-static {p1, v0, v1, v2}, Lcom/termux/app/ux/ServicePanelView;->access$600(Lcom/termux/app/ux/ServicePanelView;II[Landroid/widget/TextView;)V
 
-    .line 437
+    .line 441
     return-void
 .end method

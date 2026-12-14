@@ -784,7 +784,7 @@
 .end method
 
 .method private static pollOnce()V
-    .locals 6
+    .locals 5
 
     .line 311
     invoke-static {}, Lcom/termux/app/ux/YuanbaoAskPanel;->appCtxDebug()Landroid/content/Context;
@@ -850,9 +850,9 @@
 
     sget-wide v3, Lcom/termux/app/ux/YuanbaoAskPanel;->sDeadline:J
 
-    cmp-long v5, v1, v3
+    cmp-long v1, v1, v3
 
-    if-lez v5, :cond_3
+    if-lez v1, :cond_3
 
     .line 315
     const-string v1, "timeout before page ready"
@@ -1885,7 +1885,7 @@
 .end method
 
 .method private static writeTerm(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 13
+    .locals 10
 
     .line 505
     :try_start_0
@@ -1976,58 +1976,58 @@
 
     array-length v4, v2
 
-    const/4 v5, 0x0
+    move v5, v3
 
     :goto_0
-    const/4 v6, 0x2
+    if-ge v5, v4, :cond_5
 
-    const/4 v7, 0x3
+    aget-object v6, v2, v5
+
+    .line 525
+    invoke-virtual {v6}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
+
+    move-result-object v7
+
+    .line 526
+    invoke-virtual {v6}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
+
+    move-result-object v8
+
+    const-string v9, "write"
+
+    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_4
+
+    array-length v8, v7
+
+    const/4 v9, 0x3
+
+    if-ne v8, v9, :cond_4
+
+    aget-object v8, v7, v3
+
+    const-class v9, [B
+
+    if-ne v8, v9, :cond_4
 
     const/4 v8, 0x1
 
-    if-ge v5, v4, :cond_5
+    aget-object v8, v7, v8
 
-    aget-object v9, v2, v5
+    sget-object v9, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    .line 525
-    invoke-virtual {v9}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
+    if-ne v8, v9, :cond_4
 
-    move-result-object v10
+    const/4 v8, 0x2
 
-    .line 526
-    invoke-virtual {v9}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
+    aget-object v7, v7, v8
 
-    move-result-object v11
+    sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    const-string v12, "write"
-
-    invoke-virtual {v11, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_4
-
-    array-length v11, v10
-
-    if-ne v11, v7, :cond_4
-
-    aget-object v11, v10, v3
-
-    const-class v12, [B
-
-    if-ne v11, v12, :cond_4
-
-    aget-object v11, v10, v8
-
-    sget-object v12, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    if-ne v11, v12, :cond_4
-
-    aget-object v10, v10, v6
-
-    sget-object v11, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    if-ne v10, v11, :cond_4
+    if-ne v7, v8, :cond_4
 
     .line 528
     nop
@@ -2042,11 +2042,11 @@
     goto :goto_0
 
     :cond_5
-    const/4 v9, 0x0
+    const/4 v6, 0x0
 
     .line 532
     :goto_1
-    if-nez v9, :cond_6
+    if-nez v6, :cond_6
 
     .line 533
     const-string p1, "writeTerm: no write(byte[],int,int) method"
@@ -2075,15 +2075,11 @@
 
     move-result-object v2
 
-    new-array v4, v7, [Ljava/lang/Object;
+    filled-new-array {p1, v0, v2}, [Ljava/lang/Object;
 
-    aput-object p1, v4, v3
+    move-result-object p1
 
-    aput-object v0, v4, v8
-
-    aput-object v2, v4, v6
-
-    invoke-virtual {v9, v1, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v6, v1, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

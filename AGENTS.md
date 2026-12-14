@@ -9,25 +9,55 @@
 
 ---
 
-## 0. 当前状态（v35，2026-12-01）
+## 0. 当前状态（rc0.118-v13.01，2026-12-14）
 
 ### 0.1 代码与版本
 
 | 项 | 值 |
 |---|---|
-| 当前版本 | **v35**（移除脚本签到，工具页只剩点击器 + 跳广告，工作区干净） |
-| 上一个 tag | `v34`（签到界面）、`v33`（签到框架，**已撤销**）、`v32`（移除智能录制） |
-| 工作区 | 干净（`git status` 应无改动；只有 `tmp/` 与 APK 被忽略） |
-| 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`，44M，**与当前源码一致**，已装真机验证 |
-| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 34 个 `.java` |
+| **面向用户的版本（GitHub Release）** | **rc0.118-v13.01**（2026-12-14 最新，见下方「软件更新」表） |
+| git tag（内部代码版本） | 最新 `v36`（HEAD=`5da1dfd`，青龙面板卡片）；git 工作区有大量未提交改动（青龙已下线删除 UxQinglong 等） |
+| 上一个 git tag | `v35`（移除脚本签到）、`v34`（签到界面）、`v33`（签到框架，**已撤销**）、`v32`（移除智能录制） |
+| 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`（当前约 135M，含 GeckoView 内核），由 `build-svc.sh` 一条龙构建+签名 |
+| 源码类 | `vnc-lab/ai-src/com/termux/app/ux/` 共 45 个 `.java` |
 
-**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v35` 回到当前。
+> **两套版本号不要混淆**（重要）：
+> - **git tag `vN`**：内部代码版本，用户自己决定何时打，与发布无关；
+> - **GitHub Release `rc0.118-vM.MM`**：面向用户的更新版本，由 `build-svc.sh --release` 自动发布。
+> 两者完全独立，见 0.1 下方「版本号方案」。
+
+**回滚方式**：`git checkout v22 -- .` 回容器时代，或 `git reset --hard v36` 回到 tag 状态。
 要动大改之前先 `git tag vXX-试`，用户习惯按 tag 回退。
+
+**软件更新 / GitHub Release（2026-12-13 新增，2026-12-14 版本号方案改版）**：
+
+| 项 | 值 |
+|---|---|
+| 发布仓库 | `y313191/termux-to-go`（gh CLI，token 有 repo 权限） |
+| 已发布最新版本 | **rc0.118-v13.01**（2026-12-14，底部导航 5主tab+更多页 + 工具/设置返回按钮 + 版本号切换新格式） |
+| 内嵌版本 | `UxUpdateVersion.java` 的 `LOCAL_VERSION`（**String**），由 `--release` 自动改写 |
+| 更新入口 | 设置页最底部「软件更新 → 检查更新」卡片，查 `api.github.com/.../releases/latest` |
+| 发布规则 | **每次改动验证后必须发布**（见 6.1 节），发布 ≠ git commit |
+
+**版本号方案（2026-12-14 改版，重要）**：
+- 新格式 `rc0.118-v{M}.{MM}`：`rc0.118` 固定主版本（Termux 0.118 基线 rc 标识），`v{M}.{MM}` 是迭代号。
+  **每次小改动只给 `.MM` 加 1**（如 `rc0.118-v13.01` → `rc0.118-v13.02`），大改动才升 `M`。
+- 版本比较统一走 `UxUpdateCard.versionValue(String)`：迭代号转单调整数 `M*1000+MM`
+  （`rc0.118-v13.01`→13001）。旧纯数字 tag `v13` 也映射到 `M*1000`（13000），量纲一致。
+- **过渡版 v13 已发**：tag 用纯数字 `v13`（老设备 v12 的旧 parseVersion 只能解析纯数字，13>12 会升级），
+  v13 起代码已是新解析逻辑，之后全部用 `rc0.118-v13.XX` 格式。
+- 发布脚本：`bash build-svc.sh --release`（不带参数）= 小版本 +0.01 自增；
+  `--release 13.01` / `--release rc0.118-v13.01` = 手动指定。tag 与代码版本一致。
+
+> 注意：git tag（内部代码版本）与 GitHub Release tag（面向用户）两套体系独立，不要混淆。
+> git tag 由用户自己决定何时打，Release 由脚本自动发布。
 
 ### 0.2 设备与连接
 
 - Redmi Note 8（ginkgo），**1080×2340，density 440**，Android 17 / SDK 37。
-- 无线调试端口**每次开调试都可能变**（历史：38133 → 39003 → 37063 → **41385**）。
+- 无线调试端口**每次开调试都可能变**（历史：38133 → 39003 → 37063 → 41385 → 39843 → **40007**）。
+  当前连接口 `192.168.10.15:42511`（配对口 `192.168.10.15:42013`，配对码一次性，用完即弃）；
+  配对口 ≠ 连接口，配对后仍要 `adb connect` 连接口。
   mDNS 名：`adb-aacfcca3-I5oJAZ._adb-tls-connect._tcp`。
 - **只用 `vnc-lab/tmp/adbp.sh`**：先用 `D=IP:端口` 连，失败自动退回 mDNS 设备名，
   连上后把 mdns 表里的真实 `ip:port` 回填到 `D=` 行（不再需要手改端口）。
@@ -53,8 +83,10 @@
 | 远程 | **VNC** 客户端（触摸板/鼠标双模式）+ **SSH** | `UxRemotePage`、`smali_classes9/.../vnc/*`、`UxSshView` |
 | 服务 | 内网穿透（frp / bore）、FTP、HTTP 文件服务 | `ServicePanelView`、`FrpClient`、`BoreTunnel`、`FtpServer`、`HttpFileServer` |
 | 工具 | **自动点击器**（单点/多点，点击+滑动）、**跳开屏广告** | `UxToolPage`、`UxAutoClickerPanel`、`UxClickService`、`UxAdSkip*` |
+| 浏览 | **内嵌极简浏览器**（GeckoView 内核 + Via 式单行顶栏） | `UxBrowserPage`（ai-src → classes17）+ GeckoView（smali_classes18/19 + lib/ + assets） |
+| 更多 | **次要功能入口页**（工具/设置卡片列表），底部第 6 个 tab | `UxMorePage` + `UxTabNav`（tab↔page 映射） |
 | 终端抽屉 | 左边缘拉手拉开，「AI 工具」+「服务面板」两组：**OpenCode 安装卡片**、**青龙面板卡片**（按需部署/启动/打开） | `UxAutomationDrawer`、`UxDrawerHandle`、`UxOpenCodeIcon`、`UxQinglong`、`UxQinglongIcon`、`UxSessionLauncher` |
-| 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI** | `TextSelectionCursorController$1.smali` + `UxAskAi` |
+| 终端长按菜单 | 复制 / 粘贴 / 快捷命令 / 更多 / **问 AI**（真流式 · 多轮 · 带附件） | `TextSelectionCursorController$1.smali` + `UxAskAi` + `assets/ux-ask-ai.sh` |
 | 启动自愈 | 缺 `libpixman`/`libacl` 时后台补装 | `UxDepSetup` |
 
 > 所有 ux 业务类（含首页 `HomeDashboardView`、`UxPageAnim`、`UxServicesPage`）都在 `smali_classes17`，
@@ -66,17 +98,24 @@
 1. **opencode 免费额度有限**（当前模型 `big-pickle`）。额度用尽时它可能 **rc=0 但没有任何输出**，
    问 AI 会打印「AI 没有返回任何内容（可能额度用完或网络异常，重试或换模型）」。
    要恢复得连 provider 或在 opencode 里换模型，不是 APK 的问题。
-2. **问 AI 不是逐字流式**：包装脚本为了判断"是否空输出"走了 `tee`，stdout 变管道，
-   opencode 就攒完一次性吐。开头那行暗色「询问中…」就是为此加的。想要流式就得放弃空输出检测。
-3. **Debian proot 容器**：App 里已无容器功能（v26 删除），用户自己用脚本装。
+2. **问 AI 的流式只能走 HTTP API，别回头用 `opencode run`**：run 在非 tty（含 pty）下会攒完
+   整段再吐，管道、`tee`、`script(1)` 全都试过，没用。现在 `ux-ask-ai.sh` 起临时
+   `opencode serve` + `POST /api/session/:id/prompt`，读 `/api/event` 的 `session.text.delta`
+   逐字打印（实测 0.5s 采样 229→520→910→1324→1701 字节）。
+   两个坑记一下：① `.files` 最后一行没有换行时，`while read` 到 EOF 返回非 0，循环体一次都不
+   执行（要写成 `while IFS= read -r f || [ -n "$f" ]`）；② 收尾事件名是
+   `session.execution.succeeded` / `session.text.ended`，`session.idle` 不一定来，只等 idle 会挂死。
+3. **`opencode serve --service` 是常驻后台服务**，每次 `问 AI` 另起一个临时端口（42000+$$%1000），
+   用完按端口 `pkill`。残留多个 `serve --port 4xxx` 就是上次没清干净，直接 kill 掉即可。
+4. **Debian proot 容器**：App 里已无容器功能（v26 删除），用户自己用脚本装。
    历史上「App 内 Debian 跑不起来」的结论反复过，最终定性见 5.1；**v36 为装青龙又试了一次，
    用 Termux 仓库的 proot 仍然一 fork 就死锁，结论见 5.5 —— 现在一律走 Termux 原生**。
-4. **apt 源别用清华**：`mirrors.tuna.tsinghua.edu.cn/termux/apt/termux-main` 会返回
+5. **apt 源别用清华**：`mirrors.tuna.tsinghua.edu.cn/termux/apt/termux-main` 会返回
    `File has unexpected size (InRelease 与 Packages 不一致)` —— 镜像同步延迟，apt 直接罢工，
    表现是 `Package 'python' has no installation candidate`。换中科大
    （`mirrors.ustc.edu.cn/termux/apt/termux-main`）立刻好。另外 `sources.list.d/` 里
    `hope2333.list` 与 `hope2333-bootstrap.list` 内容重复，会刷 warning，删掉后者。
-5. **MIUI 重装 APK 会解绑无障碍服务**：`settings get secure enabled_accessibility_services` 变 `null`，
+6. **MIUI 重装 APK 会解绑无障碍服务**：`settings get secure enabled_accessibility_services` 变 `null`，
    自动点击器 / 跳广告会静默失效，必须走系统 UI 重新打开（或 `vnc-lab/regrant-a11y.sh`）。
    **`am force-stop com.termux` 同样会解绑**（服务在本进程里），测完别直接用 force-stop 清状态，
    要么改用 `regrant-a11y.sh`，要么做完再授权一次。
@@ -85,7 +124,8 @@
 
 - 抽屉里继续加卡片：`UxAutomationDrawer.tile()` + 主题辅助方法现成，照 OpenCode / 青龙卡片抄
   （青龙那套「异步探活 + 三态标题」可直接复用，见 4.10）。
-- 问 AI：多轮对话、附加多个文件、把回答写到文件而不是终端。
+- 问 AI 上一轮已经把「真流式 + 多轮 + 带附件」做完（12-03）；还能往下加的：把回答重定向到
+  文件 / 追问快捷键 / 记住每个会话的模型选择。
 - 条件动作（见 5.2）、智能录制（5.3）、脚本签到（5.4）都实现过又被删，用户目前都不要，别自作主张恢复。
 
 ---
@@ -95,7 +135,7 @@
 ```
 ./
 ├── AGENTS.md                 本规范（先读第 0 节）
-├── CONVERSATION-HISTORY.md   对话时间线（v1→v35）
+├── CONVERSATION-HISTORY.md   对话时间线（v1→v36 + 青龙排错）
 ├── jdk/                      JDK（编译链）
 ├── android-sdk/              platform-tools/adb、platforms/android-36、build-tools/36.0.0
 ├── termux-app/               原版 Termux 工程，提供签名密钥 app/testkey_untrusted.jks
@@ -115,7 +155,7 @@
     ├── webui/index.html      文件浏览器单页
     ├── pngtool.py            重编码 PNG（绕过 Read 图片哈希去重）
     ├── regrant-a11y.sh       无障碍服务重新授权
-    └── termux-uxsvc-signed.apk   ★ 最终产物（44M）
+    └── termux-uxsvc-signed.apk   ★ 最终产物（46.9M）
 ```
 
 ---
@@ -188,10 +228,39 @@ Java 自绘页面写死 `24f`），副标题 12.5sp。VNC 内部「桌面」是�
 内网穿透（frp / bore 双引擎）、FTP、HTTP 文件服务。配置存 SharedPreferences，
 穿透在 `BoreTunnel` / `FrpClient` 里管进程，页面 1.5s ticker 只在可见时注册。
 
+**失败态显示**（bore.pub 单点经常挂，见 §5.6）：`BoreTunnel.isFailed()` 一旦置位，
+状态行显示红色 `⚠ 连接失败 · 连不上 bore.pub（159.223.110.159:7835），免费节点可能已失效`，
+不再降级成灰色的「未运行」。要点三条：
+- 重试期间**保持开关 ON**（判 `isWanted()`，不判进程存活），否则进程每 3s 秒退会让开关和文案抖动；
+- 失败 toast 每次故障只弹一次（`tunToastShown`），别让 1.2s ticker 刷屏；
+- 重试走 `startInternal()`（不动 `wanted`），避免和 `stop()` 竞争把用户刚关掉的隧道又拉起来。
+
 ### 4.3 文件页
 
 `UxFilesView`（列表）+ `webui/index.html`（内置浏览器页）+ `UxFileProvider`。
 CSV/文本预览、压缩包等都在 Java 侧判断，别把逻辑塞进 HTML。
+
+**跨根目录复制/移动（2026-12-06 补）**：长按文件 →「复制」或「移动」→ 切到另一个根
+（主目录 / 内部存储）→ 进目标文件夹 → 点面包屑栏的黑色「粘贴」胶囊。
+剪贴板只在内存里（`clipSource` / `clipMove`），跨 root 不持久化。
+`handleMenu` 按**菜单文案**分发而不是按 index —— 菜单项是按文件/文本/文件夹条件增删的，
+index 映射每次插项都会错位。同名不覆盖，`uniqueName()` 自动加 ` (2)`。
+移动先 `renameTo`，跨文件系统失败时退化为「递归复制 + 删原文件」；
+删除失败会提示「已复制，但原文件无法删除」。
+复制/删原文件都在后台线程跑，用 `ProgressDialog` 挡住交互，完成后回主线程 `load()`。
+**已真机验证（2026-12-06）**：主目录 → 内部存储 复制、内部存储 → 主目录 移动、
+同名自动改名 ` (2)`，三项全部通过，测试文件已清理。
+
+**多选（2026-12-06 补）**：页头「…」→「多选」，或长按某项 →「多选」（会顺带选中该项）。
+进入后面包屑栏换成「已选 N 项 + 全选/复制/移动/删除/退出」操作栏，每行左侧
+`○/●` 标记，点行即切换选中。选中路径存 `selectedPaths`（canonical path），
+过滤和刷新后不会丢。复制/移动把选中项塞进同一个 `clipSources`，仍走面包屑栏的「粘贴」；
+`topLevelSources()` 会去掉「父目录+其子项」中的子项，避免粘两遍。删除走后台线程。
+已真机验证：选 2 项跨根目录复制、选 2 项跨根目录移动（含同名改名）、全选、退出、多选删除。
+
+注意：`am start -n com.termux/com.termux.app.TermuxActivity` 打开的是**深色终端页**；
+五页 shell 要启 `com.termux/com.termux.app.ux.UxShellActivity`（launchMode=singleTask，
+已在前台时 intent 会直接递给现有实例）。
 
 ### 4.4 远程页（VNC + SSH）—— **改 smali 前必读**
 
@@ -225,8 +294,20 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
   这是「单点只点一次就停」的根因修复（注入点击落回自己的按钮会触发 `stopRun`）。
 - 单点/多点循环配置分离：`singleLoopForever/singleLoopCount` vs `loopForever/loopCount`。
 - 横竖屏坐标适配：`adaptMarkerToScreen` 越界时按宽高互换比例回拉，只在越界时动作。
-- **滑动**：录制层在 `ACTION_UP` 才判定（按下不立即记），位移 > 24dp 记为 `Point.TYPE_SWIPE`，
-  存 `ex/ey/dur`；回放走 `inject()` 生成两点路径。抬手判定是必须的 —— 按下就记会把每次滑动变成一次误点。
+- **滑动录制（2026-12-13 重做轨迹）**：录制层在 `ACTION_UP` 才判定（按下不立即记），位移 > 24dp
+  记为 `Point.TYPE_SWIPE`。**除 `ex/ey/dur` 外，现在还会采集密集轨迹**：`ACTION_MOVE` 把每个
+  `MotionEvent` 采样点（含 `getHistoricalX/Y` 历史点，2px 内抖动丢弃，上限 240 点）按 pointerId
+  存进 `Point.trail`（扁平 int[] 屏幕坐标）；多指存 `multiTrail`（每指一条）。抬手判定仍必须 ——
+  按下就记会把每次滑动变成一次误点。
+- **滑动回放（2026-12-13 重做）**：有 `trail` 时用 `buildSmoothPath()` 走 **midpoint-quadratic**
+  （`quadTo`：每采样点作控制点、端点为下一段中点）重建平滑曲线，不再是一条直线；多指用多条
+  `StrokeDescription` 同 startTime 同时下发。`hasTrail()` 为假（老脚本）退回 `straightPath()` 两点直线，
+  **完全兼容旧录制**。
+- **回放节奏（2026-12-13 修正）**：调度改用 `dispatchGesture` 的 `GestureResultCallback.onCompleted`
+  驱动下一步（旧版固定 `postDelayed(d)` 从手势*开始*计时，把手势时长吞掉→越跑越慢/重叠）。
+  手势完成后再等 `nextWaitMs() = max(MIN_GAP, d - dur)`，结束间隔≈录制的 `d`。
+- 数据模型 `Point` 新增 `trail`/`multiTrail`（可空，JSON 仅在非空时写 `"trail"`/`"mt"`，老脚本字节不变）。
+  构建校验加了 appendSample/getHistoricalX/hasTrail/buildSmoothPath/quadTo/onCompleted/trail 字段等。
 - 坐标录制天然脆：页面慢、按钮挪位、弹窗遮挡就失效。v31 曾加过「按控件录制」（见 5.3），
   用户实测判定不好用，v32 已整体删除；**不要再自作主张加回来**，除非用户明确要。
 
@@ -260,6 +341,163 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
 - 诊断日志（tag `UxAdSkip`）：`OPEN → SEE → MATCH → HIT → PRESS → TAP`，断在哪一步查哪道防线。
 - 面板 UI：统计卡「已跳过次数」30sp 大数字；「最近跳过」独占整卡分三行（应用名/包名/时间），
   **不要把 label 和长值放同一行**（长包名会把 label 挤换行）；底部不放说明卡。
+
+### 4.6.0 底部导航：5 主 tab + 更多页（2026-12-14）
+
+- 原来 7 个 tab（首页/文件/远程/服务/工具/设置/浏览）平铺 58dp 底栏太挤。改成 **5 主 tab + 1 更多入口**：
+  底栏 = 首页/文件/远程/服务/浏览/更多（6 个位置），点「更多」切到真实页面 `UxMorePage`（mPages index 7），
+  页内卡片列表展示「工具」(switchTo 4)、「设置」(switchTo 5)。
+- **tab↔page 映射在 `UxTabNav`**（ai-src→classes17）：`TAB_TO_PAGE={0,1,2,3,6,7}`；`pageToTab` 反向
+  （工具4/设置5 归到 MORE_INDEX 让「更多」按钮保持高亮）；`onTabClick(act,tab)` 统一点击入口。
+- smali 改动点（UxShellActivity，classes9）：
+  - `bindTabs`：数组 7→6，findViewById 列表换为 home/files/vnc/services/browse/more。
+  - `lambda$bindTabs$0`：改调 `UxTabNav.onTabClick`（不再直接 showPage(index)）。
+  - `showPage` 高亮循环：`.locals 7→8`，新增 v7=pageToTab(p1)，`if-ne v3,p1` → `if-ne v3,v7`。
+  - mPages 数组 7→8，末尾 `new UxMorePage`。
+- 资源：strings.xml `ux_tab_more`「更多」；public.xml id `ux_tab_more/icon/label`(0x7f080260~262)、
+  string `ux_tab_more`(0x7f1101ef)；布局删 tools/settings tab、加 more（复用 `ux_ic_more`）。
+- **坑**：脚本重写 smali 方法体必须保留结尾的 return-void（漏了会 VerifyError「walk off end of code area」）；
+  UxTabNav 旧匿名类 UxTabNav$1 会残留，build-svc.sh 清理逻辑已覆盖 UxTabNav$*/UxMorePage$*。
+
+### 4.6.1 浏览页：内嵌极简浏览器（GeckoView 内核，2026-12-13）
+
+- `UxBrowserPage extends UxBasePage`（ai-src → classes17），Via 风格极简。**顶栏是单行**：
+  `[←] [→] [ 地址胶囊(flex=1) ] [⟳] [⋮]` —— 导航箭头在左、固定 40dp，地址栏吃掉全部剩余宽度，
+  所以任何屏宽下按钮都不被挤压；弱化操作（主页/用系统浏览器打开/复制网址）收进 **⋮ PopupMenu**。
+  刷新图标**加载中变 ✕（停止）**、加载完变回 ⟳（`setReloadIcon`/`pageLoading`）。
+  图标用 `barIcon()`（40dp 触控 + `rippleCircle()` 圆形涟漪反馈），不可用时 `alpha=0.35` 置灰。
+  主页 `https://www.bing.com/`（2026-12-13 从 github 改必应）。
+
+- **内核 = GeckoView 162（Mozilla），不是系统 WebView**（2026-12-13 决策）。原因：本机系统 WebView
+  卡死在 Chrome 97（MIUI 固件预装、无法升），GitHub 等现代 React SPA 渲染成裸 HTML。内置 GeckoView
+  后 GitHub 首页、Bing 等现代站**完整渲染**。代价：APK 44M→134M（libxul.so 156M + omni.ja 15M）。
+  - 集成位置：`smali_classes18` = GeckoView 1764 类（org/mozilla/geckoview 等）；
+    `smali_classes19` = 它的传递依赖（snakeyaml / androidx.media3 / gms-fido，共 2587 类）；
+    `lib/arm64-v8a/*.so` 16 个；`assets/omni.ja`；manifest 合并了 89 个 GeckoChildProcessServices +
+    `zygotePreloadName`。
+  - `ai-libs/geckoview.jar` 是**编译期 classpath**（javac + d8 `--classpath`），不打进业务 dex。
+  - `GeckoRuntime` 进程级单例 `sRuntime`，每个浏览器页一个 `GeckoSession`。
+  - **两个必踩的坑（真机 SIGSEGV 定位出来的）**：
+    1. **表单页必崩**：GMS 缺失的 ROM 上，Gecko 的 `GeckoViewAutoFillChild.sys.mjs` 在含 `<form>`
+       的页面（github.com/login）向 Java 发 `Autocomplete:Fetch:Login`，无 listener 则 Gecko 线程
+       `Fatal signal 11 addr 0x0`。修法三件套：`setImportantForAutofill(NO_EXCLUDE_DESCENDANTS)`
+       + `loginAutofillEnabled(false)` + `arguments("-setPref","dom.forms.autocomplete.formautofill=false",...)`。
+    2. **提交后要 clearFocus**：`submitAddress()` 里不清焦点，下次点地址栏判定为"已在编辑"、
+       新输入拼到旧 URL 后（`gbing.comithub.com/login`）。
+- **返回键**：`onBackPressed()` 先 `session.goBack()`，退到底才 `return false` 让壳切标签。
+- **书签（2026-12-13）**：⋮ 菜单里「添加书签/移除书签」+「书签」。持久化用
+  `activity.getSharedPreferences("ux_browser_bookmarks")`，每条存 `标题\tURL` 用 `\n` 连接。
+  `currentTitle` 由 `onTitleChange` 维护，作书签标题。列表用 `android.app.AlertDialog` 的
+  `setItems`（点条目跳转）+ Neutral「清空」。**不能用 androidx.appcompat**（不在编译 classpath）。
+- **地址栏选择/编辑交互**：
+  - 首次点入（无焦点）→ 清空（`setText("")`），输入即新地址；已在编辑再点 → 定位光标可逐字改。
+  - 判定"首次聚焦"：`ACTION_DOWN` 记录 `address.hasFocus()` 到 `addressHadFocusOnDown`。
+  - EditText 不派发 `View.onClick`，选择/清空逻辑必须写在 `setOnTouchListener`。
+
+### 4.6.2 设置页 Hosts 管理（2026-12-13）
+
+- 设置页「高级」分区加 **Hosts 管理** 卡片（`ux_page_settings.xml` 的 `ux_hosts_card`，
+  id `0x7f08025f`），点击由 `UxSettingsPage.onCreate` 末尾 `UxHostsEntry.install(Activity,View)` 绑定
+  （手改 smali，照抄 UxEnvRebuildHelper.install 的调用模式）。
+- `UxHostsEntry`（ai-src → classes17）：
+  - **自动获取**：默认源 `https://raw.hellogithub.com/hosts`，后台线程 HttpURLConnection 拉取，
+    `parseHostsLine` 解析 `IP domain` 行（校验 IPv4/IPv6 + 域名），去重、统计新增/更新，
+    `previewMerge` 弹预览确认后才 `applyAndWrite`。
+  - **手动**：`promptEdit` 增改条目（域名+IP 两个 EditText，格式校验）。
+  - **写入**：`applyAndWrite` 只写 `files/usr/etc/hosts`（Termux 私有 prefix，proot 内生效），
+    用 `# >>> ux-hosts begin` / `# <<< ux-hosts end` 标记块管理，**块外已有行原样保留不覆盖**。
+    诚实标注"proot 内生效，不涉及系统与其他 App"。无 root，系统 /etc/hosts 只读写不了。
+- **第 7 个 tab 的接入**（手改 smali，`UxShellActivity` 在 classes9）：`bindTabs` 里 3 个数组
+  （mTabs/mTabIcons/mTabLabels）长度 `0x6`→`0x7` 并各补一组 `findViewById("ux_tab_browse"/"_icon"/"_label")`；
+  页面数组 `new-array ... UxPage` `0x6`→`0x7`，index 6 插 `new UxBrowserPage(p0)`。
+  **浏览标签放最后（settings 之后）**，这样原 6 页索引不变、`ux_current_page` 持久化不错位。
+  tab 点击绑定是 `array-length` 循环自动走的，加长数组后新 tab 自动生效，无需改循环。
+- **public.xml 固定 id**：新增 `ux_tab_browse*` id 用 `0x7f08025c~25e`、`ux_ic_browse` 用 `0x7f070115`、
+  string `ux_tab_browse` 用 `0x7f1101ee`，都是各 type 段**末尾空闲 id**。绝不能在中间插，
+  否则后面 id 全重排，手改 smali 里的 `R$id` 常量会集体错位。
+- **地址栏 bug 教训（真机抓到）**：点地址栏后原 URL 未清空，input text 变成
+  `bing.comhttps://github.com/`（插到光标后）→ `ERR_NAME_NOT_RESOLVED`。
+  修法：`OnFocusChangeListener` + `OnClickListener` 里 `selectAll()`，输入即替换。
+- 下载/外链：暂交系统（`DownloadListener` → `ACTION_VIEW`），App 内无下载管理。
+- **内置本地代理让浏览器用上 Termux 私有 hosts（2026-12-13 已实现，别再退回 localDomains 方案）**：
+  - 新增 `UxLocalProxy.java`（ai-src→classes17）：App 内监听 `127.0.0.1:18080`（仅 loopback）。
+    HTTP 绝对形式转发（保留 Host 头）；HTTPS 走 CONNECT 隧道后双向 relay 原始字节（**不解密**，
+    SNI/证书针对原域名）。hosts 表来自 SharedPreferences("ux_hosts").entries + files/usr/etc/hosts，
+    命中用映射 IP、未命中回退系统 DNS。`UxHostsEntry.applyAndWrite` 写完调 `UxLocalProxy.reload()`
+    即时生效；`UxBrowserPage.initGecko` 启动时拉代理。
+  - **关键坑**：代理偏好必须用 `GeckoPreferenceController.setGeckoPrefs(List<SetGeckoPreference>)`
+    带类型设置（PREF_BRANCH_USER）：network.proxy.type=1(int)、http/ssl=127.0.0.1、
+    http_port/ssl_port=18080(int)、share_proxy_settings=true、no_proxies_on=""。
+    **`-setPref network.proxy.type=1` 启动参数被静默忽略**（字符串给 int pref 不生效）——
+    只保留 autofill-kill 两个 -setPref。真机 logcat 用 UxProxyPrefs/UxLocalProxy tag 验证。
+  - 结论链：Gecko 原生 resolver 不读任何 hosts 文件；`network.dns.localDomains` 只是 mDNS 标记
+    不是域名→IP 表（真机无效，已从 UxHostsEntry 删除）；VpnService 方案未采用（本地代理够用）。
+  - 真机验证：全部浏览器流量进代理（CONNECT cn.bing.com/login.live.com + 门户探测），
+    github.com → 57.155.223.240 [hosts]，未映射域名 [dns] 回退，Bing 首页渲染无回归。
+
+**更新卡片 + 内置浏览器下载器（2026-12-13，v11）**：
+- `UxDownloader`（ai-src→classes17）：共享下载引擎，**强制走 UxLocalProxy(127.0.0.1:18080)**
+  （`openProxied` 用 java.net.Proxy → CONNECT 隧道，hosts 对下载生效；TLS 不解密）。
+  静态 Task 列表 + Listener(主线程回调) + 进度(total/received/percent) + 手动跟随重定向；
+  enqueue/cancel/clearFinished/installApk；下载到 cacheDir/downloads（FileProvider 覆盖）。
+  **更新 API 检查也走代理**（httpGetVia 先代理失败回退直连，checkUpdate 先确保代理 start）。
+- `UxUpdateCard`（implements UxDownloader.Listener）：版本号常驻行「当前 vN → 最新 vM」+
+  ProgressBar+百分比/已下/总量；下载用 UxDownloader(installWhenDone=true)，下载中再点=取消；
+  onAttached/Detached 注册/注销 listener。「打开网页」改为内置浏览器（requestOpenUrl+switchTo(6)）。
+  **安装逻辑在 UxDownloader.installApk**，不在卡片里（build 校验相应调整）。
+- `UxBrowserPage`：static sPendingUrl+requestOpenUrl(url) 供跨页交接，onShow() 消费并 loadUri；
+  NavigationDelegate.onLoadRequest 拦截下载型 URL(isDownloadUrl 按扩展名) → UxDownloader.enqueue + DENY；
+  ⋮ 菜单「下载管理」(showDownloads 列任务/进度/安装或打开)、「下载当前链接」(downloadCurrentLink)。
+- 真机验证：检查更新日志 `CONNECT api.github.com:443 -> 20.205.243.168 [hosts]`；
+  「下载当前链接」→ `CONNECT cn.bing.com:443` + `UxDownloader done download.bin (221268 bytes)`；
+  下载管理面板显示「download.bin / 完成」。下载链接 v11 HEAD 200。
+- 坑：真机点坐标必须 uiautomator dump 现取，滑动后坐标漂移，凭记忆点会误触「清理终端配置」等高危项。
+
+**样式化弹窗 UxDialog + 浏览器 UA 切换 + 更新卡片布局优化（2026-12-13，v12）**：
+- 新增 `UxDialog.java`（ai-src→classes17）：monochrome 弹窗工厂，替代原生 AlertDialog（原生走 MIUI 默认主题、
+  与项目灰阶风格冲突）。核心 `message(act,title,msg,Opts)` 与 `list(act,title,items,subs,RowClick,neg,neutral,onNeutral)`。
+  - 用 `android.app.Dialog` + 透明 window + 自定义圆角卡片（`themeColor` 读 ux* attr，自动适配深色）。
+  - 主按钮 = ink 实心 + bg 反色文字；次按钮 = 白底灰描边胶囊。
+  - **坑（真机崩溃）**：`list()` 里不能对同一 `card` View 调两次 `buildDialog`（会 `setContentView` 两次 →
+    `child already has a parent` IllegalStateException）。用 `Dialog[] holder` 只建一次，行点击回调引用 holder[0]。
+- 浏览器 UA 切换：⋮ 菜单「切到电脑版 (UA)」/「切到手机版 (UA)」（toggleUa）。
+  `session.getSettings().setUserAgentMode(USER_AGENT_MODE_DESKTOP/MOBILE)` + `setViewportMode(VIEWPORT_MODE_*D)`，
+  持久化到 SharedPreferences("ux_browser_settings").desktop，initGecko 时 applyUaMode() 恢复，切换后 session.reload()。
+  **UA_MODE/VIEWPORT 常量是 static final int，d8 会内联成数字**，build 校验要查 `setUserAgentMode`/`setViewportMode`
+  方法名，不能查常量名（否则校验失败）。
+- 浏览器书签/下载管理弹窗改用 UxDialog.list（标题+副标题行+描边胶囊按钮），移除原生 AlertDialog。
+  build-svc.sh 反向校验：UxBrowserPage.smali 里不得再出现 `Landroid/app/AlertDialog$Builder`。
+- 更新卡片布局：标题行（左「检查更新」加粗 + 右「vN」灰胶囊徽章）、版本号行 tabular 字宽、
+  状态灰字、进度条 track 色、黑底白字按钮；确认下载弹窗改用 UxDialog。
+- 真机验证：书签弹窗白卡黑粗标题+灰 URL 副标题+描边按钮；下载管理空态黑底白字确定+描边取消；
+  UA 菜单项点击后「切到电脑版」↔「切到手机版」正确翻转；更新卡片「检查更新」+「v11」徽章+层次清晰。
+
+**后台崩溃修复（2026-12-14）**：退后台闪退，根因 `AbstractMethodError: DefaultLifecycleObserver.onStop`。
+GeckoView 的 `GeckoRuntime$LifecycleListener`（smali_classes18）实现了 DefaultLifecycleObserver 但只写了
+onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smali/androidx/lifecycle 里接口把这
+6 个方法全定义成 abstract（新版 lifecycle），退后台触发 onStop 就抛 AbstractMethodError。
+修复：给 LifecycleListener.smali 补 onStop/onDestroy 两个空实现（打日志）。build-svc.sh 加反向校验防丢失。
+**教训：GeckoView AAR 引用的 androidx 库版本必须与 APK 内 runtime 版本对齐；接口 abstract 方法缺失只在
+特定生命周期事件（退后台 onStop）才暴露，前台测试不易发现。升级 GeckoView 时要核对 LifecycleListener 是否实现完整。**
+
+**渲染限制（2026-12-13 实测，结论已修正，别再当 bug 查）**：
+- 本机 **Redmi Note 8 / MIUI 12.5 / Android 11**，系统 WebView **卡死在 Chrome 97**（预装于
+  `/system/product/app/WebViewGoogle/`，`Fallback logic enabled: false`，Android 11 不支持 Chrome
+  作 WebView 提供商，`cmd webviewupdate set-webview-implementation com.android.chrome` 会失败）。
+  无法升级 WebView，是设备固件限制。
+- **重要修正（之前误判为"GitHub 全站渲染不了"）**：其实**只有 github.com 首页那个新版 React SPA
+  渲染失败**（裸 HTML，CSS 加载了但 React 树没渲染）。**github.com/login、仓库页等传统 SSR 页面
+  内嵌完全正常**（实测完整样式：表单/绿色按钮/布局都对）。example.com 等静态站也正常。
+  所以提示条**不能按域名一刀切**。
+- 提示条逻辑（`maybeWarnRenderFail`）：页面加载完后用 JS 回读判定——`styleSheets.length>=2` 且
+  （header 背景非透明 **或** body 背景非透明）视为 styled，否则弹提示条；
+  **只有真正渲染成裸骨架的页面才提示**，login/仓库页不提示。
+- 两个逃生口：工具栏最右 **↗ 外链图标**（`ux_ic_external`）→ `openInSystemBrowser()`；命中裸骨架
+  页时工具栏下方弹**常驻提示条** + 「用浏览器打开」按钮。
+- **地址栏交互（血泪教训）**：EditText **不派发 View.onClick**（它自己消费触摸做光标定位），
+  所以"点击清空/全选"必须用 **`setOnTouchListener` 的 ACTION_UP**，写在 `setOnClickListener` 里
+  静默不触发、导致旧网址被拼接成 `github.comhttps://github.com/`。现方案：onTouch UP 时
+  `setText("")` 清空，用户输入即全新地址。回填 URL 用 `!address.hasFocus()` 保护，不覆盖正在编辑。
 
 ### 4.7 终端抽屉 + 拉手
 
@@ -342,23 +580,29 @@ VNC 客户端在 `apk-i18n/smali_classes9/com/termux/app/ux/vnc/`，**原版反�
 —— `onCreateActionMode` 末尾加 itemId=`0x5`「问 AI」；`onActionItemClicked` 的
 `packed-switch 0x1` 扩到 `0x5`（补 `:pswitch_4`），分支调 `UxAskAi.ask(getSelectedText())`。
 
-`UxAskAi`（v29 版）流程：
-1. 弹 `AlertDialog`：`EditText` 预填上次提问（`SharedPreferences: ux_ask_ai`）+ 选中摘录
-   + 4 个快捷话术（解释/找问题/优化/翻译）；
-2. 点「发送」→ 写 `$HOME/.ux-ask-ai.in`（选中内容）、`.ux-ask-ai.q`（提问）、`.ux-ask-ai.sh`（包装脚本）；
+`UxAskAi`（12-03 版，真流式 + 多轮 + 附件）流程：
+1. 弹 `AlertDialog`（外面套 `ScrollView`，字段多了不挤）：`EditText` 预填上次提问
+   （`SharedPreferences: ux_ask_ai`）+ 选中摘录 + **「接着上次对话（多轮）」勾选框**（默认跟随上次，
+   `KEY_CONTINUE`）+ **附件路径栏**（每行一个，支持 `/sdcard/...`）+ 4 个快捷话术
+   （解释/找问题/优化/翻译，点一下替换输入框）；
+2. 点「发送」→ 写 `$HOME/.ux-ask-ai.in`（选中内容）、`.q`（提问）、`.files`（附件清单，一行一个）、
+   `.cont`（1=续聊 0=新会话），再把 **APK assets 里的 `ux-ask-ai.sh`** 释放成 `.ux-ask-ai.sh`；
 3. 终端只敲一条 `sh ~/.ux-ask-ai.sh`。
 
-包装脚本干三件事：
-- `opencode run [--agent ask] --file .in "$(cat .q)"` —— **提问也走文件**，引号/换行/`$` 都不用转义；
-- **stderr 收进 `.err`**，正常退出即丢弃（`> build · big-pickle` 横幅就在 stderr，不重定向就露出来）；
-  失败才翻出尾部；
-- `| tee .out` 落盘以便判断"一个字都没回"，空则提示「AI 没有返回任何内容」。
-  退出码经 `.rc` 传递 —— **`$PREFIX/bin/sh` 是 dash，没有 `PIPESTATUS`**。
+客户端脚本（`vnc-lab/apk-i18n/assets/ux-ask-ai.sh`，**改脚本不用重编 Java**）：
+- 提问做 JSON 转义写进 `{"text":...}`；附件拼成 `"files":[{"uri":"file://<abs>"}]`，
+  选中内容永远算第一个附件 —— 引号/换行/`$` 都不用转义，也不撞命令行长度上限；
+- 每次起 **临时** `opencode serve --port $((42000+$$%1000))`（`--standalone` 那套缓存问题同理，
+  必须独立进程才读到最新 agent 配置），从日志里抓 `server listening on` / `server password`；
+- 会话：`.cont=1` 且 `.sid` 存在就复用上次 `sessionID`（多轮上下文由服务端保存，实测换进程也在），
+  否则 `POST /api/session {"agent":"ask"}` 建新的并写回 `.sid`；
+- **真流式**：先 `curl -N /api/event > fifo`，再用 `awk` 逐行捞 `session.text.delta` 里的 `delta`
+  字段，`printf` + `fflush()`，见到 `session.execution.succeeded` / `session.text.ended` 退出；
+- 结束时按端口 `pkill -f "opencode serve --port $PORT"`，清掉 fifo/临时文件，回到原来的 `$`。
 
-`--agent ask` 来自 `~/.config/opencode/opencode.json`（`tools` 全关 + `prompt` 约束只依据附加内容）。
-默认 `build` agent 会自己 grep/ls 目录刷一屏工具输出、慢几十秒 —— 这是"噪音"的主要来源。
-该文件只在**不存在**（或还是实验版 `"*": false`）时由 App 写入，**不覆盖用户自己的配置**；
-没有它就自动退回不带 `--agent`。
+`ask` agent 来自 `~/.config/opencode/opencode.json`（`tools` 全关 + `prompt` 约束只依据附加材料与
+本会话之前的对话）。默认 `build` agent 会自己 grep/ls 目录刷一屏工具输出、慢几十秒。
+该文件只在**不存在**（或还是实验版 `"*": false`）时由 App 写入，**不覆盖用户自己的配置**。
 
 ### 4.9 初始化自愈 `UxDepSetup`
 
@@ -375,6 +619,30 @@ Termux 上游 `vim 9.2.1400-1`（2026-11-29 构建）的 ELF `DT_NEEDED` 里有 
 ---
 
 ## 5. 已下线功能（只留教训，代码已删）
+
+### 5.0 查快递（12-03 14:45 整体移除）
+
+用户决定不保留，`UxParcelStore/Query/Page.java`、工具页「生活」分组入口、`build-svc.sh` 全部校验项
+一并删除，`apk-i18n/smali_classes17/.../UxParcel*.smali`（21 个）也手清——**构建脚本只 `cp -f` 不删旧
+smali，删 Java 后必须手动删对应 smali，否则仍会打进 APK**。
+
+留在这里的结论（**别再重跑，全实测过**）：
+
+- **没有任何免 key 通道能查京东**。京东要登录态：`api.jdl.com/waybillQuery/needVerify` 未登录回
+  `{"code":1,"msg":"no pin","obj":true}`、`/waybillQuery/trackWaybill` 要 LOP 网关签名（142/1349）、
+  官网查询页直接 302 到 `passport.jd.com`。顺丰/申通/极兔/EMS 官网都要验证码。
+- **快递100 免费 `/query` 永久禁用**：不只回 `F00` 占位轨迹，还会对**不存在的单号**返回别人的完整轨迹
+  （`JDVB99999999999` → 「预计明日到达天津市」，`nu` 却回显查询号），多节点负载均衡重试就能抽到。
+- **17TRACK 网页接口**（`t.17track.net/track/restapi`）一律 `{"code":-14}`，风控是 WASM 设备指纹 + 点选
+  验证码，Java 复刻不了；官方 `api.17track.net/track/v2.2`（`17token`，免费 100 单/月）是唯一低门槛正路。
+- **百度搜索卡片**接口是 `alayn.baidu.com/express/appdetail/{pc_express|wise_express}?…&nu=<单号>`
+  （token 从搜索结果页 HTML 取，参数名必须 `nu`），圆通能给 4 条（官网只有 2 条），但只覆盖 `isPartner`
+  签约快递（京东没有卡片），且**按真实 IP 反爬**：查 3–4 次即 302 到百度安全验证，封禁持续 >8 分钟，
+  伪造 XFF 无效。封禁是 IP 级，接入会连累用户自己用百度 → 不能做自动刷新源。
+- **GitHub 同类项目全要 key**（`thisliu/kuaidi`→`finecho/logistics`、`sfyc23/EverydayWechat`、
+  `iqiqiya/iqiqiya-API`、`minosss/express-plus`、`justmd5/express`），没有免 key 抓网页的项目。
+- 唯一稳定可用的只有**圆通 `gwWaybillInfoList`** 与 **中通 `getHistoryTraceForPC`** 两个官网接口
+  （都免验证码，圆通只回最近 2 节点）——真要做回来从这里起步，别再试搜索/聚合站。
 
 ### 5.1 Linux 容器 + XFCE 桌面（v26 彻底删除）
 
@@ -469,6 +737,24 @@ v34 两个都做完、真机六条链路全通过。**两天后用户直接说�
 **没有再去试 proot-me 5.3.0**（5.1 说它能跑）：青龙在 Termux 原生已经跑通，没必要为容器再花时间。
 真要再碰容器，先按 5.1 换 proot-me 5.3.0 验证 fork 是否恢复，再谈装什么。
 
+### 5.6 内网穿透免费通道现状（12-03 15:00 实测，方案未换）
+
+用户报「服务页内网穿透开不起来，提示 could not connect to 159…」。实测结论：
+
+- `bore.pub` 的 A 记录就是 **159.223.110.159**，22/80/443/7835 **全端口超时** → 整台主机不可达
+  （IP 级封锁或下线），不是 bore 进程问题，也不是手机网络问题；
+- 手机侧 `curl https://api.trycloudflare.com/tunnel` 返回 **200、DNS 25ms**，出口正常；
+- 同批对照：`api.trycloudflare.com:443` ✅、`a.pinggy.io:443` ✅、`localhost.run:22` ✅、
+  `hk3.afrp.net:7000` ✅、`frp.freefrp.net:7000` ❌。
+
+**换 Cloudflare 快速隧道的拦路虎**：cloudflared / frpc 都是 Go 静态二进制，Go 的纯 Go 解析器
+只认 `/etc/resolv.conf`，而 Android **没有这个文件**（`/etc`、`/system/etc` 均无，`net.dns1` 也已废弃），
+于是 fallback 到 `[::1]:53` 直接 `connection refused`。绕法只有 proot 绑一份假 resolv.conf
+（实测 `proot -b rc.conf:/etc/resolv.conf` 可读通），但 proot 下跑 Go 二进制是否稳定未验证完，
+用户 12-03 决定**不换方案**，只把失败提示做明显（见 §4.2）。
+
+以后若再想加零配置通道，先解决 Go 二进制的 DNS 问题，否则 frp 引擎在 Android 上同样是死路。
+
 ---
 
 ## 6. 调试产物与文档维护
@@ -483,11 +769,48 @@ v34 两个都做完、真机六条链路全通过。**两天后用户直接说�
 | 构建/运行日志 | `tmp/logs/` |
 | UI 审计 / 诊断产物 | `tmp/diag/` |
 
-**每个阶段结束必须更新三处**（缺一不可）：
+**体积卫生（2026-12-06 加）**：`trap cleanup EXIT` 只在正常退出时清 `build-XXXXXX`，
+被 `kill -9` / 工具超时强杀时会留下 51M/个 的残留。`build-svc.sh` 现在开机前会
+`find ... -mmin +360` 扫掉 6 小时前的残留；如果工作区又鼓起来，先看这三处：
+`tmp/build/build-*`、`tmp/verify*`（apktool 全量反编译校对副本）、`tmp/screenshots`（每张 200K～2M）。
+另外 `android-sdk/ndk`（2.4G）和 `android-sdk/cmdline-tools`（295M）**构建链完全不用**，
+`termux-app/app/build`（774M）是上游 gradle 产物，三者合计 3.5G，是纯占位。
+
+**2026-12-06 已按上述结论清空**：`android-sdk/ndk/`、`android-sdk/cmdline-tools/`、
+`android-sdk/cmdline-tools.zip`、`termux-app/app/build/` 全删（3.36G），
+工作区从 7.1G 降到 1.5G。构建链只依赖 `android-sdk/{build-tools,platforms,platform-tools}` +
+`jdk/` + `termux-app/app/testkey_untrusted.jks`，删后 `bash build-svc.sh --no-install` 已验证通过。
+**不要为了「补全 SDK」再下载 NDK / cmdline-tools**；真要重新下载，sdkmanager 也没了，只能手动取。
+
+**每个阶段结束必须更新四处**（缺一不可）：
 
 1. `AGENTS.md` — 第 0 节状态 + 对应功能小节 + 新踩的坑；
 2. `CONVERSATION-HISTORY.md` — 追加时间线（日期 → 用户原话 → 根因 → 改动 → 验证 → 遗留）；
 3. `.workbuddy/memory/YYYY-MM-DD.md` — 当日工作日志（append-only）。
+4. `LESSONS.md` — 新踩的坑按「现象 → 根因 → 防范」追加（2026-12-13 新增，环境/发布/UI 各类必读）。
+
+### 6.1 改动即发布（2026-12-13 用户定的硬性流程）
+
+> **每次代码改动完成并验证后，必须发布新版本到 GitHub Release**，不能只本地构建就结束。
+
+流程（脚本路径 `vnc-lab/build-svc.sh`）：
+
+```bash
+cd /home/yi/WorkBuddy/2026-11-26-15-36-06/vnc-lab
+bash build-svc.sh --release            # 版本号自动 = 当前小版本 +0.01（rc0.118-v13.01 → v13.02），构建+签名+发布一条龙
+bash build-svc.sh --release 13.05 --no-install   # 手动指定小版本（简写 13.05 或完整 rc0.118-v13.05）/ 构建发布但不装本机
+bash build-svc.sh                      # 只构建+安装，不发布（日常改 bug 调试用）
+```
+
+- 发布仓库：`y313191/termux-to-go`；所有 gh 命令带 `HOME=/home/yi`（见 LESSONS.md 1.3）。
+- **版本号格式**（2026-12-14 改版）：`rc0.118-v{M}.{MM}`。`--release` 不带参数 = 小版本 +0.01 自增；
+  `--release 13.05` / `--release rc0.118-v13.05` = 手动指定。脚本会自动回写 `UxUpdateVersion.java`
+  的 `LOCAL_VERSION`（String 常量，有 BEGIN/END 标记，**别手动改格式**），tag 与代码版本一致。
+- 发布后**必须验证**（见 LESSONS.md 2.2）：`gh release view <tag>` 看附件 →
+  `api.github.com/.../releases/latest` 返回 `tag_name=<tag>` → 下载链接 HEAD 200。
+- 幂等提示：`--release N` 若 N 等于当前内嵌版本会打印"改写版本常量失败"，
+  先 `gh release list` 核实真实状态，别重复发（见 LESSONS.md 2.1）。
+- 用户习惯自己决定 commit/tag；**发布不等于提交 git**——Release 走 gh API，与 git commit 无关。
 
 ---
 

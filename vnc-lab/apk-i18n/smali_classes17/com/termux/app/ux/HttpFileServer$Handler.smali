@@ -103,7 +103,7 @@
 
     const-wide/16 v3, 0x0
 
-    const/4 v5, 0x0
+    move v5, v2
 
     .line 862
     :goto_0
@@ -406,7 +406,7 @@
 
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    move v3, v2
 
     :goto_4
     if-ge v2, v0, :cond_6
@@ -721,9 +721,9 @@
 
     const-wide/16 v12, 0x0
 
-    cmp-long v14, p4, v12
+    cmp-long v12, p4, v12
 
-    if-gtz v14, :cond_2
+    if-gtz v12, :cond_2
 
     goto/16 :goto_7
 
@@ -1317,17 +1317,17 @@
 
     const/4 v0, 0x0
 
+    move/from16 v16, v4
+
     move-wide v10, v8
 
     move-wide v12, v10
 
     move-wide v14, v12
 
-    const/4 v8, 0x0
-
-    const/16 v16, 0x0
-
     move-object v9, v0
+
+    move/from16 v8, v16
 
     .line 161
     :goto_0
@@ -1335,7 +1335,7 @@
 
     move-result-object v0
 
-    const/16 v17, 0x0
+    move/from16 v17, v4
 
     const-string v4, "-"
 
@@ -1535,11 +1535,11 @@
     .line 187
     :cond_7
     :goto_2
-    const/4 v4, 0x0
-
     const/4 v6, 0x1
 
     move-object/from16 v1, p0
+
+    move/from16 v4, v17
 
     goto/16 :goto_0
 
@@ -1601,7 +1601,7 @@
     .line 196
     move-object/from16 v21, v3
 
-    const/4 v3, 0x0
+    move/from16 v3, v17
 
     invoke-virtual {v7, v3, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
@@ -1615,7 +1615,7 @@
     :cond_a
     move-object/from16 v21, v3
 
-    const/4 v3, 0x0
+    move/from16 v3, v17
 
     move-object v3, v7
 
@@ -2038,15 +2038,17 @@
     move-result-wide v1
 
     .line 261
-    const-string v8, "Content-Type: "
-
     move-object/from16 v22, v10
 
     const-wide/16 v10, 0x0
 
-    cmp-long v19, v1, v10
+    cmp-long v8, v1, v10
 
-    if-nez v19, :cond_15
+    move-wide/from16 v19, v10
+
+    const-string v10, "Content-Type: "
+
+    if-nez v8, :cond_15
 
     .line 264
     const/16 v5, 0xc8
@@ -2058,7 +2060,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2105,11 +2107,11 @@
     nop
 
     .line 270
-    const-wide/16 v19, 0x1
+    const-wide/16 v27, 0x1
 
-    move-wide/from16 v27, v10
+    move-object v8, v10
 
-    sub-long v10, v1, v19
+    sub-long v10, v1, v27
 
     .line 271
     nop
@@ -2118,7 +2120,7 @@
     if-eqz v16, :cond_19
 
     .line 273
-    cmp-long v16, v12, v27
+    cmp-long v16, v12, v19
 
     if-ltz v16, :cond_17
 
@@ -2154,14 +2156,14 @@
 
     .line 282
     :cond_17
-    cmp-long v12, v14, v27
+    cmp-long v12, v14, v19
 
     if-ltz v12, :cond_18
 
     .line 284
     sub-long v12, v1, v14
 
-    move-wide/from16 v14, v27
+    move-wide/from16 v14, v19
 
     invoke-static {v14, v15, v12, v13}, Ljava/lang/Math;->max(JJ)J
 
@@ -2183,13 +2185,13 @@
 
     .line 282
     :cond_18
-    move-wide/from16 v14, v27
+    move-wide/from16 v14, v19
 
     goto :goto_7
 
     .line 272
     :cond_19
-    move-wide/from16 v14, v27
+    move-wide/from16 v14, v19
 
     .line 289
     :goto_7
@@ -2216,7 +2218,7 @@
     :cond_1a
     sub-long v14, v12, v10
 
-    add-long v14, v14, v19
+    add-long v14, v14, v27
 
     .line 295
     if-eqz v18, :cond_1b
@@ -2687,9 +2689,9 @@
 
     .line 534
     :cond_1
-    long-to-int p5, p4
+    long-to-int p4, p4
 
-    invoke-direct {p0, p1, p5}, Lcom/termux/app/ux/HttpFileServer$Handler;->readBody(Ljava/io/InputStream;I)[B
+    invoke-direct {p0, p1, p4}, Lcom/termux/app/ux/HttpFileServer$Handler;->readBody(Ljava/io/InputStream;I)[B
 
     move-result-object p1
 
@@ -3392,7 +3394,7 @@
 
     const/4 v1, 0x0
 
-    const/4 v6, 0x0
+    move v6, v1
 
     .line 456
     :goto_1
@@ -3469,7 +3471,7 @@
     move-result p2
 
     .line 470
-    const/4 v5, 0x0
+    move v5, v1
 
     :goto_5
     const/16 v7, 0xc8
@@ -3551,12 +3553,12 @@
 
     if-ne v8, v9, :cond_6
 
-    const/4 v8, 0x1
+    move v8, v5
 
     goto :goto_6
 
     :cond_6
-    const/4 v8, 0x0
+    move v8, v1
 
     .line 479
     :goto_6
@@ -3565,7 +3567,7 @@
     goto :goto_7
 
     :cond_7
-    const/4 p2, 0x0
+    move p2, v1
 
     .line 480
     :goto_7
@@ -3672,12 +3674,12 @@
 
     if-ltz p2, :cond_9
 
-    const/4 p2, 0x1
+    move p2, v5
 
     goto :goto_a
 
     :cond_9
-    const/4 p2, 0x0
+    move p2, v1
 
     .line 502
     :goto_a
@@ -3718,11 +3720,11 @@
 
     int-to-long v11, v6
 
-    cmp-long v6, v11, v2
+    cmp-long v2, v11, v2
 
-    if-gez v6, :cond_a
+    if-gez v2, :cond_a
 
-    const/4 v1, 0x1
+    move v1, v5
 
     :cond_a
     invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
@@ -4234,7 +4236,7 @@
     .line 838
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    move v3, v2
 
     .line 840
     :cond_0
@@ -4290,7 +4292,7 @@
 .end method
 
 .method private streamFile(Ljava/io/File;Ljava/io/OutputStream;JJ)V
-    .locals 3
+    .locals 2
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -4320,9 +4322,9 @@
     :goto_0
     const-wide/16 p3, 0x0
 
-    cmp-long v2, p5, p3
+    cmp-long p3, p5, p3
 
-    if-lez v2, :cond_1
+    if-lez p3, :cond_1
 
     .line 692
     int-to-long p3, p1
@@ -4331,26 +4333,26 @@
 
     move-result-wide p3
 
-    long-to-int p4, p3
+    long-to-int p3, p3
 
-    const/4 p3, 0x0
+    const/4 p4, 0x0
 
-    invoke-virtual {v0, v1, p3, p4}, Ljava/io/RandomAccessFile;->read([BII)I
+    invoke-virtual {v0, v1, p4, p3}, Ljava/io/RandomAccessFile;->read([BII)I
 
-    move-result p4
+    move-result p3
 
     .line 693
-    if-gez p4, :cond_0
+    if-gez p3, :cond_0
 
     .line 694
     goto :goto_1
 
     .line 696
     :cond_0
-    invoke-virtual {p2, v1, p3, p4}, Ljava/io/OutputStream;->write([BII)V
+    invoke-virtual {p2, v1, p4, p3}, Ljava/io/OutputStream;->write([BII)V
 
     .line 697
-    int-to-long p3, p4
+    int-to-long p3, p3
 
     sub-long/2addr p5, p3
 
