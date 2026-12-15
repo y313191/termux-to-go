@@ -28,3 +28,6 @@ vnc-lab/yb-js/
 
 # 青龙部署文件由 build-svc.sh 从 vnc-lab/qinglong/ 同步进 assets（含 2MB 的 sqlite3 绑定），不入库
 vnc-lab/apk-i18n/assets/ux-qinglong/
+
+# GeckoView 内核库超过 GitHub 单文件 100MB 限制，不入库（构建时从本机/APK 解压获取）
+vnc-lab/apk-i18n/lib/arm64-v8a/libxul.so
