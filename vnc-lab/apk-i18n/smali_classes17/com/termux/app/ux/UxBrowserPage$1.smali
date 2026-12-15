@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 209
+    .line 435
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$1;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,17 +38,17 @@
 .method public onFocusChange(Landroid/view/View;Z)V
     .locals 0
 
-    .line 211
+    .line 437
     if-eqz p2, :cond_1
 
-    .line 212
+    .line 438
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$1;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 213
+    .line 439
     if-eqz p1, :cond_0
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -65,7 +65,7 @@
 
     if-nez p2, :cond_0
 
-    .line 214
+    .line 440
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$1;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p2}, Lcom/termux/app/ux/UxBrowserPage;->access$100(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
@@ -74,7 +74,7 @@
 
     invoke-virtual {p2, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 215
+    .line 441
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$1;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$100(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
@@ -85,7 +85,7 @@
 
     goto :goto_0
 
-    .line 217
+    .line 443
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$1;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -97,17 +97,17 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 219
+    .line 445
     :goto_0
     goto :goto_1
 
-    .line 220
+    .line 446
     :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$1;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$200(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 222
+    .line 448
     :goto_1
     return-void
 .end method

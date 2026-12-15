@@ -1,5 +1,11 @@
 package com.termux.app.ux;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -190,6 +196,64 @@ public final class UxDownloader {
         }
     }
 
+    /** Cancel (if active), delete the partial/final file and drop the task from the list. */
+    public static void remove(Task task) {
+        if (task == null) {
+            return;
+        }
+        if (task.state == RUNNING || task.state == QUEUED) {
+            cancel(task);
+        }
+        try {
+            if (task.dest != null && task.dest.exists()) {
+                task.dest.delete();
+            }
+        } catch (Throwable ignored) {
+        }
+        TASKS.remove(task);
+    }
+
+    /** Share a downloaded file through the system share sheet. */
+    public static void shareFile(Context c, File f) {
+        try {
+            Uri uri = UxFileProvider.uriFor(c, f);
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType(mimeOf(f.getName()));
+            intent.putExtra(Intent.EXTRA_STREAM, uri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent chooser = Intent.createChooser(intent, "分享文件");
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(chooser);
+        } catch (Throwable t) {
+            Toast.makeText(c, "分享失败：" + shortMsg(t), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Best-effort MIME type from a filename extension. */
+    public static String mimeOf(String name) {
+        String n = name == null ? "" : name.toLowerCase(java.util.Locale.US);
+        if (n.endsWith(".apk")) return "application/vnd.android.package-archive";
+        if (n.endsWith(".pdf")) return "application/pdf";
+        if (n.endsWith(".zip")) return "application/zip";
+        if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "image/jpeg";
+        if (n.endsWith(".gif")) return "image/gif";
+        if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".mp4")) return "video/mp4";
+        if (n.endsWith(".mp3")) return "audio/mpeg";
+        if (n.endsWith(".txt")) return "text/plain";
+        if (n.endsWith(".json")) return "application/json";
+        if (n.endsWith(".doc")) return "application/msword";
+        if (n.endsWith(".docx")) return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        if (n.endsWith(".xls")) return "application/vnd.ms-excel";
+        if (n.endsWith(".xlsx")) return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        if (n.endsWith(".ppt")) return "application/vnd.ms-powerpoint";
+        if (n.endsWith(".pptx")) return "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+        if (n.endsWith(".rar")) return "application/x-rar-compressed";
+        if (n.endsWith(".7z")) return "application/x-7z-compressed";
+        return "*/*";
+    }
+
     private static File uniqueFile(File dir, String name) {
         File f = new File(dir, name);
         if (!f.exists()) {
@@ -253,6 +317,8 @@ public final class UxDownloader {
                         + " (" + task.received + " bytes)");
                 if (task.installWhenDone) {
                     installApk(ctx, task.dest);
+                } else {
+                    notifyDone(ctx, task);
                 }
             }
         } catch (Throwable t) {
@@ -352,6 +418,59 @@ public final class UxDownloader {
         });
     }
 
+    // ------------------------------------------------------------------ notification
+
+    private static final String DL_CHANNEL = "ux_downloads";
+    private static int notifSeq = 1000;
+
+    /** Post a "download finished" notification; tapping it opens the file (or the APK installer). */
+    private static void notifyDone(Context c, Task task) {
+        try {
+            if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(
+                    "android.permission.POST_NOTIFICATIONS")
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            NotificationManager nm = (NotificationManager)
+                    c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                NotificationChannel ch = new NotificationChannel(DL_CHANNEL, "下载",
+                        NotificationManager.IMPORTANCE_DEFAULT);
+                ch.setDescription("文件下载完成通知");
+                nm.createNotificationChannel(ch);
+            }
+            Uri uri = UxFileProvider.uriFor(c, task.dest);
+            Intent open = new Intent(Intent.ACTION_VIEW);
+            open.setDataAndType(uri, mimeOf(task.name));
+            open.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_ACTIVITY_NEW_TASK);
+            int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                piFlags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getActivity(c, task.url.hashCode(), open, piFlags);
+
+            Notification.Builder b;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                b = new Notification.Builder(c, DL_CHANNEL);
+            } else {
+                b = new Notification.Builder(c);
+            }
+            b.setSmallIcon(android.R.drawable.stat_sys_download_done)
+                    .setContentTitle("下载完成")
+                    .setContentText(task.name)
+                    .setContentIntent(pi)
+                    .setAutoCancel(true);
+            nm.notify(notifSeq++, b.build());
+            Log.i(TAG, "notified done: " + task.name);
+        } catch (Throwable t) {
+            Log.w(TAG, "notifyDone failed", t);
+        }
+    }
+
     // ------------------------------------------------------------------ install
 
     /** Fire the package-installer intent. Kept here so both update card and browser share it. */
@@ -381,8 +500,7 @@ public final class UxDownloader {
     public static void openFile(Context c, File f) {
         try {
             Uri uri = UxFileProvider.uriFor(c, f);
-            String mime = f.getName().toLowerCase(java.util.Locale.US).endsWith(".pdf")
-                    ? "application/pdf" : "*/*";
+            String mime = mimeOf(f.getName());
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(uri, mime);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

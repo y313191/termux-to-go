@@ -3,7 +3,7 @@
 .source "UxBrowserPages.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -18,11 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$act:Landroid/app/Activity;
+.field final synthetic val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+.field final synthetic val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
+.method constructor <init>(Ljava/util/concurrent/atomic/AtomicBoolean;Lcom/termux/app/ux/UxBrowserPages$Host;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +32,10 @@
         }
     .end annotation
 
-    .line 462
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$21;->val$act:Landroid/app/Activity;
+    .line 510
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$21;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$21;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,40 +44,26 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 3
+.method public run()V
+    .locals 2
 
-    .line 464
-    new-instance p1, Lcom/termux/app/ux/UxDialog$Opts;
+    .line 512
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$21;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    invoke-direct {p1}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
+    const/4 v1, 0x1
 
-    .line 465
-    const-string v0, "\u6e05\u9664"
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 
-    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
+    move-result v0
 
-    .line 466
-    const-string v0, "\u53d6\u6d88"
+    if-nez v0, :cond_0
 
-    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
+    .line 513
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$21;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
-    .line 467
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPages$21$1;
+    invoke-interface {v0}, Lcom/termux/app/ux/UxBrowserPages$Host;->closePage()V
 
-    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPages$21$1;-><init>(Lcom/termux/app/ux/UxBrowserPages$21;)V
-
-    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
-
-    .line 473
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$21;->val$act:Landroid/app/Activity;
-
-    const-string v1, "\u6e05\u9664\u6570\u636e"
-
-    const-string v2, "\u6e05\u9664\u6d4f\u89c8\u5386\u53f2\uff1f\uff08\u4e0d\u5f71\u54cd\u4e66\u7b7e\uff09"
-
-    invoke-static {v0, v1, v2, p1}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
-
-    .line 474
+    .line 515
+    :cond_0
     return-void
 .end method

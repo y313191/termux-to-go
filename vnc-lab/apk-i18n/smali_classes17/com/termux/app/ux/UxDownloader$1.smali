@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 153
+    .line 159
     iput-object p1, p0, Lcom/termux/app/ux/UxDownloader$1;->val$ctx:Landroid/content/Context;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxDownloader$1;->val$task:Lcom/termux/app/ux/UxDownloader$Task;
@@ -47,13 +47,13 @@
 .method public run()V
     .locals 2
 
-    .line 156
+    .line 162
     iget-object v0, p0, Lcom/termux/app/ux/UxDownloader$1;->val$ctx:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxDownloader$1;->val$task:Lcom/termux/app/ux/UxDownloader$Task;
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxDownloader;->access$000(Landroid/content/Context;Lcom/termux/app/ux/UxDownloader$Task;)V
 
-    .line 157
+    .line 163
     return-void
 .end method

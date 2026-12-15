@@ -20,11 +20,15 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
+.field final synthetic val$browserHost:Lcom/termux/app/ux/UxBrowserPages$Host;
+
+.field final synthetic val$host:Landroid/widget/LinearLayout;
+
 .field final synthetic val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxDownloader$Task;Landroid/app/Activity;)V
+.method constructor <init>(Lcom/termux/app/ux/UxDownloader$Task;Landroid/app/Activity;Landroid/widget/LinearLayout;Lcom/termux/app/ux/UxBrowserPages$Host;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -37,6 +41,10 @@
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
 
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$host:Landroid/widget/LinearLayout;
+
+    iput-object p4, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$browserHost:Lcom/termux/app/ux/UxBrowserPages$Host;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +53,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 3
 
     .line 395
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
@@ -141,8 +149,38 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 404
+    goto :goto_0
+
+    .line 403
     :cond_2
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
+
+    iget p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_3
+
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
+
+    iget p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
+
+    if-nez p1, :cond_4
+
+    .line 405
+    :cond_3
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$host:Landroid/widget/LinearLayout;
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$browserHost:Lcom/termux/app/ux/UxBrowserPages$Host;
+
+    iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
+
+    invoke-static {p1, v0, v1, v2}, Lcom/termux/app/ux/UxBrowserPages;->access$1200(Landroid/app/Activity;Landroid/widget/LinearLayout;Lcom/termux/app/ux/UxBrowserPages$Host;Lcom/termux/app/ux/UxDownloader$Task;)V
+
+    .line 407
+    :cond_4
     :goto_0
     return-void
 .end method

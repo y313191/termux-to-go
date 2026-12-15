@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPages;->titleBar(Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/String;)Landroid/widget/LinearLayout;
+    value = Lcom/termux/app/ux/UxBrowserPages;->showSettings(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,13 @@
 
 
 # instance fields
+.field final synthetic val$act:Landroid/app/Activity;
+
 .field final synthetic val$close:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Ljava/lang/Runnable;)V
+.method constructor <init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +32,10 @@
         }
     .end annotation
 
-    .line 517
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$22;->val$close:Ljava/lang/Runnable;
+    .line 527
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$22;->val$act:Landroid/app/Activity;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$22;->val$close:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,19 +45,32 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .locals 8
 
-    .line 519
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$22;->val$close:Ljava/lang/Runnable;
+    .line 529
+    sget-object p1, Lcom/termux/app/ux/UxBrowserPage;->SEARCH_IDS:[Ljava/lang/String;
 
-    if-eqz p1, :cond_0
+    .line 530
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$22;->val$act:Landroid/app/Activity;
 
-    .line 520
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$22;->val$close:Ljava/lang/Runnable;
+    sget-object v2, Lcom/termux/app/ux/UxBrowserPage;->SEARCH_NAMES:[Ljava/lang/String;
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    new-instance v4, Lcom/termux/app/ux/UxBrowserPages$22$1;
 
-    .line 522
-    :cond_0
+    invoke-direct {v4, p0, p1}, Lcom/termux/app/ux/UxBrowserPages$22$1;-><init>(Lcom/termux/app/ux/UxBrowserPages$22;[Ljava/lang/String;)V
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const-string v1, "\u641c\u7d22\u5f15\u64ce"
+
+    const/4 v3, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v7}, Lcom/termux/app/ux/UxDialog;->list(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/termux/app/ux/UxDialog$RowClick;Ljava/lang/String;Ljava/lang/String;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/Dialog;
+
+    .line 566
     return-void
 .end method

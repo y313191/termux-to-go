@@ -1,5 +1,7 @@
 package com.termux.app.ux;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.app.Dialog;
@@ -112,6 +114,12 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     /** Current floating debug window wrapper, null when closed. */
     private View devPanel;
     private View newTabView;
+    /** In-page find bar (keyword + prev/next + match counter), floats at the top of contentWrap. */
+    private LinearLayout findBar;
+    private EditText findInput;
+    private TextView findCount;
+    private boolean findBarShown;
+    private int findSeq;
     /** Via-style bottom tab switcher: scrim + rounded sheet with tab rows and a + button. */
     private FrameLayout tabSheetHost;
     private LinearLayout tabSheet;
@@ -146,6 +154,224 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     public UxBrowserPage(UxShellActivity a) {
         super(a);
+    }
+
+    // ---- session restore (reopen last tabs) --------------------------------
+
+    private static final String PREF_RESTORE = "restore_tabs";
+    private static final String PREF_LAST_TABS = "last_tabs";
+    private static final String PREF_LAST_ACTIVE = "last_active_tab";
+
+    /** Persist the current tab URLs + active index so the next launch can reopen them. */
+    private void saveTabState() {
+        try {
+            if (incognito) {
+                return;
+            }
+            if (!browserSettings().getBoolean(PREF_RESTORE, true)) {
+                return;
+            }
+            int n = tabSessions.size();
+            if (n <= 0) {
+                return;
+            }
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < n; i++) {
+                if (i > 0) {
+                    sb.append('\n');
+                }
+                String u = i < tabUrls.size() ? tabUrls.get(i) : "";
+                if (u == null) {
+                    u = "";
+                }
+                sb.append(u.replace("\n", "").replace("\r", ""));
+            }
+            browserSettings().edit()
+                    .putString(PREF_LAST_TABS, sb.toString())
+                    .putInt(PREF_LAST_ACTIVE, activeTab)
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * Reopen the tabs from the last session (when the setting is on).
+     * Returns true when at least one saved tab was restored (so the home page is not loaded).
+     */
+    private boolean restoreLastTabs() {
+        if (incognito) {
+            return false;
+        }
+        try {
+            if (!browserSettings().getBoolean(PREF_RESTORE, true)) {
+                return false;
+            }
+            String saved = browserSettings().getString(PREF_LAST_TABS, "");
+            if (saved == null || saved.isEmpty()) {
+                return false;
+            }
+            String[] raw = saved.split("\n", -1);
+            java.util.List<String> urls = new java.util.ArrayList<String>();
+            for (int i = 0; i < raw.length; i++) {
+                String u = raw[i] == null ? "" : raw[i].trim();
+                // only restore real web pages / blank tabs; drop junk schemes
+                if (u.isEmpty() || u.startsWith("http://") || u.startsWith("https://")
+                        || u.startsWith("about:")) {
+                    urls.add(u);
+                }
+            }
+            if (urls.isEmpty()) {
+                return false;
+            }
+            boolean anyWeb = false;
+            for (int i = 0; i < urls.size(); i++) {
+                if (!urls.get(i).isEmpty() && !"about:blank".equals(urls.get(i))) {
+                    anyWeb = true;
+                    break;
+                }
+            }
+            if (!anyWeb) {
+                return false;
+            }
+
+            // First tab reuses the already-created session.
+            GeckoSession first = session;
+            String u0 = urls.get(0);
+            tabUrls.set(0, u0);
+            tabTitles.set(0, u0.isEmpty() || "about:blank".equals(u0) ? "新标签" : hostOf(u0));
+            GeckoSession prev = session;
+            for (int i = 1; i < urls.size(); i++) {
+                String u = urls.get(i);
+                GeckoSession ns = new GeckoSession();
+                ns.open(sRuntime);
+                ns.setActive(true);
+                tabSessions.add(ns);
+                tabTitles.add(u.isEmpty() || "about:blank".equals(u) ? "新标签" : hostOf(u));
+                tabUrls.add(u);
+                // bind delegates while the field temporarily points at ns (same trick as
+                // openBackgroundTab) so background tabs also get titles/URLs updated.
+                session = ns;
+                bindDelegates();
+                session = prev;
+            }
+
+            int want = browserSettings().getInt(PREF_LAST_ACTIVE, 0);
+            if (want < 0 || want >= tabSessions.size()) {
+                want = 0;
+            }
+            activeTab = want;
+            session = tabSessions.get(want);
+            lastUrl = want < tabUrls.size() ? tabUrls.get(want) : "";
+            currentTitle = want < tabTitles.size() ? tabTitles.get(want) : "";
+            geckoView.setSession(session);
+            bindDelegates();
+
+            for (int i = 0; i < urls.size(); i++) {
+                String u = urls.get(i);
+                if (!u.isEmpty() && !"about:blank".equals(u)) {
+                    try {
+                        tabSessions.get(i).loadUri(u);
+                    } catch (Throwable ignored) {
+                    }
+                } else if (i == activeTab) {
+                    showNewTabPage();
+                }
+            }
+            refreshTabCounter();
+            refreshNavButtons();
+            refreshAddressDisplay();
+            updateNewTabVisibility();
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    // ---- search engine settings --------------------------------------------
+
+    public static final String[] SEARCH_NAMES = {"必应", "百度", "Google", "自定义"};
+    public static final String[] SEARCH_IDS = {"bing", "baidu", "google", "custom"};
+    public static final String SEARCH_BING = "https://www.bing.com/search?q=%s";
+    public static final String SEARCH_BAIDU = "https://www.baidu.com/s?wd=%s";
+    public static final String SEARCH_GOOGLE = "https://www.google.com/search?q=%s";
+
+    private static android.content.SharedPreferences searchPrefs(android.content.Context c) {
+        return c.getSharedPreferences("ux_browser_settings", Context.MODE_PRIVATE);
+    }
+
+    /** Stable id: bing / baidu / google / custom. */
+    public static String searchEngineId(Context c) {
+        String id = searchPrefs(c).getString("search_engine", "bing");
+        return id == null ? "bing" : id;
+    }
+
+    /** Human-readable name of the active engine (for the settings row / toasts). */
+    public static String searchEngineName(Context c) {
+        String id = searchEngineId(c);
+        for (int i = 0; i < SEARCH_IDS.length; i++) {
+            if (SEARCH_IDS[i].equals(id)) {
+                return SEARCH_NAMES[i];
+            }
+        }
+        return SEARCH_NAMES[0];
+    }
+
+    /** URL template of the active engine, always containing "%s" for the query. */
+    public static String searchTemplate(Context c) {
+        String id = searchEngineId(c);
+        if ("baidu".equals(id)) {
+            return SEARCH_BAIDU;
+        }
+        if ("google".equals(id)) {
+            return SEARCH_GOOGLE;
+        }
+        if ("custom".equals(id)) {
+            String t = searchPrefs(c).getString("search_custom", "");
+            if (t != null && !t.trim().isEmpty()) {
+                return normalizeSearchTemplate(t.trim());
+            }
+        }
+        return SEARCH_BING;
+    }
+
+    /** Store a custom search template, accepting {query} / bare ?q= forms and forcing %s. */
+    public static String normalizeSearchTemplate(String raw) {
+        String t = raw == null ? "" : raw.trim();
+        if (t.isEmpty()) {
+            return SEARCH_BING;
+        }
+        if (t.contains("%s")) {
+            return t;
+        }
+        if (t.contains("{query}")) {
+            return t.replace("{query}", "%s");
+        }
+        if (t.contains("{q}")) {
+            return t.replace("{q}", "%s");
+        }
+        return t + (t.contains("?") ? (t.endsWith("?") || t.endsWith("&") ? "" : "&") : "?")
+                + "q=%s";
+    }
+
+    public static void setSearchEngine(Context c, String id, String customTemplate) {
+        android.content.SharedPreferences.Editor e = searchPrefs(c).edit();
+        e.putString("search_engine", id == null ? "bing" : id);
+        if ("custom".equals(id) && customTemplate != null) {
+            e.putString("search_custom", normalizeSearchTemplate(customTemplate));
+        }
+        e.apply();
+    }
+
+    /** Build the search results URL for a query with the active engine. */
+    public static String searchUrl(Context c, String query) {
+        String tpl = searchTemplate(c);
+        String enc;
+        try {
+            enc = Uri.encode(query == null ? "" : query);
+        } catch (Throwable t) {
+            enc = query == null ? "" : query;
+        }
+        return tpl.replace("%s", enc);
     }
 
     /** Ask the browser tab to load a URL the next time it is shown. */
@@ -371,6 +597,13 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         FrameLayout.LayoutParams ntlp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         contentWrap.addView(newTabView, ntlp);
+
+        // Find-in-page bar: overlays the top of the web content while searching.
+        findBar = buildFindBar(ctx);
+        FrameLayout.LayoutParams fblp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        fblp.gravity = Gravity.TOP;
+        contentWrap.addView(findBar, fblp);
 
         // Tab switcher sheet sits above the web content (top bar + bottom bar stay usable),
         // mirroring Via: dimmed page, rounded bottom sheet with tab rows + a centered "+".
@@ -887,7 +1120,9 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
             if (!loadRequested) {
                 loadRequested = true;
-                session.loadUri(HOME_URL);
+                if (!restoreLastTabs()) {
+                    session.loadUri(HOME_URL);
+                }
             }
         } catch (Throwable t) {
             try {
@@ -958,6 +1193,9 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                         }
                         if (!sameDoc && idx >= 0 && idx < tabTitles.size()) {
                             tabTitles.set(idx, "about:blank".equals(url) ? "新标签" : hostOf(url));
+                        }
+                        if (idx >= 0) {
+                            saveTabState();
                         }
                     }
                     if (s != session) {
@@ -1060,6 +1298,15 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     if (tabSheetShown) {
                         refreshTabSheet();
                     }
+                }
+
+                @Override
+                public void onContextMenu(GeckoSession s, int screenX, int screenY,
+                                          GeckoSession.ContentDelegate.ContextElement el) {
+                    if (s != session || el == null) {
+                        return;
+                    }
+                    showContextMenu(el);
                 }
 
                 @Override
@@ -1203,6 +1450,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     public void onHide() {
         hideDevTools();
         dismissTabSheetNow();
+        closeFind();
         setBottomBarVisible(true);
         hideKeyboard();
         try {
@@ -1218,6 +1466,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         // Tab sheet is open: back closes it first.
         if (tabSheetShown) {
             hideTabSheet();
+            return true;
+        }
+        // Find bar is open: back closes it first.
+        if (findBarShown) {
+            closeFind();
             return true;
         }
         // Floating debug window is open: back closes it first.
@@ -1335,7 +1588,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             return "https://" + raw;
         }
         try {
-            return "https://www.bing.com/search?q=" + Uri.encode(raw);
+            return searchUrl(activity, raw);
         } catch (Throwable t) {
             return "https://" + raw;
         }
@@ -1657,6 +1910,344 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         return tabSessions.isEmpty() ? 1 : tabSessions.size();
     }
 
+    // ---- in-page find (Ctrl+F) --------------------------------------------
+
+    private LinearLayout buildFindBar(Context ctx) {
+        LinearLayout bar = new LinearLayout(ctx);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackgroundColor(barBg);
+        bar.setPadding(dp(10), dp(6), dp(6), dp(6));
+        bar.setElevation(dp(6));
+        bar.setVisibility(View.GONE);
+
+        findInput = new EditText(ctx);
+        findInput.setSingleLine(true);
+        findInput.setHint("在页面中查找");
+        findInput.setHintTextColor(textDim);
+        findInput.setTextColor(textMain);
+        findInput.setTextSize(13.5f);
+        findInput.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        findInput.setInputType(InputType.TYPE_CLASS_TEXT);
+        findInput.setBackground(pillBg());
+        findInput.setPadding(dp(12), dp(7), dp(12), dp(7));
+        bar.addView(findInput, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        findCount = new TextView(ctx);
+        findCount.setTextSize(11.5f);
+        findCount.setTextColor(textDim);
+        findCount.setGravity(Gravity.CENTER);
+        findCount.setMinWidth(dp(42));
+        findCount.setPadding(dp(4), 0, dp(4), 0);
+        bar.addView(findCount, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView prev = new TextView(ctx);
+        prev.setText("\u2039");
+        prev.setTextSize(22f);
+        prev.setTextColor(textMain);
+        prev.setGravity(Gravity.CENTER);
+        prev.setClickable(true);
+        prev.setContentDescription("上一个");
+        prev.setPadding(dp(8), 0, dp(8), 0);
+        prev.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                runFind(GeckoSession.FINDER_FIND_BACKWARDS);
+            }
+        });
+        bar.addView(prev, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
+        TextView next = new TextView(ctx);
+        next.setText("\u203A");
+        next.setTextSize(22f);
+        next.setTextColor(textMain);
+        next.setGravity(Gravity.CENTER);
+        next.setClickable(true);
+        next.setContentDescription("下一个");
+        next.setPadding(dp(8), 0, dp(8), 0);
+        next.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                runFind(GeckoSession.FINDER_FIND_FORWARD);
+            }
+        });
+        bar.addView(next, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
+        TextView close = new TextView(ctx);
+        close.setText("\u00D7");
+        close.setTextSize(20f);
+        close.setTextColor(textDim);
+        close.setGravity(Gravity.CENTER);
+        close.setClickable(true);
+        close.setContentDescription("关闭查找");
+        close.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                closeFind();
+            }
+        });
+        bar.addView(close, new LinearLayout.LayoutParams(dp(34), dp(36)));
+
+        findInput.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+                runFind(GeckoSession.FINDER_FIND_FORWARD);
+            }
+
+            public void afterTextChanged(android.text.Editable e) {
+            }
+        });
+        findInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH
+                        || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
+                    runFind(GeckoSession.FINDER_FIND_FORWARD);
+                    return true;
+                }
+                return false;
+            }
+        });
+        return bar;
+    }
+
+    private void startFind() {
+        if (findBar == null || session == null) {
+            Toast.makeText(activity, "页面尚未就绪", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        hideKeyboard();
+        findBarShown = true;
+        findBar.setVisibility(View.VISIBLE);
+        findBar.setAlpha(0f);
+        findBar.animate().alpha(1f).setDuration(160).start();
+        findInput.requestFocus();
+        findInput.postDelayed(new Runnable() {
+            public void run() {
+                try {
+                    InputMethodManager imm = (InputMethodManager)
+                            activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        imm.showSoftInput(findInput, InputMethodManager.SHOW_IMPLICIT);
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }, 120);
+        String q = findInput.getText() == null ? "" : findInput.getText().toString();
+        if (!q.isEmpty()) {
+            runFind(GeckoSession.FINDER_FIND_FORWARD);
+        }
+    }
+
+    private void closeFind() {
+        if (findBar == null) {
+            return;
+        }
+        boolean was = findBarShown;
+        findBarShown = false;
+        findSeq++;
+        findBar.setVisibility(View.GONE);
+        try {
+            findInput.setText("");
+            findCount.setText("");
+            if (was && session != null) {
+                session.getFinder().clear();
+            }
+        } catch (Throwable ignored) {
+        }
+        hideKeyboard();
+    }
+
+    private void runFind(int direction) {
+        if (!findBarShown || session == null || findInput == null) {
+            return;
+        }
+        final String q = findInput.getText() == null ? "" : findInput.getText().toString();
+        if (q.isEmpty()) {
+            findSeq++;
+            findCount.setText("");
+            try {
+                session.getFinder().clear();
+            } catch (Throwable ignored) {
+            }
+            return;
+        }
+        final int seq = ++findSeq;
+        try {
+            int flags = direction | GeckoSession.FINDER_DISPLAY_HIGHLIGHT_ALL;
+            session.getFinder().setDisplayFlags(GeckoSession.FINDER_DISPLAY_HIGHLIGHT_ALL);
+            GeckoResult<GeckoSession.FinderResult> res =
+                    session.getFinder().find(q, flags);
+            res.accept(new GeckoResult.Consumer<GeckoSession.FinderResult>() {
+                @Override
+                public void accept(final GeckoSession.FinderResult r) {
+                    if (geckoView == null) {
+                        return;
+                    }
+                    geckoView.post(new Runnable() {
+                        public void run() {
+                            if (seq != findSeq || !findBarShown || findCount == null) {
+                                return;
+                            }
+                            if (r != null && r.found && r.total > 0) {
+                                int cur = Math.max(0, Math.min(r.current, r.total - 1)) + 1;
+                                findCount.setText(cur + "/" + r.total);
+                                findCount.setTextColor(textDim);
+                            } else {
+                                findCount.setText("0/0");
+                                findCount.setTextColor(0xFFD9534F);
+                            }
+                        }
+                    });
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ---- long-press context menu (links / images) --------------------------
+
+    private void showContextMenu(final GeckoSession.ContentDelegate.ContextElement el) {
+        final String link = el.linkUri != null && !el.linkUri.isEmpty() ? el.linkUri : null;
+        final String img = el.srcUri != null && !el.srcUri.isEmpty() ? el.srcUri : null;
+        final boolean image = el.type == GeckoSession.ContentDelegate.ContextElement.TYPE_IMAGE
+                && img != null;
+        if (link == null && !image) {
+            return;
+        }
+        final java.util.List<String> labels = new java.util.ArrayList<String>();
+        final java.util.List<Integer> kinds = new java.util.ArrayList<Integer>();
+        if (link != null) {
+            labels.add("在新标签页打开");
+            kinds.add(0);
+            labels.add("在后台标签页打开");
+            kinds.add(1);
+            labels.add("复制链接");
+            kinds.add(2);
+            labels.add("分享链接");
+            kinds.add(3);
+        }
+        if (image) {
+            labels.add("下载图片");
+            kinds.add(4);
+            labels.add("复制图片地址");
+            kinds.add(5);
+            labels.add("在新标签页打开图片");
+            kinds.add(6);
+        }
+        String title = link != null && image ? "链接与图片" : (image ? "图片" : "链接");
+        String[] subs = new String[labels.size()];
+        if (link != null && link.length() < 120) {
+            subs[0] = link;
+        }
+        UxDialog.list(activity, title, labels.toArray(new String[0]), subs,
+                new UxDialog.RowClick() {
+                    public void onClick(Dialog dlg, int index) {
+                        int kind = kinds.get(index);
+                        switch (kind) {
+                            case 0:
+                                newTab(link);
+                                break;
+                            case 1:
+                                openBackgroundTab(link);
+                                break;
+                            case 2:
+                                copyToClipboard("链接", link);
+                                break;
+                            case 3:
+                                shareText(link, el.linkText != null ? el.linkText : link);
+                                break;
+                            case 4:
+                                downloadImage(img);
+                                break;
+                            case 5:
+                                copyToClipboard("图片地址", img);
+                                break;
+                            case 6:
+                                if (img.toLowerCase(Locale.US).startsWith("data:")) {
+                                    Toast.makeText(activity, "此图片不支持单独打开",
+                                            Toast.LENGTH_SHORT).show();
+                                } else {
+                                    newTab(img);
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }, null, null, null);
+    }
+
+    private void copyToClipboard(String label, String text) {
+        try {
+            ClipboardManager cm = (ClipboardManager)
+                    activity.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null && text != null) {
+                cm.setPrimaryClip(ClipData.newPlainText(label, text));
+                Toast.makeText(activity, "已复制" + label, Toast.LENGTH_SHORT).show();
+            }
+        } catch (Throwable t) {
+            Toast.makeText(activity, "复制失败", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void shareText(String url, String title) {
+        try {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            send.putExtra(Intent.EXTRA_SUBJECT, title == null ? url : title);
+            send.putExtra(Intent.EXTRA_TEXT, url);
+            activity.startActivity(Intent.createChooser(send, "分享链接"));
+        } catch (Throwable t) {
+            Toast.makeText(activity, "没有可用的分享应用", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void downloadImage(String img) {
+        if (img == null || img.isEmpty()
+                || img.toLowerCase(Locale.US).startsWith("data:")) {
+            Toast.makeText(activity, "此图片不支持下载", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            UxDownloader.enqueue(activity.getApplicationContext(), img,
+                    UxDownloader.nameFromUrl(img), false);
+            Toast.makeText(activity, "开始下载图片", Toast.LENGTH_SHORT).show();
+        } catch (Throwable t) {
+            Toast.makeText(activity, "下载图片失败", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** Open a URL in a new tab WITHOUT switching to it (used by the long-press menu). */
+    private void openBackgroundTab(String url) {
+        if (url == null || url.isEmpty() || sRuntime == null) {
+            return;
+        }
+        try {
+            hideDevTools();
+            GeckoSession prev = session;
+            GeckoSession ns = new GeckoSession();
+            ns.open(sRuntime);
+            ns.setActive(true);
+            tabSessions.add(ns);
+            tabTitles.add(hostOf(url));
+            tabUrls.add(url);
+            // Bind delegates on the new session by temporarily pointing the field at it;
+            // all delegate callbacks compare against the field at callback time, so once
+            // restored they correctly treat this tab as background.
+            session = ns;
+            bindDelegates();
+            session = prev;
+            ns.loadUri(url);
+            refreshTabCounter();
+            saveTabState();
+            Toast.makeText(activity, "已在后台打开标签", Toast.LENGTH_SHORT).show();
+        } catch (Throwable t) {
+            Toast.makeText(activity, "后台打开失败", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     /** Opens a new tab and makes it active. */
     private void newTab(String url) {
         try {
@@ -1682,6 +2273,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             }
             refreshTabCounter();
             refreshNavButtons();
+            saveTabState();
         } catch (Throwable t) {
             Toast.makeText(activity, "新建标签失败", Toast.LENGTH_SHORT).show();
         }
@@ -1707,6 +2299,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         updateNewTabVisibility();
         refreshNavButtons();
         refreshTabCounter();
+        saveTabState();
     }
 
     private void closeTab(int index) {
@@ -1745,6 +2338,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 refreshNavButtons();
             }
             refreshTabCounter();
+            saveTabState();
         } catch (Throwable ignored) {
         }
     }
@@ -2025,6 +2619,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             updateNewTabVisibility();
             refreshNavButtons();
             refreshTabCounter();
+            saveTabState();
         } catch (Throwable ignored) {
         }
     }
@@ -2117,7 +2712,10 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             row3.addView(panelItem(dlg, "ux_ic_bm_debug", "网页调试", new Runnable() {
                 public void run() { showDevTools(); }
             }));
-            for (int i = 0; i < 3; i++) {
+            row3.addView(panelItem(dlg, "ux_ic_bm_find", "页内查找", new Runnable() {
+                public void run() { startFind(); }
+            }));
+            for (int i = 0; i < 2; i++) {
                 row3.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
             }
             sheet.addView(row3, rowLp(6));

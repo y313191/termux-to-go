@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1043
+    .line 1281
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,10 +35,41 @@
 
 
 # virtual methods
+.method public onContextMenu(Lorg/mozilla/geckoview/GeckoSession;IILorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;)V
+    .locals 0
+
+    .line 1306
+    iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p2}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+
+    move-result-object p2
+
+    if-ne p1, p2, :cond_1
+
+    if-nez p4, :cond_0
+
+    goto :goto_0
+
+    .line 1309
+    :cond_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1, p4}, Lcom/termux/app/ux/UxBrowserPage;->access$3400(Lcom/termux/app/ux/UxBrowserPage;Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;)V
+
+    .line 1310
+    return-void
+
+    .line 1307
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
 .method public onCrash(Lorg/mozilla/geckoview/GeckoSession;)V
     .locals 2
 
-    .line 1068
+    .line 1315
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -56,14 +87,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1070
+    .line 1317
     goto :goto_0
 
-    .line 1069
+    .line 1316
     :catchall_0
     move-exception p1
 
-    .line 1071
+    .line 1318
     :goto_0
     return-void
 .end method
@@ -71,7 +102,7 @@
 .method public onTitleChange(Lorg/mozilla/geckoview/GeckoSession;Ljava/lang/String;)V
     .locals 2
 
-    .line 1046
+    .line 1284
     if-eqz p2, :cond_1
 
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
@@ -80,7 +111,7 @@
 
     if-nez v0, :cond_1
 
-    .line 1047
+    .line 1285
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$2000(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
@@ -91,7 +122,7 @@
 
     move-result v0
 
-    .line 1048
+    .line 1286
     if-ltz v0, :cond_0
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
@@ -106,7 +137,7 @@
 
     if-ge v0, v1, :cond_0
 
-    .line 1049
+    .line 1287
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxBrowserPage;->access$2200(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
@@ -115,7 +146,7 @@
 
     invoke-interface {v1, v0, p2}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 1051
+    .line 1289
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -125,23 +156,23 @@
 
     if-ne p1, v0, :cond_1
 
-    .line 1052
+    .line 1290
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1702(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 1054
+    .line 1292
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v1}, Lcom/termux/app/ux/UxBrowserPage;->access$2400(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/termux/app/ux/UxBrowserPage;->access$2500(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$2600(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$2700(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1057
+    .line 1295
     :cond_1
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -151,12 +182,12 @@
 
     if-ne p1, p2, :cond_2
 
-    .line 1058
+    .line 1296
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$200(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1060
+    .line 1298
     :cond_2
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -166,12 +197,12 @@
 
     if-eqz p1, :cond_3
 
-    .line 1061
+    .line 1299
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$20;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2700(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2800(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1063
+    .line 1301
     :cond_3
     return-void
 .end method

@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Lcom/termux/app/ux/UxSiteIcon$Callback;
+.implements Landroid/widget/TextView$OnEditorActionListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->refreshTabSheet()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->buildFindBar(Landroid/content/Context;)Landroid/widget/LinearLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,26 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-.field final synthetic val$icon:Landroid/widget/ImageView;
-
-.field final synthetic val$letter:Landroid/widget/TextView;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/widget/ImageView;Landroid/widget/TextView;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 1928
+    .line 2001
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$icon:Landroid/widget/ImageView;
-
-    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$letter:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,32 +35,42 @@
 
 
 # virtual methods
-.method public onIcon(Landroid/graphics/Bitmap;)V
+.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .locals 1
 
-    .line 1930
-    if-eqz p1, :cond_0
-
-    .line 1931
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$icon:Landroid/widget/ImageView;
-
-    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    .line 1932
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$icon:Landroid/widget/ImageView;
+    .line 2003
+    const/4 p1, 0x3
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setVisibility(I)V
+    if-eq p2, p1, :cond_1
 
-    .line 1933
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$letter:Landroid/widget/TextView;
+    if-eqz p3, :cond_0
 
-    const/4 v0, 0x4
+    .line 2004
+    invoke-virtual {p3}, Landroid/view/KeyEvent;->getKeyCode()I
 
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
+    move-result p1
 
-    .line 1935
+    const/16 p2, 0x42
+
+    if-ne p1, p2, :cond_0
+
+    goto :goto_0
+
+    .line 2008
     :cond_0
-    return-void
+    return v0
+
+    .line 2005
+    :cond_1
+    :goto_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4300(Lcom/termux/app/ux/UxBrowserPage;I)V
+
+    .line 2006
+    const/4 p1, 0x1
+
+    return p1
 .end method

@@ -387,3 +387,29 @@ XHR/fetch（`orig.apply(this, arguments)`）会抛 SecurityError，**请求直�
 在 `hideOverlay()` 启动关闭动画后调用，`onShow()` 也改走该方法。`build-svc.sh` 增 `consumePendingUrl` 校验。
 **教训**：同一个浏览器页里的「子页面 → 回浏览器」不是 onShow/onHide 生命周期，跨子页传参要在关闭处消费。
 
+### 3.20 内置浏览器功能补齐（2026-12-15）
+
+- **长按菜单**：`ContentDelegate.onContextMenu(session, screenX, screenY, ContextElement)` 取
+  `linkUri/srcUri/type/linkText`，用 `UxDialog.list` 弹菜单。链接项：新标签页打开 / 后台标签页打开 /
+  复制链接 / 分享链接；图片项（`TYPE_IMAGE`）：下载图片 / 复制图片地址 / 在新标签页打开图片。
+  后台标签 `openBackgroundTab()` 需临时把字段 `session` 指向新会话调用 `bindDelegates()` 再还原
+  （委托回调运行时才比较字段 `session`，因此后台标签的 `onLocationChange/onTitleChange` 仍会更新
+  `tabUrls/tabTitles`，但不会动 UI）。
+- **页内查找**：`GeckoSession.getFinder().find(q, direction | FINDER_DISPLAY_HIGHLIGHT_ALL)` 返回
+  `GeckoResult<FinderResult>`（`found/current/total`，`current` 0 基），`setDisplayFlags` 高亮全部；
+  查找栏放 `contentWrap` 顶部（与 tabSheet 同层但先加），`findSeq` 丢弃过期回调；返回键先由 IME 吃掉
+  一次（只收键盘），再按一次才 `closeFind()`；新文档/tab 切换/onHide 关闭查找栏。
+- **下载项操作**：每行右侧「⋯」+ 长按弹出 `downloadActions()`（完成：打开/分享/复制链接/删除；进行中：
+  取消下载；失败/取消：重试/复制链接/删除）。`UxDownloader.remove()` 取消+删文件+移出列表；
+  `shareFile()` 走 FileProvider；`mimeOf()` 按后缀猜 MIME；完成时 `notifyDone()` 发通知（非 APK
+  安装流程才发）。注意文件名 <512 字节会被 `run()` 判“文件过小”失败（测试图片要 >512B）。
+  真机 MIUI 上 `NotificationService: notification blocked by assistant request`（系统通知助手过滤，
+  非代码异常），下载列表功能不受影响。
+- **搜索引擎**：`ux_browser_settings` 存 `search_engine`(bing/baidu/google/custom)+`search_custom`；
+  `UxBrowserPage.searchUrl()` 统一生成搜索地址，`normalize()` 与设置页共用；自定义模板支持 `%s`、
+  `{query}`、`{q}`，否则自动补 `?q=%s`。
+- **恢复上次标签**：`saveTabState()` 把 `tabUrls` 换行拼接 + `last_active_tab` 存进
+  `ux_browser_settings`（无痕模式不写）；`restoreLastTabs()` 在 initGecko 首次加载前重建其余会话
+  （每个新会话同样临时指向字段绑定委托），再 `geckoView.setSession(active)` 并逐个 `loadUri`；
+  设置页「启动时恢复标签」开关 `restore_tabs` 默认开。真机验证重启后恢复 2 个标签及当前激活页。
+

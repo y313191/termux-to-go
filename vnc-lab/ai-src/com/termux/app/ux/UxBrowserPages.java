@@ -390,7 +390,7 @@ public final class UxBrowserPages {
             return;
         }
         for (final UxDownloader.Task t : tasks) {
-            View row = downloadRow(act, t, new View.OnClickListener() {
+            View.OnClickListener open = new View.OnClickListener() {
                 public void onClick(View v) {
                     if (t.state == UxDownloader.DONE) {
                         if (t.name.toLowerCase(Locale.US).endsWith(".apk")) {
@@ -400,12 +400,101 @@ public final class UxBrowserPages {
                         }
                     } else if (t.state == UxDownloader.FAILED) {
                         Toast.makeText(act, "下载失败：" + t.error, Toast.LENGTH_SHORT).show();
+                    } else if (t.state == UxDownloader.RUNNING
+                            || t.state == UxDownloader.QUEUED) {
+                        downloadActions(act, host, browserHost, t);
                     }
                 }
-            });
+            };
+            View.OnClickListener more = new View.OnClickListener() {
+                public void onClick(View v) {
+                    downloadActions(act, host, browserHost, t);
+                }
+            };
+            View row = downloadRow(act, t, open, more);
             row.setTag(t);
+            row.setOnLongClickListener(new View.OnLongClickListener() {
+                public boolean onLongClick(View v) {
+                    downloadActions(act, host, browserHost, t);
+                    return true;
+                }
+            });
             host.addView(row);
         }
+    }
+
+    /** Per-download action sheet: open / share / cancel / retry / copy link / delete. */
+    private static void downloadActions(final Activity act, final LinearLayout host,
+                                        final Host browserHost,
+                                        final UxDownloader.Task t) {
+        if (t == null) {
+            return;
+        }
+        List<String> labels = new ArrayList<String>();
+        List<Integer> kinds = new ArrayList<Integer>();
+        boolean done = t.state == UxDownloader.DONE;
+        boolean active = t.state == UxDownloader.RUNNING || t.state == UxDownloader.QUEUED;
+        boolean failed = t.state == UxDownloader.FAILED || t.state == UxDownloader.CANCELLED;
+        if (done) {
+            labels.add(t.name.toLowerCase(Locale.US).endsWith(".apk") ? "安装" : "打开");
+            kinds.add(0);
+            labels.add("分享");
+            kinds.add(1);
+        }
+        if (active) {
+            labels.add("取消下载");
+            kinds.add(2);
+        }
+        if (failed) {
+            labels.add("重试");
+            kinds.add(3);
+        }
+        labels.add("复制链接");
+        kinds.add(4);
+        labels.add("删除");
+        kinds.add(5);
+
+        UxDialog.list(act, t.name, labels.toArray(new String[0]),
+                new String[] {t.url},
+                new UxDialog.RowClick() {
+                    public void onClick(Dialog dlg, int index) {
+                        final int kind = kinds.get(index);
+                        if (kind == 0) {
+                            if (t.name.toLowerCase(Locale.US).endsWith(".apk")) {
+                                UxDownloader.installApk(act, t.dest);
+                            } else {
+                                UxDownloader.openFile(act, t.dest);
+                            }
+                        } else if (kind == 1) {
+                            UxDownloader.shareFile(act, t.dest);
+                        } else if (kind == 2) {
+                            UxDownloader.cancel(t);
+                            fillDownloads(act, host, browserHost);
+                            Toast.makeText(act, "已取消下载", Toast.LENGTH_SHORT).show();
+                        } else if (kind == 3) {
+                            UxDownloader.remove(t);
+                            UxDownloader.enqueue(act.getApplicationContext(), t.url, t.name, false);
+                            fillDownloads(act, host, browserHost);
+                            Toast.makeText(act, "重新开始下载", Toast.LENGTH_SHORT).show();
+                        } else if (kind == 4) {
+                            try {
+                                android.content.ClipboardManager cm =
+                                        (android.content.ClipboardManager) act.getSystemService(
+                                                Context.CLIPBOARD_SERVICE);
+                                if (cm != null) {
+                                    cm.setPrimaryClip(android.content.ClipData.newPlainText(
+                                            "下载链接", t.url));
+                                    Toast.makeText(act, "已复制链接", Toast.LENGTH_SHORT).show();
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        } else if (kind == 5) {
+                            UxDownloader.remove(t);
+                            fillDownloads(act, host, browserHost);
+                            Toast.makeText(act, "已删除", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }, null, null, null);
     }
 
     private static void clearDownloads(final Activity act, final LinearLayout host) {
@@ -434,6 +523,50 @@ public final class UxBrowserPages {
         final android.content.SharedPreferences p = settingsPrefs(act);
 
         // 搜索引擎 / UA / 无痕 / 清数据 —— 每项一行（标题 + 当前值），Via 式列表
+        root.addView(settingRow(act, "搜索引擎", UxBrowserPage.searchEngineName(act),
+                new View.OnClickListener() {
+                    public void onClick(View v) {
+                        final String[] ids = UxBrowserPage.SEARCH_IDS;
+                        UxDialog.list(act, "搜索引擎", UxBrowserPage.SEARCH_NAMES, null,
+                                new UxDialog.RowClick() {
+                                    public void onClick(Dialog d, int index) {
+                                        final String id = ids[index];
+                                        if ("custom".equals(id)) {
+                                            UxDialog.inputs(act, "自定义搜索引擎",
+                                                    "搜索地址中用 %s 代表关键词，例如 https://example.com/search?q=%s",
+                                                    new String[]{"搜索地址"},
+                                                    new String[]{UxBrowserPage.searchTemplate(act)},
+                                                    new boolean[]{false}, "保存", "取消",
+                                                    new UxDialog.InputsClick() {
+                                                        public void onOk(String[] vals) {
+                                                            String t = vals[0] == null ? "" : vals[0].trim();
+                                                            if (t.isEmpty()
+                                                                    || !(t.startsWith("http://")
+                                                                    || t.startsWith("https://"))) {
+                                                                Toast.makeText(act,
+                                                                        "请输入 http(s) 开头的搜索地址",
+                                                                        Toast.LENGTH_SHORT).show();
+                                                                return;
+                                                            }
+                                                            UxBrowserPage.setSearchEngine(act, "custom", t);
+                                                            Toast.makeText(act, "已切换搜索引擎：自定义",
+                                                                    Toast.LENGTH_SHORT).show();
+                                                            close.run();
+                                                        }
+                                                    }, null);
+                                            return;
+                                        }
+                                        UxBrowserPage.setSearchEngine(act, id, null);
+                                        Toast.makeText(act,
+                                                "已切换搜索引擎：" + UxBrowserPage.searchEngineName(act),
+                                                Toast.LENGTH_SHORT).show();
+                                        close.run();
+                                    }
+                                }, null, null, null);
+                    }
+                }));
+        root.addView(divider(act));
+
         root.addView(settingRow(act, "电脑模式 (UA)", p.getBoolean("desktop", false) ? "电脑版" : "手机版",
                 new View.OnClickListener() {
                     public void onClick(View v) {
@@ -454,6 +587,18 @@ public final class UxBrowserPages {
                         p.edit().putBoolean("incognito", now).apply();
                         close.run();
                         Toast.makeText(act, now ? "已开启无痕" : "已关闭无痕", Toast.LENGTH_SHORT).show();
+                    }
+                }));
+        root.addView(divider(act));
+
+        root.addView(settingRow(act, "启动时恢复标签", p.getBoolean("restore_tabs", true) ? "已开启" : "已关闭",
+                new View.OnClickListener() {
+                    public void onClick(View v) {
+                        boolean now = !p.getBoolean("restore_tabs", true);
+                        p.edit().putBoolean("restore_tabs", now).apply();
+                        Toast.makeText(act, now ? "下次启动将恢复标签页" : "下次启动不恢复标签页",
+                                Toast.LENGTH_SHORT).show();
+                        close.run();
                     }
                 }));
         root.addView(divider(act));
@@ -663,7 +808,8 @@ public final class UxBrowserPages {
     }
 
     private static View downloadRow(final Activity act, final UxDownloader.Task t,
-                                    final View.OnClickListener click) {
+                                    final View.OnClickListener click,
+                                    final View.OnClickListener moreClick) {
         LinearLayout r = new LinearLayout(act);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
@@ -701,6 +847,19 @@ public final class UxBrowserPages {
         state.setPadding(0, dp(act, 3), 0, 0);
         state.setTag(TAG_DL_STATE);
         col.addView(state, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView more = new TextView(act);
+        more.setText("\u22EF");
+        more.setTextSize(20f);
+        more.setTextColor(UxTokens.MUTED);
+        more.setGravity(Gravity.CENTER);
+        more.setClickable(true);
+        more.setContentDescription("下载操作");
+        more.setPadding(dp(act, 8), dp(act, 4), dp(act, 8), dp(act, 4));
+        if (moreClick != null) {
+            more.setOnClickListener(moreClick);
+        }
+        r.addView(more, new LinearLayout.LayoutParams(dp(act, 36), dp(act, 44)));
 
         return r;
     }

@@ -220,6 +220,23 @@ check "标签URL记录" tabUrls "$DST/UxBrowserPage.smali"
 check "空白标签URL" rawUrl "$DST/UxBrowserPage.smali"
 # 历史/书签点击：关闭内页（overlay）时必须消费 requestOpenUrl 交接的待打开 URL
 check "内页待打开URL消费" consumePendingUrl "$DST/UxBrowserPage.smali"
+# 浏览器补齐：长按菜单 / 页内查找 / 下载项操作 / 搜索引擎 / 标签恢复（2026-12-15）
+check "长按上下文菜单" showContextMenu "$DST/UxBrowserPage.smali"
+grep -lq 'onContextMenu' "$DST"/UxBrowserPage*.smali \
+    || { echo "!! 校验失败: ContentDelegate 缺 onContextMenu（长按菜单）"; exit 1; }
+check "后台标签页打开" openBackgroundTab "$DST/UxBrowserPage.smali"
+check "页内查找Finder" getFinder "$DST/UxBrowserPage.smali"
+check "页内查找栏" buildFindBar "$DST/UxBrowserPage.smali"
+[ -f "$L/apk-i18n/res/drawable/ux_ic_bm_find.xml" ] \
+    || { echo "!! 校验失败: 缺少页内查找图标 ux_ic_bm_find.xml"; exit 1; }
+check "下载项操作菜单" downloadActions "$DST/UxBrowserPages.smali"
+check "下载器删除任务" remove "$DST/UxDownloader.smali"
+check "下载完成通知" notifyDone "$DST/UxDownloader.smali"
+check "下载文件分享" shareFile "$DST/UxDownloader.smali"
+check "搜索引擎设置" setSearchEngine "$DST/UxBrowserPage.smali"
+check "搜索引擎URL生成" searchUrl "$DST/UxBrowserPage.smali"
+check "标签状态保存" saveTabState "$DST/UxBrowserPage.smali"
+check "标签状态恢复" restoreLastTabs "$DST/UxBrowserPage.smali"
 # autofill 必须排除：MIUI 的 miui.autofill 返回 -1，Gecko 拿到空会话就在表单页 SIGSEGV
 check "浏览器关autofill" setImportantForAutofill "$DST/UxBrowserPage.smali"
 # WebAuthn 必须关：无 GMS 的 ROM 上 github.com/login 探测 Passkey →

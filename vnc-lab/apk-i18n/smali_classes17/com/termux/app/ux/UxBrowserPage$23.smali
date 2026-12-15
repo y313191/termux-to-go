@@ -35,7 +35,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1132
+    .line 1379
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$23;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -48,7 +48,7 @@
 .method public bridge synthetic accept(Ljava/lang/Object;)V
     .locals 0
 
-    .line 1132
+    .line 1379
     check-cast p1, Ljava/util/List;
 
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxBrowserPage$23;->accept(Ljava/util/List;)V
@@ -67,10 +67,10 @@
         }
     .end annotation
 
-    .line 1136
+    .line 1383
     if-eqz p1, :cond_0
 
-    .line 1137
+    .line 1384
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -88,7 +88,7 @@
 
     check-cast v0, Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference;
 
-    .line 1138
+    .line 1385
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -105,7 +105,7 @@
 
     move-result-object v1
 
-    .line 1139
+    .line 1386
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference;->getValue()Ljava/lang/Object;
 
     move-result-object v2
@@ -138,15 +138,15 @@
 
     move-result-object v0
 
-    .line 1138
+    .line 1385
     const-string v1, "UxProxyPrefs"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1140
+    .line 1387
     goto :goto_0
 
-    .line 1142
+    .line 1389
     :cond_0
     return-void
 .end method

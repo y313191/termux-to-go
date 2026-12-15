@@ -3,12 +3,12 @@
 .source "UxBrowserPages.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPages;->showSettings(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;)V
+    value = Lcom/termux/app/ux/UxBrowserPages;->fillDownloads(Landroid/app/Activity;Landroid/widget/LinearLayout;Lcom/termux/app/ux/UxBrowserPages$Host;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,17 @@
 
 
 # instance fields
-.field final synthetic val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
+.field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
+.field final synthetic val$browserHost:Lcom/termux/app/ux/UxBrowserPages$Host;
+
+.field final synthetic val$host:Landroid/widget/LinearLayout;
+
+.field final synthetic val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
 
 # direct methods
-.method constructor <init>(Ljava/util/concurrent/atomic/AtomicBoolean;Lcom/termux/app/ux/UxBrowserPages$Host;)V
+.method constructor <init>(Landroid/app/Activity;Landroid/widget/LinearLayout;Lcom/termux/app/ux/UxBrowserPages$Host;Lcom/termux/app/ux/UxDownloader$Task;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +36,14 @@
         }
     .end annotation
 
-    .line 421
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
+    .line 409
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$act:Landroid/app/Activity;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$host:Landroid/widget/LinearLayout;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$browserHost:Lcom/termux/app/ux/UxBrowserPages$Host;
+
+    iput-object p4, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,26 +52,20 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 3
 
-    .line 423
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
+    .line 411
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$act:Landroid/app/Activity;
 
-    const/4 v1, 0x1
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$host:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
+    iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$browserHost:Lcom/termux/app/ux/UxBrowserPages$Host;
 
-    move-result v0
+    iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
-    if-nez v0, :cond_0
+    invoke-static {p1, v0, v1, v2}, Lcom/termux/app/ux/UxBrowserPages;->access$1200(Landroid/app/Activity;Landroid/widget/LinearLayout;Lcom/termux/app/ux/UxBrowserPages$Host;Lcom/termux/app/ux/UxDownloader$Task;)V
 
-    .line 424
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
-
-    invoke-interface {v0}, Lcom/termux/app/ux/UxBrowserPages$Host;->closePage()V
-
-    .line 426
-    :cond_0
+    .line 412
     return-void
 .end method

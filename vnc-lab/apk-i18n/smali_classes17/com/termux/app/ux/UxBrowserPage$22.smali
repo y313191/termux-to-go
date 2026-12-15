@@ -36,7 +36,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1113
+    .line 1360
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$22;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,7 +49,7 @@
 .method public bridge synthetic accept(Ljava/lang/Object;)V
     .locals 0
 
-    .line 1113
+    .line 1360
     check-cast p1, Ljava/util/Map;
 
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxBrowserPage$22;->accept(Ljava/util/Map;)V
@@ -69,7 +69,7 @@
         }
     .end annotation
 
-    .line 1116
+    .line 1363
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -92,11 +92,11 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1117
+    .line 1364
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$22;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$3300(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$3500(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1118
+    .line 1365
     return-void
 .end method

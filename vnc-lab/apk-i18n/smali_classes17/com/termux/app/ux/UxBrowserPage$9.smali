@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 435
+    .line 668
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$9;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$9;->val$page:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 437
+    .line 670
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$9;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$1000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
@@ -70,7 +70,7 @@
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$9;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    .line 438
+    .line 671
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$1000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
 
     move-result-object v0
@@ -85,7 +85,7 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 439
+    .line 672
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$9;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$1000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
@@ -96,7 +96,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    .line 440
+    .line 673
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$9;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$1000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
@@ -105,7 +105,7 @@
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->removeAllViews()V
 
-    .line 442
+    .line 675
     :cond_0
     return-void
 .end method
