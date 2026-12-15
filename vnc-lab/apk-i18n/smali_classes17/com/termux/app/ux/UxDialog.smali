@@ -35,19 +35,19 @@
 .method private static btnLp(Landroid/app/Activity;Z)Landroid/widget/LinearLayout$LayoutParams;
     .locals 2
 
-    .line 315
+    .line 317
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x2
 
     invoke-direct {v0, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 316
+    .line 318
     const/16 v1, 0xa
 
     if-eqz p1, :cond_0
 
-    .line 317
+    .line 319
     invoke-static {p0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result p0
@@ -56,7 +56,7 @@
 
     goto :goto_0
 
-    .line 319
+    .line 321
     :cond_0
     invoke-static {p0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
@@ -64,7 +64,7 @@
 
     iput p0, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 321
+    .line 323
     :goto_0
     return-object v0
 .end method
@@ -86,15 +86,18 @@
     invoke-virtual {v0, p1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
     .line 277
+    invoke-static {p1}, Lcom/termux/app/ux/UxPageAnim;->installClickFeedback(Landroid/view/View;)V
+
+    .line 279
     :try_start_0
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object p1
 
-    .line 278
+    .line 280
     if-eqz p1, :cond_0
 
-    .line 279
+    .line 281
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
     const/4 v3, 0x0
@@ -103,7 +106,7 @@
 
     invoke-virtual {p1, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 280
+    .line 282
     const/16 v2, 0x140
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -116,19 +119,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 283
+    .line 285
     :cond_0
     goto :goto_0
 
-    .line 282
+    .line 284
     :catchall_0
     move-exception p0
 
-    .line 284
+    .line 286
     :goto_0
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
 
-    .line 285
+    .line 287
     return-object v0
 .end method
 
@@ -195,7 +198,7 @@
 .method private static dp(Landroid/app/Activity;I)I
     .locals 0
 
-    .line 358
+    .line 360
     int-to-float p1, p1
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -981,7 +984,7 @@
 .method private static pillButton(Landroid/app/Activity;Z)Landroid/widget/TextView;
     .locals 8
 
-    .line 289
+    .line 291
     const-string v0, "uxText"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
@@ -990,7 +993,7 @@
 
     move-result v0
 
-    .line 290
+    .line 292
     const-string v1, "uxSurface"
 
     const/4 v2, -0x1
@@ -999,7 +1002,7 @@
 
     move-result v1
 
-    .line 291
+    .line 293
     const-string v2, "uxDivider"
 
     const v3, -0x1b1b19
@@ -1008,38 +1011,38 @@
 
     move-result v2
 
-    .line 293
+    .line 295
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 294
+    .line 296
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 295
+    .line 297
     const/4 v4, 0x2
 
     const/high16 v5, 0x41600000    # 14.0f
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 296
+    .line 298
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     const/4 v5, 0x1
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 297
+    .line 299
     const/16 v4, 0x10
 
     invoke-static {p0, v4}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result v4
 
-    .line 298
+    .line 300
     const/16 v6, 0x9
 
     invoke-static {p0, v6}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -1052,12 +1055,12 @@
 
     invoke-virtual {v3, v4, v7, v4, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 300
+    .line 302
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 301
+    .line 303
     const/16 v6, 0x3e7
 
     invoke-static {p0, v6}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -1068,13 +1071,13 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 302
+    .line 304
     if-eqz p1, :cond_0
 
-    .line 303
+    .line 305
     invoke-virtual {v4, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 304
+    .line 306
     const-string p1, "uxBg"
 
     sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
@@ -1087,11 +1090,11 @@
 
     goto :goto_0
 
-    .line 306
+    .line 308
     :cond_0
     invoke-virtual {v4, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 307
+    .line 309
     invoke-static {p0, v5}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result p0
@@ -1102,34 +1105,34 @@
 
     invoke-virtual {v4, p0, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 308
+    .line 310
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 310
+    .line 312
     :goto_0
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 311
+    .line 313
     return-object v3
 .end method
 
 .method private static safeDismiss(Landroid/app/Dialog;)V
     .locals 0
 
-    .line 363
+    .line 365
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Dialog;->dismiss()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 365
+    .line 367
     goto :goto_0
 
-    .line 364
+    .line 366
     :catchall_0
     move-exception p0
 
-    .line 366
+    .line 368
     :goto_0
     return-void
 .end method
@@ -1137,13 +1140,13 @@
 .method private static selectableBg(Landroid/app/Activity;)Landroid/graphics/drawable/Drawable;
     .locals 4
 
-    .line 326
+    .line 328
     :try_start_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 327
+    .line 329
     invoke-virtual {p0}, Landroid/app/Activity;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
@@ -1162,7 +1165,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 329
+    .line 331
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -1177,15 +1180,15 @@
 
     return-object p0
 
-    .line 332
+    .line 334
     :cond_0
     goto :goto_0
 
-    .line 331
+    .line 333
     :catchall_0
     move-exception p0
 
-    .line 333
+    .line 335
     :goto_0
     const/4 p0, 0x0
 
@@ -1195,7 +1198,7 @@
 .method private static themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
     .locals 3
 
-    .line 338
+    .line 340
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -1211,19 +1214,19 @@
 
     move-result p1
 
-    .line 339
+    .line 341
     if-nez p1, :cond_0
 
-    .line 340
+    .line 342
     return p2
 
-    .line 342
+    .line 344
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 343
+    .line 345
     invoke-virtual {p0}, Landroid/app/Activity;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
@@ -1236,7 +1239,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 344
+    .line 346
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -1249,18 +1252,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 346
+    .line 348
     iget p0, v0, Landroid/util/TypedValue;->data:I
 
     return p0
 
-    .line 348
+    .line 350
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 349
+    .line 351
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -1275,15 +1278,15 @@
 
     return p0
 
-    .line 353
+    .line 355
     :cond_2
     goto :goto_0
 
-    .line 352
+    .line 354
     :catchall_0
     move-exception p0
 
-    .line 354
+    .line 356
     :goto_0
     return p2
 .end method

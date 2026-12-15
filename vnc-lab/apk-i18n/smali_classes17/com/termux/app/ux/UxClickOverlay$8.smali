@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;)V
     .locals 0
 
-    .line 1196
+    .line 1197
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1202
+    .line 1203
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
@@ -51,12 +51,12 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickOverlay;->access$2002(Lcom/termux/app/ux/UxClickOverlay;Z)Z
 
-    .line 1203
+    .line 1204
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2100(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1204
+    .line 1205
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2200(Lcom/termux/app/ux/UxClickOverlay;)Landroid/widget/EditText;
@@ -65,7 +65,7 @@
 
     if-eqz p1, :cond_0
 
-    .line 1205
+    .line 1206
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2200(Lcom/termux/app/ux/UxClickOverlay;)Landroid/widget/EditText;
@@ -80,12 +80,12 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1207
+    .line 1208
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$8;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2400(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1208
+    .line 1209
     return-void
 .end method

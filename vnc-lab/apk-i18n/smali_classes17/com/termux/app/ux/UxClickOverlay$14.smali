@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;)V
     .locals 0
 
-    .line 1343
+    .line 1344
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$14;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1346
+    .line 1347
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$14;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$14;->this$0:Lcom/termux/app/ux/UxClickOverlay;
@@ -49,6 +49,6 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickOverlay;->access$2900(Lcom/termux/app/ux/UxClickOverlay;Landroid/view/View;)V
 
-    .line 1347
+    .line 1348
     return-void
 .end method

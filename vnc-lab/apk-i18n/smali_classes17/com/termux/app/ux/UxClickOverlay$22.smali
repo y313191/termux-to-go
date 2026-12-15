@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;)V
     .locals 0
 
-    .line 1739
+    .line 1740
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$22;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public run()V
     .locals 2
 
-    .line 1742
+    .line 1743
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$22;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->access$2502(Lcom/termux/app/ux/UxClickOverlay;Z)Z
 
-    .line 1743
+    .line 1744
     return-void
 .end method

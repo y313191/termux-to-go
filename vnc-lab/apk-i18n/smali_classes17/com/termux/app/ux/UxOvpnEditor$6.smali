@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxOvpnEditor;)V
     .locals 0
 
-    .line 551
+    .line 552
     iput-object p1, p0, Lcom/termux/app/ux/UxOvpnEditor$6;->this$0:Lcom/termux/app/ux/UxOvpnEditor;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 554
+    .line 555
     iget-object p1, p0, Lcom/termux/app/ux/UxOvpnEditor$6;->this$0:Lcom/termux/app/ux/UxOvpnEditor;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxOvpnEditor;->access$500(Lcom/termux/app/ux/UxOvpnEditor;)V
 
-    .line 555
+    .line 556
     return-void
 .end method

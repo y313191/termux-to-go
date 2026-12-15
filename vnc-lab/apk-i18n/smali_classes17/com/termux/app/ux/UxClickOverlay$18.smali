@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1583
+    .line 1584
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$18;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$18;->val$l:Lcom/termux/app/ux/UxClickOverlay$NameListener;
@@ -47,16 +47,16 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1586
+    .line 1587
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$18;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$3800(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1587
+    .line 1588
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$18;->val$l:Lcom/termux/app/ux/UxClickOverlay$NameListener;
 
     invoke-interface {p1}, Lcom/termux/app/ux/UxClickOverlay$NameListener;->onNameCancelled()V
 
-    .line 1588
+    .line 1589
     return-void
 .end method

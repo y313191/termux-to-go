@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1603
+    .line 1604
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$19;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$19;->val$l:Lcom/termux/app/ux/UxClickOverlay$NameListener;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1606
+    .line 1607
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$19;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$3900(Lcom/termux/app/ux/UxClickOverlay;)Landroid/widget/EditText;
@@ -66,16 +66,16 @@
 
     move-result-object p1
 
-    .line 1607
+    .line 1608
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$19;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickOverlay;->access$3800(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1608
+    .line 1609
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$19;->val$l:Lcom/termux/app/ux/UxClickOverlay$NameListener;
 
     invoke-interface {v0, p1}, Lcom/termux/app/ux/UxClickOverlay$NameListener;->onNameConfirmed(Ljava/lang/String;)V
 
-    .line 1609
+    .line 1610
     return-void
 .end method

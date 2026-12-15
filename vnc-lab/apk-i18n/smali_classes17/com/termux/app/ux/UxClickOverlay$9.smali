@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;)V
     .locals 0
 
-    .line 1214
+    .line 1215
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$9;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,15 +38,15 @@
 .method public onFocusChange(Landroid/view/View;Z)V
     .locals 0
 
-    .line 1217
+    .line 1218
     if-nez p2, :cond_0
 
-    .line 1218
+    .line 1219
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$9;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2400(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1222
+    .line 1223
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$9;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2500(Lcom/termux/app/ux/UxClickOverlay;)Z
@@ -81,12 +81,12 @@
 
     if-nez p1, :cond_0
 
-    .line 1224
+    .line 1225
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$9;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$2800(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1227
+    .line 1228
     :cond_0
     return-void
 .end method

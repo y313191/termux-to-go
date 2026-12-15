@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxOvpnEditor$5;)V
     .locals 0
 
-    .line 532
+    .line 533
     iput-object p1, p0, Lcom/termux/app/ux/UxOvpnEditor$5$1;->this$1:Lcom/termux/app/ux/UxOvpnEditor$5;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 3
 
-    .line 535
+    .line 536
     iget-object v0, p0, Lcom/termux/app/ux/UxOvpnEditor$5$1;->this$1:Lcom/termux/app/ux/UxOvpnEditor$5;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxOvpnEditor$5;->val$pick:Landroid/widget/TextView;
@@ -85,6 +85,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 536
+    .line 537
     return-void
 .end method

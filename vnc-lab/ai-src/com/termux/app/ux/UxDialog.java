@@ -273,6 +273,8 @@ public final class UxDialog {
         final Dialog dlg = new Dialog(act);
         dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dlg.setContentView(content);
+        // Dialogs live outside the page view tree, so install click feedback here too.
+        UxPageAnim.installClickFeedback(content);
         try {
             Window w = dlg.getWindow();
             if (w != null) {

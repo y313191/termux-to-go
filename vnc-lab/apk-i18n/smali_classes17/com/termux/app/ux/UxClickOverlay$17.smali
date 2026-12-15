@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1507
+    .line 1508
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$17;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$17;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 1510
+    .line 1511
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$17;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$17;->val$s:Lcom/termux/app/ux/UxClickStore$Script;
@@ -56,7 +56,7 @@
 
     invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->access$3702(Lcom/termux/app/ux/UxClickOverlay;J)J
 
-    .line 1511
+    .line 1512
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$17;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$800(Lcom/termux/app/ux/UxClickOverlay;)Lcom/termux/app/ux/UxClickOverlay$Host;
@@ -69,6 +69,6 @@
 
     invoke-interface {p1, v0, v1}, Lcom/termux/app/ux/UxClickOverlay$Host;->onConfigPicked(J)V
 
-    .line 1512
+    .line 1513
     return-void
 .end method

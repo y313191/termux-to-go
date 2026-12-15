@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 198
+    .line 199
     iput-object p1, p0, Lcom/termux/app/ux/UxOvpnEditor$3;->this$0:Lcom/termux/app/ux/UxOvpnEditor;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxOvpnEditor$3;->val$content:Landroid/widget/LinearLayout;
@@ -51,7 +51,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 201
+    .line 202
     iget-object p1, p0, Lcom/termux/app/ux/UxOvpnEditor$3;->val$content:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getVisibility()I
@@ -69,7 +69,7 @@
     :cond_0
     move p1, v0
 
-    .line 202
+    .line 203
     :goto_0
     iget-object v1, p0, Lcom/termux/app/ux/UxOvpnEditor$3;->val$content:Landroid/widget/LinearLayout;
 
@@ -83,7 +83,7 @@
     :goto_1
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 203
+    .line 204
     iget-object v0, p0, Lcom/termux/app/ux/UxOvpnEditor$3;->val$arrow:Landroid/widget/TextView;
 
     if-eqz p1, :cond_2
@@ -98,6 +98,6 @@
     :goto_2
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 204
+    .line 205
     return-void
 .end method

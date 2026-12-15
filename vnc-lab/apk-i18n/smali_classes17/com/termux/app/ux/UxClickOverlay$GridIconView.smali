@@ -26,13 +26,13 @@
 .method constructor <init>(Lcom/termux/app/ux/UxClickOverlay;Landroid/content/Context;)V
     .locals 2
 
-    .line 857
+    .line 858
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
-    .line 858
+    .line 859
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 854
+    .line 855
     new-instance p2, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -41,24 +41,24 @@
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tilePaint:Landroid/graphics/Paint;
 
-    .line 855
+    .line 856
     new-instance p2, Landroid/graphics/RectF;
 
     invoke-direct {p2}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->rect:Landroid/graphics/RectF;
 
-    .line 859
+    .line 860
     new-instance p2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 860
+    .line 861
     const v0, -0x8000001
 
     invoke-virtual {p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 861
+    .line 862
     const/high16 v0, 0x41800000    # 16.0f
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickOverlay;->access$200(Lcom/termux/app/ux/UxClickOverlay;F)I
@@ -69,7 +69,7 @@
 
     invoke-virtual {p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 862
+    .line 863
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickOverlay;->access$200(Lcom/termux/app/ux/UxClickOverlay;F)I
@@ -80,10 +80,10 @@
 
     invoke-virtual {p2, v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 863
+    .line 864
     invoke-virtual {p0, p2}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 864
+    .line 865
     const/high16 p2, 0x40800000    # 4.0f
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxClickOverlay;->access$200(Lcom/termux/app/ux/UxClickOverlay;F)I
@@ -94,31 +94,31 @@
 
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->setElevation(F)V
 
-    .line 865
+    .line 866
     return-void
 .end method
 
 .method private tile(Landroid/graphics/Canvas;FFFFIF)V
     .locals 1
 
-    .line 896
+    .line 897
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->rect:Landroid/graphics/RectF;
 
     invoke-virtual {v0, p2, p3, p4, p5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 897
+    .line 898
     iget-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tilePaint:Landroid/graphics/Paint;
 
     invoke-virtual {p2, p6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 898
+    .line 899
     iget-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->rect:Landroid/graphics/RectF;
 
     iget-object p3, p0, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tilePaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, p7, p7, p3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 899
+    .line 900
     return-void
 .end method
 
@@ -127,39 +127,39 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 16
 
-    .line 869
+    .line 870
     invoke-super/range {p0 .. p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
-    .line 870
+    .line 871
     invoke-virtual/range {p0 .. p0}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->getWidth()I
 
     move-result v0
 
     int-to-float v0, v0
 
-    .line 871
+    .line 872
     invoke-virtual/range {p0 .. p0}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->getHeight()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 876
+    .line 877
     invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v2
 
-    .line 877
+    .line 878
     const v3, 0x3e0f5c29    # 0.14f
 
     mul-float/2addr v3, v2
 
-    .line 878
+    .line 879
     const v4, 0x3dcccccd    # 0.1f
 
     mul-float/2addr v4, v2
 
-    .line 879
+    .line 880
     const/high16 v5, 0x40000000    # 2.0f
 
     mul-float v6, v3, v5
@@ -170,32 +170,32 @@
 
     div-float/2addr v6, v5
 
-    .line 880
+    .line 881
     const v7, 0x3e8f5c29    # 0.28f
 
     mul-float v15, v6, v7
 
-    .line 881
+    .line 882
     sub-float/2addr v0, v2
 
     div-float/2addr v0, v5
 
     add-float v10, v0, v3
 
-    .line 882
+    .line 883
     sub-float/2addr v1, v2
 
     div-float/2addr v1, v5
 
     add-float v11, v1, v3
 
-    .line 883
+    .line 884
     add-float v12, v10, v6
 
-    .line 884
+    .line 885
     add-float v13, v11, v6
 
-    .line 888
+    .line 889
     sget v14, Lcom/termux/app/ux/UxTokens;->INK_2:I
 
     move-object/from16 v8, p0
@@ -204,7 +204,7 @@
 
     invoke-direct/range {v8 .. v15}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tile(Landroid/graphics/Canvas;FFFFIF)V
 
-    .line 889
+    .line 890
     move v0, v10
 
     move v1, v12
@@ -217,7 +217,7 @@
 
     invoke-direct/range {v8 .. v15}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tile(Landroid/graphics/Canvas;FFFFIF)V
 
-    .line 890
+    .line 891
     move v2, v10
 
     move v3, v12
@@ -234,7 +234,7 @@
 
     invoke-direct/range {v8 .. v15}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tile(Landroid/graphics/Canvas;FFFFIF)V
 
-    .line 891
+    .line 892
     sget v14, Lcom/termux/app/ux/UxTokens;->INK:I
 
     move v10, v2
@@ -243,6 +243,6 @@
 
     invoke-direct/range {v8 .. v15}, Lcom/termux/app/ux/UxClickOverlay$GridIconView;->tile(Landroid/graphics/Canvas;FFFFIF)V
 
-    .line 892
+    .line 893
     return-void
 .end method

@@ -92,6 +92,7 @@ public final class UxOvpnEditor {
         dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(root);
+        UxPageAnim.installClickFeedback(root);
         dialog.show();
         Window w = dialog.getWindow();
         if (w != null) {

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1692
+    .line 1693
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$21;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$21;->val$field:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 4
 
-    .line 1695
+    .line 1696
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$21;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickOverlay;->access$1300(Lcom/termux/app/ux/UxClickOverlay;)Landroid/view/View;
@@ -62,13 +62,13 @@
 
     goto :goto_0
 
-    .line 1698
+    .line 1699
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$21;->val$field:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->requestFocus()Z
 
-    .line 1699
+    .line 1700
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$21;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickOverlay;->access$4100(Lcom/termux/app/ux/UxClickOverlay;)Landroid/os/Handler;
@@ -83,10 +83,10 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1705
+    .line 1706
     return-void
 
-    .line 1696
+    .line 1697
     :cond_1
     :goto_0
     return-void

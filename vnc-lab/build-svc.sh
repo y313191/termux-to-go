@@ -452,6 +452,16 @@ for dup in HomeDashboardView UxPageAnim UxServicesPage; do
     || { echo "!! 校验失败: $dup 未从 ai-src 编译进 classes17"; exit 1; }
 done
 
+# 页面切换动画 + 全局点击反馈（2026-12-15）：animateIn 是唯一注入点，
+# 必须同时安装按压反馈；弹窗/悬浮面板在页面 View 树之外，需各自显式注入。
+check "页面进场动画" animateIn "$DST/UxPageAnim.smali"
+check "点击反馈入口" installClickFeedback "$DST/UxPageAnim.smali"
+check "按压反馈实现" PressFeedback "$DST/UxPageAnim\$PressFeedback.smali"
+check "延迟子视图反馈" LateChildFeedback "$DST/UxPageAnim\$LateChildFeedback.smali"
+check "弹窗点击反馈" installClickFeedback "$DST/UxDialog.smali"
+check "编辑器点击反馈" installClickFeedback "$DST/UxOvpnEditor.smali"
+check "悬浮面板点击反馈" installClickFeedback "$DST/UxClickOverlay.smali"
+
 # 拉手可上下拖动：位置按比例持久化，否则换个屏幕/旋转就飘走
 grep -q 'KEY_FRAC' "$DST/UxDrawerHandle.smali" \
   || { echo "!! 校验失败: 拉手缺少位置持久化"; exit 1; }

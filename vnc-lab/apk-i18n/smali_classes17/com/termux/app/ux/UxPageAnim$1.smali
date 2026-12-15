@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 60
+    .line 204
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,15 +32,15 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 2
 
-    .line 62
+    .line 206
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p2
 
-    .line 64
+    .line 208
     if-nez p2, :cond_0
 
-    .line 65
+    .line 209
     :try_start_0
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -48,7 +48,7 @@
 
     invoke-virtual {p2}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 66
+    .line 210
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -63,7 +63,7 @@
 
     move-result-object p1
 
-    .line 67
+    .line 211
     const-wide/16 v0, 0x5a
 
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -74,13 +74,13 @@
 
     goto :goto_0
 
-    .line 76
+    .line 220
     :catchall_0
     move-exception p1
 
     goto :goto_1
 
-    .line 68
+    .line 212
     :cond_0
     const/4 v0, 0x1
 
@@ -90,7 +90,7 @@
 
     if-ne p2, v0, :cond_2
 
-    .line 70
+    .line 214
     :cond_1
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -98,7 +98,7 @@
 
     invoke-virtual {p2}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 71
+    .line 215
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -113,7 +113,7 @@
 
     move-result-object p1
 
-    .line 72
+    .line 216
     const-wide/16 v0, 0xaa
 
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -126,22 +126,22 @@
 
     invoke-direct {p2, v0}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 73
+    .line 217
     invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 74
+    .line 218
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 77
+    .line 221
     :cond_2
     :goto_0
     nop
 
-    .line 78
+    .line 222
     :goto_1
     const/4 p1, 0x0
 

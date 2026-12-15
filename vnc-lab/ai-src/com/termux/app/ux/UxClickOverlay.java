@@ -837,6 +837,7 @@ public class UxClickOverlay {
                 }
             }
         });
+        UxPageAnim.installClickFeedback(root);
         menu = root;
         if (!addWindowChecked(root, menuLp)) {
             menu = null;

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1270
+    .line 1271
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$11;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$11;->val$markerToggle:Landroid/widget/TextView;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1273
+    .line 1274
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$11;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$11;->this$0:Lcom/termux/app/ux/UxClickOverlay;
@@ -60,19 +60,19 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickOverlay;->access$3002(Lcom/termux/app/ux/UxClickOverlay;Z)Z
 
-    .line 1274
+    .line 1275
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$11;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$11;->val$markerToggle:Landroid/widget/TextView;
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxClickOverlay;->access$3100(Lcom/termux/app/ux/UxClickOverlay;Landroid/widget/TextView;)V
 
-    .line 1275
+    .line 1276
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$11;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$3200(Lcom/termux/app/ux/UxClickOverlay;)V
 
-    .line 1276
+    .line 1277
     iget-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$11;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxClickOverlay;->access$800(Lcom/termux/app/ux/UxClickOverlay;)Lcom/termux/app/ux/UxClickOverlay$Host;
@@ -87,6 +87,6 @@
 
     invoke-interface {p1, v0}, Lcom/termux/app/ux/UxClickOverlay$Host;->onMarkerVisibilityChanged(Z)V
 
-    .line 1277
+    .line 1278
     return-void
 .end method

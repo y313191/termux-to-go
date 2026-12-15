@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1999
+    .line 2000
     iput-object p1, p0, Lcom/termux/app/ux/UxClickOverlay$23;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxClickOverlay$23;->val$field:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 2002
+    .line 2003
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$23;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxClickOverlay;->access$2600(Lcom/termux/app/ux/UxClickOverlay;)Landroid/view/View;
@@ -66,14 +66,14 @@
 
     if-eqz v0, :cond_0
 
-    .line 2003
+    .line 2004
     iget-object v0, p0, Lcom/termux/app/ux/UxClickOverlay$23;->this$0:Lcom/termux/app/ux/UxClickOverlay;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxClickOverlay$23;->val$field:Landroid/view/View;
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxClickOverlay;->access$4000(Lcom/termux/app/ux/UxClickOverlay;Landroid/view/View;)V
 
-    .line 2005
+    .line 2006
     :cond_0
     return-void
 .end method
