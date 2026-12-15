@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 315
+    .line 334
     iput-object p1, p0, Lcom/termux/app/ux/UxDownloader$2;->val$task:Lcom/termux/app/ux/UxDownloader$Task;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .locals 3
 
-    .line 318
+    .line 337
     invoke-static {}, Lcom/termux/app/ux/UxDownloader;->access$100()Ljava/util/List;
 
     move-result-object v0
@@ -65,7 +65,7 @@
 
     check-cast v1, Lcom/termux/app/ux/UxDownloader$Listener;
 
-    .line 319
+    .line 338
     :try_start_0
     iget-object v2, p0, Lcom/termux/app/ux/UxDownloader$2;->val$task:Lcom/termux/app/ux/UxDownloader$Task;
 
@@ -78,11 +78,11 @@
     :catchall_0
     move-exception v1
 
-    .line 320
+    .line 339
     :goto_1
     goto :goto_0
 
-    .line 321
+    .line 340
     :cond_0
     return-void
 .end method

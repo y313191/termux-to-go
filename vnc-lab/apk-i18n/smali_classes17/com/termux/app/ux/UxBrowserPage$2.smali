@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 204
+    .line 214
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 1
 
-    .line 206
+    .line 216
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
@@ -49,10 +49,10 @@
 
     if-nez p1, :cond_0
 
-    .line 207
+    .line 217
     return v0
 
-    .line 209
+    .line 219
     :cond_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
 
@@ -60,7 +60,7 @@
 
     if-nez p1, :cond_1
 
-    .line 210
+    .line 220
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
@@ -75,10 +75,10 @@
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$202(Lcom/termux/app/ux/UxBrowserPage;Z)Z
 
-    .line 211
+    .line 221
     return v0
 
-    .line 217
+    .line 227
     :cond_1
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
 
@@ -96,14 +96,14 @@
 
     if-nez p1, :cond_3
 
-    .line 218
+    .line 228
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 219
+    .line 229
     if-eqz p1, :cond_2
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -120,7 +120,7 @@
 
     if-nez p2, :cond_2
 
-    .line 220
+    .line 230
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p2}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
@@ -129,7 +129,7 @@
 
     invoke-virtual {p2, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 221
+    .line 231
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
@@ -140,7 +140,7 @@
 
     goto :goto_0
 
-    .line 223
+    .line 233
     :cond_2
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$2;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -152,7 +152,7 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 226
+    .line 236
     :cond_3
     :goto_0
     return v0

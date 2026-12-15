@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 257
+    .line 258
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$10;->val$url:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$10;->val$close:Ljava/lang/Runnable;
@@ -47,16 +47,16 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 259
+    .line 260
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$10;->val$url:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->requestOpenUrl(Ljava/lang/String;)V
 
-    .line 260
+    .line 261
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$10;->val$close:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 261
+    .line 262
     return-void
 .end method

@@ -11,7 +11,10 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.text.InputType;
 import android.view.Window;
+import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -125,6 +128,240 @@ public final class UxDialog {
             row.addView(neg, btnLp(act, false));
         }
 
+        dlg.show();
+        return dlg;
+    }
+
+    // ------------------------------------------------------------------ inputs
+
+    /** Result of {@link #inputs}: one string per field, trimmed. */
+    public interface InputsClick {
+        void onOk(String[] values);
+    }
+
+    /**
+     * Styled form dialog: 1..n labelled text fields (optional password masking) + 确定/取消.
+     * Used by the browser's JS prompt()/HTTP auth and the in-app debugger console.
+     */
+    public static Dialog inputs(final Activity act, String title, String message,
+                                String[] labels, String[] defaults, boolean[] passwords,
+                                String positiveLabel, String negativeLabel,
+                                final InputsClick onOk,
+                                final DialogInterface.OnClickListener onCancel) {
+        int surface = themeColor(act, "uxSurface", 0xFFFFFFFF);
+        int divider = themeColor(act, "uxDivider", 0xFFE4E4E7);
+        int ink = themeColor(act, "uxText", UxTokens.INK);
+        int muted = themeColor(act, "uxTextSecondary", UxTokens.MUTED);
+        int fieldBg = themeColor(act, "uxSurface2", 0xFFEEEEEE);
+
+        final LinearLayout card = card(act, surface, divider);
+
+        if (title != null && !title.isEmpty()) {
+            TextView t = new TextView(act);
+            t.setText(title);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, UxTokens.FS_H2);
+            t.setTextColor(ink);
+            t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+            card.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        }
+        if (message != null && !message.isEmpty()) {
+            TextView m = new TextView(act);
+            m.setText(message);
+            m.setTextSize(TypedValue.COMPLEX_UNIT_SP, UxTokens.FS_BODY);
+            m.setTextColor(muted);
+            m.setLineSpacing(0f, 1.25f);
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(-1, -2);
+            if (title != null && !title.isEmpty()) {
+                mlp.topMargin = dp(act, 8);
+            }
+            card.addView(m, mlp);
+        }
+
+        int n = labels == null ? 0 : labels.length;
+        final EditText[] fields = new EditText[n];
+        for (int i = 0; i < n; i++) {
+            if (labels[i] != null && !labels[i].isEmpty()) {
+                TextView lbl = new TextView(act);
+                lbl.setText(labels[i]);
+                lbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, UxTokens.FS_SMALL);
+                lbl.setTextColor(muted);
+                LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(-1, -2);
+                llp.topMargin = dp(act, 12);
+                card.addView(lbl, llp);
+            }
+            EditText e = new EditText(act);
+            String def = defaults != null && i < defaults.length && defaults[i] != null
+                    ? defaults[i] : "";
+            e.setText(def);
+            e.setSingleLine(true);
+            e.setTextSize(TypedValue.COMPLEX_UNIT_SP, UxTokens.FS_BODY);
+            e.setTextColor(ink);
+            e.setHintTextColor(muted);
+            boolean pwd = passwords != null && i < passwords.length && passwords[i];
+            e.setInputType(InputType.TYPE_CLASS_TEXT
+                    | (pwd ? InputType.TYPE_TEXT_VARIATION_PASSWORD : 0));
+            if (pwd) {
+                e.setTypeface(Typeface.MONOSPACE);
+            }
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(fieldBg);
+            bg.setCornerRadius(dp(act, 10));
+            bg.setStroke(Math.max(1, dp(act, 1)), divider);
+            e.setBackground(bg);
+            e.setPadding(dp(act, 12), dp(act, 10), dp(act, 12), dp(act, 10));
+            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-1, -2);
+            elp.topMargin = dp(act, 6);
+            card.addView(e, elp);
+            fields[i] = e;
+        }
+
+        LinearLayout row = new LinearLayout(act);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+        rlp.topMargin = dp(act, 16);
+        card.addView(row, rlp);
+
+        final Dialog dlg = buildDialog(act, card);
+
+        if (positiveLabel != null) {
+            TextView pos = pillButton(act, true);
+            pos.setText(positiveLabel);
+            pos.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String[] vals = new String[fields.length];
+                    for (int i = 0; i < fields.length; i++) {
+                        CharSequence cs = fields[i].getText();
+                        vals[i] = cs == null ? "" : cs.toString();
+                    }
+                    safeDismiss(dlg);
+                    if (onOk != null) {
+                        onOk.onOk(vals);
+                    }
+                }
+            });
+            row.addView(pos, btnLp(act, true));
+        }
+        if (negativeLabel != null) {
+            TextView neg = pillButton(act, false);
+            neg.setText(negativeLabel);
+            neg.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    safeDismiss(dlg);
+                    if (onCancel != null) {
+                        onCancel.onClick(dlg, DialogInterface.BUTTON_NEGATIVE);
+                    }
+                }
+            });
+            row.addView(neg, btnLp(act, false));
+        }
+        if (onCancel != null) {
+            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public void onCancel(DialogInterface d) {
+                    onCancel.onClick(dlg, DialogInterface.BUTTON_NEGATIVE);
+                }
+            });
+        }
+        dlg.show();
+        return dlg;
+    }
+
+    // ------------------------------------------------------------------ multi choice
+
+    /** Result of {@link #multiChoice}: checked indices in ascending order. */
+    public interface MultiClick {
+        void onOk(int[] checked);
+    }
+
+    /** Styled checkbox list dialog (used by the browser's {@code <select multiple>} prompt). */
+    public static Dialog multiChoice(final Activity act, String title, String[] items,
+                                     boolean[] preselect, String positiveLabel, String negativeLabel,
+                                     final MultiClick onOk,
+                                     final DialogInterface.OnClickListener onCancel) {
+        int surface = themeColor(act, "uxSurface", 0xFFFFFFFF);
+        int divider = themeColor(act, "uxDivider", 0xFFE4E4E7);
+        int ink = themeColor(act, "uxText", UxTokens.INK);
+        int muted = themeColor(act, "uxTextSecondary", UxTokens.MUTED);
+
+        final LinearLayout card = card(act, surface, divider);
+        if (title != null && !title.isEmpty()) {
+            TextView t = new TextView(act);
+            t.setText(title);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, UxTokens.FS_H2);
+            t.setTextColor(ink);
+            t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+            card.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        }
+        final int n = items == null ? 0 : items.length;
+        final CheckBox[] boxes = new CheckBox[n];
+        for (int i = 0; i < n; i++) {
+            CheckBox cb = new CheckBox(act);
+            cb.setText(items[i]);
+            cb.setTextSize(TypedValue.COMPLEX_UNIT_SP, UxTokens.FS_BODY);
+            cb.setTextColor(ink);
+            cb.setChecked(preselect != null && i < preselect.length && preselect[i]);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.topMargin = dp(act, 6);
+            card.addView(cb, lp);
+            boxes[i] = cb;
+        }
+        LinearLayout row = new LinearLayout(act);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+        rlp.topMargin = dp(act, 16);
+        card.addView(row, rlp);
+
+        final Dialog dlg = buildDialog(act, card);
+        if (positiveLabel != null) {
+            TextView pos = pillButton(act, true);
+            pos.setText(positiveLabel);
+            pos.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    java.util.ArrayList<Integer> picked = new java.util.ArrayList<Integer>();
+                    for (int i = 0; i < boxes.length; i++) {
+                        if (boxes[i].isChecked()) {
+                            picked.add(i);
+                        }
+                    }
+                    int[] out = new int[picked.size()];
+                    for (int i = 0; i < out.length; i++) {
+                        out[i] = picked.get(i);
+                    }
+                    safeDismiss(dlg);
+                    if (onOk != null) {
+                        onOk.onOk(out);
+                    }
+                }
+            });
+            row.addView(pos, btnLp(act, true));
+        }
+        if (negativeLabel != null) {
+            TextView neg = pillButton(act, false);
+            neg.setText(negativeLabel);
+            neg.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    safeDismiss(dlg);
+                    if (onCancel != null) {
+                        onCancel.onClick(dlg, DialogInterface.BUTTON_NEGATIVE);
+                    }
+                }
+            });
+            row.addView(neg, btnLp(act, false));
+        }
+        if (onCancel != null) {
+            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public void onCancel(DialogInterface d) {
+                    onCancel.onClick(dlg, DialogInterface.BUTTON_NEGATIVE);
+                }
+            });
+        }
         dlg.show();
         return dlg;
     }

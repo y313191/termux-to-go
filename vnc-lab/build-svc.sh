@@ -218,6 +218,47 @@ check "浏览器关autofill" setImportantForAutofill "$DST/UxBrowserPage.smali"
 # GMS Fido 抛 Java 异常 → Gecko JNI 层 MOZ_CRASH("JNI exception")（SIGSEGV addr 0x0）
 check "浏览器关WebAuthn" 'security.webauth.webauthn=false' "$DST/UxBrowserPage.smali"
 check "浏览器关AndroidFIDO2" 'security.webauthn.webauthn_enable_android_fido2=false' "$DST/UxBrowserPage.smali"
+# setNavigationDelegate 只能设一次：设两次后者会整体覆盖前者。历史记录/前进后退状态/下载拦截都在
+# 第一个 NavigationDelegate 上，被只含 onNewSession 的第二个覆盖后 → 历史永远为空、前进后退恒灰。
+NAVDELEGATES=$(grep -c 'GeckoSession;->setNavigationDelegate' "$DST/UxBrowserPage.smali" || true)
+[ "$NAVDELEGATES" -eq 1 ] || { echo "!! 校验失败: setNavigationDelegate 调用 $NAVDELEGATES 次（必须为 1，否则历史记录等回调被覆盖）"; exit 1; }
+check "浏览器记录历史" recordHistory "$DST/UxBrowserPage.smali"
+NAVFILES=$(grep -lF 'implements Lorg/mozilla/geckoview/GeckoSession$NavigationDelegate;' "$DST"/UxBrowserPage*.smali || true)
+NAVN=$(printf '%s\n' "$NAVFILES" | grep -c . || true)
+[ "$NAVN" -eq 1 ] || { echo "!! 校验失败: NavigationDelegate 实现类有 $NAVN 个（应为 1，多份说明 setNavigationDelegate 被二次覆盖）"; exit 1; }
+NAVFILE=$NAVFILES
+# 匿名类里 recordHistory 是经合成访问器（access$NNNN）调的，所以按回调方法名查合并结果。
+for cb in onNewSession onLocationChange onCanGoBack onCanGoForward onLoadRequest; do
+    grep -q "public $cb(" "$NAVFILE" \
+        || { echo "!! 校验失败: 唯一的 NavigationDelegate 缺少 $cb（历史记录/前进后退/下载拦截/新标签回调被覆盖?）: $NAVFILE"; exit 1; }
+done
+# 历史记录调用必须在 onLocationChange 方法体内（经 access$NNNN 访问器转到外层 recordHistory）。
+HISTACC=$(awk '/^\.method public onLocationChange\(/{f=1} f{print} f&&/^\.end method/{exit}' "$NAVFILE" \
+    | grep -o 'UxBrowserPage;->access\$[0-9]*(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V' | head -1 | sed 's/.*->\(access\$[0-9]*\).*/\1/')
+[ -n "$HISTACC" ] && awk -v m="$HISTACC" 'index($0,".method")==1 && index($0,m "(")>0{f=1} f{print} f&&/^\.end method/{exit}' "$DST/UxBrowserPage.smali" | grep -q 'recordHistory' \
+    || { echo "!! 校验失败: onLocationChange 没把当前 URL 交给 recordHistory（历史记录不会写入）"; exit 1; }
+# 书签库名必须两边一致：UxBrowserPage.bmPrefs() 写入 ux_browser_bookmarks；UxBrowserPages.bmPrefs()
+# 又误指向 ux_browser_settings，导致书签页永远显示空。设置页（UA/无痕）另走 settingsPrefs→ux_browser_settings。
+check "书签页读书签库" ux_browser_bookmarks "$DST/UxBrowserPages.smali"
+check "书签页设置库" ux_browser_settings "$DST/UxBrowserPages.smali"
+awk 'index($0,".method private static bmPrefs(Landroid/app/Activity;)")==1{f=1} f{print} f&&/^\.end method/{exit}' "$DST/UxBrowserPages.smali" | grep -q 'ux_browser_bookmarks' \
+    || { echo "!! 校验失败: UxBrowserPages.bmPrefs 未指向 ux_browser_bookmarks（书签页会一直为空）"; exit 1; }
+# 无痕面板项两态：开=实心帽 ux_ic_bm_incognito / 关=淡化+斜杠 ux_ic_bm_incognito_off，
+# 文案同步「无痕·开」「无痕·关」，否则用户分不清开没开。
+[ -f "$L/apk-i18n/res/drawable/ux_ic_bm_incognito_off.xml" ] \
+    || { echo "!! 校验失败: 缺少无痕关闭态图标 ux_ic_bm_incognito_off.xml"; exit 1; }
+check "无痕关态图标" ux_ic_bm_incognito_off "$DST/UxBrowserPage.smali"
+# smali 里中文是 \uXXXX 转义：无痕·开 = \u65e0\u75d5\u00b7\u5f00，关 = \u65e0\u75d5\u00b7\u5173
+grep -qE 'u65e0.u75d5.u00b7.u5f00' "$DST/UxBrowserPage.smali" \
+    && grep -qE 'u65e0.u75d5.u00b7.u5173' "$DST/UxBrowserPage.smali" \
+    || { echo "!! 校验失败: 无痕面板项未按状态显示 无痕·开/无痕·关"; exit 1; }
+# 书签/历史行用真实站点 favicon（UxSiteIcon），历史行不再出现时间图标。
+[ -f "$DST/UxSiteIcon.smali" ] || { echo "!! 校验失败: UxSiteIcon 类缺失（书签/历史站点图标加载器）"; exit 1; }
+grep -q 'UxSiteIcon;->load' "$DST/UxBrowserPages.smali" \
+    || { echo "!! 校验失败: 书签/历史行未调用 UxSiteIcon.load（图标不会变成站点 favicon）"; exit 1; }
+grep -q '231A' "$L/ai-src/com/termux/app/ux/UxBrowserPages.java" \
+    && { echo "!! 校验失败: UxBrowserPages 源码又出现了历史时间图标 \\u231A"; exit 1; } || true
+check "站点图标占位字母" hostLetter "$DST/UxBrowserPages.smali"
 # geckoview WebAuthnTokenManager（classes18 手改 smali）：无 GMS ROM 上必须彻底去 GMS 引用，
 # 否则 github.com/login 的 Passkey 探测经 JNI 抛异常 → Gecko MOZ_CRASH（SIGSEGV at 0x0）。
 GECKO_WEBAUTHN=$L/apk-i18n/smali_classes18/org/mozilla/geckoview/WebAuthnTokenManager.smali
@@ -297,6 +338,89 @@ check "浏览器UA视图" 'setViewportMode' "$DST/UxBrowserPage.smali"
 # 反向校验：浏览器书签/下载弹窗不得再退回原生 AlertDialog
 ! grep -q 'Landroid/app/AlertDialog\$Builder' "$DST/UxBrowserPage.smali" \
   || { echo "!! 校验失败: 浏览器弹窗还在用原生 AlertDialog（应改用 UxDialog）"; exit 1; }
+# 页面内 JS 弹窗（alert/confirm/prompt/select/auth/file…，2026-12-15）
+# GeckoView 没有 PromptDelegate 时所有 prompt 自动按取消处理 → confirm() 恒 false → 删除表单无反应。
+PROMPTSET=$(grep -c 'GeckoSession;->setPromptDelegate' "$DST/UxBrowserPage.smali" || true)
+[ "$PROMPTSET" -eq 1 ] || { echo "!! 校验失败: setPromptDelegate 调用 $PROMPTSET 次（必须为 1，否则 JS 弹窗仍被自动取消）"; exit 1; }
+PROMPTFILES=$(grep -lF 'implements Lorg/mozilla/geckoview/GeckoSession$PromptDelegate;' "$DST"/UxBrowserPage*.smali || true)
+[ -n "$PROMPTFILES" ] || { echo "!! 校验失败: 缺 PromptDelegate 实现类（confirm/alert/prompt 不会弹窗）"; exit 1; }
+for cb in onAlertPrompt onButtonPrompt onTextPrompt onChoicePrompt onBeforeUnloadPrompt onAuthPrompt onFilePrompt; do
+    printf '%s\n' "$PROMPTFILES" | xargs grep -lq "public $cb(" \
+        || { echo "!! 校验失败: PromptDelegate 缺少 $cb 回调"; exit 1; }
+done
+check "弹窗结果回填" completePrompt "$DST/UxBrowserPage.smali"
+check "文件选择结果复用" handlePickerResult "$DST/UxBrowserPage.smali"
+check "单选文本输入弹窗" 'inputs' "$DST/UxDialog.smali"
+check "复选列表弹窗" 'multiChoice' "$DST/UxDialog.smali"
+# 下载确认框：文件名 / 链接 / 复制链接 / 直接下载（2026-12-15）
+check "下载确认框" showDownloadConfirm "$DST/UxBrowserPage.smali"
+# 允许明文 HTTP 下载（UxDownloader 用 HttpURLConnection，Android 9+ 默认拦 http:// 下载链接）
+grep -q 'usesCleartextTraffic="true"' "$L/apk-i18n/AndroidManifest.xml" \
+    || { echo "!! 校验失败: AndroidManifest 未开启 usesCleartextTraffic（http 下载会失败）"; exit 1; }
+grep -qE 'u590d.u5236.u94fe.u63a5' "$DST/UxBrowserPage.smali" \
+    && grep -qE 'u76f4.u63a5.u4e0b.u8f7d' "$DST/UxBrowserPage.smali" \
+    && grep -qE 'u4e0b.u8f7d.u6587.u4ef6' "$DST/UxBrowserPage.smali" \
+    || { echo "!! 校验失败: 下载确认框缺少 文件名/复制链接/直接下载 文案"; exit 1; }
+# 下载页实时网速（2026-12-15）：UxDownloader 采样 speedBps，UxBrowserPages 每行刷新显示
+grep -q 'speedBps' "$DST/UxDownloader.smali" \
+    || { echo "!! 校验失败: UxDownloader 缺 speedBps 采样（下载页不会显示网速）"; exit 1; }
+grep -q 'speedBps' "$DST/UxBrowserPages.smali" \
+    || { echo "!! 校验失败: 下载列表未使用 speedBps 显示网速"; exit 1; }
+# 底部更多面板四角圆角（2026-12-15）：必须用 setCornerRadii 全四角，不能只圆上面两个
+check "面板四角圆角" setCornerRadii "$DST/UxBrowserPage.smali"
+# 内嵌浏览器页面过渡动画（2026-12-15）
+check "浏览器页面淡入动画" 'UxPageAnim;->animateIn' "$DST/UxBrowserPage.smali"
+check "标签切换淡入动画" animateTabSwap "$DST/UxBrowserPage.smali"
+# 网页调试 F12（2026-12-15）：本机悬浮窗多标签 DevTools（元素/控制台/源代码/网络/应用），不走远程
+[ -f "$DST/UxWebDebug.smali" ] || { echo "!! 校验失败: UxWebDebug 类缺失（网页调试窗口）"; exit 1; }
+check "调试悬浮窗宿主" floatHost "$DST/UxBrowserPage.smali"
+check "调试悬浮窗关闭" hideDevTools "$DST/UxBrowserPage.smali"
+check "调试面板安装" 'UxWebDebug;->install' "$DST/UxBrowserPage.smali"
+check "调试面板构建" 'UxWebDebug;->buildPanel' "$DST/UxBrowserPage.smali"
+check "调试面板入口" showDevTools "$DST/UxBrowserPage.smali"
+check "调试面板JS执行" 'eval(Lorg/mozilla/geckoview/GeckoSession;' "$DST/UxWebDebug.smali"
+grep -lq 'minimizeToEdge' "$DST"/UxWebDebug*.smali \
+    || { echo "!! 校验失败: 调试悬浮窗缺最小化靠边方法 minimizeToEdge"; exit 1; }
+grep -lq 'restoreFromEdge' "$DST"/UxWebDebug*.smali \
+    || { echo "!! 校验失败: 调试悬浮窗缺气泡点击恢复方法 restoreFromEdge"; exit 1; }
+grep -lq 'trackingBubble' "$DST"/UxWebDebug*.smali \
+    || { echo "!! 校验失败: 气泡触摸未在 wrapper 层接管（trackingBubble）"; exit 1; }
+grep -lqE 'u6700.u5c0f.u5316' "$DST"/UxWebDebug*.smali \
+    || { echo "!! 校验失败: 调试悬浮窗缺「最小化」按钮"; exit 1; }
+# 标题栏刷新按钮已移除（浏览器自身有刷新）；调试通道也未再暴露 reloadPage
+! grep -q 'reloadPage' "$DST/UxWebDebug.smali" \
+    || { echo "!! 校验失败: 调试悬浮窗仍保留多余的刷新按钮/reloadPage"; exit 1; }
+for kw in u5143.u7d20 u63a7.u5236.u53f0 u6e90.u4ee3.u7801 u7f51.u7edc u5e94.u7528; do
+    grep -lqE "$kw" "$DST"/UxWebDebug*.smali \
+        || { echo "!! 校验失败: 调试悬浮窗缺中文标签（$kw）"; exit 1; }
+done
+# 调试改为纯本机：不得再启用电脑端远程调试
+! grep -q 'setRemoteDebuggingEnabled' "$DST/UxBrowserPage.smali" \
+    || { echo "!! 校验失败: 调试仍启用了电脑端远程调试（要求纯手机本机调试）"; exit 1; }
+# 调试扩展必须走 GeckoViewConnection 桥：缺少 geckoViewAddons 时 connectNative 会落到桌面端
+# NativeManifests（Android 不支持）并报 "Native manifests are not supported on android"。
+WD="$L/apk-i18n/assets/webdebug"
+[ -f "$WD/manifest.json" ] && [ -f "$WD/content.js" ] \
+    || { echo "!! 校验失败: assets/webdebug 扩展文件缺失"; exit 1; }
+grep -q '"geckoViewAddons"' "$WD/manifest.json" \
+    || { echo "!! 校验失败: webdebug 扩展缺 geckoViewAddons 权限（原生端口连不上）"; exit 1; }
+for c in dom styles net storage sources; do
+    grep -q "cmd === \"$c\"" "$WD/content.js" \
+        || { echo "!! 校验失败: content.js 缺少 $c 调试命令"; exit 1; }
+done
+grep -q '"nativeMessagingFromContent"' "$WD/manifest.json" \
+    || { echo "!! 校验失败: webdebug 扩展缺 nativeMessagingFromContent 权限（content script 无法直连原生端口）"; exit 1; }
+grep -q 'connectNative' "$WD/content.js" \
+    || { echo "!! 校验失败: content.js 未连接原生调试端口"; exit 1; }
+grep -q 'evalInPage' "$WD/content.js" \
+    || { echo "!! 校验失败: content.js 缺页面内 JS 执行"; exit 1; }
+# 禁止再用 exportFunction 包装页面 XHR/fetch：会抛 Permission denied 且请求发不出去，把网页弄坏
+! grep -q 'XMLHttpRequest.prototype' "$WD/content.js" \
+    || { echo "!! 校验失败: content.js 又在包装 XMLHttpRequest（会破坏网页请求）"; exit 1; }
+! grep -qE 'defineAs: "(fetch|open|send)"' "$WD/content.js" \
+    || { echo "!! 校验失败: content.js 又在包装页面 fetch/XHR 原型（会破坏网页请求）"; exit 1; }
+! grep -q 'background' "$WD/manifest.json" \
+    || { echo "!! 校验失败: webdebug manifest 仍引用已删除的 background 脚本"; exit 1; }
 [ -f "$L/ai-libs/geckoview.jar" ] || { echo "!! 缺 ai-libs/geckoview.jar（编译期 GeckoView classpath）"; exit 1; }
 [ -f "$L/apk-i18n/lib/arm64-v8a/libxul.so" ] || { echo "!! 缺 libxul.so（GeckoView 引擎）"; exit 1; }
 [ -f "$L/apk-i18n/assets/omni.ja" ] || { echo "!! 缺 assets/omni.ja（GeckoView 资源）"; exit 1; }

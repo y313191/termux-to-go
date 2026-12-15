@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 73
+    .line 74
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$1;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$1;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 75
+    .line 76
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$1;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -58,12 +58,12 @@
 
     if-nez v0, :cond_0
 
-    .line 76
+    .line 77
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$1;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
     invoke-interface {v0}, Lcom/termux/app/ux/UxBrowserPages$Host;->closePage()V
 
-    .line 78
+    .line 79
     :cond_0
     return-void
 .end method

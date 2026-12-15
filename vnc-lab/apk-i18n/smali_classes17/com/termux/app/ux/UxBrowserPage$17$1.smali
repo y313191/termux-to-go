@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 712
+    .line 867
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17$1;->this$1:Lcom/termux/app/ux/UxBrowserPage$17;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$17$1;->val$target:Ljava/lang/String;
@@ -47,42 +47,15 @@
 .method public run()V
     .locals 2
 
-    .line 715
-    :try_start_0
+    .line 869
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17$1;->this$1:Lcom/termux/app/ux/UxBrowserPage$17;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    .line 716
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17$1;->this$1:Lcom/termux/app/ux/UxBrowserPage$17;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
-
-    move-result-object v0
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$17$1;->val$target:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$2300(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
-    .line 719
-    :cond_0
-    goto :goto_0
-
-    .line 718
-    :catchall_0
-    move-exception v0
-
-    .line 720
-    :goto_0
+    .line 870
     return-void
 .end method

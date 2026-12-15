@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Lorg/mozilla/geckoview/GeckoSession$ProgressDelegate;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->bookmarkTile(Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$url:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 785
+    .line 640
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$16;->val$url:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,80 +44,30 @@
 
 
 # virtual methods
-.method public onPageStart(Lorg/mozilla/geckoview/GeckoSession;Ljava/lang/String;)V
-    .locals 0
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    .line 791
+    .line 642
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/view/View;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    if-eqz p2, :cond_0
-
-    const-string p1, "about:blank"
-
-    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_0
-
-    .line 792
+    .line 643
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/view/View;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
-    const/16 p2, 0x8
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$16;->val$url:Ljava/lang/String;
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
 
-    .line 794
+    .line 645
     :cond_0
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    const-string p2, ""
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1302(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
-
-    .line 795
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    const/4 p2, 0x1
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;Z)V
-
-    .line 796
-    return-void
-.end method
-
-.method public onPageStop(Lorg/mozilla/geckoview/GeckoSession;Z)V
-    .locals 0
-
-    .line 800
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    const/4 p2, 0x0
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;Z)V
-
-    .line 801
-    return-void
-.end method
-
-.method public onProgressChange(Lorg/mozilla/geckoview/GeckoSession;I)V
-    .locals 0
-
-    .line 805
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1500(Lcom/termux/app/ux/UxBrowserPage;I)V
-
-    .line 806
     return-void
 .end method

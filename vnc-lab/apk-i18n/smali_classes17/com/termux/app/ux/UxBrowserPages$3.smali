@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 154
+    .line 155
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$3;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$3;->val$listHost:Landroid/widget/LinearLayout;
@@ -51,29 +51,29 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 157
+    .line 158
     new-instance p1, Lcom/termux/app/ux/UxDialog$Opts;
 
     invoke-direct {p1}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
 
-    .line 158
+    .line 159
     const-string v0, "\u6e05\u7a7a"
 
     iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
 
-    .line 159
+    .line 160
     const-string v0, "\u53d6\u6d88"
 
     iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
 
-    .line 160
+    .line 161
     new-instance v0, Lcom/termux/app/ux/UxBrowserPages$3$1;
 
     invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPages$3$1;-><init>(Lcom/termux/app/ux/UxBrowserPages$3;)V
 
     iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 167
+    .line 168
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$3;->val$act:Landroid/app/Activity;
 
     const-string v1, "\u4e66\u7b7e"
@@ -82,6 +82,6 @@
 
     invoke-static {v0, v1, v2, p1}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
 
-    .line 168
+    .line 169
     return-void
 .end method

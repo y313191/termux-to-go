@@ -232,3 +232,119 @@ GitHub 登录页探测 Passkey 可用了没，它调用 `com.google.android.gms.
 - 教训：**「设个 pref 关掉功能」在 GeckoView 上不总成立**（pref 名/是否真被检查/静态 pref 等）；
   能直接改 Java 入口就改 Java，别只信 pref。GitHub 登录页验证 OK；点「Sign in with a passkey」
   只会走到空白/失败（无 GMS 本来也没有 passkey），不再闪退。
+
+### 3.12 GeckoSession 的 Delegate 只能设一次，二次设置会整体覆盖（2026-12-15）
+
+**现象**：内置浏览器「历史」永远为空；前进/后退按钮恒灰；下载链接拦截也可能失效。
+
+**根因**：`UxBrowserPage.bindDelegates()` 里对同一个 `session` 调了两次 `setNavigationDelegate`：
+第一个含 `onLocationChange`（写历史/更新 lastUrl）、`onCanGoBack/Forward`、`onLoadRequest`（下载拦截），
+第二个只含 `onNewSession`（新标签）。第二次调用整体替换掉第一个，历史记录等回调全部不再触发。
+（GeckoView 的每个 Delegate 都是 setter，不是 addListener。）
+
+**防范**：
+- 同一 session 的同类 Delegate 只设一次，多个回调合并进同一个匿名类；新增回调往已有 Delegate 里加。
+- `build-svc.sh` 已加校验：`GeckoSession;->setNavigationDelegate` 调用必须恰好 1 次；
+  `implements GeckoSession$NavigationDelegate` 的匿名类必须恰好 1 个，且同时含
+  `onNewSession/onLocationChange/onCanGoBack/onCanGoForward/onLoadRequest`；
+  `onLocationChange` 方法体须经访问器调用外层 `recordHistory`。
+- 历史标题时序：`onLocationChange` 先到且还没标题，`onTitleChange` 后到。`recordHistory(url,"")` 先记，
+  标题到达后再 `recordHistory(lastUrl,title)` 按 URL 去重回写标题；空标题时复用旧行标题，
+  避免把上一页的 `currentTitle` 记到新 URL 上。
+
+### 3.13 列表/开关类 UI：不要用 emoji 当图标，开关必须双态图标+文案（2026-12-15）
+
+**现象**：历史记录每行左侧是 ⌚（源码里写的 `\u231A`，在 MIUI 上渲染成系统时钟 emoji），
+用户以为是「时间」而不是站点图标；底部「更多」面板的无痕项开关都是同一枚帽子图标、同一个文案，
+开着还是关着看不出来。
+
+**修复**：
+- 新增 `UxSiteIcon`（纯 Java，无第三方依赖）：拉页面 HTML 解析 `<link rel*=icon>`（跳过 SVG）
+  → 回退 `apple-touch-icon.png`/`favicon.png`/`favicon.ico`；PNG/JPEG/WebP 走 `BitmapFactory`，
+  ICO 用自带小解码器（PNG 帧直解，BMP 帧解 32/24bpp DIB）；`LruCache` + `cacheDir/site_icons`
+  磁盘缓存；同 host 并发请求合并；失败回调 null，列表保留 host 首字母占位，绝不回退 emoji。
+- 书签行/历史行统一走 `row(act,title,url,click)`：40dp 圆角方块里叠字母 TextView + favicon ImageView，
+  favicon 到了隐藏字母。`hostLetter()` 用 host 首字母（去掉 www.）。
+- 无痕面板项按 `incognito` 选图标/文案/颜色：开 = `ux_ic_bm_incognito` + 「无痕·开」+ textMain；
+  关 = 新图标 `ux_ic_bm_incognito_off`（淡化帽子+斜杠）+ 「无痕·关」+ textDim。
+  同时修了状态同步：`toggleIncognito()` 写入 `ux_browser_settings` 的 `incognito`，`onShow()` 读取，
+  与设置页「无痕模式」同一份偏好（之前字段和偏好各说各话，设置页改了浏览器不认）。
+- `build-svc.sh` 校验：`ux_ic_bm_incognito_off.xml` 存在、`UxBrowserPage.smali` 同时含
+  `ux_ic_bm_incognito_off` 与 `\u65e0\u75d5\u00b7\u5f00/\u5173`（注意 smali 中文是 `\uXXXX` 转义，
+  grep 源码里的中文匹配不到）；`UxSiteIcon.smali` 存在、`UxBrowserPages.smali` 调 `UxSiteIcon;->load`；
+  源码中不得再出现 `231A`。
+
+**验证**：真机历史页显示 Bing 图标（ICO 解码）与 GitHub 猫图标（PNG）；无痕开/关面板图标+文案切换正确；
+偏好落盘 `incognito=false`，无崩溃。
+
+### 3.14 同一偏好文件被多处各写各的名字：书签页永远为空（2026-12-15）
+
+**现象**：添加书签明明成功（可点、toast 正常），书签页却一直显示空状态。
+
+**根因**：书签写入方 `UxBrowserPage.bmPrefs()` 用 `ux_browser_bookmarks`；
+读取方 `UxBrowserPages.bmPrefs()` 却写成 `ux_browser_settings`（那是 UA/无痕的设置库）。
+于是读的永远是空 items；顺带「清空书签」「编辑→删除」也在改错库。
+
+**修复**：`UxBrowserPages` 拆成两个方法——`bmPrefs()` → `ux_browser_bookmarks`（书签读写），
+`settingsPrefs()` → `ux_browser_settings`（设置页 UA/无痕）；`showSettings` 改用 `settingsPrefs`。
+
+**防范**：`build-svc.sh` 校验 `UxBrowserPages.smali` 同时含两个库名，并用 awk 抠
+`bmPrefs(Landroid/app/Activity;)` 方法体确认返回的是 `ux_browser_bookmarks`。
+教训：SharedPreferences 名字/键是跨类契约，写一处读一处必须 grep 全仓对齐，不能凭印象。
+
+### 3.15 内嵌浏览器 F12 / 弹窗 / 下载三处新坑（2026-12-15）
+
+**触发 / confirm 不弹**：GeckoSession 不设 `setPromptDelegate` 时，GeckoView 对所有 JS prompt
+自动按 cancel 返回 → `confirm()` 恒 false，表单删除永远不执行。必须实现 PromptDelegate 全量回调
+（alert/button/text/choice/beforeunload/repost/popup/auth/file），并在 UI 回调里 `prompt.confirm/dismiss`
+后 `res.complete(resp)`；文件选择可复用 `UxVpnPage.REQ_FILE` + `handlePickerResult`。
+
+**WebExtension 原生通信**：content script 的 `browser.runtime.connectNative("webdebug")` 需要
+扩展权限 `geckoViewAddons` + `nativeMessagingFromContent`（否则落到桌面 NativeManifests 报
+"Native manifests are not supported on android"）。**即使收到 `GeckoView:WebExtension:Connect`，
+只在 WebExtension 对象上 `ext.setMessageDelegate(...)` 也不会触发 onConnect**——content port 的 sender
+带 GeckoSession，GeckoView 只看 `session.getWebExtensionController().setMessageDelegate(ext, delegate, "webdebug")`。
+每个 session（新标签）都要绑定；扩展装好前绑定的 session 要在 install 回调里补绑。
+
+**明文 HTTP 下载失败**：`UxDownloader` 用 `HttpURLConnection`，Android 9+ 默认拦明文 →
+`Cleartext HTTP traffic to ... not permitted`。manifest `<application>` 加
+`android:usesCleartextTraffic="true"`（GeckoView 自身加载 http 网页不受此限，容易误以为能下载）。
+
+**手机端 F12 悬浮窗**：用户要的是本机调试界面，不是电脑远程。调试面板做成 `rootFrame` 顶层透明
+`floatHost`（不 clickable）里的悬浮卡片：标题栏拖动改 margins、右下角 ◢ 改宽高、外部触摸自动穿透到
+网页；不要用 Dialog（焦点/键盘/外部点击都麻烦）。五个中文标签页（元素/控制台/源代码/网络/应用）
+数据由 content script 响应 `dom/styles/net/storage/sources/source` 命令，返回 `{type:"reply",id,value}`
+异步回包（与 eval 的 `{type:"result"}` 分开，避免大 JSON 冲进控制台）。`RemoteDebugging` 已彻底移除。
+
+### 3.16 悬浮调试窗「最小化气泡」点不动（2026-12-15）
+
+**现象**：调试悬浮窗点「最小化」缩成右侧圆形「调试」气泡后，点气泡无任何反应，也不穿透网页；
+而气泡外网页/底栏正常。日志显示事件到达 `wrapper.dispatchTouchEvent`（985,958），子视图列表里气泡
+`vis=0 click=true`、hit rect 也包含该点，`super.dispatchTouchEvent` 返回 true，但子视图
+`setOnTouchListener` 里的日志一条都没有。
+
+**根因**：浮窗根 `wrapper` 是 `FrameLayout`，卡片缩放隐藏后，气泡仍走父容器按子视图 Z 序/变换矩阵分发，
+实际命中的并不是气泡自己的触摸监听（动画缩放残留/子视图排序导致命中落到别的可点击视图上被 silent consume）。
+
+**修法**：不再依赖子视图分发——在 `wrapper` 匿名子类 `dispatchTouchEvent` 里，`minimized` 且 DOWN 点落在
+`bubble.getHitRect()` 内就自己接管（`trackingBubble` 状态机：DOWN 记 down/起点、MOVE 超 6dp 拖动改
+`bubbleLp` margins、UP 未移动 `restoreFromEdge()` 否则 `snapBubbleToEdge()`），气泡不再设 OnTouchListener；
+气泡外触摸仍交 `super` 穿透网页。`build-svc.sh` 校验 `trackingBubble` 存在。
+
+**教训**：浮层里的「小手柄/小气泡」如果父容器还要穿透触摸，最稳的是在父容器 `dispatchTouchEvent` 统一
+做命中判定；`setOnTouchListener` + 缩放动画在复杂 Z 序下未必可靠。
+
+### 3.17 调试扩展控制台红色报错：exportFunction 包装 XHR/fetch 会直接破坏网页请求（2026-12-15）
+
+**现象**：调试面板控制台一直刷红色
+`Error: Permission denied to access property "length"`，栈里是
+`XMLHttpRequest.prototype.open@... injectedScript:3:618` ← 必应脚本。
+**根因**：不是网页的错，是我们 `content.js` 的 `hookNetwork()` 用 `exportFunction` 把包装函数
+导出到页面替换 `XMLHttpRequest.prototype.open/send` 与 `fetch`，在 Firefox 里从特权 scope 调页面原生
+XHR/fetch（`orig.apply(this, arguments)`）会抛 SecurityError，**请求直接发不出去**（Tampermonkey #2443 同款坑），
+把必应等依赖 XHR 的页面弄坏。栈里的 `injectedScript` 就是 exportFunction 导出的函数。
+**修法**：删掉 fetch/XHR 原型 hook，网络数据统一走 `PerformanceObserver` + `performance.getEntriesByType("resource")`
+（initiatorType 本身就有 `xmlhttprequest` / `fetch`，状态显示 200、耗时/大小真实）；console hook 保留（内部有 try/catch）。
+`build-svc.sh` 增加校验：content.js 不得出现 `XMLHttpRequest.prototype` 与 `defineAs: "fetch|open|send"`。
+**教训**：GeckoView 前端内容不报错不代表页面没事，控制台红字要结合栈里的 `injectedScript` 判断是不是扩展 hook 自己抛的；
+调试类扩展绝不能为了采集信息去改页面关键的请求 API。

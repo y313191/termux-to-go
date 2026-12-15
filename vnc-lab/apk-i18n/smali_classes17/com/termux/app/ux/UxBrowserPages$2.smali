@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 105
+    .line 106
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$tabs:[Landroid/widget/TextView;
@@ -59,7 +59,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 107
+    .line 108
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$act:Landroid/app/Activity;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$tabs:[Landroid/widget/TextView;
@@ -68,12 +68,12 @@
 
     invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxBrowserPages;->access$000(Landroid/app/Activity;[Landroid/widget/TextView;I)V
 
-    .line 108
+    .line 109
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$idx:I
 
     packed-switch p1, :pswitch_data_0
 
-    .line 116
+    .line 117
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$act:Landroid/app/Activity;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$listHost:Landroid/widget/LinearLayout;
@@ -84,7 +84,7 @@
 
     goto :goto_0
 
-    .line 113
+    .line 114
     :pswitch_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$act:Landroid/app/Activity;
 
@@ -94,10 +94,10 @@
 
     invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxBrowserPages;->access$200(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
 
-    .line 114
+    .line 115
     goto :goto_0
 
-    .line 110
+    .line 111
     :pswitch_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$2;->val$act:Landroid/app/Activity;
 
@@ -109,10 +109,10 @@
 
     invoke-static {p1, v0, v1, v2}, Lcom/termux/app/ux/UxBrowserPages;->access$100(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 111
+    .line 112
     nop
 
-    .line 119
+    .line 120
     :goto_0
     return-void
 

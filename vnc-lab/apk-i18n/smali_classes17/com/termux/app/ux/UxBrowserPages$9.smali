@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 211
+    .line 212
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$9;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$9;->val$listHost:Landroid/widget/LinearLayout;
@@ -51,21 +51,21 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .locals 0
 
-    .line 220
+    .line 221
     return-void
 .end method
 
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 217
+    .line 218
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 213
+    .line 214
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$9;->val$act:Landroid/app/Activity;
 
     iget-object p3, p0, Lcom/termux/app/ux/UxBrowserPages$9;->val$listHost:Landroid/widget/LinearLayout;
@@ -86,6 +86,6 @@
     :goto_0
     invoke-static {p2, p3, p4, p1}, Lcom/termux/app/ux/UxBrowserPages;->access$100(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 214
+    .line 215
     return-void
 .end method

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPages;->showSettings(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;)V
+    value = Lcom/termux/app/ux/UxBrowserPages;->fillDownloads(Landroid/app/Activity;Landroid/widget/LinearLayout;Lcom/termux/app/ux/UxBrowserPages$Host;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,11 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
-.field final synthetic val$close:Ljava/lang/Runnable;
-
-.field final synthetic val$p:Landroid/content/SharedPreferences;
+.field final synthetic val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
 
 # direct methods
-.method constructor <init>(Landroid/content/SharedPreferences;Ljava/lang/Runnable;Landroid/app/Activity;)V
+.method constructor <init>(Lcom/termux/app/ux/UxDownloader$Task;Landroid/app/Activity;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,12 +32,10 @@
         }
     .end annotation
 
-    .line 395
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$p:Landroid/content/SharedPreferences;
+    .line 393
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$close:Ljava/lang/Runnable;
-
-    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,79 +45,104 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 2
 
-    .line 397
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$p:Landroid/content/SharedPreferences;
+    .line 395
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
-    const-string v0, "desktop"
+    iget p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
 
-    const/4 v1, 0x0
+    const/4 v0, 0x2
 
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    if-ne p1, v0, :cond_1
+
+    .line 396
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
+
+    iget-object p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->name:Ljava/lang/String;
+
+    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v0, ".apk"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result p1
 
-    .line 398
-    xor-int/lit8 v2, p1, 0x1
+    if-eqz p1, :cond_0
 
-    iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$p:Landroid/content/SharedPreferences;
+    .line 397
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
 
-    invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
-    move-result-object v3
+    iget-object v0, v0, Lcom/termux/app/ux/UxDownloader$Task;->dest:Ljava/io/File;
 
-    invoke-interface {v3, v0, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 399
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$close:Ljava/lang/Runnable;
-
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
-
-    .line 400
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "\u5df2\u5207\u6362\uff1a"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    if-nez p1, :cond_0
-
-    const-string p1, "\u7535\u8111\u7248"
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxDownloader;->installApk(Landroid/content/Context;Ljava/io/File;)V
 
     goto :goto_0
 
+    .line 399
     :cond_0
-    const-string p1, "\u624b\u673a\u7248"
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
 
-    :goto_0
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
 
-    move-result-object p1
+    iget-object v0, v0, Lcom/termux/app/ux/UxDownloader$Task;->dest:Ljava/io/File;
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxDownloader;->openFile(Landroid/content/Context;Ljava/io/File;)V
 
-    move-result-object p1
+    goto :goto_0
 
-    invoke-static {v0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    .line 401
+    :cond_1
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
+
+    iget p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
+
+    const/4 v0, 0x3
+
+    if-ne p1, v0, :cond_2
+
+    .line 402
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$act:Landroid/app/Activity;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u4e0b\u8f7d\u5931\u8d25\uff1a"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPages$17;->val$t:Lcom/termux/app/ux/UxDownloader$Task;
+
+    iget-object v1, v1, Lcom/termux/app/ux/UxDownloader$Task;->error:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 402
-    invoke-static {}, Lcom/termux/app/ux/UxBrowserPage;->requestUaReload()V
-
-    .line 403
+    .line 404
+    :cond_2
+    :goto_0
     return-void
 .end method

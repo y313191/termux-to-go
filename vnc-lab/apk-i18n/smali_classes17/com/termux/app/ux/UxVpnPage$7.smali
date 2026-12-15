@@ -27,12 +27,12 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 2
 
-    .line 338
+    .line 343
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$7;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 339
+    .line 344
     const/4 p1, 0x1
 
     new-array p1, p1, [F
@@ -53,7 +53,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 7
 
-    .line 343
+    .line 348
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -66,7 +66,7 @@
 
     goto :goto_1
 
-    .line 349
+    .line 354
     :pswitch_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
@@ -78,7 +78,7 @@
 
     sub-float/2addr v0, v3
 
-    .line 350
+    .line 355
     iget-object v3, p0, Lcom/termux/app/ux/UxVpnPage$7;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v3}, Lcom/termux/app/ux/UxVpnPage;->access$600(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/ScrollView;
@@ -91,7 +91,7 @@
 
     move-result v3
 
-    .line 351
+    .line 356
     iget-object v4, p0, Lcom/termux/app/ux/UxVpnPage$7;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v4}, Lcom/termux/app/ux/UxVpnPage;->access$600(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/ScrollView;
@@ -102,7 +102,7 @@
 
     move-result v4
 
-    .line 352
+    .line 357
     const/4 v5, 0x0
 
     cmpl-float v6, v0, v5
@@ -126,7 +126,7 @@
     :cond_2
     move v0, v2
 
-    .line 353
+    .line 358
     :goto_0
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -136,7 +136,7 @@
 
     invoke-interface {p1, v0}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 354
+    .line 359
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$7;->lastY:[F
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
@@ -145,10 +145,10 @@
 
     aput p2, p1, v2
 
-    .line 355
+    .line 360
     goto :goto_1
 
-    .line 359
+    .line 364
     :pswitch_1
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -156,10 +156,10 @@
 
     invoke-interface {p1, v2}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 360
+    .line 365
     goto :goto_1
 
-    .line 345
+    .line 350
     :pswitch_2
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$7;->lastY:[F
 
@@ -169,17 +169,17 @@
 
     aput p2, v0, v2
 
-    .line 346
+    .line 351
     invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object p1
 
     invoke-interface {p1, v1}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 347
+    .line 352
     nop
 
-    .line 364
+    .line 369
     :goto_1
     return v2
 

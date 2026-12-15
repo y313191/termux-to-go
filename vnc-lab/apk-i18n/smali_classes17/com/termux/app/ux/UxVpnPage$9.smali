@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
 
-    .line 385
+    .line 390
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 388
+    .line 393
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$700(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/LinearLayout;
@@ -60,7 +60,7 @@
     :cond_0
     move p1, v0
 
-    .line 389
+    .line 394
     :goto_0
     iget-object v1, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
@@ -78,7 +78,7 @@
     :goto_1
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 390
+    .line 395
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$9;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$800(Lcom/termux/app/ux/UxVpnPage;)Landroid/widget/TextView;
@@ -97,6 +97,6 @@
     :goto_2
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 391
+    .line 396
     return-void
 .end method

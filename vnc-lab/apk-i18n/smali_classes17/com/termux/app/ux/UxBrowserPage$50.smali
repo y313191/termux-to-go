@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Lcom/termux/app/ux/UxWebDebug$Host;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloads()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showDevTools()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$s:Lorg/mozilla/geckoview/GeckoSession;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Lorg/mozilla/geckoview/GeckoSession;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 1969
+    .line 2506
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$50;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$50;->val$s:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,27 +44,23 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
+.method public closePanel()V
     .locals 1
 
-    .line 1972
-    invoke-static {}, Lcom/termux/app/ux/UxDownloader;->clearFinished()V
+    .line 2512
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$50;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    .line 1973
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$50;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4500(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const-string p2, "\u5df2\u6e05\u7a7a"
-
-    const/4 v0, 0x0
-
-    invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 1974
+    .line 2513
     return-void
+.end method
+
+.method public session()Lorg/mozilla/geckoview/GeckoSession;
+    .locals 1
+
+    .line 2508
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$50;->val$s:Lorg/mozilla/geckoview/GeckoSession;
+
+    return-object v0
 .end method

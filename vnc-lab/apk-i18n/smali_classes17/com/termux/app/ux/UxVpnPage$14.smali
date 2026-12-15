@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxVpnPage;)V
     .locals 0
 
-    .line 760
+    .line 765
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$14;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .locals 1
 
-    .line 763
+    .line 768
     iget-object v0, p0, Lcom/termux/app/ux/UxVpnPage$14;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxVpnPage;->access$1100(Lcom/termux/app/ux/UxVpnPage;)V
 
-    .line 764
+    .line 769
     return-void
 .end method

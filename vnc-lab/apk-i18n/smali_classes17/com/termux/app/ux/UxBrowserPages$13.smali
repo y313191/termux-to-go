@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 327
+    .line 328
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$13;->val$close:Ljava/lang/Runnable;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$13;->val$act:Landroid/app/Activity;
@@ -47,12 +47,12 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 329
+    .line 330
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$13;->val$close:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 330
+    .line 331
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$13;->val$act:Landroid/app/Activity;
 
     const-string v0, "\u70b9\u7f51\u9875\u91cc\u7684\u6587\u4ef6\u94fe\u63a5\u5373\u53ef\u4e0b\u8f7d"
@@ -65,6 +65,6 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 331
+    .line 332
     return-void
 .end method

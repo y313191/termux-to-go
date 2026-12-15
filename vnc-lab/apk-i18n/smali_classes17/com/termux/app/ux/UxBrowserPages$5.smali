@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 183
+    .line 184
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bottom:Landroid/widget/LinearLayout;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bMore:Landroid/widget/TextView;
@@ -59,12 +59,12 @@
 .method public onClick(Landroid/view/View;)V
     .locals 5
 
-    .line 185
+    .line 186
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bottom:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 186
+    .line 187
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bottom:Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bMore:Landroid/widget/TextView;
@@ -81,7 +81,7 @@
 
     invoke-virtual {p1, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 187
+    .line 188
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bottom:Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$bEdit:Landroid/widget/TextView;
@@ -92,13 +92,13 @@
 
     invoke-virtual {p1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 188
+    .line 189
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$act:Landroid/app/Activity;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$5;->val$listHost:Landroid/widget/LinearLayout;
 
     invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxBrowserPages;->access$600(Landroid/app/Activity;Landroid/widget/LinearLayout;Z)V
 
-    .line 189
+    .line 190
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 116
+    .line 119
     iput-object p1, p0, Lcom/termux/app/ux/UxDialog$2;->val$dlg:Landroid/app/Dialog;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxDialog$2;->val$o:Lcom/termux/app/ux/UxDialog$Opts;
@@ -47,19 +47,19 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 119
+    .line 122
     iget-object p1, p0, Lcom/termux/app/ux/UxDialog$2;->val$dlg:Landroid/app/Dialog;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxDialog;->access$000(Landroid/app/Dialog;)V
 
-    .line 120
+    .line 123
     iget-object p1, p0, Lcom/termux/app/ux/UxDialog$2;->val$o:Lcom/termux/app/ux/UxDialog$Opts;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxDialog$Opts;->onNegative:Landroid/content/DialogInterface$OnClickListener;
 
     if-eqz p1, :cond_0
 
-    .line 121
+    .line 124
     iget-object p1, p0, Lcom/termux/app/ux/UxDialog$2;->val$o:Lcom/termux/app/ux/UxDialog$Opts;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxDialog$Opts;->onNegative:Landroid/content/DialogInterface$OnClickListener;
@@ -70,7 +70,7 @@
 
     invoke-interface {p1, v0, v1}, Landroid/content/DialogInterface$OnClickListener;->onClick(Landroid/content/DialogInterface;I)V
 
-    .line 123
+    .line 126
     :cond_0
     return-void
 .end method

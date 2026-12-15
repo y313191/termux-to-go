@@ -35,6 +35,8 @@ import android.widget.Toast;
 
 import java.util.Locale;
 
+import org.mozilla.geckoview.AllowOrDeny;
+import org.mozilla.geckoview.GeckoResult;
 import org.mozilla.geckoview.GeckoRuntime;
 import org.mozilla.geckoview.GeckoRuntimeSettings;
 import org.mozilla.geckoview.GeckoSession;
@@ -98,8 +100,16 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     /** Incognito: skip history recording. */
     private boolean incognito;
 
+    /** Pending <input type=file> prompt; the document picker result arrives via UxVpnPage.handleFileResult. */
+    private static volatile GeckoResult<GeckoSession.PromptDelegate.PromptResponse> sFilePromptResult;
+    private static volatile GeckoSession.PromptDelegate.FilePrompt sFilePrompt;
+
     private FrameLayout contentWrap;
     private FrameLayout overlayHost;
+    /** Transparent full-screen host for the floating web-debug (F12) window. */
+    private FrameLayout floatHost;
+    /** Current floating debug window wrapper, null when closed. */
+    private View devPanel;
     private View newTabView;
     private LinearLayout bottomBar;
     private ImageView navBack;
@@ -366,6 +376,13 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         rootFrame.addView(overlayHost, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+        // Transparent layer for the floating F12 debug window. It is not clickable, so touches
+        // outside the floating card fall through to the browser underneath.
+        floatHost = new FrameLayout(ctx);
+        floatHost.setClipChildren(false);
+        rootFrame.addView(floatHost, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
         root = rootFrame;
         if (container != null) {
             container.addView(rootFrame);
@@ -374,21 +391,47 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     /** Show a full-screen in-browser page (bookmarks/downloads/settings) inside the overlay. */
     public void showOverlay(View page) {
-        if (overlayHost == null) {
+        if (overlayHost == null || page == null) {
             return;
+        }
+        overlayHost.animate().cancel();
+        int oldCount = overlayHost.getChildCount();
+        for (int i = 0; i < oldCount; i++) {
+            overlayHost.getChildAt(i).animate().cancel();
         }
         overlayHost.removeAllViews();
         overlayHost.addView(page, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         overlayHost.setVisibility(View.VISIBLE);
+        overlayHost.setAlpha(1f);
+        // Same gentle fade + lift (and click-feedback install) as the shell pages.
+        UxPageAnim.animateIn(page);
     }
 
-    /** Close the overlay page and return to the browser. */
+    /** Close the overlay page and return to the browser (fade + sink, then clear). */
     public void hideOverlay() {
-        if (overlayHost != null) {
-            overlayHost.setVisibility(View.GONE);
-            overlayHost.removeAllViews();
+        if (overlayHost == null || overlayHost.getVisibility() != View.VISIBLE) {
+            return;
         }
+        final View page = overlayHost.getChildCount() > 0
+                ? overlayHost.getChildAt(0) : overlayHost;
+        page.animate().cancel();
+        final Runnable clear = new Runnable() {
+            public void run() {
+                if (overlayHost != null && overlayHost.getChildCount() > 0
+                        && overlayHost.getChildAt(0) == page) {
+                    overlayHost.setVisibility(View.GONE);
+                    overlayHost.removeAllViews();
+                }
+            }
+        };
+        page.animate()
+                .alpha(0f)
+                .translationY(dp(14))
+                .setDuration(170)
+                .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+                .withEndAction(clear)
+                .start();
     }
 
     // ------------------------------------------------------------------ gecko setup
@@ -649,14 +692,55 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         }
     }
 
-    /** Shows the wordmark page only while the session sits on about:blank. */
+    /** Shows the wordmark page only while the session sits on about:blank (soft fade). */
     private void updateNewTabVisibility() {
         if (newTabView == null) {
             return;
         }
+        final View v = newTabView;
         String url = currentUrl();
-        boolean blank = url == null || url.isEmpty() || "about:blank".equals(url);
-        newTabView.setVisibility(blank ? View.VISIBLE : View.GONE);
+        final boolean blank = url == null || url.isEmpty() || "about:blank".equals(url);
+        if (blank) {
+            if (v.getVisibility() != View.VISIBLE) {
+                v.animate().cancel();
+                v.setAlpha(0f);
+                v.setVisibility(View.VISIBLE);
+                v.animate().alpha(1f).setDuration(220)
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                        .start();
+            }
+        } else if (v.getVisibility() == View.VISIBLE) {
+            v.animate().cancel();
+            v.animate().alpha(0f).setDuration(160)
+                    .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+                    .withEndAction(new Runnable() {
+                        public void run() {
+                            String u = currentUrl();
+                            boolean stillBlank = u == null || u.isEmpty() || "about:blank".equals(u);
+                            if (!stillBlank) {
+                                v.setVisibility(View.GONE);
+                                v.setAlpha(1f);
+                            }
+                        }
+                    }).start();
+        }
+    }
+
+    /** Soft cross-fade when the visible Gecko tab changes (tab switch / new / close). */
+    private void animateTabSwap() {
+        try {
+            if (geckoView == null) {
+                return;
+            }
+            geckoView.animate().cancel();
+            geckoView.setAlpha(0f);
+            geckoView.animate()
+                    .alpha(1f)
+                    .setDuration(220)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f))
+                    .start();
+        } catch (Throwable ignored) {
+        }
     }
 
     /**
@@ -724,6 +808,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                         })
                         .build();
                 sRuntime = GeckoRuntime.create(activity.getApplicationContext(), settings);
+                UxWebDebug.install(sRuntime);
 
                 // Point the engine at the loopback proxy. 1 = manual; both http and ssl (https) go
                 // to 127.0.0.1:PORT. no_proxies_on="" so every hostname is decided by our table.
@@ -818,7 +903,10 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     updateNewTabVisibility();
                     if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
                         addressHadFocusOnDown = false;
-                        recordHistory(url, currentTitle);
+                        // 新文档此刻还没有标题，别把上一页的 currentTitle 记到新 URL 上；
+                        // 标题稍后由 onTitleChange 回填同一条记录（recordHistory 按 URL 去重）。
+                        boolean sameDoc = isSameDocument != null && isSameDocument;
+                        recordHistory(url, sameDoc ? currentTitle : "");
                     }
                 }
 
@@ -843,9 +931,15 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     // our proxy-aware downloader instead of letting Gecko try to render them.
                     try {
                         if (req != null && req.uri != null && isDownloadUrl(req.uri)) {
-                            String name = UxDownloader.nameFromUrl(req.uri);
-                            UxDownloader.enqueue(activity.getApplicationContext(), req.uri, name, false);
-                            showNotice("已开始下载：" + name);
+                            final String dlUrl = req.uri;
+                            final String name = UxDownloader.nameFromUrl(dlUrl);
+                            // Ask first (file name + link, 复制链接 / 直接下载) instead of silently
+                            // starting — and never trigger the download from the Gecko callback.
+                            geckoView.post(new Runnable() {
+                                public void run() {
+                                    showDownloadConfirm(dlUrl, name);
+                                }
+                            });
                             return org.mozilla.geckoview.GeckoResult.fromValue(
                                     org.mozilla.geckoview.AllowOrDeny.DENY);
                         }
@@ -854,9 +948,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     return org.mozilla.geckoview.GeckoResult.fromValue(
                             org.mozilla.geckoview.AllowOrDeny.ALLOW);
                 }
-            });
 
-            session.setNavigationDelegate(new GeckoSession.NavigationDelegate() {
                 @Override
                 public org.mozilla.geckoview.GeckoResult<GeckoSession> onNewSession(
                         final GeckoSession s, String uri) {
@@ -877,13 +969,19 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 @Override
                 public void onTitleChange(GeckoSession s, String title) {
                     if (title != null && !title.isEmpty()) {
-                        currentTitle = title;
                         int idx = tabSessions.indexOf(s);
                         if (idx >= 0 && idx < tabTitles.size()) {
                             tabTitles.set(idx, title);
                         }
+                        if (s == session) {
+                            currentTitle = title;
+                            // 标题总是晚于 onLocationChange 到达：用 title 重写同 URL 的历史条目。
+                            recordHistory(lastUrl, title);
+                        }
                     }
-                    refreshAddressDisplay();
+                    if (s == session) {
+                        refreshAddressDisplay();
+                    }
                 }
 
                 @Override
@@ -902,6 +1000,15 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             // (Gecko)"). An empty delegate — every method is a default no-op — is enough to stop it.
             session.setAutofillDelegate(new org.mozilla.geckoview.Autofill.Delegate() {
             });
+
+            // JS dialogs (alert / confirm / prompt / <select>), beforeunload, HTTP auth, popups
+            // and <input type=file>. Without this GeckoView auto-answers every prompt with
+            // "cancel", so e.g. a delete form's confirm() returns false and nothing happens.
+            bindPromptDelegate();
+
+            // Native message delegate for the webdebug WebExtension (F12 panel), bound per session
+            // because content-script ports are looked up on the session, not the extension.
+            UxWebDebug.bindSession(session);
     }
 
     private void applyProxyPrefs() {
@@ -990,6 +1097,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     @Override
     public void onShow() {
         resolveTheme();
+        incognito = browserSettings().getBoolean("incognito", false);
         setReloadIcon();
         try {
             if (session != null) {
@@ -1022,6 +1130,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     @Override
     public void onHide() {
+        hideDevTools();
         setBottomBarVisible(true);
         hideKeyboard();
         try {
@@ -1034,6 +1143,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     @Override
     public boolean onBackPressed() {
+        // Floating debug window is open: back closes it first.
+        if (devPanel != null) {
+            hideDevTools();
+            return true;
+        }
         // An in-browser page (bookmarks/downloads/settings) is open: back closes it first.
         if (overlayHost != null && overlayHost.getVisibility() == View.VISIBLE) {
             hideOverlay();
@@ -1384,6 +1498,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     copyCurrentUrl();
                 }
             });
+            menuRow(box, pw, "网页调试 (F12)", new Runnable() {
+                public void run() {
+                    showDevTools();
+                }
+            });
 
             int width = dp(198);
             pw.setContentView(box);
@@ -1458,6 +1577,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     /** Opens a new tab and makes it active. */
     private void newTab(String url) {
         try {
+            hideDevTools();
             GeckoSession s = new GeckoSession();
             s.open(sRuntime);
             s.setActive(true);
@@ -1467,6 +1587,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             session = s;
             bindDelegates();
             geckoView.setSession(s);
+            animateTabSwap();
             if (url != null && !url.isEmpty()) {
                 s.loadUri(url);
             } else {
@@ -1484,11 +1605,13 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         }
         activeTab = index;
         session = tabSessions.get(index);
+        hideDevTools();
         try {
             session.setActive(true);
             geckoView.setSession(session);
         } catch (Throwable ignored) {
         }
+        animateTabSwap();
         bindDelegates();
         currentTitle = tabTitles.size() > index ? tabTitles.get(index) : "";
         refreshAddressDisplay();
@@ -1503,6 +1626,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             return;
         }
         try {
+            hideDevTools();
             GeckoSession s = tabSessions.remove(index);
             tabTitles.remove(index);
             try {
@@ -1514,6 +1638,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             }
             session = tabSessions.get(activeTab);
             geckoView.setSession(session);
+            animateTabSwap();
             bindDelegates();
             refreshTabCounter();
             refreshAddressDisplay();
@@ -1577,7 +1702,9 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             GradientDrawable bg = new GradientDrawable();
             bg.setColor(UxTokens.SURFACE);
             float r = dp(20);
-            bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+            // All four corners rounded — the sheet sits above the bottom edge, so square
+            // bottom corners read as a clipped/oversized card on MIUI.
+            bg.setCornerRadii(new float[]{r, r, r, r, r, r, r, r});
             sheet.setBackground(bg);
             sheet.setPadding(dp(8), dp(10), dp(8), dp(26));
 
@@ -1600,9 +1727,14 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             row1.addView(panelItem(dlg, "ux_ic_bm_download", "下载", new Runnable() {
                 public void run() { showDownloads(); }
             }));
-            row1.addView(panelItem(dlg, "ux_ic_bm_incognito", "无痕", new Runnable() {
-                public void run() { toggleIncognito(); }
-            }));
+            final boolean incOn = incognito;
+            row1.addView(panelItem(dlg,
+                    incOn ? "ux_ic_bm_incognito" : "ux_ic_bm_incognito_off",
+                    incOn ? "无痕·开" : "无痕·关",
+                    incOn ? textMain : textDim,
+                    new Runnable() {
+                        public void run() { toggleIncognito(); }
+                    }));
             sheet.addView(row1, rowLp(14));
 
             LinearLayout row2 = panelRow();
@@ -1619,6 +1751,16 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 public void run() { showBrowserSettings(); }
             }));
             sheet.addView(row2, rowLp(6));
+
+            // Row 3: dev tools (F12). Same 4-column grid so it lines up under 书签.
+            LinearLayout row3 = panelRow();
+            row3.addView(panelItem(dlg, "ux_ic_bm_debug", "网页调试", new Runnable() {
+                public void run() { showDevTools(); }
+            }));
+            for (int i = 0; i < 3; i++) {
+                row3.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
+            }
+            sheet.addView(row3, rowLp(6));
 
             // Page dots (Via 风格)：单页时给一个实心点 + 右下角收起按钮，暗示这是可关闭的面板。
             LinearLayout foot = new LinearLayout(activity);
@@ -1669,6 +1811,18 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
             }
             dlg.show();
+            // Gentle slide-up + fade so the sheet doesn't pop in abruptly.
+            try {
+                sheet.setAlpha(0f);
+                sheet.setTranslationY(dp(72));
+                sheet.animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(220)
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                        .start();
+            } catch (Throwable ignored) {
+            }
         } catch (Throwable ignored) {
         }
     }
@@ -1688,6 +1842,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     }
 
     private View panelItem(final Dialog dlg, String iconName, String label,
+                           final Runnable action) {
+        return panelItem(dlg, iconName, label, textMain, action);
+    }
+
+    private View panelItem(final Dialog dlg, String iconName, String label, int tint,
                            final Runnable action) {
         LinearLayout item = new LinearLayout(activity);
         item.setOrientation(LinearLayout.VERTICAL);
@@ -1714,7 +1873,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         if (res != 0) {
             iv.setImageResource(res);
         }
-        iv.setColorFilter(textMain);
+        iv.setColorFilter(tint);
         item.addView(iv, new LinearLayout.LayoutParams(dp(23), dp(23)));
 
         TextView tv = new TextView(activity);
@@ -1745,14 +1904,32 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             return;
         }
         try {
-            String entry = (title == null || title.trim().isEmpty() ? url : title.trim())
-                    + "\t" + url;
+            String t = title == null ? "" : title.trim();
             String[] old = loadHistory();
+            // 空标题（onLocationChange 先到）→ 复用已有的同 URL 标题，避免先记成 URL。
+            if (t.isEmpty()) {
+                for (String line : old) {
+                    if (line == null) {
+                        continue;
+                    }
+                    int tab = line.indexOf('\t');
+                    if (tab >= 0 && url.equals(line.substring(tab + 1))) {
+                        t = line.substring(0, tab).trim();
+                        break;
+                    }
+                }
+            }
+            String entry = (t.isEmpty() ? url : t) + "\t" + url;
             StringBuilder sb = new StringBuilder(entry).append('\n');
             int kept = 0;
             for (String line : old) {
-                if (line == null || line.trim().isEmpty() || line.equals(entry)) {
+                if (line == null || line.trim().isEmpty()) {
                     continue;
+                }
+                int tab = line.indexOf('\t');
+                String lineUrl = tab >= 0 ? line.substring(tab + 1) : line;
+                if (lineUrl.equals(url)) {
+                    continue; // 同 URL 只保留最上面一条（标题回填/重复访问都收敛）
                 }
                 if (kept >= 199) {
                     break;
@@ -1789,8 +1966,14 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     private void toggleIncognito() {
         incognito = !incognito;
+        browserSettings().edit().putBoolean("incognito", incognito).apply();
         Toast.makeText(activity, incognito ? "已开启无痕：不记录浏览历史" : "已关闭无痕",
                 Toast.LENGTH_SHORT).show();
+    }
+
+    /** Shared with the browser settings page (无痕模式 toggle writes the same pref). */
+    private android.content.SharedPreferences browserSettings() {
+        return activity.getSharedPreferences("ux_browser_settings", Context.MODE_PRIVATE);
     }
 
     private void shareCurrentUrl() {
@@ -1826,6 +2009,562 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         } catch (Throwable ignored) {
         }
         return null;
+    }
+
+    // ------------------------------------------------------------------ JS prompts / downloads / debug
+
+    private static void completePrompt(GeckoResult<GeckoSession.PromptDelegate.PromptResponse> res,
+                                       GeckoSession.PromptDelegate.PromptResponse resp) {
+        if (res == null) {
+            return;
+        }
+        try {
+            res.complete(resp);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Dialog title for JS prompts: prompt.title → page title → host → fallback. */
+    private String promptTitle(String title) {
+        if (title != null && !title.trim().isEmpty()) {
+            return title.trim();
+        }
+        if (currentTitle != null && !currentTitle.trim().isEmpty()) {
+            return currentTitle.trim();
+        }
+        String h = hostOf(currentUrl());
+        return h == null || h.isEmpty() ? "网页提示" : h;
+    }
+
+    /**
+     * GeckoSession.PromptDelegate: real JS dialogs + navigation/auth/file prompts.
+     * Without a delegate GeckoView answers every prompt with "cancel" (confirm() === false),
+     * so destructive forms such as "delete" simply never proceed.
+     */
+    private void bindPromptDelegate() {
+        if (session == null) {
+            return;
+        }
+        session.setPromptDelegate(new GeckoSession.PromptDelegate() {
+
+            @Override
+            public GeckoResult<PromptResponse> onAlertPrompt(
+                    final GeckoSession s, final AlertPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            UxDialog.Opts o = new UxDialog.Opts();
+                            o.positive = "确定";
+                            o.negative = null;
+                            o.onPositive = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.dismiss());
+                                }
+                            };
+                            Dialog dlg = UxDialog.message(activity,
+                                    promptTitle(prompt.title), prompt.message, o);
+                            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                public void onCancel(DialogInterface d) {
+                                    completePrompt(res, prompt.dismiss());
+                                }
+                            });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.dismiss());
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onButtonPrompt(
+                    final GeckoSession s, final ButtonPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            UxDialog.Opts o = new UxDialog.Opts();
+                            o.positive = "确定";
+                            o.negative = "取消";
+                            o.onPositive = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(ButtonPrompt.Type.POSITIVE));
+                                }
+                            };
+                            o.onNegative = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(ButtonPrompt.Type.NEGATIVE));
+                                }
+                            };
+                            Dialog dlg = UxDialog.message(activity,
+                                    promptTitle(prompt.title), prompt.message, o);
+                            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                public void onCancel(DialogInterface d) {
+                                    completePrompt(res, prompt.dismiss());
+                                }
+                            });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.dismiss());
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onTextPrompt(
+                    final GeckoSession s, final TextPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            String def = prompt.defaultValue == null ? "" : prompt.defaultValue;
+                            UxDialog.inputs(activity, promptTitle(prompt.title), prompt.message,
+                                    new String[]{""}, new String[]{def}, new boolean[]{false},
+                                    "确定", "取消",
+                                    new UxDialog.InputsClick() {
+                                        public void onOk(String[] v) {
+                                            completePrompt(res, prompt.confirm(
+                                                    v != null && v.length > 0 && v[0] != null
+                                                            ? v[0] : ""));
+                                        }
+                                    },
+                                    new DialogInterface.OnClickListener() {
+                                        public void onClick(DialogInterface d, int which) {
+                                            completePrompt(res, prompt.dismiss());
+                                        }
+                                    });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.dismiss());
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onChoicePrompt(
+                    final GeckoSession s, final ChoicePrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            final java.util.List<ChoicePrompt.Choice> choices =
+                                    new java.util.ArrayList<ChoicePrompt.Choice>();
+                            if (prompt.choices != null) {
+                                for (ChoicePrompt.Choice c : prompt.choices) {
+                                    if (c != null && !c.separator && !c.disabled) {
+                                        choices.add(c);
+                                    }
+                                }
+                            }
+                            if (choices.isEmpty()) {
+                                completePrompt(res, prompt.dismiss());
+                                return;
+                            }
+                            String title = promptTitle(prompt.title);
+                            if (prompt.type == ChoicePrompt.Type.MULTIPLE) {
+                                String[] labels = new String[choices.size()];
+                                boolean[] sel = new boolean[choices.size()];
+                                for (int i = 0; i < choices.size(); i++) {
+                                    labels[i] = choices.get(i).label;
+                                    sel[i] = choices.get(i).selected;
+                                }
+                                UxDialog.multiChoice(activity, title, labels, sel,
+                                        "确定", "取消",
+                                        new UxDialog.MultiClick() {
+                                            public void onOk(int[] idx) {
+                                                ChoicePrompt.Choice[] picked =
+                                                        new ChoicePrompt.Choice[idx.length];
+                                                for (int i = 0; i < idx.length; i++) {
+                                                    picked[i] = choices.get(idx[i]);
+                                                }
+                                                completePrompt(res, prompt.confirm(picked));
+                                            }
+                                        },
+                                        new DialogInterface.OnClickListener() {
+                                            public void onClick(DialogInterface d, int which) {
+                                                completePrompt(res, prompt.dismiss());
+                                            }
+                                        });
+                            } else {
+                                String[] labels = new String[choices.size()];
+                                for (int i = 0; i < choices.size(); i++) {
+                                    labels[i] = choices.get(i).label;
+                                }
+                                Dialog dlg = UxDialog.list(activity, title, labels, null,
+                                        new UxDialog.RowClick() {
+                                            public void onClick(Dialog d, int index) {
+                                                completePrompt(res,
+                                                        prompt.confirm(choices.get(index)));
+                                            }
+                                        }, null, null, null);
+                                dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                    public void onCancel(DialogInterface d) {
+                                        completePrompt(res, prompt.dismiss());
+                                    }
+                                });
+                            }
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.dismiss());
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onBeforeUnloadPrompt(
+                    final GeckoSession s, final BeforeUnloadPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            UxDialog.Opts o = new UxDialog.Opts();
+                            o.positive = "离开";
+                            o.negative = "留在本页";
+                            o.onPositive = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.ALLOW));
+                                }
+                            };
+                            o.onNegative = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                                }
+                            };
+                            Dialog dlg = UxDialog.message(activity, "离开此网站？",
+                                    "当前页面可能有未保存的内容，确定要离开吗？", o);
+                            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                public void onCancel(DialogInterface d) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                                }
+                            });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onRepostConfirmPrompt(
+                    final GeckoSession s, final RepostConfirmPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            UxDialog.Opts o = new UxDialog.Opts();
+                            o.positive = "继续";
+                            o.negative = "取消";
+                            o.onPositive = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.ALLOW));
+                                }
+                            };
+                            o.onNegative = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                                }
+                            };
+                            Dialog dlg = UxDialog.message(activity, "重新提交表单？",
+                                    "刷新页面会再次提交之前填写的数据，是否继续？", o);
+                            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                public void onCancel(DialogInterface d) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                                }
+                            });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onPopupPrompt(
+                    final GeckoSession s, final PopupPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            UxDialog.Opts o = new UxDialog.Opts();
+                            o.positive = "允许";
+                            o.negative = "禁止";
+                            o.onPositive = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.ALLOW));
+                                }
+                            };
+                            o.onNegative = new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int which) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                                }
+                            };
+                            Dialog dlg = UxDialog.message(activity, "允许打开弹窗？",
+                                    prompt.targetUri == null ? "" : prompt.targetUri, o);
+                            dlg.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                public void onCancel(DialogInterface d) {
+                                    completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                                }
+                            });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.confirm(AllowOrDeny.DENY));
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onAuthPrompt(
+                    final GeckoSession s, final AuthPrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                activity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        try {
+                            String user = prompt.authOptions != null
+                                    && prompt.authOptions.username != null
+                                    ? prompt.authOptions.username : "";
+                            UxDialog.inputs(activity, promptTitle(prompt.title), prompt.message,
+                                    new String[]{"用户名", "密码"}, new String[]{user, ""},
+                                    new boolean[]{false, true}, "登录", "取消",
+                                    new UxDialog.InputsClick() {
+                                        public void onOk(String[] v) {
+                                            String u = v != null && v.length > 0 && v[0] != null ? v[0] : "";
+                                            String pw = v != null && v.length > 1 && v[1] != null ? v[1] : "";
+                                            completePrompt(res, prompt.confirm(u, pw));
+                                        }
+                                    },
+                                    new DialogInterface.OnClickListener() {
+                                        public void onClick(DialogInterface d, int which) {
+                                            completePrompt(res, prompt.dismiss());
+                                        }
+                                    });
+                        } catch (Throwable t) {
+                            completePrompt(res, prompt.dismiss());
+                        }
+                    }
+                });
+                return res;
+            }
+
+            @Override
+            public GeckoResult<PromptResponse> onFilePrompt(
+                    final GeckoSession s, final FilePrompt prompt) {
+                final GeckoResult<PromptResponse> res = new GeckoResult<PromptResponse>();
+                if (prompt.type == FilePrompt.Type.FOLDER) {
+                    completePrompt(res, prompt.dismiss());
+                    return res;
+                }
+                final Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                pick.setType("*/*");
+                if (prompt.type == FilePrompt.Type.MULTIPLE) {
+                    pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                }
+                if (prompt.mimeTypes != null && prompt.mimeTypes.length > 0) {
+                    if (prompt.mimeTypes.length == 1 && prompt.mimeTypes[0] != null
+                            && !"*/*".equals(prompt.mimeTypes[0])) {
+                        pick.setType(prompt.mimeTypes[0]);
+                    }
+                    pick.putExtra(Intent.EXTRA_MIME_TYPES, prompt.mimeTypes);
+                }
+                GeckoResult<PromptResponse> prevRes;
+                FilePrompt prevPrompt;
+                synchronized (UxBrowserPage.class) {
+                    prevRes = sFilePromptResult;
+                    prevPrompt = sFilePrompt;
+                    sFilePromptResult = res;
+                    sFilePrompt = prompt;
+                }
+                if (prevRes != null && prevPrompt != null) {
+                    completePrompt(prevRes, prevPrompt.dismiss());
+                }
+                try {
+                    activity.startActivityForResult(pick, UxVpnPage.REQ_FILE);
+                } catch (Throwable t) {
+                    synchronized (UxBrowserPage.class) {
+                        if (sFilePromptResult == res) {
+                            sFilePromptResult = null;
+                            sFilePrompt = null;
+                        }
+                    }
+                    Toast.makeText(activity, "无法打开文件选择器", Toast.LENGTH_SHORT).show();
+                    completePrompt(res, prompt.dismiss());
+                }
+                return res;
+            }
+        });
+    }
+
+    /**
+     * Static entry called by {@link UxVpnPage#handleFileResult} before its VPN-config handling.
+     * Returns true when the activity result belonged to the browser's file picker prompt.
+     */
+    public static boolean handlePickerResult(Context ctx, Intent data) {
+        GeckoResult<GeckoSession.PromptDelegate.PromptResponse> res;
+        GeckoSession.PromptDelegate.FilePrompt prompt;
+        synchronized (UxBrowserPage.class) {
+            res = sFilePromptResult;
+            prompt = sFilePrompt;
+            sFilePromptResult = null;
+            sFilePrompt = null;
+        }
+        if (res == null || prompt == null) {
+            return false;
+        }
+        try {
+            Context app = ctx == null ? null : ctx.getApplicationContext();
+            if (data == null || app == null) {
+                completePrompt(res, prompt.dismiss());
+                return true;
+            }
+            android.content.ClipData clip = data.getClipData();
+            Uri one = data.getData();
+            if (clip != null && clip.getItemCount() > 1) {
+                java.util.ArrayList<Uri> uris = new java.util.ArrayList<Uri>();
+                for (int i = 0; i < clip.getItemCount(); i++) {
+                    Uri u = clip.getItemAt(i).getUri();
+                    if (u != null) {
+                        uris.add(u);
+                    }
+                }
+                if (uris.isEmpty()) {
+                    completePrompt(res, prompt.dismiss());
+                } else {
+                    completePrompt(res, prompt.confirm(app, uris.toArray(new Uri[0])));
+                }
+            } else if (one != null) {
+                completePrompt(res, prompt.confirm(app, one));
+            } else if (clip != null && clip.getItemCount() == 1
+                    && clip.getItemAt(0).getUri() != null) {
+                completePrompt(res, prompt.confirm(app, clip.getItemAt(0).getUri()));
+            } else {
+                completePrompt(res, prompt.dismiss());
+            }
+        } catch (Throwable t) {
+            completePrompt(res, prompt.dismiss());
+        }
+        return true;
+    }
+
+    /** Download confirmation: file name + link, 复制链接 / 直接下载 (tap outside cancels). */
+    private void showDownloadConfirm(final String url, final String name) {
+        try {
+            UxDialog.Opts o = new UxDialog.Opts();
+            o.positive = "直接下载";
+            o.negative = "复制链接";
+            o.onPositive = new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int which) {
+                    UxDownloader.enqueue(activity.getApplicationContext(), url, name, false);
+                    showNotice("已开始下载：" + name);
+                }
+            };
+            o.onNegative = new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int which) {
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                activity.getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("download", url));
+                        }
+                        Toast.makeText(activity, "已复制下载链接", Toast.LENGTH_SHORT).show();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            };
+            UxDialog.message(activity, "下载文件",
+                    "文件名：" + name + "\n链接：" + url, o);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Web debugging (F12): floating on-device DevTools window (元素/控制台/源代码/网络/应用). */
+    private void showDevTools() {
+        if (floatHost == null || session == null) {
+            return;
+        }
+        if (devPanel != null) {
+            // already open — bring it to front by re-adding
+            try {
+                View existing = devPanel;
+                floatHost.removeView(existing);
+                floatHost.addView(existing);
+                existing.setAlpha(1f);
+                existing.setScaleX(1f);
+                existing.setScaleY(1f);
+            } catch (Throwable ignored) {
+            }
+            return;
+        }
+        try {
+            final GeckoSession s = session;
+            final View panel = UxWebDebug.buildPanel(activity, new UxWebDebug.Host() {
+                public GeckoSession session() {
+                    return s;
+                }
+
+                public void closePanel() {
+                    hideDevTools();
+                }
+            }, pageBg, barBg, stroke, textMain, textDim, accent);
+            devPanel = panel;
+            floatHost.addView(panel, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            panel.setAlpha(0f);
+            panel.setScaleX(0.96f);
+            panel.setScaleY(0.96f);
+            panel.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(190)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                    .start();
+        } catch (Throwable t) {
+            devPanel = null;
+            Toast.makeText(activity, "调试窗口打开失败", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** Close the floating debug window (if open). */
+    private void hideDevTools() {
+        if (devPanel == null) {
+            return;
+        }
+        final View p = devPanel;
+        devPanel = null;
+        try {
+            p.animate().cancel();
+            p.animate()
+                    .alpha(0f)
+                    .scaleX(0.96f)
+                    .scaleY(0.96f)
+                    .setDuration(150)
+                    .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+                    .withEndAction(new Runnable() {
+                        public void run() {
+                            try {
+                                if (floatHost != null) {
+                                    floatHost.removeView(p);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    })
+                    .start();
+        } catch (Throwable ignored) {
+            try {
+                if (floatHost != null) {
+                    floatHost.removeView(p);
+                }
+            } catch (Throwable ignored2) {
+            }
+        }
     }
 
     // ------------------------------------------------------------------ user agent

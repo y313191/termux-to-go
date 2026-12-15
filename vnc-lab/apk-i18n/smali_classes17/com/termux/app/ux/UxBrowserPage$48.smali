@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showBookmarks()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloadConfirm(Ljava/lang/String;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,26 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$name:Ljava/lang/String;
+
+.field final synthetic val$url:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 1905
+    .line 2461
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$48;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$48;->val$url:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$48;->val$name:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,30 +49,50 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 1
+    .locals 2
 
-    .line 1908
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$48;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    const/4 p2, 0x0
-
-    new-array v0, p2, [Ljava/lang/String;
-
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$3800(Lcom/termux/app/ux/UxBrowserPage;[Ljava/lang/String;)V
-
-    .line 1909
+    .line 2463
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$48;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    const-string v0, "\u5df2\u6e05\u7a7a\u4e66\u7b7e"
-
-    invoke-static {p1, v0, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$48;->val$url:Ljava/lang/String;
 
-    .line 1910
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$48;->val$name:Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    invoke-static {p1, p2, v0, v1}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
+
+    .line 2464
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$48;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "\u5df2\u5f00\u59cb\u4e0b\u8f7d\uff1a"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$48;->val$name:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$4400(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+
+    .line 2465
     return-void
 .end method

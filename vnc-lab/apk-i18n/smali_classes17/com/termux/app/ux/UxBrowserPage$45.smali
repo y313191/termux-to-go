@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloadsLegacy()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showMorePanel()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$dlg:Landroid/app/Dialog;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 1939
+    .line 1795
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$45;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$45;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,27 +44,25 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 1942
-    invoke-static {}, Lcom/termux/app/ux/UxDownloader;->clearFinished()V
+    .line 1798
+    :try_start_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$45;->val$dlg:Landroid/app/Dialog;
 
-    .line 1943
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$45;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    .line 1800
+    goto :goto_0
 
-    const-string p2, "\u5df2\u6e05\u7a7a"
+    .line 1799
+    :catchall_0
+    move-exception p1
 
-    const/4 v0, 0x0
-
-    invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 1944
+    .line 1801
+    :goto_0
     return-void
 .end method

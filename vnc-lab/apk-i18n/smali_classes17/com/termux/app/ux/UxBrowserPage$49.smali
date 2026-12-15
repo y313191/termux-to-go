@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Lcom/termux/app/ux/UxDialog$RowClick;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloads()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloadConfirm(Ljava/lang/String;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-.field final synthetic val$snapshot:Ljava/util/List;
+.field final synthetic val$url:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/util/List;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +32,10 @@
         }
     .end annotation
 
-    .line 1943
+    .line 2467
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$snapshot:Ljava/util/List;
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$url:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,137 +44,45 @@
 
 
 # virtual methods
-.method public onClick(Landroid/app/Dialog;I)V
-    .locals 2
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .locals 1
 
-    .line 1946
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$snapshot:Ljava/util/List;
+    .line 2470
+    :try_start_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-interface {p1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+
+    const-string p2, "clipboard"
+
+    .line 2471
+    invoke-virtual {p1, p2}, Lcom/termux/app/ux/UxShellActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p1
 
-    check-cast p1, Lcom/termux/app/ux/UxDownloader$Task;
+    check-cast p1, Landroid/content/ClipboardManager;
 
-    .line 1947
-    iget p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
+    .line 2472
+    if-eqz p1, :cond_0
 
-    const/4 v0, 0x2
+    .line 2473
+    const-string p2, "download"
 
-    const/4 v1, 0x1
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$url:Ljava/lang/String;
 
-    if-ne p2, v0, :cond_1
-
-    .line 1948
-    iget-object p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->name:Ljava/lang/String;
-
-    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
-
-    invoke-virtual {p2, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    invoke-static {p2, v0}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
 
     move-result-object p2
 
-    const-string v0, ".apk"
+    invoke-virtual {p1, p2}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    invoke-virtual {p2, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_0
-
-    .line 1949
-    iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object p2, p2, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    iget-object p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->dest:Ljava/io/File;
-
-    invoke-static {p2, p1}, Lcom/termux/app/ux/UxDownloader;->installApk(Landroid/content/Context;Ljava/io/File;)V
-
-    goto :goto_2
-
-    .line 1952
+    .line 2475
     :cond_0
-    :try_start_0
-    new-instance p2, Landroid/content/Intent;
-
-    const-string v0, "android.intent.action.VIEW"
-
-    invoke-direct {p2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    .line 1954
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    iget-object p1, p1, Lcom/termux/app/ux/UxDownloader$Task;->dest:Ljava/io/File;
-
-    invoke-static {v0, p1}, Lcom/termux/app/ux/UxFileProvider;->uriFor(Landroid/content/Context;Ljava/io/File;)Landroid/net/Uri;
-
-    move-result-object p1
-
-    const-string v0, "*/*"
-
-    invoke-virtual {p2, p1, v0}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 1955
-    invoke-virtual {p2, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 1956
-    const/high16 p1, 0x10000000
-
-    invoke-virtual {p2, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 1957
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    invoke-virtual {p1, p2}, Lcom/termux/app/ux/UxShellActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    .line 1958
-    :catchall_0
-    move-exception p1
-
-    .line 1959
-    :goto_0
-    goto :goto_2
-
-    .line 1961
-    :cond_1
-    iget p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
-
-    if-eq p2, v1, :cond_3
-
-    iget p2, p1, Lcom/termux/app/ux/UxDownloader$Task;->state:I
-
-    if-nez p2, :cond_2
-
-    goto :goto_1
-
-    .line 1965
-    :cond_2
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2800(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    goto :goto_2
-
-    .line 1962
-    :cond_3
-    :goto_1
-    invoke-static {p1}, Lcom/termux/app/ux/UxDownloader;->cancel(Lcom/termux/app/ux/UxDownloader$Task;)V
-
-    .line 1963
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const-string p2, "\u5df2\u53d6\u6d88\u4e0b\u8f7d"
+    const-string p2, "\u5df2\u590d\u5236\u4e0b\u8f7d\u94fe\u63a5"
 
     const/4 v0, 0x0
 
@@ -183,8 +91,17 @@
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1967
-    :goto_2
+    .line 2477
+    goto :goto_0
+
+    .line 2476
+    :catchall_0
+    move-exception p1
+
+    .line 2478
+    :goto_0
     return-void
 .end method

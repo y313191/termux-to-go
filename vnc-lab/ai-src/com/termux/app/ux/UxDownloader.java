@@ -57,6 +57,8 @@ public final class UxDownloader {
         public final boolean installWhenDone;
         public volatile long total = -1L;   // -1 = unknown (server sent no Content-Length)
         public volatile long received = 0L;
+        /** Smoothed transfer rate in bytes/sec while RUNNING; 0 otherwise. */
+        public volatile long speedBps = 0L;
         public volatile int state = QUEUED;
         public volatile String error = null;
         volatile Thread worker;
@@ -167,6 +169,7 @@ public final class UxDownloader {
         }
         if (task.state == RUNNING || task.state == QUEUED) {
             task.state = CANCELLED;
+            task.speedBps = 0L;
             Thread w = task.worker;
             if (w != null) {
                 w.interrupt();
@@ -239,6 +242,7 @@ public final class UxDownloader {
                 streamTo(conn, task);
                 break;
             }
+            task.speedBps = 0L;
             if (task.state != CANCELLED) {
                 if (!task.dest.exists() || task.dest.length() < 512L) {
                     throw new java.io.IOException("下载文件过小");
@@ -252,6 +256,7 @@ public final class UxDownloader {
                 }
             }
         } catch (Throwable t) {
+            task.speedBps = 0L;
             if (task.state != CANCELLED) {
                 task.error = shortMsg(t);
                 task.state = FAILED;
@@ -285,6 +290,9 @@ public final class UxDownloader {
             byte[] buf = new byte[16384];
             int n;
             long lastFire = 0L;
+            long sampleTime = System.currentTimeMillis();
+            long sampleBytes = task.received;
+            task.speedBps = 0L;
             while ((n = in.read(buf)) != -1) {
                 if (task.state == CANCELLED || Thread.currentThread().isInterrupted()) {
                     task.state = CANCELLED;
@@ -294,10 +302,21 @@ public final class UxDownloader {
                 task.received += n;
                 long now = System.currentTimeMillis();
                 if (now - lastFire > 120L) {   // ~8 updates/sec, enough for a smooth bar
+                    if (now - sampleTime >= 250L) {
+                        long dt = now - sampleTime;
+                        long db = task.received - sampleBytes;
+                        long inst = dt > 0 && db > 0 ? db * 1000L / dt : 0L;
+                        long prev = task.speedBps;
+                        // Light EMA so the number reads steady instead of jumping every tick.
+                        task.speedBps = prev <= 0 ? inst : (prev * 2L + inst) / 3L;
+                        sampleTime = now;
+                        sampleBytes = task.received;
+                    }
                     lastFire = now;
                     fireProgress(task);
                 }
             }
+            task.speedBps = 0L;
             out.flush();
         } finally {
             try { out.close(); } catch (Throwable ignored) {}

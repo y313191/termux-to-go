@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1102
+    .line 1107
     iput-object p1, p0, Lcom/termux/app/ux/UxVpnPage$19;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxVpnPage$19;->val$onOk:Ljava/lang/Runnable;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1105
+    .line 1110
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$19;->this$0:Lcom/termux/app/ux/UxVpnPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxVpnPage;->access$1400(Lcom/termux/app/ux/UxVpnPage;)Landroid/app/Dialog;
@@ -56,11 +56,11 @@
 
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    .line 1106
+    .line 1111
     iget-object p1, p0, Lcom/termux/app/ux/UxVpnPage$19;->val$onOk:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 1107
+    .line 1112
     return-void
 .end method

@@ -3,6 +3,7 @@ package com.termux.app.ux;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -337,8 +338,48 @@ public final class UxBrowserPages {
         });
 
         fillDownloads(act, listHost, host);
+
+        // Live speed/progress updates: refresh only the state line of the matching row (8×/s),
+        // and drop the listener as soon as this page is detached from the overlay.
+        final UxDownloader.Listener live = new UxDownloader.Listener() {
+            public void onProgress(final UxDownloader.Task task) {
+                refreshRow(listHost, task);
+            }
+
+            public void onState(final UxDownloader.Task task) {
+                refreshRow(listHost, task);
+            }
+
+            private void refreshRow(LinearLayout box, UxDownloader.Task task) {
+                if (box == null || task == null) {
+                    return;
+                }
+                for (int i = 0; i < box.getChildCount(); i++) {
+                    View child = box.getChildAt(i);
+                    if (child.getTag() == task) {
+                        View st = child.findViewWithTag(TAG_DL_STATE);
+                        if (st instanceof TextView) {
+                            ((TextView) st).setText(describe(task));
+                        }
+                        break;
+                    }
+                }
+            }
+        };
+        UxDownloader.addListener(live);
+        root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            public void onViewAttachedToWindow(View v) {
+            }
+
+            public void onViewDetachedFromWindow(View v) {
+                UxDownloader.removeListener(live);
+            }
+        });
         host.showPage(root);
     }
+
+    /** View tag marking the state/speed line inside a download row. */
+    private static final String TAG_DL_STATE = "ux_dl_state";
 
     private static void fillDownloads(final Activity act, final LinearLayout host,
                                       final Host browserHost) {
@@ -349,7 +390,7 @@ public final class UxBrowserPages {
             return;
         }
         for (final UxDownloader.Task t : tasks) {
-            host.addView(downloadRow(act, t, new View.OnClickListener() {
+            View row = downloadRow(act, t, new View.OnClickListener() {
                 public void onClick(View v) {
                     if (t.state == UxDownloader.DONE) {
                         if (t.name.toLowerCase(Locale.US).endsWith(".apk")) {
@@ -361,7 +402,9 @@ public final class UxBrowserPages {
                         Toast.makeText(act, "下载失败：" + t.error, Toast.LENGTH_SHORT).show();
                     }
                 }
-            }));
+            });
+            row.setTag(t);
+            host.addView(row);
         }
     }
 
@@ -388,7 +431,7 @@ public final class UxBrowserPages {
         root.addView(bar);
         root.addView(divider(act));
 
-        final android.content.SharedPreferences p = bmPrefs(act);
+        final android.content.SharedPreferences p = settingsPrefs(act);
 
         // 搜索引擎 / UA / 无痕 / 清数据 —— 每项一行（标题 + 当前值），Via 式列表
         root.addView(settingRow(act, "电脑模式 (UA)", p.getBoolean("desktop", false) ? "电脑版" : "手机版",
@@ -543,15 +586,15 @@ public final class UxBrowserPages {
 
     private static View bookmarkRow(final Activity act, String title, String url,
                                     final View.OnClickListener click) {
-        return row(act, firstLetter(title), title, url, click);
+        return row(act, title, url, click);
     }
 
     private static View historyRow(final Activity act, String title, String url,
                                    final View.OnClickListener click) {
-        return row(act, "\u231A", title, url, click);
+        return row(act, title, url, click);
     }
 
-    private static View row(final Activity act, String glyph, String title, String url,
+    private static View row(final Activity act, String title, String url,
                             final View.OnClickListener click) {
         LinearLayout r = new LinearLayout(act);
         r.setOrientation(LinearLayout.HORIZONTAL);
@@ -561,17 +604,39 @@ public final class UxBrowserPages {
         r.setOnClickListener(click);
         r.setBackground(selectableBg(act));
 
-        // favicon placeholder: domain first letter in a rounded square
-        TextView ic = new TextView(act);
-        ic.setText(glyph.toUpperCase());
-        ic.setTextSize(16f);
-        ic.setGravity(Gravity.CENTER);
-        ic.setTextColor(UxTokens.INK);
-        ic.setTypeface(UxTokens.titleFace());
-        ic.setBackground(UxTokens.solid(act, UxTokens.SURFACE_2, UxTokens.RADIUS_CTL));
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(act, 40), dp(act, 40));
-        ilp.rightMargin = dp(act, 12);
-        r.addView(ic, ilp);
+        // Site tile: host-initial letter while loading / if no favicon, then the site's real icon.
+        // (History rows used to show a clock emoji here — never do that again.)
+        FrameLayout tile = new FrameLayout(act);
+        tile.setBackground(UxTokens.solid(act, UxTokens.SURFACE_2, UxTokens.RADIUS_CTL));
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(dp(act, 40), dp(act, 40));
+        tlp.rightMargin = dp(act, 12);
+        r.addView(tile, tlp);
+
+        final TextView letter = new TextView(act);
+        letter.setText(hostLetter(url));
+        letter.setTextSize(16f);
+        letter.setGravity(Gravity.CENTER);
+        letter.setTextColor(UxTokens.INK);
+        letter.setTypeface(UxTokens.titleFace());
+        tile.addView(letter, new FrameLayout.LayoutParams(-1, -1));
+
+        final ImageView siteIcon = new ImageView(act);
+        siteIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        int ip = dp(act, 7);
+        siteIcon.setPadding(ip, ip, ip, ip);
+        siteIcon.setVisibility(View.INVISIBLE);
+        tile.addView(siteIcon, new FrameLayout.LayoutParams(dp(act, 40), dp(act, 40)));
+
+        UxSiteIcon.load(act, url, new UxSiteIcon.Callback() {
+            public void onIcon(Bitmap icon) {
+                if (icon == null) {
+                    return;
+                }
+                siteIcon.setImageBitmap(icon);
+                siteIcon.setVisibility(View.VISIBLE);
+                letter.setVisibility(View.INVISIBLE);
+            }
+        });
 
         LinearLayout col = new LinearLayout(act);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -634,6 +699,7 @@ public final class UxBrowserPages {
         state.setTextSize(11f);
         state.setTextColor(UxTokens.MUTED);
         state.setPadding(0, dp(act, 3), 0, 0);
+        state.setTag(TAG_DL_STATE);
         col.addView(state, new LinearLayout.LayoutParams(-1, -2));
 
         return r;
@@ -647,9 +713,17 @@ public final class UxBrowserPages {
                 return "失败";
             case UxDownloader.CANCELLED:
                 return "已取消";
-            case UxDownloader.RUNNING:
-                return (t.percent() >= 0 ? t.percent() + "% · " : "")
-                        + humanSize(t.received);
+            case UxDownloader.RUNNING: {
+                StringBuilder sb = new StringBuilder();
+                if (t.percent() >= 0) {
+                    sb.append(t.percent()).append("% · ");
+                }
+                sb.append(humanSize(t.received));
+                if (t.speedBps > 0) {
+                    sb.append(" · ").append(humanSize(t.speedBps)).append("/s");
+                }
+                return sb.toString();
+            }
             default:
                 return "排队中";
         }
@@ -761,11 +835,16 @@ public final class UxBrowserPages {
 
     // ---- small utils ---------------------------------------------------------
 
-    private static String firstLetter(String title) {
-        if (title == null || title.trim().isEmpty()) {
+    /** Fallback tile glyph while the favicon loads (or when the site has none): host initial. */
+    private static String hostLetter(String url) {
+        String h = UxSiteIcon.host(url);
+        if (h.startsWith("www.")) {
+            h = h.substring(4);
+        }
+        if (h.isEmpty()) {
             return "?";
         }
-        return title.trim().substring(0, 1);
+        return h.substring(0, 1).toUpperCase(Locale.US);
     }
 
     private static boolean isApk(String name) {
@@ -830,7 +909,13 @@ public final class UxBrowserPages {
         }
     }
 
+    /** Bookmarks store — must match UxBrowserPage.bmPrefs() ("ux_browser_bookmarks"). */
     private static android.content.SharedPreferences bmPrefs(Activity act) {
+        return act.getSharedPreferences("ux_browser_bookmarks", Context.MODE_PRIVATE);
+    }
+
+    /** Browser settings store (desktop UA / incognito) — matches UxBrowserPage.browserSettings(). */
+    private static android.content.SharedPreferences settingsPrefs(Activity act) {
         return act.getSharedPreferences("ux_browser_settings", Context.MODE_PRIVATE);
     }
 

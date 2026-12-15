@@ -3,12 +3,12 @@
 .source "UxDialog.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/content/DialogInterface$OnCancelListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxDialog;->list(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/termux/app/ux/UxDialog$RowClick;Ljava/lang/String;Ljava/lang/String;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/Dialog;
+    value = Lcom/termux/app/ux/UxDialog;->inputs(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[ZLjava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$InputsClick;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/Dialog;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,9 +20,11 @@
 # instance fields
 .field final synthetic val$dlg:Landroid/app/Dialog;
 
+.field final synthetic val$onCancel:Landroid/content/DialogInterface$OnClickListener;
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;)V
+.method constructor <init>(Landroid/content/DialogInterface$OnClickListener;Landroid/app/Dialog;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +32,10 @@
         }
     .end annotation
 
-    .line 244
-    iput-object p1, p0, Lcom/termux/app/ux/UxDialog$5;->val$dlg:Landroid/app/Dialog;
+    .line 261
+    iput-object p1, p0, Lcom/termux/app/ux/UxDialog$5;->val$onCancel:Landroid/content/DialogInterface$OnClickListener;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxDialog$5;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,14 +44,18 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 0
+.method public onCancel(Landroid/content/DialogInterface;)V
+    .locals 2
 
-    .line 247
-    iget-object p1, p0, Lcom/termux/app/ux/UxDialog$5;->val$dlg:Landroid/app/Dialog;
+    .line 264
+    iget-object p1, p0, Lcom/termux/app/ux/UxDialog$5;->val$onCancel:Landroid/content/DialogInterface$OnClickListener;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxDialog;->access$000(Landroid/app/Dialog;)V
+    iget-object v0, p0, Lcom/termux/app/ux/UxDialog$5;->val$dlg:Landroid/app/Dialog;
 
-    .line 248
+    const/4 v1, -0x2
+
+    invoke-interface {p1, v0, v1}, Landroid/content/DialogInterface$OnClickListener;->onClick(Landroid/content/DialogInterface;I)V
+
+    .line 265
     return-void
 .end method

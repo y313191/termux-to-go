@@ -3,7 +3,7 @@
 .source "UxBrowserPages.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -18,15 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$act:Landroid/app/Activity;
+.field final synthetic val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-.field final synthetic val$close:Ljava/lang/Runnable;
-
-.field final synthetic val$p:Landroid/content/SharedPreferences;
+.field final synthetic val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
 
 # direct methods
-.method constructor <init>(Landroid/content/SharedPreferences;Ljava/lang/Runnable;Landroid/app/Activity;)V
+.method constructor <init>(Ljava/util/concurrent/atomic/AtomicBoolean;Lcom/termux/app/ux/UxBrowserPages$Host;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,12 +32,10 @@
         }
     .end annotation
 
-    .line 408
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$p:Landroid/content/SharedPreferences;
+    .line 421
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$close:Ljava/lang/Runnable;
-
-    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$act:Landroid/app/Activity;
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,59 +44,26 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 4
+.method public run()V
+    .locals 2
 
-    .line 410
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$p:Landroid/content/SharedPreferences;
+    .line 423
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$closed:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    const-string v0, "incognito"
+    const/4 v1, 0x1
 
-    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v0
 
-    move-result p1
+    if-nez v0, :cond_0
 
-    .line 411
-    xor-int/lit8 v2, p1, 0x1
+    .line 424
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$host:Lcom/termux/app/ux/UxBrowserPages$Host;
 
-    iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$p:Landroid/content/SharedPreferences;
+    invoke-interface {v0}, Lcom/termux/app/ux/UxBrowserPages$Host;->closePage()V
 
-    invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v3
-
-    invoke-interface {v3, v0, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 412
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$close:Ljava/lang/Runnable;
-
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
-
-    .line 413
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$18;->val$act:Landroid/app/Activity;
-
-    if-nez p1, :cond_0
-
-    const-string p1, "\u5df2\u5f00\u542f\u65e0\u75d5"
-
-    goto :goto_0
-
+    .line 426
     :cond_0
-    const-string p1, "\u5df2\u5173\u95ed\u65e0\u75d5"
-
-    :goto_0
-    invoke-static {v0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 414
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 204
+    .line 205
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$8;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$8;->val$listHost:Landroid/widget/LinearLayout;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 206
+    .line 207
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$8;->val$act:Landroid/app/Activity;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$8;->val$listHost:Landroid/widget/LinearLayout;
@@ -56,6 +56,6 @@
 
     invoke-static {p1, v0, v1}, Lcom/termux/app/ux/UxBrowserPages;->access$900(Landroid/app/Activity;Landroid/widget/LinearLayout;Z)V
 
-    .line 207
+    .line 208
     return-void
 .end method

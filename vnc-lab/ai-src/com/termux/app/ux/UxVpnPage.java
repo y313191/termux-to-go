@@ -55,6 +55,11 @@ public class UxVpnPage extends UxBasePage {
      * a Context, so it writes the profile straight into {@link UxVpnProfileStore}.
      */
     public static void handleFileResult(Context ctx, Intent data) {
+        // The browser's <input type=file> picker reuses the same request code; let it consume
+        // its own result first (it must also see a cancelled picker with data == null).
+        if (UxBrowserPage.handlePickerResult(ctx, data)) {
+            return;
+        }
         if (ctx == null || data == null || data.getData() == null) {
             return;
         }

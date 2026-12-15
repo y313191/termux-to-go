@@ -20,9 +20,13 @@
 # instance fields
 .field final synthetic val$act:Landroid/app/Activity;
 
+.field final synthetic val$close:Ljava/lang/Runnable;
+
+.field final synthetic val$p:Landroid/content/SharedPreferences;
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
+.method constructor <init>(Landroid/content/SharedPreferences;Ljava/lang/Runnable;Landroid/app/Activity;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +34,12 @@
         }
     .end annotation
 
-    .line 419
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$act:Landroid/app/Activity;
+    .line 438
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$p:Landroid/content/SharedPreferences;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$close:Ljava/lang/Runnable;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,39 +49,79 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 3
+    .locals 4
 
-    .line 421
-    new-instance p1, Lcom/termux/app/ux/UxDialog$Opts;
+    .line 440
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$p:Landroid/content/SharedPreferences;
 
-    invoke-direct {p1}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
+    const-string v0, "desktop"
 
-    .line 422
-    const-string v0, "\u6e05\u9664"
+    const/4 v1, 0x0
 
-    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
+    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
-    .line 423
-    const-string v0, "\u53d6\u6d88"
+    move-result p1
 
-    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
+    .line 441
+    xor-int/lit8 v2, p1, 0x1
 
-    .line 424
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPages$19$1;
+    iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$p:Landroid/content/SharedPreferences;
 
-    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPages$19$1;-><init>(Lcom/termux/app/ux/UxBrowserPages$19;)V
+    invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
-    iput-object v0, p1, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
+    move-result-object v3
 
-    .line 430
+    invoke-interface {v3, v0, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 442
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$close:Ljava/lang/Runnable;
+
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+
+    .line 443
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPages$19;->val$act:Landroid/app/Activity;
 
-    const-string v1, "\u6e05\u9664\u6570\u636e"
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v2, "\u6e05\u9664\u6d4f\u89c8\u5386\u53f2\uff1f\uff08\u4e0d\u5f71\u54cd\u4e66\u7b7e\uff09"
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v0, v1, v2, p1}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
+    const-string v3, "\u5df2\u5207\u6362\uff1a"
 
-    .line 431
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    if-nez p1, :cond_0
+
+    const-string p1, "\u7535\u8111\u7248"
+
+    goto :goto_0
+
+    :cond_0
+    const-string p1, "\u624b\u673a\u7248"
+
+    :goto_0
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v0, p1, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    .line 445
+    invoke-static {}, Lcom/termux/app/ux/UxBrowserPage;->requestUaReload()V
+
+    .line 446
     return-void
 .end method
