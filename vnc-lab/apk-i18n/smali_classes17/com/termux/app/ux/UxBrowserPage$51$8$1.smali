@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage$51$8;)V
     .locals 0
 
-    .line 2679
+    .line 2695
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$8$1;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$8;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onOk([Ljava/lang/String;)V
     .locals 4
 
-    .line 2681
+    .line 2697
     const-string v0, ""
 
     if-eqz p1, :cond_0
@@ -60,7 +60,7 @@
     :cond_0
     move-object v1, v0
 
-    .line 2682
+    .line 2698
     :goto_0
     if-eqz p1, :cond_1
 
@@ -76,7 +76,7 @@
 
     aget-object v0, p1, v3
 
-    .line 2683
+    .line 2699
     :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$8$1;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$8;
 
@@ -92,6 +92,6 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2684
+    .line 2700
     return-void
 .end method

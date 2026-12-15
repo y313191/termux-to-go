@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 1912
+    .line 1928
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$icon:Landroid/widget/ImageView;
@@ -51,29 +51,29 @@
 .method public onIcon(Landroid/graphics/Bitmap;)V
     .locals 1
 
-    .line 1914
+    .line 1930
     if-eqz p1, :cond_0
 
-    .line 1915
+    .line 1931
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$icon:Landroid/widget/ImageView;
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 1916
+    .line 1932
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$icon:Landroid/widget/ImageView;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 1917
+    .line 1933
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->val$letter:Landroid/widget/TextView;
 
     const/4 v0, 0x4
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 1919
+    .line 1935
     :cond_0
     return-void
 .end method

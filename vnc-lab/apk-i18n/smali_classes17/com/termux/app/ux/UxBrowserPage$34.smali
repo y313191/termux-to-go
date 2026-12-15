@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1745
+    .line 1761
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1747
+    .line 1763
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1748
+    .line 1764
     return-void
 .end method

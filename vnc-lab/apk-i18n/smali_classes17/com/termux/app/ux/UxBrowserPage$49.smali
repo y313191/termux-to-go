@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2139
+    .line 2155
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$dlg:Landroid/app/Dialog;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 2142
+    .line 2158
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$49;->val$dlg:Landroid/app/Dialog;
 
@@ -55,14 +55,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2144
+    .line 2160
     goto :goto_0
 
-    .line 2143
+    .line 2159
     :catchall_0
     move-exception p1
 
-    .line 2145
+    .line 2161
     :goto_0
     return-void
 .end method

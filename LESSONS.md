@@ -375,3 +375,15 @@ XHR/fetch（`orig.apply(this, arguments)`）会抛 SecurityError，**请求直�
 **真机验证**：新建标签显示新标签页（搜索框+书签）且地址栏为空；两标签面板行点击切换后弹窗消失、
 地址栏显示目标标题；行 × 关闭后计数 1、面板仍在；关闭最后一个标签回新标签页、计数 1。
 
+### 3.19 历史记录/书签点击无反应（2026-12-15）
+
+**现象**：历史记录页（以及书签页）点某一行后页面收起，但浏览器停在原地不跳转。
+
+**根因**：列表行点击调用 `UxBrowserPage.requestOpenUrl(url)`（只写静态 `sPendingUrl`）再 `close.run()`。
+`sPendingUrl` 原本只在 `onShow()` 里消费，而历史/书签页是浏览器内的全屏 overlay，关闭时走
+`hideOverlay()`，**不会触发 `onShow()`**（页面没有切走），所以待打开的 URL 永远没人处理。
+
+**修法**：抽出 `consumePendingUrl()`（取 `sPendingUrl`、隐藏新标签页、收键盘、`session.loadUri`），
+在 `hideOverlay()` 启动关闭动画后调用，`onShow()` 也改走该方法。`build-svc.sh` 增 `consumePendingUrl` 校验。
+**教训**：同一个浏览器页里的「子页面 → 回浏览器」不是 onShow/onHide 生命周期，跨子页传参要在关闭处消费。
+

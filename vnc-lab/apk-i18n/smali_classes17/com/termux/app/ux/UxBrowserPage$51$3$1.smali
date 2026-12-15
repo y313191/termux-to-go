@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage$51$3;)V
     .locals 0
 
-    .line 2470
+    .line 2486
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$3$1;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$3;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onOk([Ljava/lang/String;)V
     .locals 4
 
-    .line 2472
+    .line 2488
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$3$1;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$3;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage$51$3;->val$res:Lorg/mozilla/geckoview/GeckoResult;
@@ -47,7 +47,7 @@
 
     iget-object v1, v1, Lcom/termux/app/ux/UxBrowserPage$51$3;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;
 
-    .line 2473
+    .line 2489
     if-eqz p1, :cond_0
 
     array-length v2, p1
@@ -60,7 +60,7 @@
 
     if-eqz v3, :cond_0
 
-    .line 2474
+    .line 2490
     aget-object p1, p1, v2
 
     goto :goto_0
@@ -68,7 +68,7 @@
     :cond_0
     const-string p1, ""
 
-    .line 2472
+    .line 2488
     :goto_0
     invoke-virtual {v1, p1}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;->confirm(Ljava/lang/String;)Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
 
@@ -76,6 +76,6 @@
 
     invoke-static {v0, p1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2475
+    .line 2491
     return-void
 .end method

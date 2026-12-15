@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2670
+    .line 2686
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 13
 
-    .line 2674
+    .line 2690
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;
 
@@ -72,7 +72,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 2675
+    .line 2691
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;
 
     iget-object v0, v0, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;->authOptions:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt$AuthOptions;
@@ -84,7 +84,7 @@
     :cond_0
     move-object v0, v1
 
-    .line 2676
+    .line 2692
     :goto_0
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
@@ -142,14 +142,14 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 2693
+    .line 2709
     goto :goto_1
 
-    .line 2691
+    .line 2707
     :catchall_0
     move-exception v0
 
-    .line 2692
+    .line 2708
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->val$res:Lorg/mozilla/geckoview/GeckoResult;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$8;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;
@@ -160,7 +160,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2694
+    .line 2710
     :goto_1
     return-void
 

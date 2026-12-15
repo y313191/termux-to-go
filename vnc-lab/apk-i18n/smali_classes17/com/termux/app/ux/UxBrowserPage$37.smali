@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1879
+    .line 1895
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$37;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput p2, p0, Lcom/termux/app/ux/UxBrowserPage$37;->val$idx:I
@@ -47,18 +47,18 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1881
+    .line 1897
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$37;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1882
+    .line 1898
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$37;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget v0, p0, Lcom/termux/app/ux/UxBrowserPage$37;->val$idx:I
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4200(Lcom/termux/app/ux/UxBrowserPage;I)V
 
-    .line 1883
+    .line 1899
     return-void
 .end method

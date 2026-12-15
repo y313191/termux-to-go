@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2893
+    .line 2909
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$55;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$55;->val$p:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 2
 
-    .line 2896
+    .line 2912
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$55;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -57,7 +57,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 2897
+    .line 2913
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$55;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$5400(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
@@ -70,15 +70,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2900
+    .line 2916
     :cond_0
     goto :goto_0
 
-    .line 2899
+    .line 2915
     :catchall_0
     move-exception v0
 
-    .line 2901
+    .line 2917
     :goto_0
     return-void
 .end method

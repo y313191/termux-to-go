@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2494
+    .line 2510
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;
@@ -51,13 +51,13 @@
 .method public run()V
     .locals 12
 
-    .line 2497
+    .line 2513
     :try_start_0
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2499
+    .line 2515
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;
 
     iget-object v1, v1, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;->choices:[Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt$Choice;
@@ -66,7 +66,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 2500
+    .line 2516
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;
 
     iget-object v1, v1, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;->choices:[Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt$Choice;
@@ -80,7 +80,7 @@
 
     aget-object v5, v1, v4
 
-    .line 2501
+    .line 2517
     if-eqz v5, :cond_0
 
     iget-boolean v6, v5, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt$Choice;->separator:Z
@@ -91,16 +91,16 @@
 
     if-nez v6, :cond_0
 
-    .line 2502
+    .line 2518
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2500
+    .line 2516
     :cond_0
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
-    .line 2506
+    .line 2522
     :cond_1
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
@@ -108,7 +108,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 2507
+    .line 2523
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$res:Lorg/mozilla/geckoview/GeckoResult;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;
@@ -119,10 +119,10 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2508
+    .line 2524
     return-void
 
-    .line 2510
+    .line 2526
     :cond_2
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
@@ -136,7 +136,7 @@
 
     move-result-object v5
 
-    .line 2511
+    .line 2527
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;
 
     iget v1, v1, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;->type:I
@@ -145,21 +145,21 @@
 
     if-ne v1, v3, :cond_4
 
-    .line 2512
+    .line 2528
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v1
 
     new-array v6, v1, [Ljava/lang/String;
 
-    .line 2513
+    .line 2529
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v1
 
     new-array v7, v1, [Z
 
-    .line 2514
+    .line 2530
     nop
 
     :goto_1
@@ -169,7 +169,7 @@
 
     if-ge v2, v1, :cond_3
 
-    .line 2515
+    .line 2531
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
@@ -180,7 +180,7 @@
 
     aput-object v1, v6, v2
 
-    .line 2516
+    .line 2532
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
@@ -191,12 +191,12 @@
 
     aput-boolean v1, v7, v2
 
-    .line 2514
+    .line 2530
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_1
 
-    .line 2518
+    .line 2534
     :cond_3
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
@@ -218,10 +218,10 @@
 
     invoke-static/range {v4 .. v11}, Lcom/termux/app/ux/UxDialog;->multiChoice(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;[ZLjava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$MultiClick;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/Dialog;
 
-    .line 2535
+    .line 2551
     goto :goto_3
 
-    .line 2536
+    .line 2552
     :cond_4
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -229,7 +229,7 @@
 
     new-array v6, v1, [Ljava/lang/String;
 
-    .line 2537
+    .line 2553
     nop
 
     :goto_2
@@ -239,7 +239,7 @@
 
     if-ge v2, v1, :cond_5
 
-    .line 2538
+    .line 2554
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
@@ -250,12 +250,12 @@
 
     aput-object v1, v6, v2
 
-    .line 2537
+    .line 2553
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_2
 
-    .line 2540
+    .line 2556
     :cond_5
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
@@ -279,7 +279,7 @@
 
     move-result-object v0
 
-    .line 2547
+    .line 2563
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$51$4$4;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$51$4$4;-><init>(Lcom/termux/app/ux/UxBrowserPage$51$4;)V
@@ -288,15 +288,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2555
+    .line 2571
     :goto_3
     goto :goto_4
 
-    .line 2553
+    .line 2569
     :catchall_0
     move-exception v0
 
-    .line 2554
+    .line 2570
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$res:Lorg/mozilla/geckoview/GeckoResult;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;
@@ -307,7 +307,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2556
+    .line 2572
     :goto_4
     return-void
 .end method

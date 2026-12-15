@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2600
+    .line 2616
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$6;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$51$6;->val$res:Lorg/mozilla/geckoview/GeckoResult;
@@ -51,37 +51,37 @@
 .method public run()V
     .locals 4
 
-    .line 2603
+    .line 2619
     :try_start_0
     new-instance v0, Lcom/termux/app/ux/UxDialog$Opts;
 
     invoke-direct {v0}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
 
-    .line 2604
+    .line 2620
     const-string v1, "\u7ee7\u7eed"
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
 
-    .line 2605
+    .line 2621
     const-string v1, "\u53d6\u6d88"
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
 
-    .line 2606
+    .line 2622
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$51$6$1;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$51$6$1;-><init>(Lcom/termux/app/ux/UxBrowserPage$51$6;)V
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 2611
+    .line 2627
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$51$6$2;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$51$6$2;-><init>(Lcom/termux/app/ux/UxBrowserPage$51$6;)V
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->onNegative:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 2616
+    .line 2632
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$6;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iget-object v1, v1, Lcom/termux/app/ux/UxBrowserPage$51;->this$0:Lcom/termux/app/ux/UxBrowserPage;
@@ -96,7 +96,7 @@
 
     move-result-object v0
 
-    .line 2618
+    .line 2634
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$51$6$3;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$51$6$3;-><init>(Lcom/termux/app/ux/UxBrowserPage$51$6;)V
@@ -105,14 +105,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2625
+    .line 2641
     goto :goto_0
 
-    .line 2623
+    .line 2639
     :catchall_0
     move-exception v0
 
-    .line 2624
+    .line 2640
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$6;->val$res:Lorg/mozilla/geckoview/GeckoResult;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$6;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$RepostConfirmPrompt;
@@ -125,7 +125,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2626
+    .line 2642
     :goto_0
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage$51$7;)V
     .locals 0
 
-    .line 2641
+    .line 2657
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$7$1;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 1
 
-    .line 2643
+    .line 2659
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$7$1;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$7;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage$51$7;->val$res:Lorg/mozilla/geckoview/GeckoResult;
@@ -55,6 +55,6 @@
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2644
+    .line 2660
     return-void
 .end method

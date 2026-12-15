@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2541
+    .line 2557
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4$3;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$4;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$51$4$3;->val$choices:Ljava/util/List;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/app/Dialog;I)V
     .locals 2
 
-    .line 2543
+    .line 2559
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4$3;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$4;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$res:Lorg/mozilla/geckoview/GeckoResult;
@@ -58,7 +58,7 @@
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4$3;->val$choices:Ljava/util/List;
 
-    .line 2544
+    .line 2560
     invoke-interface {v1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p2
@@ -69,9 +69,9 @@
 
     move-result-object p2
 
-    .line 2543
+    .line 2559
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2545
+    .line 2561
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2811
+    .line 2827
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$53;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$53;->val$url:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 1
 
-    .line 2814
+    .line 2830
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$53;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -55,17 +55,17 @@
 
     const-string p2, "clipboard"
 
-    .line 2815
+    .line 2831
     invoke-virtual {p1, p2}, Lcom/termux/app/ux/UxShellActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p1
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    .line 2816
+    .line 2832
     if-eqz p1, :cond_0
 
-    .line 2817
+    .line 2833
     const-string p2, "download"
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$53;->val$url:Ljava/lang/String;
@@ -76,7 +76,7 @@
 
     invoke-virtual {p1, p2}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 2819
+    .line 2835
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$53;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -94,14 +94,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2821
+    .line 2837
     goto :goto_0
 
-    .line 2820
+    .line 2836
     :catchall_0
     move-exception p1
 
-    .line 2822
+    .line 2838
     :goto_0
     return-void
 .end method

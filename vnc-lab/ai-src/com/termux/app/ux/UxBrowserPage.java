@@ -448,6 +448,29 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
                 .withEndAction(clear)
                 .start();
+        // Overlay pages (history / bookmarks / downloads) hand URLs over through
+        // requestOpenUrl(); closing the overlay does NOT trigger onShow(), so the pending
+        // URL must be consumed here or tapping a history/bookmark row does nothing.
+        consumePendingUrl();
+    }
+
+    /** Load the URL handed over by another page (history / bookmarks rows, update card). */
+    private void consumePendingUrl() {
+        String pending = sPendingUrl;
+        sPendingUrl = null;
+        if (pending == null || pending.isEmpty() || session == null) {
+            return;
+        }
+        try {
+            if (newTabView != null) {
+                newTabView.animate().cancel();
+                newTabView.setVisibility(View.GONE);
+                newTabView.setAlpha(1f);
+            }
+            hideKeyboard();
+            session.loadUri(pending);
+        } catch (Throwable ignored) {
+        }
     }
 
     // ------------------------------------------------------------------ gecko setup
@@ -1160,9 +1183,6 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             }
         } catch (Throwable ignored) {
         }
-        // Consume a URL handed over from another page (update card etc.).
-        String pending = sPendingUrl;
-        sPendingUrl = null;
         if (sPendingUaReload) {
             sPendingUaReload = false;
             desktopUa = uaPrefs().getBoolean("desktop", false);
@@ -1174,12 +1194,8 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 }
             }
         }
-        if (pending != null && !pending.isEmpty() && session != null) {
-            try {
-                session.loadUri(pending);
-            } catch (Throwable ignored) {
-            }
-        }
+        // Consume a URL handed over from another page (update card etc.).
+        consumePendingUrl();
         setBottomBarVisible(false);
     }
 

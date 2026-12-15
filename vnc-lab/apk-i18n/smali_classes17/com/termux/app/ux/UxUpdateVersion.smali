@@ -4,7 +4,7 @@
 
 
 # static fields
-.field public static final LOCAL_VERSION:Ljava/lang/String; = "rc0.118-v14.11"
+.field public static final LOCAL_VERSION:Ljava/lang/String; = "rc0.118-v14.12"
 
 
 # direct methods
@@ -21,7 +21,7 @@
     .locals 1
 
     .line 28
-    const-string v0, "rc0.118-v14.11"
+    const-string v0, "rc0.118-v14.12"
 
     return-object v0
 .end method

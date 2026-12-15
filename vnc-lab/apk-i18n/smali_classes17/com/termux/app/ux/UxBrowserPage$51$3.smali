@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2463
+    .line 2479
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$3;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$51$3;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 13
 
-    .line 2466
+    .line 2482
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$3;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;
 
@@ -73,7 +73,7 @@
 
     iget-object v0, v0, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;->defaultValue:Ljava/lang/String;
 
-    .line 2467
+    .line 2483
     :goto_0
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage$51$3;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
@@ -129,14 +129,14 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 2484
+    .line 2500
     goto :goto_1
 
-    .line 2482
+    .line 2498
     :catchall_0
     move-exception v0
 
-    .line 2483
+    .line 2499
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$3;->val$res:Lorg/mozilla/geckoview/GeckoResult;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$3;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;
@@ -147,7 +147,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2485
+    .line 2501
     :goto_1
     return-void
 .end method

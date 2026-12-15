@@ -218,6 +218,8 @@ check "标签面板刷新" refreshTabSheet "$DST/UxBrowserPage.smali"
 check "标签行关闭" closeTabFromSheet "$DST/UxBrowserPage.smali"
 check "标签URL记录" tabUrls "$DST/UxBrowserPage.smali"
 check "空白标签URL" rawUrl "$DST/UxBrowserPage.smali"
+# 历史/书签点击：关闭内页（overlay）时必须消费 requestOpenUrl 交接的待打开 URL
+check "内页待打开URL消费" consumePendingUrl "$DST/UxBrowserPage.smali"
 # autofill 必须排除：MIUI 的 miui.autofill 返回 -1，Gecko 拿到空会话就在表单页 SIGSEGV
 check "浏览器关autofill" setImportantForAutofill "$DST/UxBrowserPage.smali"
 # WebAuthn 必须关：无 GMS 的 ROM 上 github.com/login 探测 Passkey →

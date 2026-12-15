@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2805
+    .line 2821
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$52;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$52;->val$url:Ljava/lang/String;
@@ -51,7 +51,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 2
 
-    .line 2807
+    .line 2823
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$52;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -68,7 +68,7 @@
 
     invoke-static {p1, p2, v0, v1}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
 
-    .line 2808
+    .line 2824
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$52;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -93,6 +93,6 @@
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$5200(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
-    .line 2809
+    .line 2825
     return-void
 .end method

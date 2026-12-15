@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage$51$4;)V
     .locals 0
 
-    .line 2547
+    .line 2563
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4$4;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$4;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onCancel(Landroid/content/DialogInterface;)V
     .locals 1
 
-    .line 2549
+    .line 2565
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$4$4;->this$2:Lcom/termux/app/ux/UxBrowserPage$51$4;
 
     iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage$51$4;->val$res:Lorg/mozilla/geckoview/GeckoResult;
@@ -53,6 +53,6 @@
 
     invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2550
+    .line 2566
     return-void
 .end method

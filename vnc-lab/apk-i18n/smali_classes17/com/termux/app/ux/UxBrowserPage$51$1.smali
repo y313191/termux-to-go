@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 2398
+    .line 2414
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$51$1;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$51$1;->val$res:Lorg/mozilla/geckoview/GeckoResult;
@@ -51,30 +51,30 @@
 .method public run()V
     .locals 4
 
-    .line 2401
+    .line 2417
     :try_start_0
     new-instance v0, Lcom/termux/app/ux/UxDialog$Opts;
 
     invoke-direct {v0}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
 
-    .line 2402
+    .line 2418
     const-string v1, "\u786e\u5b9a"
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
 
-    .line 2403
+    .line 2419
     const/4 v1, 0x0
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
 
-    .line 2404
+    .line 2420
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$51$1$1;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$51$1$1;-><init>(Lcom/termux/app/ux/UxBrowserPage$51$1;)V
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 2409
+    .line 2425
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$1;->this$1:Lcom/termux/app/ux/UxBrowserPage$51;
 
     iget-object v1, v1, Lcom/termux/app/ux/UxBrowserPage$51;->this$0:Lcom/termux/app/ux/UxBrowserPage;
@@ -89,7 +89,7 @@
 
     iget-object v3, v3, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AlertPrompt;->title:Ljava/lang/String;
 
-    .line 2410
+    .line 2426
     invoke-static {v2, v3}, Lcom/termux/app/ux/UxBrowserPage;->access$4900(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -98,12 +98,12 @@
 
     iget-object v3, v3, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AlertPrompt;->message:Ljava/lang/String;
 
-    .line 2409
+    .line 2425
     invoke-static {v1, v2, v3, v0}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
 
     move-result-object v0
 
-    .line 2411
+    .line 2427
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$51$1$2;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$51$1$2;-><init>(Lcom/termux/app/ux/UxBrowserPage$51$1;)V
@@ -112,14 +112,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2418
+    .line 2434
     goto :goto_0
 
-    .line 2416
+    .line 2432
     :catchall_0
     move-exception v0
 
-    .line 2417
+    .line 2433
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$51$1;->val$res:Lorg/mozilla/geckoview/GeckoResult;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$51$1;->val$prompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AlertPrompt;
@@ -130,7 +130,7 @@
 
     invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4800(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 2419
+    .line 2435
     :goto_0
     return-void
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 2850
+    .line 2866
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$54;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$54;->val$s:Lorg/mozilla/geckoview/GeckoSession;
@@ -47,19 +47,19 @@
 .method public closePanel()V
     .locals 1
 
-    .line 2856
+    .line 2872
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$54;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$5300(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 2857
+    .line 2873
     return-void
 .end method
 
 .method public session()Lorg/mozilla/geckoview/GeckoSession;
     .locals 1
 
-    .line 2852
+    .line 2868
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$54;->val$s:Lorg/mozilla/geckoview/GeckoSession;
 
     return-object v0
