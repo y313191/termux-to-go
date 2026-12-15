@@ -392,6 +392,8 @@ public final class UxDialog {
             card.addView(t, new LinearLayout.LayoutParams(-1, -2));
         }
 
+        // Holder so the row click handlers can reference the dialog we create at the end.
+        final Dialog[] dlgHolder = new Dialog[1];
         if (items == null || items.length == 0) {
             TextView empty = new TextView(act);
             empty.setText("（空）");
@@ -407,8 +409,6 @@ public final class UxDialog {
             lbp.topMargin = dp(act, 8);
             card.addView(listBox, lbp);
 
-            // Holder so the row click handlers can reference the dialog we create at the end.
-            final Dialog[] dlgHolder = new Dialog[1];
             for (int i = 0; i < items.length; i++) {
                 final int idx = i;
                 LinearLayout row = new LinearLayout(act);
@@ -460,6 +460,9 @@ public final class UxDialog {
         card.addView(row, rlp);
 
         final Dialog dlg = buildDialog(act, card);
+        // Row click handlers dismiss through this holder; it must be set or clicks leave the
+        // dialog open on screen (the list "doesn't react" even though the callback ran).
+        dlgHolder[0] = dlg;
 
         if (neutralLabel != null) {
             TextView neu = pillButton(act, false);

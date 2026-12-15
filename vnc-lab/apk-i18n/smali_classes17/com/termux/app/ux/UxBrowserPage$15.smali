@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 574
+    .line 594
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$15;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,25 +38,25 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 576
+    .line 596
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$15;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$100(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    .line 577
+    .line 597
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$15;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$100(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/EditText;->requestFocus()Z
 
-    .line 579
+    .line 599
     :cond_0
     return-void
 .end method

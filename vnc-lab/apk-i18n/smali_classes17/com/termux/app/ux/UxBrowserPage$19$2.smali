@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 958
+    .line 1010
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$19$2;->this$1:Lcom/termux/app/ux/UxBrowserPage$19;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$19$2;->val$target:Ljava/lang/String;
@@ -47,15 +47,15 @@
 .method public run()V
     .locals 2
 
-    .line 960
+    .line 1012
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$19$2;->this$1:Lcom/termux/app/ux/UxBrowserPage$19;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage$19;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$19$2;->val$target:Ljava/lang/String;
 
-    invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$2400(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$3200(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
-    .line 961
+    .line 1013
     return-void
 .end method

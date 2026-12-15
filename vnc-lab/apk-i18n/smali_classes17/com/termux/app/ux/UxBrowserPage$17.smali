@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 716
+    .line 736
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$17;->val$v:Landroid/view/View;
@@ -47,14 +47,14 @@
 .method public run()V
     .locals 2
 
-    .line 718
+    .line 738
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-virtual {v0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
+    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 719
+    .line 739
     if-eqz v0, :cond_1
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -82,25 +82,25 @@
     :goto_0
     const/4 v0, 0x1
 
-    .line 720
+    .line 740
     :goto_1
     if-nez v0, :cond_2
 
-    .line 721
+    .line 741
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->val$v:Landroid/view/View;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 722
+    .line 742
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->val$v:Landroid/view/View;
 
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 724
+    .line 744
     :cond_2
     return-void
 .end method

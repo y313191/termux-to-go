@@ -96,6 +96,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     /** Open tabs, in strip order. Each holds its own page history. */
     private final java.util.List<GeckoSession> tabSessions = new java.util.ArrayList<>();
     private final java.util.List<String> tabTitles = new java.util.ArrayList<>();
+    private final java.util.List<String> tabUrls = new java.util.ArrayList<>();
     private int activeTab;
     /** Incognito: skip history recording. */
     private boolean incognito;
@@ -111,6 +112,13 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     /** Current floating debug window wrapper, null when closed. */
     private View devPanel;
     private View newTabView;
+    /** Via-style bottom tab switcher: scrim + rounded sheet with tab rows and a + button. */
+    private FrameLayout tabSheetHost;
+    private LinearLayout tabSheet;
+    private LinearLayout tabRows;
+    private ScrollView tabScroll;
+    private View tabScrim;
+    private boolean tabSheetShown;
     private LinearLayout bottomBar;
     private ImageView navBack;
     private ImageView navForward;
@@ -201,10 +209,12 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         address.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             public void onFocusChange(View v, boolean hasFocus) {
                 if (hasFocus) {
-                    String url = currentUrl();
+                    String url = rawUrl();
                     if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
                         address.setText(url);
                         address.selectAll();
+                    } else {
+                        address.setText("");
                     }
                 } else {
                     refreshAddressDisplay();
@@ -225,7 +235,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 // bullet-proof. A later tap while already editing does nothing, so the caret lands
                 // where the user taps and the URL can still be edited character by character.
                 if (event.getAction() == MotionEvent.ACTION_UP && !addressHadFocusOnDown) {
-                    String url = currentUrl();
+                    String url = rawUrl();
                     if (url != null && !url.isEmpty() && !"about:blank".equals(url)) {
                         address.setText(url);
                         address.selectAll();
@@ -361,6 +371,12 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         FrameLayout.LayoutParams ntlp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         contentWrap.addView(newTabView, ntlp);
+
+        // Tab switcher sheet sits above the web content (top bar + bottom bar stay usable),
+        // mirroring Via: dimmed page, rounded bottom sheet with tab rows + a centered "+".
+        tabSheetHost = buildTabSheet(ctx);
+        contentWrap.addView(tabSheetHost, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         buildBottomBar(ctx);
 
@@ -509,7 +525,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         wrap.setContentDescription("标签");
         wrap.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                showTabs();
+                if (tabSheetShown) {
+                    hideTabSheet();
+                } else {
+                    showTabSheet();
+                }
             }
         });
 
@@ -698,7 +718,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             return;
         }
         final View v = newTabView;
-        String url = currentUrl();
+        String url = rawUrl();
         final boolean blank = url == null || url.isEmpty() || "about:blank".equals(url);
         if (blank) {
             if (v.getVisibility() != View.VISIBLE) {
@@ -715,7 +735,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
                     .withEndAction(new Runnable() {
                         public void run() {
-                            String u = currentUrl();
+                            String u = rawUrl();
                             boolean stillBlank = u == null || u.isEmpty() || "about:blank".equals(u);
                             if (!stillBlank) {
                                 v.setVisibility(View.GONE);
@@ -751,7 +771,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         if (address == null || address.hasFocus()) {
             return;
         }
-        String url = currentUrl();
+        String url = rawUrl();
         if (url == null || url.isEmpty() || "about:blank".equals(url)) {
             address.setText("");
             return;
@@ -821,9 +841,13 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             session.setActive(true);
             tabSessions.clear();
             tabTitles.clear();
+            tabUrls.clear();
             tabSessions.add(session);
             tabTitles.add("新标签");
+            tabUrls.add("");
             activeTab = 0;
+            lastUrl = "";
+            currentTitle = "";
 
             // Apply persisted UA mode (desktop/mobile) before the first load.
             desktopUa = uaPrefs().getBoolean("desktop", false);
@@ -871,6 +895,9 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
                 @Override
                 public void onPageStart(GeckoSession s, String url) {
+                    if (s != session) {
+                        return;
+                    }
                     // Any real navigation hides the new-tab cover immediately — otherwise the
                     // "浏览 / 搜索或输入网址" surface stays on top of a loading page (e.g. GitHub).
                     if (newTabView != null && url != null && !"about:blank".equals(url)) {
@@ -882,12 +909,16 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
                 @Override
                 public void onPageStop(GeckoSession s, boolean success) {
-                    setLoading(false);
+                    if (s == session) {
+                        setLoading(false);
+                    }
                 }
 
                 @Override
                 public void onProgressChange(GeckoSession s, int p) {
-                    updateProgress(p);
+                    if (s == session) {
+                        updateProgress(p);
+                    }
                 }
             });
 
@@ -896,6 +927,19 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 public void onLocationChange(GeckoSession s, String url,
                                              java.util.List<GeckoSession.PermissionDelegate.ContentPermission> perms,
                                              Boolean isSameDocument) {
+                    int idx = tabSessions.indexOf(s);
+                    boolean sameDoc = isSameDocument != null && isSameDocument;
+                    if (url != null && !url.isEmpty()) {
+                        if (idx >= 0 && idx < tabUrls.size()) {
+                            tabUrls.set(idx, url);
+                        }
+                        if (!sameDoc && idx >= 0 && idx < tabTitles.size()) {
+                            tabTitles.set(idx, "about:blank".equals(url) ? "新标签" : hostOf(url));
+                        }
+                    }
+                    if (s != session) {
+                        return;
+                    }
                     if (url != null && !url.isEmpty()) {
                         lastUrl = url;
                     }
@@ -905,19 +949,27 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                         addressHadFocusOnDown = false;
                         // 新文档此刻还没有标题，别把上一页的 currentTitle 记到新 URL 上；
                         // 标题稍后由 onTitleChange 回填同一条记录（recordHistory 按 URL 去重）。
-                        boolean sameDoc = isSameDocument != null && isSameDocument;
                         recordHistory(url, sameDoc ? currentTitle : "");
+                    }
+                    if (tabSheetShown) {
+                        refreshTabSheet();
                     }
                 }
 
                 @Override
                 public void onCanGoBack(GeckoSession s, boolean value) {
+                    if (s != session) {
+                        return;
+                    }
                     canGoBack = value;
                     refreshNavButtons();
                 }
 
                 @Override
                 public void onCanGoForward(GeckoSession s, boolean value) {
+                    if (s != session) {
+                        return;
+                    }
                     canGoForward = value;
                     refreshNavButtons();
                 }
@@ -981,6 +1033,9 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     }
                     if (s == session) {
                         refreshAddressDisplay();
+                    }
+                    if (tabSheetShown) {
+                        refreshTabSheet();
                     }
                 }
 
@@ -1131,6 +1186,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     @Override
     public void onHide() {
         hideDevTools();
+        dismissTabSheetNow();
         setBottomBarVisible(true);
         hideKeyboard();
         try {
@@ -1143,6 +1199,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
 
     @Override
     public boolean onBackPressed() {
+        // Tab sheet is open: back closes it first.
+        if (tabSheetShown) {
+            hideTabSheet();
+            return true;
+        }
         // Floating debug window is open: back closes it first.
         if (devPanel != null) {
             hideDevTools();
@@ -1288,10 +1349,16 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         return false;
     }
 
+    /** Real URL of the active tab, including about:blank / empty when it is a blank tab. */
+    private String rawUrl() {
+        return lastUrl == null ? "" : lastUrl;
+    }
+
     @Override
     public String currentUrl() {
-        if (lastUrl != null && !lastUrl.isEmpty() && !"about:blank".equals(lastUrl)) {
-            return lastUrl;
+        String raw = rawUrl();
+        if (!raw.isEmpty() && !"about:blank".equals(raw)) {
+            return raw;
         }
         try {
             if (address != null) {
@@ -1583,17 +1650,22 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             s.setActive(true);
             tabSessions.add(s);
             tabTitles.add("新标签");
+            tabUrls.add(url != null ? url : "");
             activeTab = tabSessions.size() - 1;
             session = s;
+            lastUrl = url != null ? url : "";
+            currentTitle = "";
             bindDelegates();
             geckoView.setSession(s);
             animateTabSwap();
+            refreshAddressDisplay();
             if (url != null && !url.isEmpty()) {
                 s.loadUri(url);
             } else {
                 showNewTabPage();
             }
             refreshTabCounter();
+            refreshNavButtons();
         } catch (Throwable t) {
             Toast.makeText(activity, "新建标签失败", Toast.LENGTH_SHORT).show();
         }
@@ -1605,6 +1677,8 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         }
         activeTab = index;
         session = tabSessions.get(index);
+        lastUrl = index < tabUrls.size() ? tabUrls.get(index) : "";
+        currentTitle = index < tabTitles.size() ? tabTitles.get(index) : "";
         hideDevTools();
         try {
             session.setActive(true);
@@ -1613,7 +1687,6 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         }
         animateTabSwap();
         bindDelegates();
-        currentTitle = tabTitles.size() > index ? tabTitles.get(index) : "";
         refreshAddressDisplay();
         updateNewTabVisibility();
         refreshNavButtons();
@@ -1627,57 +1700,323 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         }
         try {
             hideDevTools();
+            boolean closingActive = index == activeTab;
             GeckoSession s = tabSessions.remove(index);
-            tabTitles.remove(index);
+            if (index < tabTitles.size()) {
+                tabTitles.remove(index);
+            }
+            if (index < tabUrls.size()) {
+                tabUrls.remove(index);
+            }
             try {
                 s.close();
             } catch (Throwable ignored) {
             }
-            if (activeTab >= tabSessions.size()) {
+            if (index < activeTab) {
+                activeTab = activeTab - 1;
+            } else if (activeTab >= tabSessions.size()) {
                 activeTab = tabSessions.size() - 1;
             }
-            session = tabSessions.get(activeTab);
-            geckoView.setSession(session);
-            animateTabSwap();
-            bindDelegates();
+            if (closingActive) {
+                session = tabSessions.get(activeTab);
+                lastUrl = activeTab < tabUrls.size() ? tabUrls.get(activeTab) : "";
+                currentTitle = activeTab < tabTitles.size() ? tabTitles.get(activeTab) : "";
+                geckoView.setSession(session);
+                animateTabSwap();
+                bindDelegates();
+                refreshAddressDisplay();
+                updateNewTabVisibility();
+                refreshNavButtons();
+            }
             refreshTabCounter();
-            refreshAddressDisplay();
-            updateNewTabVisibility();
         } catch (Throwable ignored) {
         }
     }
 
-    /** Tab list: switch, close, or open a new one. */
-    private void showTabs() {
-        final int n = tabSessions.size();
-        String[] titles = new String[Math.max(1, n)];
-        for (int i = 0; i < n; i++) {
-            String t = tabTitles.get(i);
-            if (t == null || t.trim().isEmpty()) {
-                t = "新标签";
+    // ---- Via-style bottom tab sheet ----------------------------------------
+
+    private FrameLayout buildTabSheet(Context ctx) {
+        FrameLayout host = new FrameLayout(ctx);
+        host.setVisibility(View.GONE);
+
+        tabScrim = new View(ctx);
+        tabScrim.setBackgroundColor(0x73000000);
+        tabScrim.setClickable(true);
+        tabScrim.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                hideTabSheet();
             }
-            titles[i] = (i == activeTab ? "● " : "") + t;
-        }
-        if (titles.length == 0) {
-            titles = new String[]{"新标签"};
-        }
-        // UxDialog.list 的语义：negativeLabel=左侧按钮(只关弹窗)、neutralLabel=右侧按钮(带回调)。
-        // 这里把「新建标签」放右侧、带回调；「关闭」放左侧纯关闭。
-        UxDialog.list(activity, "标签", titles, new String[0], new UxDialog.RowClick() {
-            public void onClick(Dialog dlg, int index) {
-                if (index >= 0 && index < tabSessions.size()) {
-                    activateTab(index);
-                }
-            }
-        }, "关闭", "新建标签", new android.content.DialogInterface.OnClickListener() {
-            public void onClick(android.content.DialogInterface d, int which) {
+        });
+        host.addView(tabScrim, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        tabSheet = new LinearLayout(ctx);
+        tabSheet.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable sbg = new GradientDrawable();
+        sbg.setColor(barBg);
+        float r = dp(20);
+        sbg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        tabSheet.setBackground(sbg);
+        tabSheet.setElevation(dp(14));
+
+        tabScroll = new ScrollView(ctx);
+        tabScroll.setVerticalScrollBarEnabled(true);
+        tabRows = new LinearLayout(ctx);
+        tabRows.setOrientation(LinearLayout.VERTICAL);
+        tabScroll.addView(tabRows, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        tabSheet.addView(tabScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView add = new TextView(ctx);
+        add.setText("+");
+        add.setTextSize(26f);
+        add.setGravity(Gravity.CENTER);
+        add.setTextColor(textDim);
+        add.setClickable(true);
+        add.setContentDescription("新建标签");
+        add.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                hideTabSheet();
                 newTab(null);
             }
         });
+        tabSheet.addView(add, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(54)));
+
+        FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.gravity = Gravity.BOTTOM;
+        host.addView(tabSheet, slp);
+        UxPageAnim.installClickFeedback(tabSheet);
+        return host;
+    }
+
+    private void showTabSheet() {
+        if (tabSheetHost == null) {
+            return;
+        }
+        hideDevTools();
+        hideKeyboard();
+        refreshTabSheet();
+        tabSheetShown = true;
+        tabSheetHost.setVisibility(View.VISIBLE);
+        tabScrim.animate().cancel();
+        tabSheet.animate().cancel();
+        tabScrim.setAlpha(0f);
+        tabSheet.setAlpha(0f);
+        tabSheet.setTranslationY(dp(26));
+        tabScrim.animate().alpha(1f).setDuration(180).start();
+        tabSheet.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(220)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                .start();
+    }
+
+    private void hideTabSheet() {
+        if (tabSheetHost == null || !tabSheetShown) {
+            return;
+        }
+        tabSheetShown = false;
+        tabScrim.animate().cancel();
+        tabSheet.animate().cancel();
+        tabScrim.animate().alpha(0f).setDuration(140).start();
+        tabSheet.animate()
+                .alpha(0f)
+                .translationY(dp(26))
+                .setDuration(160)
+                .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+                .withEndAction(new Runnable() {
+                    public void run() {
+                        if (!tabSheetShown && tabSheetHost != null) {
+                            tabSheetHost.setVisibility(View.GONE);
+                        }
+                    }
+                }).start();
+    }
+
+    /** Close the sheet immediately (used when leaving the browser tab). */
+    private void dismissTabSheetNow() {
+        tabSheetShown = false;
+        if (tabSheetHost != null) {
+            tabScrim.animate().cancel();
+            tabSheet.animate().cancel();
+            tabSheetHost.setVisibility(View.GONE);
+        }
+    }
+
+    /** Rebuild the tab rows inside the sheet from the current tab list. */
+    private void refreshTabSheet() {
+        if (tabRows == null) {
+            return;
+        }
+        tabRows.removeAllViews();
+        final int n = tabSessions.size();
+        for (int i = 0; i < n; i++) {
+            final int idx = i;
+            final String url = i < tabUrls.size() ? tabUrls.get(i) : "";
+            String title = i < tabTitles.size() ? tabTitles.get(i) : "";
+            if (title == null || title.trim().isEmpty()) {
+                title = "新标签";
+            }
+            final boolean active = i == activeTab;
+
+            LinearLayout row = new LinearLayout(activity);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(18), 0, dp(6), 0);
+            row.setClickable(true);
+            row.setBackground(selectableBg());
+            if (active) {
+                // Subtle tint behind the current tab (works in both light & dark mono themes).
+                GradientDrawable abg = new GradientDrawable();
+                abg.setColor((textMain & 0x00FFFFFF) | 0x14000000);
+                abg.setCornerRadius(dp(12));
+                row.setBackground(abg);
+            }
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    hideTabSheet();
+                    activateTab(idx);
+                }
+            });
+
+            FrameLayout tile = new FrameLayout(activity);
+            GradientDrawable tbg = new GradientDrawable();
+            tbg.setColor(stroke);
+            tbg.setCornerRadius(dp(8));
+            tile.setBackground(tbg);
+
+            final TextView letter = new TextView(activity);
+            boolean http = url != null && (url.startsWith("http://") || url.startsWith("https://"));
+            String host = hostOf(url == null ? "" : url);
+            letter.setText(http && !host.isEmpty()
+                    ? host.substring(0, 1).toUpperCase(Locale.US) : "新");
+            letter.setTextSize(12f);
+            letter.setGravity(Gravity.CENTER);
+            letter.setTextColor(textMain);
+            letter.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            tile.addView(letter, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+            final ImageView icon = new ImageView(activity);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            int ip = dp(5);
+            icon.setPadding(ip, ip, ip, ip);
+            icon.setVisibility(View.INVISIBLE);
+            tile.addView(icon, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            if (http) {
+                UxSiteIcon.load(activity, url, new UxSiteIcon.Callback() {
+                    public void onIcon(android.graphics.Bitmap bmp) {
+                        if (bmp != null) {
+                            icon.setImageBitmap(bmp);
+                            icon.setVisibility(View.VISIBLE);
+                            letter.setVisibility(View.INVISIBLE);
+                        }
+                    }
+                });
+            }
+
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(dp(28), dp(28));
+            tlp.rightMargin = dp(14);
+            row.addView(tile, tlp);
+
+            TextView titleView = new TextView(activity);
+            titleView.setText(title);
+            titleView.setSingleLine(true);
+            titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            titleView.setTextSize(15f);
+            titleView.setTextColor(active ? accent : textMain);
+            titleView.setTypeface(active
+                    ? Typeface.create("sans-serif-medium", Typeface.NORMAL) : Typeface.DEFAULT);
+            row.addView(titleView, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            TextView close = new TextView(activity);
+            close.setText("\u00D7");
+            close.setTextSize(22f);
+            close.setGravity(Gravity.CENTER);
+            close.setTextColor(textDim);
+            close.setClickable(true);
+            close.setContentDescription("关闭标签");
+            close.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    closeTabFromSheet(idx);
+                }
+            });
+            row.addView(close, new LinearLayout.LayoutParams(dp(44), dp(48)));
+
+            tabRows.addView(row, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+        }
+
+        if (tabScroll != null) {
+            ViewGroup.LayoutParams lp = tabScroll.getLayoutParams();
+            lp.height = Math.max(dp(56), Math.min(n * dp(56), dp(336)));
+            tabScroll.setLayoutParams(lp);
+        }
+        UxPageAnim.installClickFeedback(tabRows);
+    }
+
+    /** Close one tab from the sheet; closing the last tab replaces it with a fresh blank tab. */
+    private void closeTabFromSheet(int idx) {
+        if (idx < 0 || idx >= tabSessions.size()) {
+            return;
+        }
+        if (tabSessions.size() <= 1) {
+            hideTabSheet();
+            resetToFreshTab();
+            return;
+        }
+        closeTab(idx);
+        refreshTabSheet();
+    }
+
+    /** Closes every session and starts over with one blank new-tab session. */
+    private void resetToFreshTab() {
+        hideDevTools();
+        try {
+            for (int i = 0; i < tabSessions.size(); i++) {
+                try {
+                    tabSessions.get(i).close();
+                } catch (Throwable ignored) {
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        tabSessions.clear();
+        tabTitles.clear();
+        tabUrls.clear();
+        try {
+            GeckoSession s = new GeckoSession();
+            s.open(sRuntime);
+            s.setActive(true);
+            tabSessions.add(s);
+            tabTitles.add("新标签");
+            tabUrls.add("");
+            activeTab = 0;
+            session = s;
+            lastUrl = "";
+            currentTitle = "";
+            bindDelegates();
+            geckoView.setSession(s);
+            animateTabSwap();
+            showNewTabPage();
+            refreshAddressDisplay();
+            updateNewTabVisibility();
+            refreshNavButtons();
+            refreshTabCounter();
+        } catch (Throwable ignored) {
+        }
     }
 
     /** Resets the visible session to the blank start page (used when a tab is created empty). */
     private void showNewTabPage() {
+        lastUrl = "";
+        currentTitle = "";
         try {
             if (session != null) {
                 session.loadUri("about:blank");
@@ -1685,7 +2024,12 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         } catch (Throwable ignored) {
         }
         if (newTabView != null) {
+            newTabView.animate().cancel();
             newTabView.setVisibility(View.VISIBLE);
+            newTabView.setAlpha(1f);
+        }
+        if (address != null && !address.hasFocus()) {
+            address.setText("");
         }
     }
 

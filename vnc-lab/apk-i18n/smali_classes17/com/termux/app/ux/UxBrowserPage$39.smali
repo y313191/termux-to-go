@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showMorePanel()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->refreshTabSheet()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$idx:I
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;I)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 1735
+    .line 1945
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$39;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput p2, p0, Lcom/termux/app/ux/UxBrowserPage$39;->val$idx:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,13 +44,16 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 1736
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$39;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 1947
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$39;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$3700(Lcom/termux/app/ux/UxBrowserPage;)V
+    iget v0, p0, Lcom/termux/app/ux/UxBrowserPage$39;->val$idx:I
 
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4300(Lcom/termux/app/ux/UxBrowserPage;I)V
+
+    .line 1948
     return-void
 .end method

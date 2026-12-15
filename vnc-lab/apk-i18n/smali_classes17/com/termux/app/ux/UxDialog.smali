@@ -37,19 +37,19 @@
 .method private static btnLp(Landroid/app/Activity;Z)Landroid/widget/LinearLayout$LayoutParams;
     .locals 2
 
-    .line 554
+    .line 557
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x2
 
     invoke-direct {v0, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 555
+    .line 558
     const/16 v1, 0xa
 
     if-eqz p1, :cond_0
 
-    .line 556
+    .line 559
     invoke-static {p0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result p0
@@ -58,7 +58,7 @@
 
     goto :goto_0
 
-    .line 558
+    .line 561
     :cond_0
     invoke-static {p0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
@@ -66,7 +66,7 @@
 
     iput p0, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 560
+    .line 563
     :goto_0
     return-object v0
 .end method
@@ -74,32 +74,32 @@
 .method private static buildDialog(Landroid/app/Activity;Landroid/view/View;)Landroid/app/Dialog;
     .locals 4
 
-    .line 510
+    .line 513
     new-instance v0, Landroid/app/Dialog;
 
     invoke-direct {v0, p0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 511
+    .line 514
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 512
+    .line 515
     invoke-virtual {v0, p1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 514
+    .line 517
     invoke-static {p1}, Lcom/termux/app/ux/UxPageAnim;->installClickFeedback(Landroid/view/View;)V
 
-    .line 516
+    .line 519
     :try_start_0
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object p1
 
-    .line 517
+    .line 520
     if-eqz p1, :cond_0
 
-    .line 518
+    .line 521
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
     const/4 v3, 0x0
@@ -108,7 +108,7 @@
 
     invoke-virtual {p1, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 519
+    .line 522
     const/16 v2, 0x140
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -121,51 +121,51 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 522
+    .line 525
     :cond_0
     goto :goto_0
 
-    .line 521
+    .line 524
     :catchall_0
     move-exception p0
 
-    .line 523
+    .line 526
     :goto_0
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
 
-    .line 524
+    .line 527
     return-object v0
 .end method
 
 .method private static card(Landroid/app/Activity;II)Landroid/widget/LinearLayout;
     .locals 4
 
-    .line 497
+    .line 500
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 498
+    .line 501
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 499
+    .line 502
     const/16 v2, 0x14
 
     invoke-static {p0, v2}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result v2
 
-    .line 500
+    .line 503
     invoke-virtual {v0, v2, v2, v2, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 501
+    .line 504
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 502
+    .line 505
     const/16 v3, 0x10
 
     invoke-static {p0, v3}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -176,10 +176,10 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 503
+    .line 506
     invoke-virtual {v2, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 504
+    .line 507
     invoke-static {p0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result p0
@@ -190,17 +190,17 @@
 
     invoke-virtual {v2, p0, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 505
+    .line 508
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 506
+    .line 509
     return-object v0
 .end method
 
 .method private static dp(Landroid/app/Activity;I)I
     .locals 0
 
-    .line 597
+    .line 600
     int-to-float p1, p1
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -903,74 +903,74 @@
 
     invoke-virtual {v6, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 395
+    .line 396
     :cond_0
-    const/16 v1, 0x8
+    new-array v1, v12, [Landroid/app/Dialog;
+
+    .line 397
+    const/16 v14, 0x8
 
     if-eqz v2, :cond_4
 
-    array-length v15, v2
+    array-length v11, v2
 
-    if-nez v15, :cond_1
+    if-nez v11, :cond_1
 
     goto/16 :goto_2
 
-    .line 404
-    :cond_1
-    new-instance v15, Landroid/widget/LinearLayout;
-
-    invoke-direct {v15, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 405
-    invoke-virtual {v15, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
     .line 406
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+    :cond_1
+    new-instance v11, Landroid/widget/LinearLayout;
 
-    invoke-direct {v11, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v11, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 407
-    invoke-static {v0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
-
-    move-result v1
-
-    iput v1, v11, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v11, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 408
-    invoke-virtual {v6, v15, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 411
-    new-array v1, v12, [Landroid/app/Dialog;
+    invoke-direct {v15, v7, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 409
+    invoke-static {v0, v14}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
+
+    move-result v14
+
+    iput v14, v15, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 410
+    invoke-virtual {v6, v11, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 412
-    const/4 v11, 0x0
+    const/4 v14, 0x0
 
     :goto_0
-    array-length v7, v2
+    array-length v15, v2
 
-    if-ge v11, v7, :cond_5
+    if-ge v14, v15, :cond_5
 
     .line 413
     nop
 
     .line 414
-    new-instance v7, Landroid/widget/LinearLayout;
+    new-instance v15, Landroid/widget/LinearLayout;
 
-    invoke-direct {v7, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v15, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 415
-    invoke-virtual {v7, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v15, v12}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 416
     const/16 v12, 0xa
 
     invoke-static {v0, v12}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
-    move-result v13
+    move-result v7
 
     invoke-static {v0, v12}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
-    move-result v14
+    move-result v13
 
     invoke-static {v0, v12}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
@@ -980,14 +980,14 @@
 
     move-result v12
 
-    invoke-virtual {v7, v13, v14, v2, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v15, v7, v13, v2, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 417
     invoke-static {v0}, Lcom/termux/app/ux/UxDialog;->selectableBg(Landroid/app/Activity;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v2
 
-    invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 419
     new-instance v2, Landroid/widget/TextView;
@@ -995,43 +995,43 @@
     invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 420
-    aget-object v12, p2, v11
+    aget-object v7, p2, v14
 
-    invoke-virtual {v2, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 421
-    const/high16 v12, 0x41600000    # 14.0f
+    const/high16 v7, 0x41600000    # 14.0f
 
-    const/4 v13, 0x2
+    const/4 v12, 0x2
 
-    invoke-virtual {v2, v13, v12}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v2, v12, v7}, Landroid/widget/TextView;->setTextSize(IF)V
 
     .line 422
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 423
-    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v13, -0x2
+    const/4 v12, -0x2
 
-    const/4 v14, -0x1
+    const/4 v13, -0x1
 
-    invoke-direct {v12, v14, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v7, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v7, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v15, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 425
     if-eqz v3, :cond_2
 
     array-length v2, v3
 
-    if-ge v11, v2, :cond_2
+    if-ge v14, v2, :cond_2
 
-    aget-object v2, v3, v11
+    aget-object v2, v3, v14
 
     if-eqz v2, :cond_2
 
-    aget-object v2, v3, v11
+    aget-object v2, v3, v14
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
@@ -1045,44 +1045,44 @@
     invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 427
-    aget-object v12, v3, v11
+    aget-object v7, v3, v14
 
-    invoke-virtual {v2, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 428
-    const/high16 v12, 0x41400000    # 12.0f
+    const/high16 v7, 0x41400000    # 12.0f
 
-    const/4 v13, 0x2
+    const/4 v12, 0x2
 
-    invoke-virtual {v2, v13, v12}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v2, v12, v7}, Landroid/widget/TextView;->setTextSize(IF)V
 
     .line 429
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 430
-    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v13, -0x1
+    const/4 v12, -0x1
 
-    const/4 v14, -0x2
+    const/4 v13, -0x2
 
-    invoke-direct {v12, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v7, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 431
-    const/4 v13, 0x2
+    const/4 v12, 0x2
 
-    invoke-static {v0, v13}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
+    invoke-static {v0, v12}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
-    move-result v14
+    move-result v13
 
-    iput v14, v12, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v13, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 432
-    invoke-virtual {v7, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v15, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 436
     :cond_2
-    if-lez v11, :cond_3
+    if-lez v14, :cond_3
 
     .line 437
     new-instance v2, Landroid/view/View;
@@ -1093,47 +1093,47 @@
     invoke-virtual {v2, v8}, Landroid/view/View;->setBackgroundColor(I)V
 
     .line 439
-    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v13, 0x1
+    const/4 v12, 0x1
 
-    invoke-static {v0, v13}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
+    invoke-static {v0, v12}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
-    move-result v14
+    move-result v13
 
-    const/4 v13, -0x1
+    const/4 v12, -0x1
 
-    invoke-direct {v12, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v7, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v15, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v11, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_1
 
     .line 436
     :cond_3
-    const/4 v13, -0x1
+    const/4 v12, -0x1
 
     .line 441
     :goto_1
     new-instance v2, Lcom/termux/app/ux/UxDialog$9;
 
-    move-object/from16 v12, p4
+    move-object/from16 v7, p4
 
-    invoke-direct {v2, v1, v12, v11}, Lcom/termux/app/ux/UxDialog$9;-><init>([Landroid/app/Dialog;Lcom/termux/app/ux/UxDialog$RowClick;I)V
+    invoke-direct {v2, v1, v7, v14}, Lcom/termux/app/ux/UxDialog$9;-><init>([Landroid/app/Dialog;Lcom/termux/app/ux/UxDialog$RowClick;I)V
 
-    invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v15, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 450
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v14, -0x2
+    const/4 v13, -0x2
 
-    invoke-direct {v2, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v15, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v11, v15, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 412
-    add-int/lit8 v11, v11, 0x1
+    add-int/lit8 v14, v14, 0x1
 
     move-object/from16 v2, p2
 
@@ -1145,159 +1145,156 @@
 
     goto/16 :goto_0
 
-    .line 396
+    .line 398
     :cond_4
     :goto_2
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 397
+    .line 399
     const-string v3, "\uff08\u7a7a\uff09"
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 398
-    const/high16 v12, 0x41600000    # 14.0f
-
-    const/4 v13, 0x2
-
-    invoke-virtual {v2, v13, v12}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 399
-    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextColor(I)V
-
     .line 400
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/high16 v7, 0x41600000    # 14.0f
 
-    const/4 v13, -0x1
+    const/4 v12, 0x2
 
-    const/4 v14, -0x2
-
-    invoke-direct {v3, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v2, v12, v7}, Landroid/widget/TextView;->setTextSize(IF)V
 
     .line 401
-    invoke-static {v0, v1}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
-
-    move-result v1
-
-    iput v1, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 402
-    invoke-virtual {v6, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v12, -0x1
+
+    const/4 v13, -0x2
+
+    invoke-direct {v3, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 403
+    invoke-static {v0, v14}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
+
+    move-result v7
+
+    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 404
+    invoke-virtual {v6, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 405
     nop
 
     .line 455
     :cond_5
-    new-instance v1, Landroid/widget/LinearLayout;
+    new-instance v2, Landroid/widget/LinearLayout;
 
-    invoke-direct {v1, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 456
-    const/4 v2, 0x0
+    const/4 v3, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 457
-    const v2, 0x800015
+    const v3, 0x800015
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 458
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v13, -0x1
+    const/4 v12, -0x1
 
-    const/4 v14, -0x2
+    const/4 v13, -0x2
 
-    invoke-direct {v2, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 459
-    const/16 v3, 0x10
+    const/16 v7, 0x10
 
-    invoke-static {v0, v3}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
+    invoke-static {v0, v7}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
-    move-result v3
+    move-result v7
 
-    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     .line 460
-    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 462
     invoke-static {v0, v6}, Lcom/termux/app/ux/UxDialog;->buildDialog(Landroid/app/Activity;Landroid/view/View;)Landroid/app/Dialog;
 
-    move-result-object v2
-
-    .line 464
-    if-eqz v5, :cond_6
+    move-result-object v3
 
     .line 465
-    const/4 v3, 0x0
+    const/4 v6, 0x0
 
-    invoke-static {v0, v3}, Lcom/termux/app/ux/UxDialog;->pillButton(Landroid/app/Activity;Z)Landroid/widget/TextView;
-
-    move-result-object v6
-
-    .line 466
-    invoke-virtual {v6, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    aput-object v3, v1, v6
 
     .line 467
+    if-eqz v5, :cond_6
+
+    .line 468
+    invoke-static {v0, v6}, Lcom/termux/app/ux/UxDialog;->pillButton(Landroid/app/Activity;Z)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 469
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 470
     new-instance v5, Lcom/termux/app/ux/UxDialog$10;
 
     move-object/from16 v7, p7
 
-    invoke-direct {v5, v2, v7}, Lcom/termux/app/ux/UxDialog$10;-><init>(Landroid/app/Dialog;Landroid/content/DialogInterface$OnClickListener;)V
+    invoke-direct {v5, v3, v7}, Lcom/termux/app/ux/UxDialog$10;-><init>(Landroid/app/Dialog;Landroid/content/DialogInterface$OnClickListener;)V
 
-    invoke-virtual {v6, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 476
-    invoke-static {v0, v3}, Lcom/termux/app/ux/UxDialog;->btnLp(Landroid/app/Activity;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v1, v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    goto :goto_3
-
-    .line 464
-    :cond_6
-    const/4 v3, 0x0
-
-    .line 478
-    :goto_3
-    if-eqz v4, :cond_7
+    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 479
-    invoke-static {v0, v3}, Lcom/termux/app/ux/UxDialog;->pillButton(Landroid/app/Activity;Z)Landroid/widget/TextView;
+    invoke-static {v0, v6}, Lcom/termux/app/ux/UxDialog;->btnLp(Landroid/app/Activity;Z)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    .line 480
-    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 481
+    :cond_6
+    if-eqz v4, :cond_7
+
+    .line 482
+    invoke-static {v0, v6}, Lcom/termux/app/ux/UxDialog;->pillButton(Landroid/app/Activity;Z)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 483
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 484
     new-instance v4, Lcom/termux/app/ux/UxDialog$11;
 
-    invoke-direct {v4, v2}, Lcom/termux/app/ux/UxDialog$11;-><init>(Landroid/app/Dialog;)V
+    invoke-direct {v4, v3}, Lcom/termux/app/ux/UxDialog$11;-><init>(Landroid/app/Dialog;)V
 
-    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 487
-    invoke-static {v0, v3}, Lcom/termux/app/ux/UxDialog;->btnLp(Landroid/app/Activity;Z)Landroid/widget/LinearLayout$LayoutParams;
+    .line 490
+    invoke-static {v0, v6}, Lcom/termux/app/ux/UxDialog;->btnLp(Landroid/app/Activity;Z)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v0
 
-    invoke-virtual {v1, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 490
+    .line 493
     :cond_7
-    invoke-virtual {v2}, Landroid/app/Dialog;->show()V
+    invoke-virtual {v3}, Landroid/app/Dialog;->show()V
 
-    .line 491
-    return-object v2
+    .line 494
+    return-object v3
 .end method
 
 .method public static message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
@@ -1868,7 +1865,7 @@
 .method private static pillButton(Landroid/app/Activity;Z)Landroid/widget/TextView;
     .locals 8
 
-    .line 528
+    .line 531
     const-string v0, "uxText"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
@@ -1877,7 +1874,7 @@
 
     move-result v0
 
-    .line 529
+    .line 532
     const-string v1, "uxSurface"
 
     const/4 v2, -0x1
@@ -1886,7 +1883,7 @@
 
     move-result v1
 
-    .line 530
+    .line 533
     const-string v2, "uxDivider"
 
     const v3, -0x1b1b19
@@ -1895,38 +1892,38 @@
 
     move-result v2
 
-    .line 532
+    .line 535
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 533
+    .line 536
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 534
+    .line 537
     const/4 v4, 0x2
 
     const/high16 v5, 0x41600000    # 14.0f
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 535
+    .line 538
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     const/4 v5, 0x1
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 536
+    .line 539
     const/16 v4, 0x10
 
     invoke-static {p0, v4}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result v4
 
-    .line 537
+    .line 540
     const/16 v6, 0x9
 
     invoke-static {p0, v6}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -1939,12 +1936,12 @@
 
     invoke-virtual {v3, v4, v7, v4, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 539
+    .line 542
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 540
+    .line 543
     const/16 v6, 0x3e7
 
     invoke-static {p0, v6}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
@@ -1955,13 +1952,13 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 541
+    .line 544
     if-eqz p1, :cond_0
 
-    .line 542
+    .line 545
     invoke-virtual {v4, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 543
+    .line 546
     const-string p1, "uxBg"
 
     sget v0, Lcom/termux/app/ux/UxTokens;->BG:I
@@ -1974,11 +1971,11 @@
 
     goto :goto_0
 
-    .line 545
+    .line 548
     :cond_0
     invoke-virtual {v4, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 546
+    .line 549
     invoke-static {p0, v5}, Lcom/termux/app/ux/UxDialog;->dp(Landroid/app/Activity;I)I
 
     move-result p0
@@ -1989,34 +1986,34 @@
 
     invoke-virtual {v4, p0, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 547
+    .line 550
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 549
+    .line 552
     :goto_0
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 550
+    .line 553
     return-object v3
 .end method
 
 .method private static safeDismiss(Landroid/app/Dialog;)V
     .locals 0
 
-    .line 602
+    .line 605
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Dialog;->dismiss()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 604
+    .line 607
     goto :goto_0
 
-    .line 603
+    .line 606
     :catchall_0
     move-exception p0
 
-    .line 605
+    .line 608
     :goto_0
     return-void
 .end method
@@ -2024,13 +2021,13 @@
 .method private static selectableBg(Landroid/app/Activity;)Landroid/graphics/drawable/Drawable;
     .locals 4
 
-    .line 565
+    .line 568
     :try_start_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 566
+    .line 569
     invoke-virtual {p0}, Landroid/app/Activity;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
@@ -2049,7 +2046,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 568
+    .line 571
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -2064,15 +2061,15 @@
 
     return-object p0
 
-    .line 571
+    .line 574
     :cond_0
     goto :goto_0
 
-    .line 570
+    .line 573
     :catchall_0
     move-exception p0
 
-    .line 572
+    .line 575
     :goto_0
     const/4 p0, 0x0
 
@@ -2082,7 +2079,7 @@
 .method private static themeColor(Landroid/app/Activity;Ljava/lang/String;I)I
     .locals 3
 
-    .line 577
+    .line 580
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -2098,19 +2095,19 @@
 
     move-result p1
 
-    .line 578
+    .line 581
     if-nez p1, :cond_0
 
-    .line 579
+    .line 582
     return p2
 
-    .line 581
+    .line 584
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 582
+    .line 585
     invoke-virtual {p0}, Landroid/app/Activity;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
@@ -2123,7 +2120,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 583
+    .line 586
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -2136,18 +2133,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 585
+    .line 588
     iget p0, v0, Landroid/util/TypedValue;->data:I
 
     return p0
 
-    .line 587
+    .line 590
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 588
+    .line 591
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -2162,15 +2159,15 @@
 
     return p0
 
-    .line 592
+    .line 595
     :cond_2
     goto :goto_0
 
-    .line 591
+    .line 594
     :catchall_0
     move-exception p0
 
-    .line 593
+    .line 596
     :goto_0
     return p2
 .end method

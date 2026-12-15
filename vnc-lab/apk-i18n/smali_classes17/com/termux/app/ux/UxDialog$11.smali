@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 481
+    .line 484
     iput-object p1, p0, Lcom/termux/app/ux/UxDialog$11;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 484
+    .line 487
     iget-object p1, p0, Lcom/termux/app/ux/UxDialog$11;->val$dlg:Landroid/app/Dialog;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxDialog;->access$000(Landroid/app/Dialog;)V
 
-    .line 485
+    .line 488
     return-void
 .end method

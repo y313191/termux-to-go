@@ -211,6 +211,13 @@ check "浏览器 GeckoRT" GeckoRuntime "$DST/UxBrowserPage.smali"
 check "浏览器地址栏" submitAddress "$DST/UxBrowserPage.smali"
 check "浏览器返回键" onBackPressed "$DST/UxBrowserPage.smali"
 check "浏览器主页" HOME_URL "$DST/UxBrowserPage.smali"
+# Via 风格底部标签面板（2026-12-15）：全屏 dialog 换成底部圆角面板 + 行列表 + 加号
+check "标签底部面板" showTabSheet "$DST/UxBrowserPage.smali"
+check "标签面板隐藏" hideTabSheet "$DST/UxBrowserPage.smali"
+check "标签面板刷新" refreshTabSheet "$DST/UxBrowserPage.smali"
+check "标签行关闭" closeTabFromSheet "$DST/UxBrowserPage.smali"
+check "标签URL记录" tabUrls "$DST/UxBrowserPage.smali"
+check "空白标签URL" rawUrl "$DST/UxBrowserPage.smali"
 # autofill 必须排除：MIUI 的 miui.autofill 返回 -1，Gecko 拿到空会话就在表单页 SIGSEGV
 check "浏览器关autofill" setImportantForAutofill "$DST/UxBrowserPage.smali"
 # WebAuthn 必须关：无 GMS 的 ROM 上 github.com/login 探测 Passkey →

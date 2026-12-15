@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Lcom/termux/app/ux/UxDialog$RowClick;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showTabs()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->buildTabSheet(Landroid/content/Context;)Landroid/widget/FrameLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1666
+    .line 1745
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,30 +35,14 @@
 
 
 # virtual methods
-.method public onClick(Landroid/app/Dialog;I)V
+.method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 1668
-    if-ltz p2, :cond_0
-
+    .line 1747
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2500(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    move-result-object p1
-
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result p1
-
-    if-ge p2, p1, :cond_0
-
-    .line 1669
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$3500(Lcom/termux/app/ux/UxBrowserPage;I)V
-
-    .line 1671
-    :cond_0
+    .line 1748
     return-void
 .end method

@@ -348,3 +348,30 @@ XHR/fetch（`orig.apply(this, arguments)`）会抛 SecurityError，**请求直�
 `build-svc.sh` 增加校验：content.js 不得出现 `XMLHttpRequest.prototype` 与 `defineAs: "fetch|open|send"`。
 **教训**：GeckoView 前端内容不报错不代表页面没事，控制台红字要结合栈里的 `injectedScript` 判断是不是扩展 hook 自己抛的；
 调试类扩展绝不能为了采集信息去改页面关键的请求 API。
+
+### 3.18 底部标签按钮弹出的是「弹窗列表」且点标签感觉切不过去（2026-12-15）
+
+**现象**：点浏览器底部标签按钮弹出的是居中小弹窗（标题「标签」+ 文案行 + 新建/关闭按钮），
+点其中一行后页面其实在背后切了，但弹窗不消失、● 还停在旧标签上，看起来像「点了不能切换」。
+
+**根因 1（不能切换的假象）**：`UxDialog.list` 里 `dlgHolder[0]` 从没赋值，行点击时
+`safeDismiss(dlgHolder[0])` 收到 null 被 try/catch 吞掉，弹窗一直留在屏幕上；列表内容是打开时
+拍死的快照，所以 ● 永远停在旧项。顺带还会影响 prompt 的 <select> 列表。修法：`buildDialog` 后
+`dlgHolder[0] = dlg;`。
+**根因 2（状态串台）**：`lastUrl` 是全局单值，`activateTab`/`closeTab` 不恢复目标标签 URL，
+地址栏/历史/新标签页判断都沿用旧标签；后台标签的 `onLocationChange` 也会覆盖 `lastUrl`。
+修法：新增 `tabUrls` 与 `tabSessions`/`tabTitles` 同步维护，所有回调按 `s == session` 隔离，
+切/关标签时恢复 `lastUrl`/`currentTitle`。
+**根因 3（新标签白屏）**：`currentUrl()` 在 `about:blank` 时兜底返回 `HOME_URL`，导致
+`updateNewTabVisibility()` 永远判定「非空白」把新标签页隐藏。修法：新增 `rawUrl()` 返回真实
+`lastUrl`（含 about:blank），新标签页显隐、地址栏回显/聚焦统一改用它。
+
+**界面按 Via 重做**：`showTabs()` 的 Dialog 列表删除，改为 Via 风格底部面板（`tabSheetHost` 放在
+`contentWrap` 内，顶部栏/底部栏保持可用）：半透明遮罩 + 底部 20dp 圆角、顶栏以下区域上滑淡入；
+每行 56dp：站点 favicon/首字方块 + 标题（当前标签加粗 + 浅色圆角底）+ 右侧 ×；列表底部居中「+」
+新建标签；点行切换并收起面板，× 关闭并原地刷新列表，关闭最后一个标签自动换一张新空白标签页；
+遮罩/返回键/再点标签按钮均可收起。
+
+**真机验证**：新建标签显示新标签页（搜索框+书签）且地址栏为空；两标签面板行点击切换后弹窗消失、
+地址栏显示目标标题；行 × 关闭后计数 1、面板仍在；关闭最后一个标签回新标签页、计数 1。
+
