@@ -702,10 +702,25 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                 // -setPref startup args only reliably carry the autofill-kill prefs (crash
                 // workaround). Proxy prefs MUST go through GeckoPreferenceController with explicit
                 // types below — string "1" via -setPref was silently ignored by this engine.
+                //
+                // 2026-12-15 github.com/login SIGSEGV root cause: the login page probes Passkey
+                // support via PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().
+                // Gecko answers that by JNI-calling
+                // org.mozilla.geckoview.WebAuthnTokenManager.webAuthnIsUserVerifyingPlatformAuthenticatorAvailable(),
+                // which calls com.google.android.gms.fido.Fido.getFido2PrivilegedApiClient(ctx).
+                // On this GMS-less ROM that throws; Gecko's JNI wrapper sees the pending exception
+                // and aborts with MOZ_CRASH("JNI exception") -> SIGSEGV addr 0x0 in Gecko thread.
+                // security.webauth.webauthn gates the WebAuthn WebIDL (PublicKeyCredential), and
+                // security.webauthn.webauthn_enable_android_fido2 gates the GMS-backed Android
+                // authenticator. Both off => feature-detect resolves without touching GMS.
+                // (The real hard stop is in smali_classes18 WebAuthnTokenManager: its <clinit>
+                // and 3 @WrapForJNI entries no longer reference com.google.android.gms.fido.)
                 GeckoRuntimeSettings settings = builder
                         .arguments(new String[] {
                             "-setPref", "dom.forms.autocomplete.formautofill=false",
-                            "-setPref", "extensions.formautofill.available=false"
+                            "-setPref", "extensions.formautofill.available=false",
+                            "-setPref", "security.webauth.webauthn=false",
+                            "-setPref", "security.webauthn.webauthn_enable_android_fido2=false"
                         })
                         .build();
                 sRuntime = GeckoRuntime.create(activity.getApplicationContext(), settings);

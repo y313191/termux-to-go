@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 794
+    .line 809
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,34 +38,34 @@
 .method public onCanGoBack(Lorg/mozilla/geckoview/GeckoSession;Z)V
     .locals 0
 
-    .line 812
+    .line 827
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$902(Lcom/termux/app/ux/UxBrowserPage;Z)Z
 
-    .line 813
+    .line 828
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1900(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 814
+    .line 829
     return-void
 .end method
 
 .method public onCanGoForward(Lorg/mozilla/geckoview/GeckoSession;Z)V
     .locals 0
 
-    .line 818
+    .line 833
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$502(Lcom/termux/app/ux/UxBrowserPage;Z)Z
 
-    .line 819
+    .line 834
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1900(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 820
+    .line 835
     return-void
 .end method
 
@@ -83,7 +83,7 @@
         }
     .end annotation
 
-    .line 830
+    .line 845
     if-eqz p2, :cond_0
 
     :try_start_0
@@ -99,14 +99,14 @@
 
     if-eqz p1, :cond_0
 
-    .line 831
+    .line 846
     iget-object p1, p2, Lorg/mozilla/geckoview/GeckoSession$NavigationDelegate$LoadRequest;->uri:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxDownloader;->nameFromUrl(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 832
+    .line 847
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -121,7 +121,7 @@
 
     invoke-static {v0, p2, p1, v1}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
 
-    .line 833
+    .line 848
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -144,7 +144,7 @@
 
     invoke-static {p2, p1}, Lcom/termux/app/ux/UxBrowserPage;->access$2100(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
-    .line 834
+    .line 849
     sget-object p1, Lorg/mozilla/geckoview/AllowOrDeny;->DENY:Lorg/mozilla/geckoview/AllowOrDeny;
 
     invoke-static {p1}, Lorg/mozilla/geckoview/GeckoResult;->fromValue(Ljava/lang/Object;)Lorg/mozilla/geckoview/GeckoResult;
@@ -155,17 +155,17 @@
 
     return-object p1
 
-    .line 837
+    .line 852
     :catchall_0
     move-exception p1
 
     goto :goto_0
 
-    .line 838
+    .line 853
     :cond_0
     nop
 
-    .line 839
+    .line 854
     :goto_0
     sget-object p1, Lorg/mozilla/geckoview/AllowOrDeny;->ALLOW:Lorg/mozilla/geckoview/AllowOrDeny;
 
@@ -191,7 +191,7 @@
         }
     .end annotation
 
-    .line 799
+    .line 814
     if-eqz p2, :cond_0
 
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
@@ -200,23 +200,23 @@
 
     if-nez p1, :cond_0
 
-    .line 800
+    .line 815
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1602(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 802
+    .line 817
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$100(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 803
+    .line 818
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1700(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 804
+    .line 819
     if-eqz p2, :cond_1
 
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
@@ -233,14 +233,14 @@
 
     if-nez p1, :cond_1
 
-    .line 805
+    .line 820
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     const/4 p3, 0x0
 
     invoke-static {p1, p3}, Lcom/termux/app/ux/UxBrowserPage;->access$202(Lcom/termux/app/ux/UxBrowserPage;Z)Z
 
-    .line 806
+    .line 821
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iget-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
@@ -251,7 +251,7 @@
 
     invoke-static {p1, p2, p3}, Lcom/termux/app/ux/UxBrowserPage;->access$1800(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 808
+    .line 823
     :cond_1
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 770
+    .line 785
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPageStart(Lorg/mozilla/geckoview/GeckoSession;Ljava/lang/String;)V
     .locals 0
 
-    .line 776
+    .line 791
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/view/View;
@@ -57,7 +57,7 @@
 
     if-nez p1, :cond_0
 
-    .line 777
+    .line 792
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/view/View;
@@ -68,7 +68,7 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 779
+    .line 794
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
@@ -76,39 +76,39 @@
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1302(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 780
+    .line 795
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     const/4 p2, 0x1
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;Z)V
 
-    .line 781
+    .line 796
     return-void
 .end method
 
 .method public onPageStop(Lorg/mozilla/geckoview/GeckoSession;Z)V
     .locals 0
 
-    .line 785
+    .line 800
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     const/4 p2, 0x0
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;Z)V
 
-    .line 786
+    .line 801
     return-void
 .end method
 
 .method public onProgressChange(Lorg/mozilla/geckoview/GeckoSession;I)V
     .locals 0
 
-    .line 790
+    .line 805
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$16;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$1500(Lcom/termux/app/ux/UxBrowserPage;I)V
 
-    .line 791
+    .line 806
     return-void
 .end method

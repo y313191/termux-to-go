@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1328
+    .line 1343
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$23;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .locals 2
 
-    .line 1330
+    .line 1345
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$23;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
@@ -47,7 +47,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 1331
+    .line 1346
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$23;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
@@ -58,7 +58,7 @@
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
 
-    .line 1333
+    .line 1348
     :cond_0
     return-void
 .end method

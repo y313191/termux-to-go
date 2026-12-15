@@ -13,80 +13,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
-
-    .line 58
-    const/16 v0, 0xb
-
-    new-array v0, v0, [Lcom/google/android/gms/fido/fido2/api/common/Algorithm;
-
-    const/4 v1, 0x0
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;->ES256:Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x1
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;->ES384:Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x2
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;->ES512:Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x3
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;->ED256:Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x4
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;->ED512:Lcom/google/android/gms/fido/fido2/api/common/EC2Algorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x5
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;->PS256:Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x6
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;->PS384:Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x7
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;->PS512:Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0x8
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;->RS256:Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0x9
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;->RS384:Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0xa
-
-    sget-object v2, Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;->RS512:Lcom/google/android/gms/fido/fido2/api/common/RSAAlgorithm;
-
-    aput-object v2, v0, v1
-
-    sput-object v0, Lorg/mozilla/geckoview/WebAuthnTokenManager;->SUPPORTED_ALGORITHMS:[Lcom/google/android/gms/fido/fido2/api/common/Algorithm;
+    .locals 0
 
     return-void
 .end method
@@ -2278,7 +2205,7 @@
 .end method
 
 .method private static webAuthnGetAssertion(Ljava/nio/ByteBuffer;[Ljava/lang/Object;Ljava/nio/ByteBuffer;Lorg/mozilla/gecko/util/GeckoBundle;Lorg/mozilla/gecko/util/GeckoBundle;Ljava/nio/ByteBuffer;Ljava/lang/String;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 9
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2301,97 +2228,16 @@
         calledFrom = "gecko"
     .end annotation
 
-    .line 531
-    invoke-virtual {p0}, Ljava/nio/ByteBuffer;->remaining()I
-
-    move-result v0
-
-    new-array v4, v0, [B
-
-    .line 532
-    invoke-virtual {p5}, Ljava/nio/ByteBuffer;->remaining()I
-
-    move-result v0
-
-    new-array v7, v0, [B
-
-    .line 534
-    :try_start_0
-    invoke-virtual {p0, v4}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
-
-    .line 535
-    invoke-virtual {p5, v7}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
-
-    .line 536
-    invoke-static {p1, p2}, Lorg/mozilla/gecko/util/WebAuthnUtils$WebAuthnPublicCredential;->CombineBuffers([Ljava/lang/Object;Ljava/nio/ByteBuffer;)Ljava/util/ArrayList;
-
-    move-result-object p0
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 540
-    nop
-
-    .line 542
-    array-length p1, p1
-
-    new-array v3, p1, [Lorg/mozilla/gecko/util/WebAuthnUtils$WebAuthnPublicCredential;
-
-    .line 544
-    invoke-virtual {p0, v3}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-
-    .line 553
-    new-instance p0, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p0}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 555
-    new-instance p1, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda8;
-
-    move-object v1, p1
-
-    move-object v2, p3
-
-    move-object v5, p4
-
-    move-object v6, p0
-
-    move-object v8, p6
-
-    invoke-direct/range {v1 .. v8}, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda8;-><init>(Lorg/mozilla/gecko/util/GeckoBundle;[Lorg/mozilla/gecko/util/WebAuthnUtils$WebAuthnPublicCredential;[BLorg/mozilla/gecko/util/GeckoBundle;Lorg/mozilla/geckoview/GeckoResult;[BLjava/lang/String;)V
-
-    invoke-static {p1}, Lorg/mozilla/gecko/util/ThreadUtils;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 602
-    return-object p0
-
-    .line 537
-    :catch_0
-    move-exception p0
-
-    .line 538
-    const-string p1, "WebAuthnTokenManager"
-
-    const-string p2, "Couldn\'t extract nio byte arrays!"
-
-    invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 539
-    new-instance p0, Lorg/mozilla/gecko/util/WebAuthnUtils$Exception;
-
-    const-string p1, "UNKNOWN_ERR"
-
-    invoke-direct {p0, p1}, Lorg/mozilla/gecko/util/WebAuthnUtils$Exception;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0}, Lorg/mozilla/geckoview/GeckoResult;->fromException(Ljava/lang/Throwable;)Lorg/mozilla/geckoview/GeckoResult;
-
-    move-result-object p0
-
-    return-object p0
+    new-instance v0, Lorg/mozilla/gecko/util/WebAuthnUtils$Exception;
+    const-string v1, "NOT_SUPPORTED_ERR"
+    invoke-direct {v0, v1}, Lorg/mozilla/gecko/util/WebAuthnUtils$Exception;-><init>(Ljava/lang/String;)V
+    invoke-static {v0}, Lorg/mozilla/geckoview/GeckoResult;->fromException(Ljava/lang/Throwable;)Lorg/mozilla/geckoview/GeckoResult;
+    move-result-object v0
+    return-object v0
 .end method
 
 .method private static webAuthnIsUserVerifyingPlatformAuthenticatorAvailable()Lorg/mozilla/geckoview/GeckoResult;
-    .locals 3
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -2405,45 +2251,19 @@
         calledFrom = "gecko"
     .end annotation
 
-    .line 610
-    invoke-static {}, Lorg/mozilla/gecko/GeckoAppShell;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lcom/google/android/gms/fido/Fido;->getFido2PrivilegedApiClient(Landroid/content/Context;)Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;
-
-    move-result-object v0
-
-    .line 611
-    invoke-virtual {v0}, Lcom/google/android/gms/fido/fido2/Fido2PrivilegedApiClient;->isUserVerifyingPlatformAuthenticatorAvailable()Lcom/google/android/gms/tasks/Task;
-
-    move-result-object v0
-
-    .line 618
-    new-instance v1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {v1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 619
-    new-instance v2, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda2;
-
-    invoke-direct {v2, v1}, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda2;-><init>(Lorg/mozilla/geckoview/GeckoResult;)V
-
-    invoke-virtual {v0, v2}, Lcom/google/android/gms/tasks/Task;->addOnSuccessListener(Lcom/google/android/gms/tasks/OnSuccessListener;)Lcom/google/android/gms/tasks/Task;
-
-    .line 623
-    new-instance v2, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda3;
-
-    invoke-direct {v2, v1}, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda3;-><init>(Lorg/mozilla/geckoview/GeckoResult;)V
-
-    invoke-virtual {v0, v2}, Lcom/google/android/gms/tasks/Task;->addOnFailureListener(Lcom/google/android/gms/tasks/OnFailureListener;)Lcom/google/android/gms/tasks/Task;
-
-    .line 628
-    return-object v1
+    # Patched for GMS-less ROM: never touch com.google.android.gms.fido.Fido here.
+    # A pending Java exception across JNI makes Gecko MOZ_CRASH (SIGSEGV at 0).
+    new-instance v0, Lorg/mozilla/geckoview/GeckoResult;
+    invoke-direct {v0}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
+    const/4 v1, 0x0
+    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoResult;->complete(Ljava/lang/Object;)V
+    return-object v0
 .end method
 
 .method private static webAuthnMakeCredential(Lorg/mozilla/gecko/util/GeckoBundle;Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;[Ljava/lang/Object;Ljava/nio/ByteBuffer;Lorg/mozilla/gecko/util/GeckoBundle;Lorg/mozilla/gecko/util/GeckoBundle;[ILjava/nio/ByteBuffer;Ljava/lang/String;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 12
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2469,114 +2289,10 @@
         calledFrom = "gecko"
     .end annotation
 
-    .line 322
-    invoke-virtual {p2}, Ljava/nio/ByteBuffer;->remaining()I
-
-    move-result v0
-
-    new-array v7, v0, [B
-
-    .line 323
-    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->remaining()I
-
-    move-result v0
-
-    new-array v6, v0, [B
-
-    .line 324
-    invoke-virtual/range {p8 .. p8}, Ljava/nio/ByteBuffer;->remaining()I
-
-    move-result v0
-
-    new-array v3, v0, [B
-
-    .line 326
-    move-object v0, p2
-
-    :try_start_0
-    invoke-virtual {p2, v7}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
-
-    .line 327
-    move-object v0, p1
-
-    invoke-virtual {p1, v6}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
-
-    .line 328
-    move-object/from16 v0, p8
-
-    invoke-virtual {v0, v3}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
-
-    .line 330
-    nop
-
-    .line 331
-    invoke-static/range {p3 .. p4}, Lorg/mozilla/gecko/util/WebAuthnUtils$WebAuthnPublicCredential;->CombineBuffers([Ljava/lang/Object;Ljava/nio/ByteBuffer;)Ljava/util/ArrayList;
-
-    move-result-object v0
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 335
-    nop
-
-    .line 337
-    move-object v1, p3
-
-    array-length v1, v1
-
-    new-array v8, v1, [Lorg/mozilla/gecko/util/WebAuthnUtils$WebAuthnPublicCredential;
-
-    .line 339
-    invoke-virtual {v0, v8}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-
-    .line 341
-    new-instance v0, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {v0}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 343
-    new-instance v11, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda16;
-
-    move-object v1, v11
-
-    move-object v2, p0
-
-    move-object/from16 v4, p9
-
-    move-object v5, v0
-
-    move-object/from16 v9, p5
-
-    move-object/from16 v10, p6
-
-    invoke-direct/range {v1 .. v10}, Lorg/mozilla/geckoview/WebAuthnTokenManager$$ExternalSyntheticLambda16;-><init>(Lorg/mozilla/gecko/util/GeckoBundle;[BLjava/lang/String;Lorg/mozilla/geckoview/GeckoResult;[B[B[Lorg/mozilla/gecko/util/WebAuthnUtils$WebAuthnPublicCredential;Lorg/mozilla/gecko/util/GeckoBundle;Lorg/mozilla/gecko/util/GeckoBundle;)V
-
-    invoke-static {v11}, Lorg/mozilla/gecko/util/ThreadUtils;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 370
-    return-object v0
-
-    .line 332
-    :catch_0
-    move-exception v0
-
-    .line 333
-    const-string v1, "WebAuthnTokenManager"
-
-    const-string v2, "Couldn\'t extract nio byte arrays!"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 334
     new-instance v0, Lorg/mozilla/gecko/util/WebAuthnUtils$Exception;
-
-    const-string v1, "UNKNOWN_ERR"
-
+    const-string v1, "NOT_SUPPORTED_ERR"
     invoke-direct {v0, v1}, Lorg/mozilla/gecko/util/WebAuthnUtils$Exception;-><init>(Ljava/lang/String;)V
-
     invoke-static {v0}, Lorg/mozilla/geckoview/GeckoResult;->fromException(Ljava/lang/Throwable;)Lorg/mozilla/geckoview/GeckoResult;
-
     move-result-object v0
-
     return-object v0
 .end method

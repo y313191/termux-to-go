@@ -1,7 +1,7 @@
 # 踩坑教训手册（持续更新）
 
 > 每条按「现象 → 根因 → 防范」记录。这些坑都真实发生过，且大多**静态检查测不出来**，
-> 只在特定环境（WorkBuddy 沙箱）或真机交互时才暴露。最后更新：2026-12-13。
+> 只在特定环境（WorkBuddy 沙箱）或真机交互时才暴露。最后更新：2026-12-15。
 
 ---
 
@@ -206,3 +206,29 @@ AbstractMethodError。这是 GeckoView AAR 编译期 lifecycle 版本与 APK 运
 
 **防范**：真机验证页面顶部元素时，先确认有没有系统横幅/通知遮挡；被挡时用
 `uiautomator dump` 看视图树（元素仍在，只是视觉被盖），别急着改代码。
+
+### 3.11 Gecko JNI 有未处理 Java 异常会 MOZ_CRASH，设 pref 不一定拦得住（2026-12-15）
+
+**现象**：内置浏览器打开 github.com/login 必闪退，`Fatal signal 11 (SIGSEGV), fault addr 0x0`，
+线程 Gecko，pc `0x6ebe988`（libxul.so，BuildId a52761d9…）。Logcat 里 `LoginRecipes`、
+`No listener for GeckoView:Autocomplete:Fetch:*` 都是烟雾弹。
+
+**根因**：`0x6ebe988` 是 JNI 包装器在发现 pending Java exception 后执行 `MOZ_CRASH("JNI exception")`
+（故意写 0 触发 SIGSEGV）。目标 JNI 是
+`org.mozilla.geckoview.WebAuthnTokenManager.webAuthnIsUserVerifyingPlatformAuthenticatorAvailable()`：
+GitHub 登录页探测 Passkey 可用了没，它调用 `com.google.android.gms.fido.Fido.getFido2PrivilegedApiClient(ctx)`，
+本机无 GMS → 抛异常 → Gecko 崩。且该类 `<clinit>` 也引用 GMS（EC2Algorithm/RSAAlgorithm）。
+
+**防范**：
+- 改 `apk-i18n/smali_classes18/org/mozilla/geckoview/WebAuthnTokenManager.smali`：
+  `<clinit>` 改空；三个 `@WrapForJNI` 入口（isUserVerifyingPlatformAuthenticatorAvailable /
+  webAuthnGetAssertion / webAuthnMakeCredential）不再碰 GMS，前一个直接 `GeckoResult.complete(false)`，
+  后两个 `GeckoResult.fromException(new WebAuthnUtils.Exception("NOT_SUPPORTED_ERR"))`。
+  其余私有方法里的 GMS 引用不用管（不可达，验证器惰性解析）。
+- `UxBrowserPage.java` 同时加 `security.webauth.webauthn=false` 与
+  `security.webauthn.webauthn_enable_android_fido2=false` 两条 `-setPref`（仅 defense-in-depth）。
+- `build-svc.sh` 用 awk 抠单个方法体检查：4 个方法体内不得出现 `com/google/android/gms`，
+  且包含补丁标记（`Boolean.valueOf` / `NOT_SUPPORTED_ERR`）。
+- 教训：**「设个 pref 关掉功能」在 GeckoView 上不总成立**（pref 名/是否真被检查/静态 pref 等）；
+  能直接改 Java 入口就改 Java，别只信 pref。GitHub 登录页验证 OK；点「Sign in with a passkey」
+  只会走到空白/失败（无 GMS 本来也没有 passkey），不再闪退。

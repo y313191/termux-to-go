@@ -213,6 +213,35 @@ check "浏览器返回键" onBackPressed "$DST/UxBrowserPage.smali"
 check "浏览器主页" HOME_URL "$DST/UxBrowserPage.smali"
 # autofill 必须排除：MIUI 的 miui.autofill 返回 -1，Gecko 拿到空会话就在表单页 SIGSEGV
 check "浏览器关autofill" setImportantForAutofill "$DST/UxBrowserPage.smali"
+# WebAuthn 必须关：无 GMS 的 ROM 上 github.com/login 探测 Passkey →
+# WebAuthnTokenManager.webAuthnIsUserVerifyingPlatformAuthenticatorAvailable() →
+# GMS Fido 抛 Java 异常 → Gecko JNI 层 MOZ_CRASH("JNI exception")（SIGSEGV addr 0x0）
+check "浏览器关WebAuthn" 'security.webauth.webauthn=false' "$DST/UxBrowserPage.smali"
+check "浏览器关AndroidFIDO2" 'security.webauthn.webauthn_enable_android_fido2=false' "$DST/UxBrowserPage.smali"
+# geckoview WebAuthnTokenManager（classes18 手改 smali）：无 GMS ROM 上必须彻底去 GMS 引用，
+# 否则 github.com/login 的 Passkey 探测经 JNI 抛异常 → Gecko MOZ_CRASH（SIGSEGV at 0x0）。
+GECKO_WEBAUTHN=$L/apk-i18n/smali_classes18/org/mozilla/geckoview/WebAuthnTokenManager.smali
+# 用 awk 抠出单个方法体再检查：三个 @WrapForJNI 入口和 <clinit> 里不得再引用 GMS。
+method_body() {
+    awk -v h="$1" 'index($0,h)==1{f=1} f{print} f&&/^\.end method/{exit}' "$GECKO_WEBAUTHN"
+}
+for h in '.method static constructor <clinit>()V' \
+         '.method private static webAuthnIsUserVerifyingPlatformAuthenticatorAvailable()Lorg/mozilla/geckoview/GeckoResult;' \
+         '.method private static webAuthnGetAssertion(Ljava/nio/ByteBuffer;[Ljava/lang/Object;Ljava/nio/ByteBuffer;' \
+         '.method private static webAuthnMakeCredential(Lorg/mozilla/gecko/util/GeckoBundle;Ljava/nio/ByteBuffer;'; do
+    body=$(method_body "$h")
+    [ -n "$body" ] || { echo "!! 校验失败: WebAuthnTokenManager 缺少方法 $h"; exit 1; }
+    echo "$body" | grep -q 'com/google/android/gms' \
+        && { echo "!! 校验失败: WebAuthnTokenManager 入口仍引用 GMS（登录页会闪退）: $h"; exit 1; }
+done
+method_body '.method private static webAuthnIsUserVerifyingPlatformAuthenticatorAvailable()Lorg/mozilla/geckoview/GeckoResult;' \
+    | grep -q 'Ljava/lang/Boolean;->valueOf(Z)' \
+    || { echo "!! 校验失败: WebAuthn 可用性探测补丁缺失（应直接返回 false）"; exit 1; }
+for h in '.method private static webAuthnGetAssertion(Ljava/nio/ByteBuffer;[Ljava/lang/Object;Ljava/nio/ByteBuffer;' \
+         '.method private static webAuthnMakeCredential(Lorg/mozilla/gecko/util/GeckoBundle;Ljava/nio/ByteBuffer;'; do
+    method_body "$h" | grep -q 'NOT_SUPPORTED_ERR' \
+        || { echo "!! 校验失败: WebAuthn 凭证入口补丁缺失: $h"; exit 1; }
+done
 # 内置本地代理（独立 DNS 路径）：代理类 + Gecko 代理偏好 + 浏览器启动时拉起代理
 check "本地代理类" UxLocalProxy "$DST/UxLocalProxy.smali"
 check "代理-CONNECT隧道" 'Connection Established' "$DST/UxLocalProxy.smali"
