@@ -428,6 +428,27 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         topBar.addView(address, addrLp);
 
         topBar.addView(reload, barIconLp());
+
+        // Close the browser entirely (all tabs + GeckoSession). The top-left arrow only leaves
+        // the page for the app's 更多 tab and keeps the tabs alive; this is the real "关闭".
+        TextView closeBrowserBtn = new TextView(ctx);
+        closeBrowserBtn.setText("关闭");
+        closeBrowserBtn.setTextSize(13f);
+        closeBrowserBtn.setGravity(Gravity.CENTER);
+        closeBrowserBtn.setTextColor(textMain);
+        closeBrowserBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        closeBrowserBtn.setPadding(dp(10), 0, dp(10), 0);
+        closeBrowserBtn.setBackground(rippleCircle());
+        closeBrowserBtn.setClickable(true);
+        closeBrowserBtn.setFocusable(true);
+        closeBrowserBtn.setContentDescription("关闭浏览器");
+        closeBrowserBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                closeBrowser();
+            }
+        });
+        topBar.addView(closeBrowserBtn, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)));
         rootLayout.addView(topBar);
 
         // Address field: first tap selects all; later taps edit at the caret.
@@ -704,6 +725,97 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             session.loadUri(pending);
         } catch (Throwable ignored) {
         }
+    }
+
+    // ------------------------------------------------------------------ close browser
+
+    /**
+     * "关闭浏览器": ask first when there is something to lose (more than one tab or a real web
+     * page), then tear every session down and leave the browser page.
+     */
+    private void closeBrowser() {
+        int n = tabSessions.size();
+        boolean hasPage = n > 1;
+        for (int i = 0; i < tabUrls.size() && !hasPage; i++) {
+            String u = tabUrls.get(i);
+            if (u != null && !u.isEmpty() && !"about:blank".equals(u)) {
+                hasPage = true;
+            }
+        }
+        if (hasPage) {
+            UxDialog.Opts o = new UxDialog.Opts();
+            o.positive = "关闭";
+            o.negative = "取消";
+            o.onPositive = new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int which) {
+                    closeBrowserNow();
+                }
+            };
+            UxDialog.message(activity, "关闭浏览器",
+                    "将关闭 " + Math.max(1, n) + " 个标签页并停止加载。", o);
+            return;
+        }
+        closeBrowserNow();
+    }
+
+    /** Close all tabs/sessions, release the engine view and return to the app's 更多 page. */
+    private void closeBrowserNow() {
+        hideDevTools();
+        dismissTabSheetNow();
+        closeFind();
+        hideKeyboard();
+        if (overlayHost != null && overlayHost.getVisibility() == View.VISIBLE) {
+            hideOverlay();
+        }
+        try {
+            if (geckoView != null) {
+                geckoView.releaseSession();
+            }
+        } catch (Throwable ignored) {
+        }
+        for (int i = 0; i < tabSessions.size(); i++) {
+            try {
+                tabSessions.get(i).close();
+            } catch (Throwable ignored) {
+            }
+        }
+        tabSessions.clear();
+        tabTitles.clear();
+        tabUrls.clear();
+        session = null;
+        sessionReady = false;
+        activeTab = 0;
+        lastUrl = "";
+        currentTitle = "";
+        pageLoading = false;
+        canGoBack = false;
+        canGoForward = false;
+        setReloadIcon();
+        try {
+            if (progress != null) {
+                progress.setVisibility(View.GONE);
+            }
+            if (newTabView != null) {
+                newTabView.animate().cancel();
+                newTabView.setVisibility(View.GONE);
+                newTabView.setAlpha(1f);
+            }
+            if (address != null) {
+                address.setText("");
+            }
+        } catch (Throwable ignored) {
+        }
+        // Forget the closed tabs so a later browser launch starts clean instead of restoring them.
+        try {
+            browserSettings().edit()
+                    .remove(PREF_LAST_TABS)
+                    .remove(PREF_LAST_ACTIVE)
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+        refreshNavButtons();
+        refreshTabCounter();
+        activity.switchTo(UxTabNav.MORE_PAGE);
     }
 
     // ------------------------------------------------------------------ gecko setup
@@ -1422,6 +1534,11 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
     @Override
     public void onShow() {
         resolveTheme();
+        if (session == null) {
+            // The browser was closed (closeBrowserNow): build a fresh session for this visit.
+            loadRequested = false;
+            initGecko(activity);
+        }
         incognito = browserSettings().getBoolean("incognito", false);
         setReloadIcon();
         try {
@@ -2720,34 +2837,59 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
             }
             sheet.addView(row3, rowLp(6));
 
-            // Page dots (Via 风格)：单页时给一个实心点 + 右下角收起按钮，暗示这是可关闭的面板。
-            LinearLayout foot = new LinearLayout(activity);
-            foot.setOrientation(LinearLayout.HORIZONTAL);
-            foot.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+            // Page dots (Via 风格)：居中原点；下方右侧是 Via 同款「电源 = 关闭浏览器」+ 收起箭头。
+            LinearLayout dots = new LinearLayout(activity);
+            dots.setOrientation(LinearLayout.HORIZONTAL);
+            dots.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            flp.topMargin = dp(14);
-            sheet.addView(foot, flp);
+            dlp.topMargin = dp(14);
+            sheet.addView(dots, dlp);
 
             View spacer = new View(activity);
-            foot.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+            dots.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
 
             TextView dot = new TextView(activity);
             dot.setText("\u2022");
             dot.setTextSize(18f);
             dot.setTextColor(textMain);
             dot.setGravity(Gravity.CENTER);
-            foot.addView(dot, new LinearLayout.LayoutParams(dp(24), dp(24)));
+            dots.addView(dot, new LinearLayout.LayoutParams(dp(24), dp(24)));
 
             View spacer2 = new View(activity);
-            foot.addView(spacer2, new LinearLayout.LayoutParams(0, 1, 1f));
+            dots.addView(spacer2, new LinearLayout.LayoutParams(0, 1, 1f));
+
+            LinearLayout foot = new LinearLayout(activity);
+            foot.setOrientation(LinearLayout.HORIZONTAL);
+            foot.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sheet.addView(foot, flp);
+
+            View stretch = new View(activity);
+            foot.addView(stretch, new LinearLayout.LayoutParams(0, 1, 1f));
+
+            ImageView exit = barIcon(activity, "ux_ic_power");
+            exit.setContentDescription("关闭浏览器");
+            exit.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    try {
+                        dlg.dismiss();
+                    } catch (Throwable ignored) {
+                    }
+                    closeBrowser();
+                }
+            });
+            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(dp(40), dp(40));
+            elp.rightMargin = dp(2);
+            foot.addView(exit, elp);
 
             TextView close = new TextView(activity);
             close.setText("\u25BE");
             close.setTextSize(16f);
             close.setTextColor(textDim);
             close.setGravity(Gravity.CENTER);
-            close.setPadding(dp(14), 0, dp(4), 0);
+            close.setPadding(dp(14), 0, dp(10), 0);
             close.setClickable(true);
             close.setContentDescription("收起");
             close.setOnClickListener(new View.OnClickListener() {
@@ -2758,7 +2900,7 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
                     }
                 }
             });
-            foot.addView(close, new LinearLayout.LayoutParams(-2, dp(28)));
+            foot.addView(close, new LinearLayout.LayoutParams(-2, dp(40)));
 
             dlg.setContentView(sheet);
             Window w = dlg.getWindow();

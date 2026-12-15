@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 745
+    .line 839
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$12;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,29 +36,35 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
-    .line 747
+    .line 841
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$12;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    .line 748
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$12;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1300(Lcom/termux/app/ux/UxBrowserPage;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    .line 842
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$12;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
     move-result-object p1
 
-    const-string v0, "https://www.bing.com/"
+    invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->goBack()V
 
-    invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
-
-    .line 750
+    .line 844
     :cond_0
     return-void
 .end method

@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloadConfirm(Ljava/lang/String;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-.field final synthetic val$p:Landroid/view/View;
+.field final synthetic val$name:Ljava/lang/String;
+
+.field final synthetic val$url:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +34,12 @@
         }
     .end annotation
 
-    .line 3507
+    .line 3561
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$64;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$p:Landroid/view/View;
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$url:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$name:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,41 +48,51 @@
 
 
 # virtual methods
-.method public run()V
+.method public onClick(Landroid/content/DialogInterface;I)V
     .locals 2
 
-    .line 3510
-    :try_start_0
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$64;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 3563
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$64;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$6800(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
+    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    move-result-object v0
+    invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getApplicationContext()Landroid/content/Context;
 
-    if-eqz v0, :cond_0
+    move-result-object p1
 
-    .line 3511
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$64;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$url:Ljava/lang/String;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$6800(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$name:Ljava/lang/String;
 
-    move-result-object v0
+    const/4 v1, 0x0
 
-    iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$p:Landroid/view/View;
+    invoke-static {p1, p2, v0, v1}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
 
-    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    .line 3564
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$64;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    .line 3514
-    :cond_0
-    goto :goto_0
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    .line 3513
-    :catchall_0
-    move-exception v0
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 3515
-    :goto_0
+    const-string v0, "\u5df2\u5f00\u59cb\u4e0b\u8f7d\uff1a"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$64;->val$name:Ljava/lang/String;
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$6800(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+
+    .line 3565
     return-void
 .end method

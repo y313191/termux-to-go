@@ -3,7 +3,7 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/text/TextWatcher;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1990
+    .line 2086
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$37;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,30 +35,16 @@
 
 
 # virtual methods
-.method public afterTextChanged(Landroid/text/Editable;)V
-    .locals 0
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    .line 1999
-    return-void
-.end method
-
-.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .locals 0
-
-    .line 1992
-    return-void
-.end method
-
-.method public onTextChanged(Ljava/lang/CharSequence;III)V
-    .locals 0
-
-    .line 1995
+    .line 2088
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$37;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    const/4 p2, 0x0
+    const/4 v0, 0x0
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$4300(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4500(Lcom/termux/app/ux/UxBrowserPage;I)V
 
-    .line 1996
+    .line 2089
     return-void
 .end method

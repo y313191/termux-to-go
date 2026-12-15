@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->updateNewTabVisibility()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->buildNewTabPage(Landroid/content/Context;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-.field final synthetic val$v:Landroid/view/View;
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 992
+    .line 962
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$17;->val$v:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,63 +35,28 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 994
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 964
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 995
-    if-eqz v0, :cond_1
+    if-eqz p1, :cond_0
 
-    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+    .line 965
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$17;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    move-result v1
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
 
-    if-nez v1, :cond_1
+    move-result-object p1
 
-    const-string v1, "about:blank"
+    invoke-virtual {p1}, Landroid/widget/EditText;->requestFocus()Z
 
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    goto :goto_0
-
+    .line 967
     :cond_0
-    const/4 v0, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 v0, 0x1
-
-    .line 996
-    :goto_1
-    if-nez v0, :cond_2
-
-    .line 997
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->val$v:Landroid/view/View;
-
-    const/16 v1, 0x8
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    .line 998
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$17;->val$v:Landroid/view/View;
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
-
-    .line 1000
-    :cond_2
     return-void
 .end method

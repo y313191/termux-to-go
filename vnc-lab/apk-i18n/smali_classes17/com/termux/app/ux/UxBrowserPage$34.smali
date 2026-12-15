@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->buildFindBar(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    value = Lcom/termux/app/ux/UxBrowserPage;->showMoreMenu(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -35,15 +35,13 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .locals 1
 
     .line 1956
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$34;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    const/4 v0, 0x1
-
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4300(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4400(Lcom/termux/app/ux/UxBrowserPage;)V
 
     .line 1957
     return-void

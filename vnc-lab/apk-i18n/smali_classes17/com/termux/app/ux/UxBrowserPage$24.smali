@@ -3,17 +3,28 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lorg/mozilla/geckoview/GeckoResult$Consumer;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showMoreMenu(Landroid/view/View;)V
+    value = Lcom/termux/app/ux/UxBrowserPage;->applyProxyPrefs()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x0
     name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lorg/mozilla/geckoview/GeckoResult$Consumer<",
+        "Ljava/util/Map<",
+        "Ljava/lang/String;",
+        "Ljava/lang/Boolean;",
+        ">;>;"
+    }
 .end annotation
 
 
@@ -25,7 +36,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1793
+    .line 1472
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$24;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,30 +46,57 @@
 
 
 # virtual methods
-.method public run()V
+.method public bridge synthetic accept(Ljava/lang/Object;)V
+    .locals 0
+
+    .line 1472
+    check-cast p1, Ljava/util/Map;
+
+    invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxBrowserPage$24;->accept(Ljava/util/Map;)V
+
+    return-void
+.end method
+
+.method public accept(Ljava/util/Map;)V
     .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/Boolean;",
+            ">;)V"
+        }
+    .end annotation
 
-    .line 1795
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$24;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 1475
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "set result="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    if-eqz v0, :cond_0
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1796
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$24;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    move-result-object p1
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p1
 
-    const-string v1, "https://www.bing.com/"
+    const-string v0, "UxProxyPrefs"
 
-    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
+    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1798
-    :cond_0
+    .line 1476
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$24;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$3700(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    .line 1477
     return-void
 .end method

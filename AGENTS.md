@@ -9,13 +9,13 @@
 
 ---
 
-## 0. 当前状态（rc0.118-v14.13，2026-12-15）
+## 0. 当前状态（rc0.118-v14.14，2026-12-15）
 
 ### 0.1 代码与版本
 
 | 项 | 值 |
 |---|---|
-| **面向用户的版本（GitHub Release）** | **rc0.118-v14.13**（2026-12-15 最新，见下方「软件更新」表） |
+| **面向用户的版本（GitHub Release）** | **rc0.118-v14.14**（2026-12-15 最新，见下方「软件更新」表） |
 | git tag（内部代码版本） | 最新 `v36`（HEAD=`5da1dfd`，青龙面板卡片）；git 工作区有大量未提交改动（青龙已下线删除 UxQinglong 等） |
 | 上一个 git tag | `v35`（移除脚本签到）、`v34`（签到界面）、`v33`（签到框架，**已撤销**）、`v32`（移除智能录制） |
 | 构建产物 | `vnc-lab/termux-uxsvc-signed.apk`（当前约 135M，含 GeckoView 内核），由 `build-svc.sh` 一条龙构建+签名 |
@@ -34,7 +34,7 @@
 | 项 | 值 |
 |---|---|
 | 发布仓库 | `y313191/termux-to-go`（gh CLI，token 有 repo 权限） |
-| 已发布最新版本 | **rc0.118-v14.13**（2026-12-15，JS 弹窗/圆角过渡动画/下载确认与网速/F12 悬浮调试；Via 风格标签面板；历史/书签点击跳转修复；本轮：长按链接/图片菜单、页内查找、下载项操作(打开/分享/取消/重试/删除)+完成通知、搜索引擎设置(必应/百度/Google/自定义)、启动恢复上次标签） |
+| 已发布最新版本 | **rc0.118-v14.14**（2026-12-15，JS 弹窗/圆角过渡动画/下载确认与网速/F12 悬浮调试；Via 风格标签面板；历史/书签点击跳转修复；长按链接/图片菜单、页内查找、下载项操作(打开/分享/取消/重试/删除)+完成通知、搜索引擎设置(必应/百度/Google/自定义)、启动恢复上次标签；本轮：浏览器「关闭」按钮——顶栏「关闭」+ 更多面板右下 Via 同款电源键，关闭全部标签/会话并回更多页） |
 | 内嵌版本 | `UxUpdateVersion.java` 的 `LOCAL_VERSION`（**String**），由 `--release` 自动改写 |
 | 更新入口 | 设置页最底部「软件更新 → 检查更新」卡片，查 `api.github.com/.../releases/latest` |
 | 发布规则 | **每次改动验证后必须发布**（见 6.1 节），发布 ≠ git commit |
@@ -590,6 +590,16 @@ onCreate/onStart/onResume/onPause，**缺 onStop/onDestroy**；而 apk-i18n/smal
   `target=_blank` 现在 `onNewSession` 里 `newTab(uri)` 开真标签。历史记录走 `ux_browser_history` prefs，
   无痕 `incognito` 标志跳过记录。Via 参考：顶栏是「盾牌+标题+刷新」无常驻地址栏、标题可点变输入框；
   菜单 3 页×10 项横向滑动+页码点+右下退出/收起（我们简化为单页 8 项）。图标在 drawable/ux_ic_bm_*.xml。
+- **关闭浏览器（2026-12-15 v14.14）**：顶栏左侧 ← 只是离开页面回「更多」页（保留标签）；新增的
+  「关闭」（顶栏最右文字按钮，contentDescription 关闭浏览器）+ 更多面板右下角 Via 同款电源键
+  （`ux_ic_power.xml`，在 ▾ 收起左边）才是真正关闭：`closeBrowser()` 有真实页面/多标签时用
+  `UxDialog.message` 确认「将关闭 N 个标签页并停止加载」；`closeBrowserNow()` 依次 `geckoView.releaseSession()`
+  → 逐个 `GeckoSession.close()` → 清空 tab 列表/`session=null`/`sessionReady=false` → 删除
+  `last_tabs`/`last_active_tab` 偏好（下次打开不恢复已关标签）→ `switchTo(MORE_PAGE)`。
+  **关闭后重开**：`onShow()` 开头若 `session == null` 则 `loadRequested=false; initGecko(activity)` 重建会话
+  （否则再进浏览器是空壳黑屏）。`GeckoView.setSession(null)` 会 NPE（内部对参数 setOwner），必须用
+  `releaseSession()`。真机验证：确认框关闭 2 标签→回更多页→重进为 1 个新标签并加载必应；
+  面板电源键确认关闭；取消不关闭；prefs 无残留 last_tabs。
 - **内嵌浏览器（UxBrowserPage，GeckoView）**：底部 tab 已从 6 个减到 5 个，「浏览」收进「更多」页
   第一张卡片（`switchTo(6)`）。**删 tab 不要动 smali**：把 `activity_ux_shell.xml` 里
   `ux_tab_browse` 设成 `android:visibility="gone"` 即可，`UxTabNav.TAB_TO_PAGE` 的 6 项映射保持不变。

@@ -3,7 +3,7 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/widget/TextView$OnEditorActionListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 2001
+    .line 2100
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,42 +35,14 @@
 
 
 # virtual methods
-.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 2003
-    const/4 p1, 0x3
-
-    const/4 v0, 0x0
-
-    if-eq p2, p1, :cond_1
-
-    if-eqz p3, :cond_0
-
-    .line 2004
-    invoke-virtual {p3}, Landroid/view/KeyEvent;->getKeyCode()I
-
-    move-result p1
-
-    const/16 p2, 0x42
-
-    if-ne p1, p2, :cond_0
-
-    goto :goto_0
-
-    .line 2008
-    :cond_0
-    return v0
-
-    .line 2005
-    :cond_1
-    :goto_0
+    .line 2102
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$38;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4300(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$4600(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 2006
-    const/4 p1, 0x1
-
-    return p1
+    .line 2103
+    return-void
 .end method

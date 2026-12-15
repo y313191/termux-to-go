@@ -180,7 +180,10 @@ for old in "$DST"/UxAutomationDrawer\$*.smali; do
   [ -e "$BUILD/smali/smali/com/termux/app/ux/$base" ] || /bin/rm -f "$old"
 done
 # UxTabNav 旧版有 showMore 匿名类（$1），新版改成纯静态映射后不再产出，同样清掉残留。
-for old in "$DST"/UxTabNav\$*.smali "$DST"/UxMorePage\$*.smali; do
+# UxBrowserPage/UxBrowserPages 匿名类最多（$40$1 这类嵌套编号随源码增删整体漂移），
+# 每次改源码都会留下"旧编号"的孤儿类（内容属于老版本），必须按本次编译输出清掉。
+for old in "$DST"/UxTabNav\$*.smali "$DST"/UxMorePage\$*.smali \
+           "$DST"/UxBrowserPage\$*.smali "$DST"/UxBrowserPages\$*.smali; do
   [ -e "$old" ] || continue
   base=$(basename "$old")
   [ -e "$BUILD/smali/smali/com/termux/app/ux/$base" ] || /bin/rm -f "$old"
@@ -237,6 +240,15 @@ check "搜索引擎设置" setSearchEngine "$DST/UxBrowserPage.smali"
 check "搜索引擎URL生成" searchUrl "$DST/UxBrowserPage.smali"
 check "标签状态保存" saveTabState "$DST/UxBrowserPage.smali"
 check "标签状态恢复" restoreLastTabs "$DST/UxBrowserPage.smali"
+# 关闭浏览器（2026-12-15）：顶栏「关闭」+ 更多面板电源键 → 关全部标签/会话并回到更多页
+check "关闭浏览器入口" closeBrowser "$DST/UxBrowserPage.smali"
+check "关闭浏览器清会话" closeBrowserNow "$DST/UxBrowserPage.smali"
+check "关闭时释放会话视图" releaseSession "$DST/UxBrowserPage.smali"
+[ -f "$L/apk-i18n/res/drawable/ux_ic_power.xml" ] \
+    || { echo "!! 校验失败: 缺少关闭浏览器电源图标 ux_ic_power.xml"; exit 1; }
+check "关闭浏览器电源图标" ux_ic_power "$DST/UxBrowserPage.smali"
+grep -qE 'u5173.u95ed.u6d4f.u89c8.u5668' "$DST/UxBrowserPage.smali" \
+    || { echo "!! 校验失败: 浏览器缺少「关闭浏览器」按钮文案"; exit 1; }
 # autofill 必须排除：MIUI 的 miui.autofill 返回 -1，Gecko 拿到空会话就在表单页 SIGSEGV
 check "浏览器关autofill" setImportantForAutofill "$DST/UxBrowserPage.smali"
 # WebAuthn 必须关：无 GMS 的 ROM 上 github.com/login 探测 Passkey →

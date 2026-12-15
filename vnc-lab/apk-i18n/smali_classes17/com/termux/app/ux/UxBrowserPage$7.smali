@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 520
+    .line 529
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$7;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,13 +36,52 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
-    .line 522
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$7;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 531
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$7;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v0, p1}, Lcom/termux/app/ux/UxBrowserPage;->access$800(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 523
+    move-result-object p1
+
+    if-nez p1, :cond_0
+
+    .line 532
+    return-void
+
+    .line 534
+    :cond_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$7;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$800(Lcom/termux/app/ux/UxBrowserPage;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    .line 535
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$7;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->stop()V
+
+    goto :goto_0
+
+    .line 537
+    :cond_1
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$7;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->reload()V
+
+    .line 539
+    :goto_0
     return-void
 .end method

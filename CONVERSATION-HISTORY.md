@@ -692,3 +692,17 @@ cd /home/yi/WorkBuddy/2026-11-26-15-36-06
 11. 查快递的**自动识别单号**还没做：要在淘宝/拼多多/京东的「物流详情页」用无障碍读屏抓
    「运单号」或点「复制」读剪贴板。前提是这三个 App 装到本机（现在没有），
    且记住「待收货列表页通常不显示单号」，别在列表页白费劲。
+
+### 12-15 晚：浏览器补齐五项功能 → 关闭浏览器按钮（rc0.118-v14.13 → v14.14）
+
+- 五项：长按链接/图片菜单、页内查找、下载项操作+完成通知、搜索引擎设置、启动恢复标签（v14.13）。
+- 用户："内嵌浏览器目前还没有关闭按钮，只有返回到termux to go 帮我补上"。
+  - 顶栏加「关闭」文字按钮（contentDescription 关闭浏览器）；更多面板底部改为 Via 同款：
+    居中圆点 + 右下角电源键（`ux_ic_power.xml`）+ ▾ 收起。
+  - `closeBrowser()`（多标签/真实页面时 `UxDialog.message` 确认）→ `closeBrowserNow()`：
+    `releaseSession()` → 各 `GeckoSession.close()` → 清列表/session=null → 删 last_tabs 偏好 →
+    `switchTo(MORE_PAGE)`；`onShow()` 在 `session==null` 时重建会话。
+  - 真机验证：顶栏关闭弹确认→回更多页；重进浏览器为单新标签并加载必应；面板电源键确认关闭；
+    取消不关闭；logcat 无崩溃，prefs 无 last_tabs。
+  - build-svc.sh 增校验（closeBrowser/closeBrowserNow/releaseSession/ux_ic_power/关闭浏览器文案）；
+    发布 rc0.118-v14.14。

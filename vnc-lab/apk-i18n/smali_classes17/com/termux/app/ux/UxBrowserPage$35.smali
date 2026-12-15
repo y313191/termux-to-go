@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->buildFindBar(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    value = Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,26 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$action:Ljava/lang/Runnable;
+
+.field final synthetic val$pw:Landroid/widget/PopupWindow;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/widget/PopupWindow;Ljava/lang/Runnable;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 1969
+    .line 1994
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$35;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$35;->val$pw:Landroid/widget/PopupWindow;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$35;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,15 +49,46 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
-    .line 1971
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$35;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 1997
+    :try_start_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$35;->val$pw:Landroid/widget/PopupWindow;
 
-    const/4 v0, 0x0
+    invoke-virtual {p1}, Landroid/widget/PopupWindow;->dismiss()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4300(Lcom/termux/app/ux/UxBrowserPage;I)V
+    .line 1999
+    goto :goto_0
 
-    .line 1972
+    .line 1998
+    :catchall_0
+    move-exception p1
+
+    .line 2000
+    :goto_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$35;->val$action:Ljava/lang/Runnable;
+
+    if-eqz p1, :cond_0
+
+    .line 2002
+    :try_start_1
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$35;->val$action:Ljava/lang/Runnable;
+
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 2004
+    goto :goto_1
+
+    .line 2003
+    :catchall_1
+    move-exception p1
+
+    .line 2006
+    :cond_0
+    :goto_1
     return-void
 .end method

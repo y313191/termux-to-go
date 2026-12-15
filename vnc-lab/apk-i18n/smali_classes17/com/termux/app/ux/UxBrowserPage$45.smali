@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->refreshTabSheet()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->buildTabSheet(Landroid/content/Context;)Landroid/widget/FrameLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-.field final synthetic val$idx:I
-
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;I)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 2489
+    .line 2505
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$45;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iput p2, p0, Lcom/termux/app/ux/UxBrowserPage$45;->val$idx:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,18 +38,18 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    .line 2491
+    .line 2507
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$45;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1400(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1600(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 2492
+    .line 2508
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$45;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    iget v0, p0, Lcom/termux/app/ux/UxBrowserPage$45;->val$idx:I
+    const/4 v0, 0x0
 
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$5500(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$3500(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
-    .line 2493
+    .line 2509
     return-void
 .end method
