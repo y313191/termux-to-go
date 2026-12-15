@@ -64,10 +64,5 @@
 
     .line 2880
     :goto_0
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$60;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$000(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    .line 2881
     return-void
 .end method

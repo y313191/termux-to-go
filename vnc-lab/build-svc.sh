@@ -240,7 +240,7 @@ check "搜索引擎设置" setSearchEngine "$DST/UxBrowserPage.smali"
 check "搜索引擎URL生成" searchUrl "$DST/UxBrowserPage.smali"
 check "标签状态保存" saveTabState "$DST/UxBrowserPage.smali"
 check "标签状态恢复" restoreLastTabs "$DST/UxBrowserPage.smali"
-# 关闭浏览器（2026-12-15）：顶栏「关闭」+ 更多面板电源键 → 关全部标签/会话并回到更多页
+# 关闭浏览器（2026-12-15）：仅更多面板右下角电源键（顶栏不重复）→ 关全部标签/会话并回到更多页
 check "关闭浏览器入口" closeBrowser "$DST/UxBrowserPage.smali"
 check "关闭浏览器清会话" closeBrowserNow "$DST/UxBrowserPage.smali"
 check "关闭时释放会话视图" releaseSession "$DST/UxBrowserPage.smali"

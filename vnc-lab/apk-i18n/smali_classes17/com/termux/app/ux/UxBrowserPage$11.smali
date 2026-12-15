@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->closeBrowser()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->buildBottomBar(Landroid/content/Context;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 749
+    .line 818
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$11;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,14 +35,36 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
+.method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 751
+    .line 820
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$11;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 752
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$11;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$1200(Lcom/termux/app/ux/UxBrowserPage;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    .line 821
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$11;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lorg/mozilla/geckoview/GeckoSession;->goBack()V
+
+    .line 823
+    :cond_0
     return-void
 .end method

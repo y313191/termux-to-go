@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->showMorePanel()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$action:Ljava/lang/Runnable;
+
 .field final synthetic val$dlg:Landroid/app/Dialog;
 
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;Ljava/lang/Runnable;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +34,12 @@
         }
     .end annotation
 
-    .line 2895
+    .line 2937
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$61;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$61;->val$dlg:Landroid/app/Dialog;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$61;->val$action:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,7 +51,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 2898
+    .line 2940
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$61;->val$dlg:Landroid/app/Dialog;
 
@@ -55,14 +59,30 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2900
+    .line 2942
     goto :goto_0
 
-    .line 2899
+    .line 2941
     :catchall_0
     move-exception p1
 
-    .line 2901
+    .line 2944
     :goto_0
+    :try_start_1
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$61;->val$action:Ljava/lang/Runnable;
+
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 2946
+    goto :goto_1
+
+    .line 2945
+    :catchall_1
+    move-exception p1
+
+    .line 2947
+    :goto_1
     return-void
 .end method

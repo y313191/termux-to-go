@@ -706,3 +706,9 @@ cd /home/yi/WorkBuddy/2026-11-26-15-36-06
     取消不关闭；logcat 无崩溃，prefs 无 last_tabs。
   - build-svc.sh 增校验（closeBrowser/closeBrowserNow/releaseSession/ux_ic_power/关闭浏览器文案）；
     发布 rc0.118-v14.14。
+
+### 12-15 晚：去掉顶栏重复的「关闭」按钮（rc0.118-v14.15）
+
+- 用户：底部更多菜单已有关闭按钮，顶部不要重复显示「关闭」。
+- 移除 UxBrowserPage 顶栏最右的「关闭」文字按钮，关闭入口只保留更多面板右下角电源键；
+  closeBrowser()/closeBrowserNow() 逻辑不变；更新 build-svc.sh 校验注释与文档；发布 v14.15。

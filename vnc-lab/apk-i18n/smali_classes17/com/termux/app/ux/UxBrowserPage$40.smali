@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Landroid/widget/TextView$OnEditorActionListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->buildFindBar(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    value = Lcom/termux/app/ux/UxBrowserPage;->startFind()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 2118
+    .line 2121
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$40;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,42 +35,49 @@
 
 
 # virtual methods
-.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
-    .locals 1
+.method public run()V
+    .locals 3
 
-    .line 2120
-    const/4 p1, 0x3
+    .line 2124
+    :try_start_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$40;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    const/4 v0, 0x0
+    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    if-eq p2, p1, :cond_1
-
-    if-eqz p3, :cond_0
-
-    .line 2121
-    invoke-virtual {p3}, Landroid/view/KeyEvent;->getKeyCode()I
-
-    move-result p1
-
-    const/16 p2, 0x42
-
-    if-ne p1, p2, :cond_0
-
-    goto :goto_0
+    const-string v1, "input_method"
 
     .line 2125
+    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/inputmethod/InputMethodManager;
+
+    .line 2126
+    if-eqz v0, :cond_0
+
+    .line 2127
+    iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$40;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {v1}, Lcom/termux/app/ux/UxBrowserPage;->access$4600(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 2130
     :cond_0
-    return v0
+    goto :goto_0
 
-    .line 2122
-    :cond_1
+    .line 2129
+    :catchall_0
+    move-exception v0
+
+    .line 2131
     :goto_0
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$40;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {p1, v0}, Lcom/termux/app/ux/UxBrowserPage;->access$4500(Lcom/termux/app/ux/UxBrowserPage;I)V
-
-    .line 2123
-    const/4 p1, 0x1
-
-    return p1
+    return-void
 .end method

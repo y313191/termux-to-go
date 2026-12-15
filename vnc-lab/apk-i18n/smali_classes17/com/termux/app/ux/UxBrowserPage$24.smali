@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->applyProxyPrefs()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->verifyProxyPrefs()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,10 +20,9 @@
     value = {
         "Ljava/lang/Object;",
         "Lorg/mozilla/geckoview/GeckoResult$Consumer<",
-        "Ljava/util/Map<",
-        "Ljava/lang/String;",
-        "Ljava/lang/Boolean;",
-        ">;>;"
+        "Ljava/util/List<",
+        "Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference<",
+        "*>;>;>;"
     }
 .end annotation
 
@@ -36,7 +35,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1472
+    .line 1470
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$24;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,54 +48,105 @@
 .method public bridge synthetic accept(Ljava/lang/Object;)V
     .locals 0
 
-    .line 1472
-    check-cast p1, Ljava/util/Map;
+    .line 1470
+    check-cast p1, Ljava/util/List;
 
-    invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxBrowserPage$24;->accept(Ljava/util/Map;)V
+    invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxBrowserPage$24;->accept(Ljava/util/List;)V
 
     return-void
 .end method
 
-.method public accept(Ljava/util/Map;)V
-    .locals 2
+.method public accept(Ljava/util/List;)V
+    .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/Boolean;",
-            ">;)V"
+            "Ljava/util/List<",
+            "Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference<",
+            "*>;>;)V"
         }
     .end annotation
 
+    .line 1474
+    if-eqz p1, :cond_0
+
     .line 1475
-    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p1
 
-    const-string v1, "set result="
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference;
+
+    .line 1476
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v2, v0, Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference;->pref:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    .line 1477
+    invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " (user="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoPreferenceController$GeckoPreference;->getHasUserChangedValue()Z
+
+    move-result v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ")"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string v0, "UxProxyPrefs"
-
-    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    move-result-object v0
 
     .line 1476
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$24;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    const-string v1, "UxProxyPrefs"
 
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$3700(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1477
+    .line 1478
+    goto :goto_0
+
+    .line 1480
+    :cond_0
     return-void
 .end method

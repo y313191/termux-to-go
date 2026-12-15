@@ -417,12 +417,13 @@ XHR/fetch（`orig.apply(this, arguments)`）会抛 SecurityError，**请求直�
 ### 3.21 关闭浏览器按钮：session=null 后 onShow 必须重建（2026-12-15）
 
 - **现象/需求**：嵌入式浏览器没有「关闭」按钮，顶栏 ← 只是离开页面回「更多」页（标签还在）。
-- **修法**：顶栏最右「关闭」文字按钮 + 更多面板右下角 Via 同款电源图标（`ux_ic_power.xml`，在 ▾ 左边），
+- **修法**：关闭入口只放更多面板右下角的 Via 同款电源图标（`ux_ic_power.xml`，在 ▾ 左边）；
+  v14.14 曾在顶栏也放过「关闭」文字按钮，与面板重复，v14.15 已移除，顶栏只留 ← / 地址栏 / 刷新。
   统一走 `closeBrowser()`（有真实页面/多标签先用 `UxDialog.message` 确认）→ `closeBrowserNow()`。
 - **坑 1**：`GeckoView.setSession(null)` 会 NPE（内部直接 `p1.setOwner(...)`），必须先
   `geckoView.releaseSession()` 解绑，再 `GeckoSession.close()`，字段 `session=null`。
 - **坑 2**：`UxBrowserPage` 在壳里是常驻页面（onCreate 只跑一次），关掉会话后再次 `onShow()` 必须
   自检 `session == null` → `loadRequested=false; initGecko(activity)` 重建会话并加载首页，
   否则再进浏览器是空壳。关时还要删 `last_tabs`/`last_active_tab`，否则重启又恢复已关的标签。
-- **坑 3**：顶栏「加载中停止」图标本来就是 ✕（ux_ic_close），关闭浏览器不要再用 ✕ 图标，
-  用文字「关闭」+ 面板电源图标，避免加载时出现两个相邻的 ✕。
+- **坑 3**：顶栏「加载中停止」图标本来就是 ✕（ux_ic_close），关闭浏览器不要再用 ✕ 图标；
+  入口只保留面板电源图标，不要在顶栏重复加「关闭」按钮。

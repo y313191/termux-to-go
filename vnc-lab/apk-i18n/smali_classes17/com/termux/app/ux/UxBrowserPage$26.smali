@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
-    .line 1910
+    .line 1896
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$26;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,29 +36,13 @@
 
 # virtual methods
 .method public run()V
-    .locals 2
+    .locals 1
 
-    .line 1912
+    .line 1898
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$26;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$3700(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    .line 1913
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$26;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
-
-    move-result-object v0
-
-    const-string v1, "https://www.bing.com/"
-
-    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
-
-    .line 1915
-    :cond_0
+    .line 1899
     return-void
 .end method

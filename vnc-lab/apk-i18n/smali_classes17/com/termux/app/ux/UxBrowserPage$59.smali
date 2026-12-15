@@ -3,7 +3,7 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$dlg:Landroid/app/Dialog;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 2832
+    .line 2853
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$59;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$59;->val$dlg:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,13 +44,30 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 1
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 2833
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$59;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    .line 2856
+    :try_start_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$59;->val$dlg:Landroid/app/Dialog;
 
-    invoke-static {v0}, Lcom/termux/app/ux/UxBrowserPage;->access$6300(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
+    .line 2858
+    goto :goto_0
+
+    .line 2857
+    :catchall_0
+    move-exception p1
+
+    .line 2859
+    :goto_0
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$59;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$6300(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    .line 2860
     return-void
 .end method

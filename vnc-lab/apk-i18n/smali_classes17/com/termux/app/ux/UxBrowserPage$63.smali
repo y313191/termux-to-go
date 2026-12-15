@@ -3,12 +3,12 @@
 .source "UxBrowserPage.java"
 
 # interfaces
-.implements Lorg/mozilla/geckoview/GeckoSession$PromptDelegate;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/termux/app/ux/UxBrowserPage;->bindPromptDelegate()V
+    value = Lcom/termux/app/ux/UxBrowserPage;->showDownloadConfirm(Ljava/lang/String;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,26 @@
 # instance fields
 .field final synthetic this$0:Lcom/termux/app/ux/UxBrowserPage;
 
+.field final synthetic val$name:Ljava/lang/String;
+
+.field final synthetic val$url:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;)V
+.method constructor <init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 3148
+    .line 3540
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+
+    iput-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$63;->val$url:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/termux/app/ux/UxBrowserPage$63;->val$name:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,531 +48,51 @@
 
 
 # virtual methods
-.method public onAlertPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AlertPrompt;)Lorg/mozilla/geckoview/GeckoResult;
+.method public onClick(Landroid/content/DialogInterface;I)V
     .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AlertPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
 
-    .line 3153
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
+    .line 3542
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
+    iget-object p1, p1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 3154
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getApplicationContext()Landroid/content/Context;
 
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    move-result-object p1
 
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$1;
+    iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage$63;->val$url:Ljava/lang/String;
 
-    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$63$1;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AlertPrompt;)V
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->val$name:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3177
-    return-object p1
-.end method
-
-.method public onAuthPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3425
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3426
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$8;
-
-    invoke-direct {v1, p0, p2, p1}, Lcom/termux/app/ux/UxBrowserPage$63$8;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$AuthPrompt;Lorg/mozilla/geckoview/GeckoResult;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3452
-    return-object p1
-.end method
-
-.method public onBeforeUnloadPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$BeforeUnloadPrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$BeforeUnloadPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3320
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3321
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$5;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$63$5;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$BeforeUnloadPrompt;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3349
-    return-object p1
-.end method
-
-.method public onButtonPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ButtonPrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ButtonPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3183
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3184
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$2;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$63$2;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ButtonPrompt;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3212
-    return-object p1
-.end method
-
-.method public onChoicePrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3249
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3250
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$4;
-
-    invoke-direct {v1, p0, p2, p1}, Lcom/termux/app/ux/UxBrowserPage$63$4;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$ChoicePrompt;Lorg/mozilla/geckoview/GeckoResult;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3314
-    return-object p1
-.end method
-
-.method public onFilePrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 5
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3458
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3459
-    iget v0, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->type:I
-
-    const/4 v1, 0x3
-
-    if-ne v0, v1, :cond_0
-
-    .line 3460
-    invoke-virtual {p2}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
-
-    move-result-object p2
-
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$6400(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
-
-    .line 3461
-    return-object p1
-
-    .line 3463
-    :cond_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "android.intent.action.OPEN_DOCUMENT"
-
-    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    .line 3464
-    const-string v1, "android.intent.category.OPENABLE"
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 3465
-    const-string v1, "*/*"
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 3466
-    iget v1, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->type:I
-
-    const/4 v2, 0x2
-
-    const/4 v3, 0x1
-
-    if-ne v1, v2, :cond_1
-
-    .line 3467
-    const-string v1, "android.intent.extra.ALLOW_MULTIPLE"
-
-    invoke-virtual {v0, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
-
-    .line 3469
-    :cond_1
-    iget-object v1, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    const/4 v2, 0x0
-
-    if-eqz v1, :cond_3
-
-    iget-object v1, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    array-length v1, v1
-
-    if-lez v1, :cond_3
-
-    .line 3470
-    iget-object v1, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    array-length v1, v1
-
-    if-ne v1, v3, :cond_2
-
-    iget-object v1, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    aget-object v1, v1, v2
-
-    if-eqz v1, :cond_2
-
-    const-string v1, "*/*"
-
-    iget-object v3, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    aget-object v3, v3, v2
-
-    .line 3471
-    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_2
-
-    .line 3472
-    iget-object v1, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    aget-object v1, v1, v2
-
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 3474
-    :cond_2
-    const-string v1, "android.intent.extra.MIME_TYPES"
-
-    iget-object v3, p2, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->mimeTypes:[Ljava/lang/String;
-
-    invoke-virtual {v0, v1, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 3478
-    :cond_3
-    const-class v1, Lcom/termux/app/ux/UxBrowserPage;
-
-    monitor-enter v1
-
-    .line 3479
-    :try_start_0
-    invoke-static {}, Lcom/termux/app/ux/UxBrowserPage;->access$6600()Lorg/mozilla/geckoview/GeckoResult;
-
-    move-result-object v3
-
-    .line 3480
-    invoke-static {}, Lcom/termux/app/ux/UxBrowserPage;->access$6700()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;
-
-    move-result-object v4
-
-    .line 3481
-    invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->access$6602(Lorg/mozilla/geckoview/GeckoResult;)Lorg/mozilla/geckoview/GeckoResult;
-
-    .line 3482
-    invoke-static {p2}, Lcom/termux/app/ux/UxBrowserPage;->access$6702(Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;)Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;
-
-    .line 3483
-    monitor-exit v1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_2
-
-    .line 3484
-    if-eqz v3, :cond_4
-
-    if-eqz v4, :cond_4
-
-    .line 3485
-    invoke-virtual {v4}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
-
-    move-result-object v1
-
-    invoke-static {v3, v1}, Lcom/termux/app/ux/UxBrowserPage;->access$6400(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
-
-    .line 3488
-    :cond_4
-    :try_start_1
-    iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v1, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    const/16 v3, 0x5650
-
-    invoke-virtual {v1, v0, v3}, Lcom/termux/app/ux/UxShellActivity;->startActivityForResult(Landroid/content/Intent;I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    .line 3498
-    goto :goto_0
-
-    .line 3489
-    :catchall_0
-    move-exception v0
-
-    .line 3490
-    const-class v0, Lcom/termux/app/ux/UxBrowserPage;
-
-    monitor-enter v0
-
-    .line 3491
-    :try_start_2
-    invoke-static {}, Lcom/termux/app/ux/UxBrowserPage;->access$6600()Lorg/mozilla/geckoview/GeckoResult;
-
-    move-result-object v1
-
-    if-ne v1, p1, :cond_5
-
-    .line 3492
     const/4 v1, 0x0
 
-    invoke-static {v1}, Lcom/termux/app/ux/UxBrowserPage;->access$6602(Lorg/mozilla/geckoview/GeckoResult;)Lorg/mozilla/geckoview/GeckoResult;
+    invoke-static {p1, p2, v0, v1}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
 
-    .line 3493
-    invoke-static {v1}, Lcom/termux/app/ux/UxBrowserPage;->access$6702(Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;)Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;
+    .line 3543
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
 
-    .line 3495
-    :cond_5
-    monitor-exit v0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    .line 3496
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
+    const-string v0, "\u5df2\u5f00\u59cb\u4e0b\u8f7d\uff1a"
 
-    const-string v1, "\u65e0\u6cd5\u6253\u5f00\u6587\u4ef6\u9009\u62e9\u5668"
-
-    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 3497
-    invoke-virtual {p2}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
-    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$6400(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->val$name:Ljava/lang/String;
 
-    .line 3499
-    :goto_0
-    return-object p1
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 3495
-    :catchall_1
-    move-exception p1
+    move-result-object p2
 
-    :try_start_3
-    monitor-exit v0
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    throw p1
+    move-result-object p2
 
-    .line 3483
-    :catchall_2
-    move-exception p1
+    invoke-static {p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->access$6800(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
-    :try_start_4
-    monitor-exit v1
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_2
-
-    throw p1
-.end method
-
-.method public onPopupPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PopupPrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PopupPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3390
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3391
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$7;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$63$7;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PopupPrompt;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3419
-    return-object p1
-.end method
-
-.method public onRepostConfirmPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$RepostConfirmPrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$RepostConfirmPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3355
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3356
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$6;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$63$6;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$RepostConfirmPrompt;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3384
-    return-object p1
-.end method
-
-.method public onTextPrompt(Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;)Lorg/mozilla/geckoview/GeckoResult;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Lorg/mozilla/geckoview/GeckoSession;",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;",
-            ")",
-            "Lorg/mozilla/geckoview/GeckoResult<",
-            "Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;",
-            ">;"
-        }
-    .end annotation
-
-    .line 3218
-    new-instance p1, Lorg/mozilla/geckoview/GeckoResult;
-
-    invoke-direct {p1}, Lorg/mozilla/geckoview/GeckoResult;-><init>()V
-
-    .line 3219
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage$63;->this$0:Lcom/termux/app/ux/UxBrowserPage;
-
-    iget-object v0, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63$3;
-
-    invoke-direct {v1, p0, p2, p1}, Lcom/termux/app/ux/UxBrowserPage$63$3;-><init>(Lcom/termux/app/ux/UxBrowserPage$63;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$TextPrompt;Lorg/mozilla/geckoview/GeckoResult;)V
-
-    invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
-    .line 3243
-    return-object p1
+    .line 3544
+    return-void
 .end method

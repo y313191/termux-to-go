@@ -428,27 +428,6 @@ public class UxBrowserPage extends UxBasePage implements UxBrowserPages.Host {
         topBar.addView(address, addrLp);
 
         topBar.addView(reload, barIconLp());
-
-        // Close the browser entirely (all tabs + GeckoSession). The top-left arrow only leaves
-        // the page for the app's 更多 tab and keeps the tabs alive; this is the real "关闭".
-        TextView closeBrowserBtn = new TextView(ctx);
-        closeBrowserBtn.setText("关闭");
-        closeBrowserBtn.setTextSize(13f);
-        closeBrowserBtn.setGravity(Gravity.CENTER);
-        closeBrowserBtn.setTextColor(textMain);
-        closeBrowserBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        closeBrowserBtn.setPadding(dp(10), 0, dp(10), 0);
-        closeBrowserBtn.setBackground(rippleCircle());
-        closeBrowserBtn.setClickable(true);
-        closeBrowserBtn.setFocusable(true);
-        closeBrowserBtn.setContentDescription("关闭浏览器");
-        closeBrowserBtn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                closeBrowser();
-            }
-        });
-        topBar.addView(closeBrowserBtn, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)));
         rootLayout.addView(topBar);
 
         // Address field: first tap selects all; later taps edit at the caret.

@@ -248,16 +248,7 @@
     return-void
 .end method
 
-.method static synthetic access$000(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeBrowser()V
-
-    return-void
-.end method
-
-.method static synthetic access$100(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
+.method static synthetic access$000(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
     .locals 0
 
     .line 74
@@ -268,115 +259,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$1000(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->openInSystemBrowser(Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$1100(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
-    .locals 0
-
-    .line 74
-    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
-
-    return-object p0
-.end method
-
-.method static synthetic access$1200(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeBrowserNow()V
-
-    return-void
-.end method
-
-.method static synthetic access$1300(Lcom/termux/app/ux/UxBrowserPage;)Z
-    .locals 0
-
-    .line 74
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoBack:Z
-
-    return p0
-.end method
-
-.method static synthetic access$1302(Lcom/termux/app/ux/UxBrowserPage;Z)Z
-    .locals 0
-
-    .line 74
-    iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoBack:Z
-
-    return p1
-.end method
-
-.method static synthetic access$1400(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showMorePanel()V
-
-    return-void
-.end method
-
-.method static synthetic access$1500(Lcom/termux/app/ux/UxBrowserPage;)Z
-    .locals 0
-
-    .line 74
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetShown:Z
-
-    return p0
-.end method
-
-.method static synthetic access$1600(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideTabSheet()V
-
-    return-void
-.end method
-
-.method static synthetic access$1700(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showTabSheet()V
-
-    return-void
-.end method
-
-.method static synthetic access$1800(Lcom/termux/app/ux/UxBrowserPage;)Landroid/view/View;
-    .locals 0
-
-    .line 74
-    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
-
-    return-object p0
-.end method
-
-.method static synthetic access$1900(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
-    .locals 0
-
-    .line 74
-    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
-
-    return-object p0
-.end method
-
-.method static synthetic access$1902(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
-
-    .line 74
-    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
-
-    return-object p1
-.end method
-
-.method static synthetic access$200(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
+.method static synthetic access$100(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
     .locals 0
 
     .line 74
@@ -385,7 +268,106 @@
     return-object p0
 .end method
 
-.method static synthetic access$2000(Lcom/termux/app/ux/UxBrowserPage;Z)V
+.method static synthetic access$1000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
+    .locals 0
+
+    .line 74
+    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1100(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeBrowserNow()V
+
+    return-void
+.end method
+
+.method static synthetic access$1200(Lcom/termux/app/ux/UxBrowserPage;)Z
+    .locals 0
+
+    .line 74
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoBack:Z
+
+    return p0
+.end method
+
+.method static synthetic access$1202(Lcom/termux/app/ux/UxBrowserPage;Z)Z
+    .locals 0
+
+    .line 74
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoBack:Z
+
+    return p1
+.end method
+
+.method static synthetic access$1300(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showMorePanel()V
+
+    return-void
+.end method
+
+.method static synthetic access$1400(Lcom/termux/app/ux/UxBrowserPage;)Z
+    .locals 0
+
+    .line 74
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetShown:Z
+
+    return p0
+.end method
+
+.method static synthetic access$1500(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideTabSheet()V
+
+    return-void
+.end method
+
+.method static synthetic access$1600(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showTabSheet()V
+
+    return-void
+.end method
+
+.method static synthetic access$1700(Lcom/termux/app/ux/UxBrowserPage;)Landroid/view/View;
+    .locals 0
+
+    .line 74
+    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1800(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
+    .locals 0
+
+    .line 74
+    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1802(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
+
+    .line 74
+    iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$1900(Lcom/termux/app/ux/UxBrowserPage;Z)V
     .locals 0
 
     .line 74
@@ -394,7 +376,16 @@
     return-void
 .end method
 
-.method static synthetic access$2100(Lcom/termux/app/ux/UxBrowserPage;I)V
+.method static synthetic access$200(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshAddressDisplay()V
+
+    return-void
+.end method
+
+.method static synthetic access$2000(Lcom/termux/app/ux/UxBrowserPage;I)V
     .locals 0
 
     .line 74
@@ -403,7 +394,7 @@
     return-void
 .end method
 
-.method static synthetic access$2200(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
+.method static synthetic access$2100(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
     .locals 0
 
     .line 74
@@ -412,7 +403,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$2300(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
+.method static synthetic access$2200(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
     .locals 0
 
     .line 74
@@ -421,7 +412,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$2400(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
+.method static synthetic access$2300(Lcom/termux/app/ux/UxBrowserPage;)Ljava/util/List;
     .locals 0
 
     .line 74
@@ -430,7 +421,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$2500(Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$2400(Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
     .line 74
@@ -441,7 +432,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$2600(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$2500(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -450,7 +441,7 @@
     return-void
 .end method
 
-.method static synthetic access$2700(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
+.method static synthetic access$2600(Lcom/termux/app/ux/UxBrowserPage;)Ljava/lang/String;
     .locals 0
 
     .line 74
@@ -459,7 +450,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$2702(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$2602(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
     .line 74
@@ -468,7 +459,7 @@
     return-object p1
 .end method
 
-.method static synthetic access$2800(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$2700(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -477,7 +468,7 @@
     return-void
 .end method
 
-.method static synthetic access$2900(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
+.method static synthetic access$2800(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
 
     .line 74
@@ -486,16 +477,7 @@
     return-void
 .end method
 
-.method static synthetic access$300(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshAddressDisplay()V
-
-    return-void
-.end method
-
-.method static synthetic access$3000(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$2900(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -504,7 +486,16 @@
     return-void
 .end method
 
-.method static synthetic access$3100(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$300(Lcom/termux/app/ux/UxBrowserPage;)Z
+    .locals 0
+
+    .line 74
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->addressHadFocusOnDown:Z
+
+    return p0
+.end method
+
+.method static synthetic access$3000(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -513,7 +504,16 @@
     return-void
 .end method
 
-.method static synthetic access$3200(Ljava/lang/String;)Z
+.method static synthetic access$302(Lcom/termux/app/ux/UxBrowserPage;Z)Z
+    .locals 0
+
+    .line 74
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->addressHadFocusOnDown:Z
+
+    return p1
+.end method
+
+.method static synthetic access$3100(Ljava/lang/String;)Z
     .locals 0
 
     .line 74
@@ -524,7 +524,7 @@
     return p0
 .end method
 
-.method static synthetic access$3300(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
+.method static synthetic access$3200(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
 
     .line 74
@@ -533,7 +533,7 @@
     return-void
 .end method
 
-.method static synthetic access$3400(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
+.method static synthetic access$3300(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoView;
     .locals 0
 
     .line 74
@@ -542,7 +542,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$3500(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+.method static synthetic access$3400(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
     .locals 0
 
     .line 74
@@ -551,7 +551,7 @@
     return-void
 .end method
 
-.method static synthetic access$3600(Lcom/termux/app/ux/UxBrowserPage;Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;)V
+.method static synthetic access$3500(Lcom/termux/app/ux/UxBrowserPage;Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;)V
     .locals 0
 
     .line 74
@@ -560,7 +560,7 @@
     return-void
 .end method
 
-.method static synthetic access$3700(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$3600(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -569,7 +569,7 @@
     return-void
 .end method
 
-.method static synthetic access$3800(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$3700(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -578,7 +578,7 @@
     return-void
 .end method
 
-.method static synthetic access$3900(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$3800(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -587,16 +587,7 @@
     return-void
 .end method
 
-.method static synthetic access$400(Lcom/termux/app/ux/UxBrowserPage;)Z
-    .locals 0
-
-    .line 74
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->addressHadFocusOnDown:Z
-
-    return p0
-.end method
-
-.method static synthetic access$4000(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$3900(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -605,97 +596,7 @@
     return-void
 .end method
 
-.method static synthetic access$402(Lcom/termux/app/ux/UxBrowserPage;Z)Z
-    .locals 0
-
-    .line 74
-    iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->addressHadFocusOnDown:Z
-
-    return p1
-.end method
-
-.method static synthetic access$4100(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->downloadCurrentLink()V
-
-    return-void
-.end method
-
-.method static synthetic access$4200(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->toggleUa()V
-
-    return-void
-.end method
-
-.method static synthetic access$4300(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->copyCurrentUrl()V
-
-    return-void
-.end method
-
-.method static synthetic access$4400(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showDevTools()V
-
-    return-void
-.end method
-
-.method static synthetic access$4500(Lcom/termux/app/ux/UxBrowserPage;I)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->runFind(I)V
-
-    return-void
-.end method
-
-.method static synthetic access$4600(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeFind()V
-
-    return-void
-.end method
-
-.method static synthetic access$4700(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
-    .locals 0
-
-    .line 74
-    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
-
-    return-object p0
-.end method
-
-.method static synthetic access$4800(Lcom/termux/app/ux/UxBrowserPage;)I
-    .locals 0
-
-    .line 74
-    iget p0, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
-
-    return p0
-.end method
-
-.method static synthetic access$4900(Lcom/termux/app/ux/UxBrowserPage;)Z
-    .locals 0
-
-    .line 74
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
-
-    return p0
-.end method
-
-.method static synthetic access$500(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$400(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -704,7 +605,88 @@
     return-void
 .end method
 
-.method static synthetic access$5000(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/TextView;
+.method static synthetic access$4000(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->downloadCurrentLink()V
+
+    return-void
+.end method
+
+.method static synthetic access$4100(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->toggleUa()V
+
+    return-void
+.end method
+
+.method static synthetic access$4200(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->copyCurrentUrl()V
+
+    return-void
+.end method
+
+.method static synthetic access$4300(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showDevTools()V
+
+    return-void
+.end method
+
+.method static synthetic access$4400(Lcom/termux/app/ux/UxBrowserPage;I)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->runFind(I)V
+
+    return-void
+.end method
+
+.method static synthetic access$4500(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeFind()V
+
+    return-void
+.end method
+
+.method static synthetic access$4600(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/EditText;
+    .locals 0
+
+    .line 74
+    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
+
+    return-object p0
+.end method
+
+.method static synthetic access$4700(Lcom/termux/app/ux/UxBrowserPage;)I
+    .locals 0
+
+    .line 74
+    iget p0, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
+
+    return p0
+.end method
+
+.method static synthetic access$4800(Lcom/termux/app/ux/UxBrowserPage;)Z
+    .locals 0
+
+    .line 74
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
+
+    return p0
+.end method
+
+.method static synthetic access$4900(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/TextView;
     .locals 0
 
     .line 74
@@ -713,88 +695,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$5100(Lcom/termux/app/ux/UxBrowserPage;)I
-    .locals 0
-
-    .line 74
-    iget p0, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
-
-    return p0
-.end method
-
-.method static synthetic access$5200(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->openBackgroundTab(Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$5300(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->copyToClipboard(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$5400(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->shareText(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$5500(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->downloadImage(Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic access$5600(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
-    .locals 0
-
-    .line 74
-    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
-
-    return-object p0
-.end method
-
-.method static synthetic access$5700(Lcom/termux/app/ux/UxBrowserPage;I)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->activateTab(I)V
-
-    return-void
-.end method
-
-.method static synthetic access$5800(Lcom/termux/app/ux/UxBrowserPage;I)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->closeTabFromSheet(I)V
-
-    return-void
-.end method
-
-.method static synthetic access$5900(Lcom/termux/app/ux/UxBrowserPage;)V
-    .locals 0
-
-    .line 74
-    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showHistory()V
-
-    return-void
-.end method
-
-.method static synthetic access$600(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
+.method static synthetic access$500(Lcom/termux/app/ux/UxBrowserPage;)Lorg/mozilla/geckoview/GeckoSession;
     .locals 0
 
     .line 74
@@ -803,7 +704,88 @@
     return-object p0
 .end method
 
-.method static synthetic access$6000(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$5000(Lcom/termux/app/ux/UxBrowserPage;)I
+    .locals 0
+
+    .line 74
+    iget p0, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
+
+    return p0
+.end method
+
+.method static synthetic access$5100(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->openBackgroundTab(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$5200(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->copyToClipboard(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$5300(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage;->shareText(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$5400(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->downloadImage(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$5500(Lcom/termux/app/ux/UxBrowserPage;)Landroid/widget/FrameLayout;
+    .locals 0
+
+    .line 74
+    iget-object p0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
+
+    return-object p0
+.end method
+
+.method static synthetic access$5600(Lcom/termux/app/ux/UxBrowserPage;I)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->activateTab(I)V
+
+    return-void
+.end method
+
+.method static synthetic access$5700(Lcom/termux/app/ux/UxBrowserPage;I)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->closeTabFromSheet(I)V
+
+    return-void
+.end method
+
+.method static synthetic access$5800(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showHistory()V
+
+    return-void
+.end method
+
+.method static synthetic access$5900(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -812,7 +794,16 @@
     return-void
 .end method
 
-.method static synthetic access$6100(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$600(Lcom/termux/app/ux/UxBrowserPage;)Z
+    .locals 0
+
+    .line 74
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoForward:Z
+
+    return p0
+.end method
+
+.method static synthetic access$6000(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -821,7 +812,16 @@
     return-void
 .end method
 
-.method static synthetic access$6200(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$602(Lcom/termux/app/ux/UxBrowserPage;Z)Z
+    .locals 0
+
+    .line 74
+    iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoForward:Z
+
+    return p1
+.end method
+
+.method static synthetic access$6100(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
@@ -830,11 +830,20 @@
     return-void
 .end method
 
-.method static synthetic access$6300(Lcom/termux/app/ux/UxBrowserPage;)V
+.method static synthetic access$6200(Lcom/termux/app/ux/UxBrowserPage;)V
     .locals 0
 
     .line 74
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->startFind()V
+
+    return-void
+.end method
+
+.method static synthetic access$6300(Lcom/termux/app/ux/UxBrowserPage;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeBrowser()V
 
     return-void
 .end method
@@ -917,7 +926,7 @@
     .locals 0
 
     .line 74
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoForward:Z
+    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->pageLoading:Z
 
     return p0
 .end method
@@ -931,25 +940,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$702(Lcom/termux/app/ux/UxBrowserPage;Z)Z
-    .locals 0
-
-    .line 74
-    iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoForward:Z
-
-    return p1
-.end method
-
-.method static synthetic access$800(Lcom/termux/app/ux/UxBrowserPage;)Z
-    .locals 0
-
-    .line 74
-    iget-boolean p0, p0, Lcom/termux/app/ux/UxBrowserPage;->pageLoading:Z
-
-    return p0
-.end method
-
-.method static synthetic access$900(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+.method static synthetic access$800(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
     .locals 0
 
     .line 74
@@ -958,10 +949,19 @@
     return-void
 .end method
 
+.method static synthetic access$900(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+    .locals 0
+
+    .line 74
+    invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->openInSystemBrowser(Ljava/lang/String;)V
+
+    return-void
+.end method
+
 .method private activateTab(I)V
     .locals 2
 
-    .line 2400
+    .line 2379
     if-ltz p1, :cond_3
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
@@ -978,11 +978,11 @@
 
     goto :goto_2
 
-    .line 2403
+    .line 2382
     :cond_0
     iput p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
-    .line 2404
+    .line 2383
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -993,7 +993,7 @@
 
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2405
+    .line 2384
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -1020,7 +1020,7 @@
     :goto_0
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 2406
+    .line 2385
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -1042,10 +1042,10 @@
     :cond_2
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 2407
+    .line 2386
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 2409
+    .line 2388
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
@@ -1053,7 +1053,7 @@
 
     invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoSession;->setActive(Z)V
 
-    .line 2410
+    .line 2389
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
@@ -1062,39 +1062,39 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2412
+    .line 2391
     goto :goto_1
 
-    .line 2411
+    .line 2390
     :catchall_0
     move-exception p1
 
-    .line 2413
+    .line 2392
     :goto_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->animateTabSwap()V
 
-    .line 2414
+    .line 2393
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 
-    .line 2415
+    .line 2394
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshAddressDisplay()V
 
-    .line 2416
+    .line 2395
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->updateNewTabVisibility()V
 
-    .line 2417
+    .line 2396
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshNavButtons()V
 
-    .line 2418
+    .line 2397
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabCounter()V
 
-    .line 2419
+    .line 2398
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->saveTabState()V
 
-    .line 2420
+    .line 2399
     return-void
 
-    .line 2401
+    .line 2380
     :cond_3
     :goto_2
     return-void
@@ -1103,16 +1103,16 @@
 .method private animateTabSwap()V
     .locals 3
 
-    .line 1120
+    .line 1099
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     if-nez v0, :cond_0
 
-    .line 1121
+    .line 1100
     return-void
 
-    .line 1123
+    .line 1102
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
@@ -1122,28 +1122,28 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 1124
+    .line 1103
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoView;->setAlpha(F)V
 
-    .line 1125
+    .line 1104
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 1126
+    .line 1105
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 1127
+    .line 1106
     const-wide/16 v1, 0xdc
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -1156,24 +1156,24 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 1128
+    .line 1107
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 1129
+    .line 1108
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1131
+    .line 1110
     goto :goto_0
 
-    .line 1130
+    .line 1109
     :catchall_0
     move-exception v0
 
-    .line 1132
+    .line 1111
     :goto_0
     return-void
 .end method
@@ -1181,7 +1181,7 @@
 .method private applyProxyPrefs()V
     .locals 6
 
-    .line 1454
+    .line 1433
     const-string v0, "127.0.0.1"
 
     :try_start_0
@@ -1189,10 +1189,10 @@
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1456
+    .line 1435
     const-string v2, "network.proxy.type"
 
-    .line 1457
+    .line 1436
     const/4 v3, 0x1
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1205,24 +1205,24 @@
 
     move-result-object v2
 
-    .line 1456
+    .line 1435
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1458
+    .line 1437
     const-string v2, "network.proxy.http"
 
-    .line 1459
+    .line 1438
     invoke-static {v2, v0, v4}, Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;->setStringPref(Ljava/lang/String;Ljava/lang/String;I)Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;
 
     move-result-object v2
 
-    .line 1458
+    .line 1437
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1460
+    .line 1439
     const-string v2, "network.proxy.http_port"
 
-    .line 1461
+    .line 1440
     const/16 v3, 0x46a0
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1233,24 +1233,24 @@
 
     move-result-object v2
 
-    .line 1460
+    .line 1439
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1462
+    .line 1441
     const-string v2, "network.proxy.ssl"
 
-    .line 1463
+    .line 1442
     invoke-static {v2, v0, v4}, Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;->setStringPref(Ljava/lang/String;Ljava/lang/String;I)Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;
 
     move-result-object v0
 
-    .line 1462
+    .line 1441
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1464
+    .line 1443
     const-string v0, "network.proxy.ssl_port"
 
-    .line 1465
+    .line 1444
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -1259,64 +1259,64 @@
 
     move-result-object v0
 
-    .line 1464
+    .line 1443
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1466
+    .line 1445
     const-string v0, "network.proxy.share_proxy_settings"
 
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    .line 1467
+    .line 1446
     invoke-static {v0, v2, v4}, Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;->setBoolPref(Ljava/lang/String;Ljava/lang/Boolean;I)Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;
 
     move-result-object v0
 
-    .line 1466
+    .line 1445
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1468
+    .line 1447
     const-string v0, "network.proxy.no_proxies_on"
 
     const-string v2, ""
 
-    .line 1469
+    .line 1448
     invoke-static {v0, v2, v4}, Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;->setStringPref(Ljava/lang/String;Ljava/lang/String;I)Lorg/mozilla/geckoview/GeckoPreferenceController$SetGeckoPreference;
 
     move-result-object v0
 
-    .line 1468
+    .line 1447
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1471
+    .line 1450
     invoke-static {v1}, Lorg/mozilla/geckoview/GeckoPreferenceController;->setGeckoPrefs(Ljava/util/List;)Lorg/mozilla/geckoview/GeckoResult;
 
     move-result-object v0
 
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$24;
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$23;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$24;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$23;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1472
+    .line 1451
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoResult;->accept(Lorg/mozilla/geckoview/GeckoResult$Consumer;)Lorg/mozilla/geckoview/GeckoResult;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1481
+    .line 1460
     goto :goto_0
 
-    .line 1479
+    .line 1458
     :catchall_0
     move-exception v0
 
-    .line 1480
+    .line 1459
     const-string v1, "UxProxyPrefs"
 
     const-string v2, "apply failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1482
+    .line 1461
     :goto_0
     return-void
 .end method
@@ -1324,16 +1324,16 @@
 .method private applyUaMode()V
     .locals 2
 
-    .line 3679
+    .line 3658
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-nez v0, :cond_0
 
-    .line 3680
+    .line 3659
     return-void
 
-    .line 3682
+    .line 3661
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
@@ -1341,41 +1341,41 @@
 
     move-result-object v0
 
-    .line 3683
+    .line 3662
     iget-boolean v1, p0, Lcom/termux/app/ux/UxBrowserPage;->desktopUa:Z
 
     if-eqz v1, :cond_1
 
-    .line 3684
+    .line 3663
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSessionSettings;->setUserAgentMode(I)V
 
-    .line 3685
+    .line 3664
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSessionSettings;->setViewportMode(I)V
 
     goto :goto_0
 
-    .line 3687
+    .line 3666
     :cond_1
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSessionSettings;->setUserAgentMode(I)V
 
-    .line 3688
+    .line 3667
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSessionSettings;->setViewportMode(I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3691
+    .line 3670
     :goto_0
     goto :goto_1
 
-    .line 3690
+    .line 3669
     :catchall_0
     move-exception v0
 
-    .line 3692
+    .line 3671
     :goto_1
     return-void
 .end method
@@ -1383,7 +1383,7 @@
 .method private barGlyphLp()Landroid/widget/LinearLayout$LayoutParams;
     .locals 4
 
-    .line 926
+    .line 905
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -1400,12 +1400,12 @@
 .method private barIcon(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/ImageView;
     .locals 3
 
-    .line 1840
+    .line 1819
     new-instance v0, Landroid/widget/ImageView;
 
     invoke-direct {v0, p1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 1842
+    .line 1821
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -1417,33 +1417,33 @@
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 1843
+    .line 1822
     invoke-virtual {v2}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1842
+    .line 1821
     invoke-virtual {p1, p2, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 
-    .line 1844
+    .line 1823
     if-eqz p1, :cond_0
 
-    .line 1845
+    .line 1824
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1848
+    .line 1827
     :cond_0
     goto :goto_0
 
-    .line 1847
+    .line 1826
     :catchall_0
     move-exception p1
 
-    .line 1850
+    .line 1829
     :goto_0
     :try_start_1
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
@@ -1452,42 +1452,42 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 1852
+    .line 1831
     goto :goto_1
 
-    .line 1851
+    .line 1830
     :catchall_1
     move-exception p1
 
-    .line 1853
+    .line 1832
     :goto_1
     sget-object p1, Landroid/widget/ImageView$ScaleType;->CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 1854
+    .line 1833
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->rippleCircle()Landroid/graphics/drawable/RippleDrawable;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1855
+    .line 1834
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setClickable(Z)V
 
-    .line 1856
+    .line 1835
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setFocusable(Z)V
 
-    .line 1857
+    .line 1836
     return-object v0
 .end method
 
 .method private barIconLp()Landroid/widget/LinearLayout$LayoutParams;
     .locals 3
 
-    .line 1870
+    .line 1849
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v1, 0x42200000    # 40.0f
@@ -1502,7 +1502,7 @@
 
     invoke-direct {v0, v2, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1871
+    .line 1850
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -1511,106 +1511,106 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1872
+    .line 1851
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v1
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1873
+    .line 1852
     return-object v0
 .end method
 
 .method private bindDelegates()V
     .locals 2
 
-    .line 1261
+    .line 1240
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-nez v0, :cond_0
 
-    .line 1262
+    .line 1241
     return-void
 
-    .line 1264
+    .line 1243
     :cond_0
+    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
+
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$19;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$19;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setProgressDelegate(Lorg/mozilla/geckoview/GeckoSession$ProgressDelegate;)V
+
+    .line 1274
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$20;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$20;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setProgressDelegate(Lorg/mozilla/geckoview/GeckoSession$ProgressDelegate;)V
+    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setNavigationDelegate(Lorg/mozilla/geckoview/GeckoSession$NavigationDelegate;)V
 
-    .line 1295
+    .line 1372
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$21;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$21;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setNavigationDelegate(Lorg/mozilla/geckoview/GeckoSession$NavigationDelegate;)V
+    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setContentDelegate(Lorg/mozilla/geckoview/GeckoSession$ContentDelegate;)V
 
-    .line 1393
+    .line 1417
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$22;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$22;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setContentDelegate(Lorg/mozilla/geckoview/GeckoSession$ContentDelegate;)V
-
-    .line 1438
-    iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$23;
-
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$23;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setAutofillDelegate(Lorg/mozilla/geckoview/Autofill$Delegate;)V
 
-    .line 1444
+    .line 1423
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindPromptDelegate()V
 
-    .line 1448
+    .line 1427
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-static {v0}, Lcom/termux/app/ux/UxWebDebug;->bindSession(Lorg/mozilla/geckoview/GeckoSession;)V
 
-    .line 1449
+    .line 1428
     return-void
 .end method
 
 .method private bindPromptDelegate()V
     .locals 2
 
-    .line 3145
+    .line 3124
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-nez v0, :cond_0
 
-    .line 3146
+    .line 3125
     return-void
 
-    .line 3148
+    .line 3127
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63;
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$62;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$63;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$62;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setPromptDelegate(Lorg/mozilla/geckoview/GeckoSession$PromptDelegate;)V
 
-    .line 3502
+    .line 3481
     return-void
 .end method
 
 .method private bmPrefs()Landroid/content/SharedPreferences;
     .locals 3
 
-    .line 3714
+    .line 3693
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "ux_browser_bookmarks"
@@ -1627,22 +1627,22 @@
 .method private bookmarkTile(Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
     .locals 6
 
-    .line 1022
+    .line 1001
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1023
+    .line 1002
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1024
+    .line 1003
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1025
+    .line 1004
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -1657,27 +1657,27 @@
 
     invoke-virtual {v0, v3, v4, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1026
+    .line 1005
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 1027
+    .line 1006
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 1028
-    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$18;
+    .line 1007
+    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$17;
 
-    invoke-direct {v2, p0, p2}, Lcom/termux/app/ux/UxBrowserPage$18;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+    invoke-direct {v2, p0, p2}, Lcom/termux/app/ux/UxBrowserPage$17;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1036
+    .line 1015
     new-instance v2, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1037
+    .line 1016
     if-eqz p1, :cond_1
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -1707,7 +1707,7 @@
     :goto_0
     const-string p1, "?"
 
-    .line 1038
+    .line 1017
     :goto_1
     invoke-virtual {p1}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
 
@@ -1715,22 +1715,22 @@
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1039
+    .line 1018
     const/high16 p1, 0x41880000    # 17.0f
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1040
+    .line 1019
     const/16 p1, 0x11
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1041
+    .line 1020
     iget v3, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1042
+    .line 1021
     const-string v3, "sans-serif-medium"
 
     invoke-static {v3, v4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -1739,17 +1739,17 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1043
+    .line 1022
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1044
+    .line 1023
     sget v4, Lcom/termux/app/ux/UxTokens;->SURFACE_2:I
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1045
+    .line 1024
     const/high16 v4, 0x41600000    # 14.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -1760,10 +1760,10 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1046
+    .line 1025
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1047
+    .line 1026
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x42580000    # 54.0f
@@ -1780,42 +1780,42 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1049
+    .line 1028
     new-instance v2, Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1050
+    .line 1029
     invoke-static {p2}, Lcom/termux/app/ux/UxBrowserPage;->hostOf(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
     invoke-virtual {v2, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1051
+    .line 1030
     const/high16 p2, 0x41200000    # 10.0f
 
     invoke-virtual {v2, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1052
+    .line 1031
     iget p2, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v2, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1053
+    .line 1032
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1054
+    .line 1033
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 1055
+    .line 1034
     sget-object p1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 1056
+    .line 1035
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p2, -0x1
@@ -1824,7 +1824,7 @@
 
     invoke-direct {p1, p2, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1058
+    .line 1037
     const/high16 p2, 0x40a00000    # 5.0f
 
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -1833,17 +1833,17 @@
 
     iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1059
+    .line 1038
     invoke-virtual {v0, v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1060
+    .line 1039
     return-object v0
 .end method
 
 .method private browserSettings()Landroid/content/SharedPreferences;
     .locals 3
 
-    .line 3076
+    .line 3055
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "ux_browser_settings"
@@ -1860,22 +1860,22 @@
 .method private buildBottomBar(Landroid/content/Context;)V
     .locals 5
 
-    .line 827
+    .line 806
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 828
+    .line 807
     iget v1, p0, Lcom/termux/app/ux/UxBrowserPage;->stroke:I
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 829
+    .line 808
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 830
+    .line 809
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -1892,45 +1892,45 @@
 
     invoke-direct {v2, v4, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 829
+    .line 808
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 832
+    .line 811
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
-    .line 833
+    .line 812
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 834
+    .line 813
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     const/16 v0, 0x10
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 835
+    .line 814
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     iget v0, p0, Lcom/termux/app/ux/UxBrowserPage;->barBg:I
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 836
+    .line 815
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 837
+    .line 816
     const/high16 v2, 0x42500000    # 52.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -1939,13 +1939,13 @@
 
     invoke-direct {v1, v4, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 836
+    .line 815
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 839
-    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$12;
+    .line 818
+    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$11;
 
-    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$12;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$11;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     const-string v0, "ux_ic_back"
 
@@ -1957,7 +1957,7 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->navBack:Landroid/widget/ImageView;
 
-    .line 846
+    .line 825
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->navBack:Landroid/widget/ImageView;
@@ -1968,10 +1968,10 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 848
-    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$13;
+    .line 827
+    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$12;
 
-    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$13;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$12;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     const-string v0, "ux_ic_forward"
 
@@ -1983,7 +1983,7 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->navForward:Landroid/widget/ImageView;
 
-    .line 855
+    .line 834
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->navForward:Landroid/widget/ImageView;
@@ -1994,12 +1994,12 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 857
+    .line 836
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$14;
+    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$13;
 
-    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPage$14;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPage$13;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     const-string v1, "ux_ic_home"
 
@@ -2009,15 +2009,15 @@
 
     move-result-object v0
 
-    .line 863
+    .line 842
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->barGlyphLp()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 857
+    .line 836
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 865
+    .line 844
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->tabCounter()Landroid/view/View;
@@ -2030,12 +2030,12 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 867
+    .line 846
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->bottomBar:Landroid/widget/LinearLayout;
 
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$15;
+    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$14;
 
-    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPage$15;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v0, p0}, Lcom/termux/app/ux/UxBrowserPage$14;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     const-string v1, "ux_ic_more"
 
@@ -2045,42 +2045,42 @@
 
     move-result-object v0
 
-    .line 871
+    .line 850
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->barGlyphLp()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 867
+    .line 846
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 872
+    .line 851
     return-void
 .end method
 
 .method private buildFindBar(Landroid/content/Context;)Landroid/widget/LinearLayout;
     .locals 11
 
-    .line 2033
+    .line 2012
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2034
+    .line 2013
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2035
+    .line 2014
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2036
+    .line 2015
     iget v2, p0, Lcom/termux/app/ux/UxBrowserPage;->barBg:I
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 2037
+    .line 2016
     const/high16 v2, 0x41200000    # 10.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2103,7 +2103,7 @@
 
     invoke-virtual {v0, v2, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 2038
+    .line 2017
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v2
@@ -2112,66 +2112,66 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setElevation(F)V
 
-    .line 2039
+    .line 2018
     const/16 v2, 0x8
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 2041
+    .line 2020
     new-instance v2, Landroid/widget/EditText;
 
     invoke-direct {v2, p1}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
-    .line 2042
+    .line 2021
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 2043
+    .line 2022
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     const-string v4, "\u5728\u9875\u9762\u4e2d\u67e5\u627e"
 
     invoke-virtual {v2, v4}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 2044
+    .line 2023
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     iget v4, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v2, v4}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    .line 2045
+    .line 2024
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     iget v4, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v2, v4}, Landroid/widget/EditText;->setTextColor(I)V
 
-    .line 2046
+    .line 2025
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     const/high16 v4, 0x41580000    # 13.5f
 
     invoke-virtual {v2, v4}, Landroid/widget/EditText;->setTextSize(F)V
 
-    .line 2047
+    .line 2026
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     const/4 v4, 0x3
 
     invoke-virtual {v2, v4}, Landroid/widget/EditText;->setImeOptions(I)V
 
-    .line 2048
+    .line 2027
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     invoke-virtual {v2, v3}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 2049
+    .line 2028
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->pillBg()Landroid/graphics/drawable/GradientDrawable;
@@ -2180,7 +2180,7 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2050
+    .line 2029
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     const/high16 v4, 0x41400000    # 12.0f
@@ -2205,7 +2205,7 @@
 
     invoke-virtual {v2, v5, v7, v4, v6}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    .line 2051
+    .line 2030
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
@@ -2218,35 +2218,35 @@
 
     invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2054
+    .line 2033
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
-    .line 2055
+    .line 2034
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     const/high16 v4, 0x41380000    # 11.5f
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2056
+    .line 2035
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     iget v4, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2057
+    .line 2036
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     const/16 v4, 0x11
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2058
+    .line 2037
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     const/high16 v5, 0x42280000    # 42.0f
@@ -2257,7 +2257,7 @@
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setMinWidth(I)V
 
-    .line 2059
+    .line 2038
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     const/high16 v5, 0x40800000    # 4.0f
@@ -2272,7 +2272,7 @@
 
     invoke-virtual {v2, v7, v1, v5, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 2060
+    .line 2039
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
@@ -2281,38 +2281,38 @@
 
     invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2063
+    .line 2042
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2064
+    .line 2043
     const-string v5, "\u2039"
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2065
+    .line 2044
     const/high16 v5, 0x41b00000    # 22.0f
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2066
+    .line 2045
     iget v6, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2067
+    .line 2046
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2068
+    .line 2047
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 2069
+    .line 2048
     const-string v6, "\u4e0a\u4e00\u4e2a"
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2070
+    .line 2049
     const/high16 v6, 0x41000000    # 8.0f
 
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2325,14 +2325,14 @@
 
     invoke-virtual {v2, v7, v1, v8, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 2071
-    new-instance v7, Lcom/termux/app/ux/UxBrowserPage$36;
+    .line 2050
+    new-instance v7, Lcom/termux/app/ux/UxBrowserPage$35;
 
-    invoke-direct {v7, p0}, Lcom/termux/app/ux/UxBrowserPage$36;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v7, p0}, Lcom/termux/app/ux/UxBrowserPage$35;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2076
+    .line 2055
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v8, 0x42100000    # 36.0f
@@ -2349,36 +2349,36 @@
 
     invoke-virtual {v0, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2078
+    .line 2057
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2079
+    .line 2058
     const-string v7, "\u203a"
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2080
+    .line 2059
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2081
+    .line 2060
     iget v5, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2082
+    .line 2061
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2083
+    .line 2062
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 2084
+    .line 2063
     const-string v5, "\u4e0b\u4e00\u4e2a"
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2085
+    .line 2064
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v5
@@ -2389,14 +2389,14 @@
 
     invoke-virtual {v2, v5, v1, v6, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 2086
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$37;
+    .line 2065
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$36;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$37;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$36;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2091
+    .line 2070
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v8}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2411,45 +2411,45 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2093
+    .line 2072
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2094
+    .line 2073
     const-string p1, "\u00d7"
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2095
+    .line 2074
     const/high16 p1, 0x41a00000    # 20.0f
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2096
+    .line 2075
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2097
+    .line 2076
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2098
+    .line 2077
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 2099
+    .line 2078
     const-string p1, "\u5173\u95ed\u67e5\u627e"
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2100
-    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$38;
+    .line 2079
+    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$37;
 
-    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$38;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$37;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2105
+    .line 2084
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x42080000    # 34.0f
@@ -2466,55 +2466,55 @@
 
     invoke-virtual {v0, v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2107
+    .line 2086
+    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
+
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$38;
+
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$38;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-virtual {p1, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    .line 2097
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     new-instance v1, Lcom/termux/app/ux/UxBrowserPage$39;
 
     invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$39;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    invoke-virtual {p1, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
-
-    .line 2118
-    iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
-
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$40;
-
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$40;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
     invoke-virtual {p1, v1}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
 
-    .line 2128
+    .line 2107
     return-object v0
 .end method
 
 .method private buildNewTabPage(Landroid/content/Context;)Landroid/view/View;
     .locals 14
 
-    .line 931
+    .line 910
     new-instance v0, Landroid/widget/ScrollView;
 
     invoke-direct {v0, p1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 932
+    .line 911
     iget v1, p0, Lcom/termux/app/ux/UxBrowserPage;->pageBg:I
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setBackgroundColor(I)V
 
-    .line 933
+    .line 912
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    .line 935
+    .line 914
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 936
+    .line 915
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 937
+    .line 916
     const/high16 v3, 0x41b00000    # 22.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2539,7 +2539,7 @@
 
     invoke-virtual {v2, v4, v5, v3, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 938
+    .line 917
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v4, -0x1
@@ -2550,20 +2550,20 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 941
+    .line 920
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 942
+    .line 921
     const-string v7, "\u6d4f\u89c8"
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 943
+    .line 922
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 944
+    .line 923
     const-string v7, "sans-serif-medium"
 
     const/4 v8, 0x0
@@ -2574,35 +2574,35 @@
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 945
+    .line 924
     iget v7, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 946
+    .line 925
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 948
+    .line 927
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 949
+    .line 928
     const-string v7, "\u641c\u7d22\u6216\u8f93\u5165\u7f51\u5740\uff0c\u6216\u4ece\u4e0b\u65b9\u4e66\u7b7e\u5f00\u59cb"
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 950
+    .line 929
     const/high16 v7, 0x41400000    # 12.0f
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 951
+    .line 930
     iget v9, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 952
+    .line 931
     const/high16 v9, 0x40800000    # 4.0f
 
     invoke-direct {p0, v9}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2611,30 +2611,30 @@
 
     invoke-virtual {v3, v8, v9, v8, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 953
+    .line 932
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 955
+    .line 934
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 956
+    .line 935
     const-string v9, "\u641c\u7d22\u6216\u8f93\u5165\u7f51\u5740"
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 957
+    .line 936
     const/high16 v9, 0x41580000    # 13.5f
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 958
+    .line 937
     iget v9, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 959
+    .line 938
     const/high16 v9, 0x41800000    # 16.0f
 
     invoke-direct {p0, v9}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2655,29 +2655,29 @@
 
     invoke-virtual {v3, v10, v11, v9, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 960
+    .line 939
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->pillBg()Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v9
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 961
+    .line 940
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 962
-    new-instance v9, Lcom/termux/app/ux/UxBrowserPage$17;
+    .line 941
+    new-instance v9, Lcom/termux/app/ux/UxBrowserPage$16;
 
-    invoke-direct {v9, p0}, Lcom/termux/app/ux/UxBrowserPage$17;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v9, p0}, Lcom/termux/app/ux/UxBrowserPage$16;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 969
+    .line 948
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v9, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 971
+    .line 950
     const/high16 v10, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2686,66 +2686,66 @@
 
     iput v10, v9, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 972
+    .line 951
     invoke-virtual {v2, v3, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 974
+    .line 953
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->loadBookmarks()[Ljava/lang/String;
 
     move-result-object v3
 
-    .line 975
+    .line 954
     array-length v9, v3
 
     if-lez v9, :cond_5
 
-    .line 976
+    .line 955
     new-instance v9, Landroid/widget/TextView;
 
     invoke-direct {v9, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 977
+    .line 956
     const-string v10, "\u4e66\u7b7e"
 
     invoke-virtual {v9, v10}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 978
+    .line 957
     invoke-virtual {v9, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 979
+    .line 958
     iget v7, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v9, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 980
+    .line 959
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v7, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 982
+    .line 961
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v6
 
     iput v6, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 983
+    .line 962
     invoke-virtual {v2, v9, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 985
+    .line 964
     new-instance v6, Landroid/widget/LinearLayout;
 
     invoke-direct {v6, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 986
+    .line 965
     invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 987
+    .line 966
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v7, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 989
+    .line 968
     const/high16 v9, 0x41200000    # 10.0f
 
     invoke-direct {p0, v9}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2754,13 +2754,13 @@
 
     iput v9, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 990
+    .line 969
     invoke-virtual {v2, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 992
+    .line 971
     nop
 
-    .line 993
+    .line 972
     array-length v2, v3
 
     const/16 v7, 0x8
@@ -2769,7 +2769,7 @@
 
     move-result v2
 
-    .line 994
+    .line 973
     const/4 v7, 0x0
 
     move v9, v8
@@ -2779,25 +2779,25 @@
 
     if-ge v9, v2, :cond_4
 
-    .line 995
+    .line 974
     rem-int/lit8 v11, v9, 0x4
 
     if-nez v11, :cond_1
 
-    .line 996
+    .line 975
     new-instance v7, Landroid/widget/LinearLayout;
 
     invoke-direct {v7, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 997
+    .line 976
     invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 998
+    .line 977
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v11, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1000
+    .line 979
     if-nez v9, :cond_0
 
     move v12, v8
@@ -2814,21 +2814,21 @@
     :goto_1
     iput v12, v11, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1001
+    .line 980
     invoke-virtual {v6, v7, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1003
+    .line 982
     :cond_1
     aget-object v11, v3, v9
 
-    .line 1004
+    .line 983
     const/16 v12, 0x9
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->indexOf(I)I
 
     move-result v12
 
-    .line 1005
+    .line 984
     if-ltz v12, :cond_2
 
     invoke-virtual {v11, v8, v12}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -2840,7 +2840,7 @@
     :cond_2
     move-object v13, v11
 
-    .line 1006
+    .line 985
     :goto_2
     if-ltz v12, :cond_3
 
@@ -2850,7 +2850,7 @@
 
     move-result-object v11
 
-    .line 1007
+    .line 986
     :cond_3
     invoke-direct {p0, v13, v11}, Lcom/termux/app/ux/UxBrowserPage;->bookmarkTile(Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
 
@@ -2862,27 +2862,27 @@
 
     invoke-virtual {v7, v11, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 994
+    .line 973
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_0
 
-    .line 1011
+    .line 990
     :cond_4
     const/4 v3, 0x4
 
     rem-int/2addr v2, v3
 
-    .line 1012
+    .line 991
     if-eqz v2, :cond_5
 
-    .line 1013
+    .line 992
     nop
 
     :goto_3
     if-ge v2, v3, :cond_5
 
-    .line 1014
+    .line 993
     new-instance v4, Landroid/view/View;
 
     invoke-direct {v4, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -2893,12 +2893,12 @@
 
     invoke-virtual {v7, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1013
+    .line 992
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_3
 
-    .line 1018
+    .line 997
     :cond_5
     return-object v0
 .end method
@@ -2906,47 +2906,47 @@
 .method private buildTabSheet(Landroid/content/Context;)Landroid/widget/FrameLayout;
     .locals 7
 
-    .line 2466
+    .line 2445
     new-instance v0, Landroid/widget/FrameLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2467
+    .line 2446
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    .line 2469
+    .line 2448
     new-instance v2, Landroid/view/View;
 
     invoke-direct {v2, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
-    .line 2470
+    .line 2449
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     const/high16 v3, 0x73000000
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 2471
+    .line 2450
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setClickable(Z)V
 
-    .line 2472
+    .line 2451
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
-    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$44;
+    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$43;
 
-    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$44;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$43;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2477
+    .line 2456
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
@@ -2957,29 +2957,29 @@
 
     invoke-virtual {v0, v2, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2480
+    .line 2459
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
-    .line 2481
+    .line 2460
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2482
+    .line 2461
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2483
+    .line 2462
     iget v4, p0, Lcom/termux/app/ux/UxBrowserPage;->barBg:I
 
     invoke-virtual {v2, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2484
+    .line 2463
     const/high16 v4, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -2988,7 +2988,7 @@
 
     int-to-float v4, v4
 
-    .line 2485
+    .line 2464
     new-array v1, v1, [F
 
     const/4 v6, 0x0
@@ -3025,12 +3025,12 @@
 
     invoke-virtual {v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
 
-    .line 2486
+    .line 2465
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2487
+    .line 2466
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -3043,31 +3043,31 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setElevation(F)V
 
-    .line 2489
+    .line 2468
     new-instance v1, Landroid/widget/ScrollView;
 
     invoke-direct {v1, p1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
 
-    .line 2490
+    .line 2469
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v1, v3}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 2491
+    .line 2470
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
 
-    .line 2492
+    .line 2471
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2493
+    .line 2472
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
@@ -3080,7 +3080,7 @@
 
     invoke-virtual {v1, v2, v4}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2495
+    .line 2474
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
@@ -3091,52 +3091,52 @@
 
     invoke-virtual {v1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2498
+    .line 2477
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2499
+    .line 2478
     const-string p1, "+"
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2500
+    .line 2479
     const/high16 p1, 0x41d00000    # 26.0f
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2501
+    .line 2480
     const/16 p1, 0x11
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2502
+    .line 2481
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2503
+    .line 2482
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 2504
+    .line 2483
     const-string p1, "\u65b0\u5efa\u6807\u7b7e"
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2505
-    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$45;
+    .line 2484
+    new-instance p1, Lcom/termux/app/ux/UxBrowserPage$44;
 
-    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$45;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {p1, p0}, Lcom/termux/app/ux/UxBrowserPage$44;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2511
+    .line 2490
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 2512
+    .line 2491
     const/high16 v3, 0x42580000    # 54.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -3145,44 +3145,44 @@
 
     invoke-direct {v2, v5, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2511
+    .line 2490
     invoke-virtual {p1, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2514
+    .line 2493
     new-instance p1, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {p1, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    .line 2516
+    .line 2495
     const/16 v1, 0x50
 
     iput v1, p1, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 2517
+    .line 2496
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1, p1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2518
+    .line 2497
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxPageAnim;->installClickFeedback(Landroid/view/View;)V
 
-    .line 2519
+    .line 2498
     return-object v0
 .end method
 
 .method private closeBrowser()V
     .locals 6
 
-    .line 737
+    .line 716
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
 
-    .line 738
+    .line 717
     const/4 v1, 0x0
 
     const/4 v2, 0x1
@@ -3196,7 +3196,7 @@
     :cond_0
     move v3, v1
 
-    .line 739
+    .line 718
     :goto_0
     nop
 
@@ -3211,7 +3211,7 @@
 
     if-nez v3, :cond_2
 
-    .line 740
+    .line 719
     iget-object v4, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v4, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3220,7 +3220,7 @@
 
     check-cast v4, Ljava/lang/String;
 
-    .line 741
+    .line 720
     if-eqz v4, :cond_1
 
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
@@ -3237,42 +3237,42 @@
 
     if-nez v4, :cond_1
 
-    .line 742
+    .line 721
     move v3, v2
 
-    .line 739
+    .line 718
     :cond_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1
 
-    .line 745
+    .line 724
     :cond_2
     if-eqz v3, :cond_3
 
-    .line 746
+    .line 725
     new-instance v1, Lcom/termux/app/ux/UxDialog$Opts;
 
     invoke-direct {v1}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
 
-    .line 747
+    .line 726
     const-string v3, "\u5173\u95ed"
 
     iput-object v3, v1, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
 
-    .line 748
+    .line 727
     const-string v3, "\u53d6\u6d88"
 
     iput-object v3, v1, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
 
-    .line 749
-    new-instance v3, Lcom/termux/app/ux/UxBrowserPage$11;
+    .line 728
+    new-instance v3, Lcom/termux/app/ux/UxBrowserPage$10;
 
-    invoke-direct {v3, p0}, Lcom/termux/app/ux/UxBrowserPage$11;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v3, p0}, Lcom/termux/app/ux/UxBrowserPage$10;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     iput-object v3, v1, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 754
+    .line 733
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -3285,7 +3285,7 @@
 
     move-result-object v4
 
-    .line 755
+    .line 734
     invoke-static {v2, v0}, Ljava/lang/Math;->max(II)I
 
     move-result v0
@@ -3304,38 +3304,38 @@
 
     move-result-object v0
 
-    .line 754
+    .line 733
     const-string v2, "\u5173\u95ed\u6d4f\u89c8\u5668"
 
     invoke-static {v3, v2, v0, v1}, Lcom/termux/app/ux/UxDialog;->message(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/termux/app/ux/UxDialog$Opts;)Landroid/app/Dialog;
 
-    .line 756
+    .line 735
     return-void
 
-    .line 758
+    .line 737
     :cond_3
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeBrowserNow()V
 
-    .line 759
+    .line 738
     return-void
 .end method
 
 .method private closeBrowserNow()V
     .locals 3
 
-    .line 763
+    .line 742
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 764
+    .line 743
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->dismissTabSheetNow()V
 
-    .line 765
+    .line 744
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeFind()V
 
-    .line 766
+    .line 745
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 767
+    .line 746
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_0
@@ -3348,32 +3348,32 @@
 
     if-nez v0, :cond_0
 
-    .line 768
+    .line 747
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideOverlay()V
 
-    .line 771
+    .line 750
     :cond_0
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     if-eqz v0, :cond_1
 
-    .line 772
+    .line 751
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoView;->releaseSession()Lorg/mozilla/geckoview/GeckoSession;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 775
+    .line 754
     :cond_1
     goto :goto_0
 
-    .line 774
+    .line 753
     :catchall_0
     move-exception v0
 
-    .line 776
+    .line 755
     :goto_0
     const/4 v0, 0x0
 
@@ -3388,7 +3388,7 @@
 
     if-ge v1, v2, :cond_2
 
-    .line 778
+    .line 757
     :try_start_1
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
@@ -3402,67 +3402,67 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 780
+    .line 759
     goto :goto_2
 
-    .line 779
+    .line 758
     :catchall_1
     move-exception v2
 
-    .line 776
+    .line 755
     :goto_2
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1
 
-    .line 782
+    .line 761
     :cond_2
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 783
+    .line 762
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 784
+    .line 763
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 785
+    .line 764
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 786
+    .line 765
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->sessionReady:Z
 
-    .line 787
+    .line 766
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
-    .line 788
+    .line 767
     const-string v1, ""
 
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 789
+    .line 768
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 790
+    .line 769
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->pageLoading:Z
 
-    .line 791
+    .line 770
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoBack:Z
 
-    .line 792
+    .line 771
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoForward:Z
 
-    .line 793
+    .line 772
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->setReloadIcon()V
 
-    .line 795
+    .line 774
     :try_start_2
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
@@ -3470,18 +3470,18 @@
 
     if-eqz v0, :cond_3
 
-    .line 796
+    .line 775
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     invoke-virtual {v0, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 798
+    .line 777
     :cond_3
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     if-eqz v0, :cond_4
 
-    .line 799
+    .line 778
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -3490,40 +3490,40 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 800
+    .line 779
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 801
+    .line 780
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setAlpha(F)V
 
-    .line 803
+    .line 782
     :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     if-eqz v0, :cond_5
 
-    .line 804
+    .line 783
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 807
+    .line 786
     :cond_5
     goto :goto_3
 
-    .line 806
+    .line 785
     :catchall_2
     move-exception v0
 
-    .line 810
+    .line 789
     :goto_3
     :try_start_3
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->browserSettings()Landroid/content/SharedPreferences;
@@ -3536,103 +3536,103 @@
 
     const-string v1, "last_tabs"
 
-    .line 811
+    .line 790
     invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
     const-string v1, "last_active_tab"
 
-    .line 812
+    .line 791
     invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
-    .line 813
+    .line 792
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 
-    .line 815
+    .line 794
     goto :goto_4
 
-    .line 814
+    .line 793
     :catchall_3
     move-exception v0
 
-    .line 816
+    .line 795
     :goto_4
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshNavButtons()V
 
-    .line 817
+    .line 796
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabCounter()V
 
-    .line 818
+    .line 797
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const/4 v1, 0x7
 
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->switchTo(I)V
 
-    .line 819
+    .line 798
     return-void
 .end method
 
 .method private closeFind()V
     .locals 4
 
-    .line 2161
+    .line 2140
     const-string v0, ""
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     if-nez v1, :cond_0
 
-    .line 2162
+    .line 2141
     return-void
 
-    .line 2164
+    .line 2143
     :cond_0
     iget-boolean v1, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
 
-    .line 2165
+    .line 2144
     const/4 v2, 0x0
 
     iput-boolean v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
 
-    .line 2166
+    .line 2145
     iget v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
 
     add-int/lit8 v2, v2, 0x1
 
     iput v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
 
-    .line 2167
+    .line 2146
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     const/16 v3, 0x8
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 2169
+    .line 2148
     :try_start_0
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     invoke-virtual {v2, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2170
+    .line 2149
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2171
+    .line 2150
     if-eqz v1, :cond_1
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v0, :cond_1
 
-    .line 2172
+    .line 2151
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoSession;->getFinder()Lorg/mozilla/geckoview/SessionFinder;
@@ -3643,26 +3643,26 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2175
+    .line 2154
     :cond_1
     goto :goto_0
 
-    .line 2174
+    .line 2153
     :catchall_0
     move-exception v0
 
-    .line 2176
+    .line 2155
     :goto_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 2177
+    .line 2156
     return-void
 .end method
 
 .method private closeTab(I)V
     .locals 4
 
-    .line 2423
+    .line 2402
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -3675,7 +3675,7 @@
 
     if-gt v0, v2, :cond_0
 
-    .line 2424
+    .line 2403
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v0, "\u81f3\u5c11\u4fdd\u7559\u4e00\u4e2a\u6807\u7b7e"
@@ -3686,22 +3686,22 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2425
+    .line 2404
     return-void
 
-    .line 2428
+    .line 2407
     :cond_0
     :try_start_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 2429
+    .line 2408
     iget v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
     if-ne p1, v0, :cond_1
 
     move v1, v2
 
-    .line 2430
+    .line 2409
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
@@ -3711,7 +3711,7 @@
 
     check-cast v0, Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2431
+    .line 2410
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->size()I
@@ -3720,12 +3720,12 @@
 
     if-ge p1, v3, :cond_2
 
-    .line 2432
+    .line 2411
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-interface {v3, p1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 2434
+    .line 2413
     :cond_2
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
@@ -3735,35 +3735,35 @@
 
     if-ge p1, v3, :cond_3
 
-    .line 2435
+    .line 2414
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v3, p1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 2438
+    .line 2417
     :cond_3
     :try_start_1
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoSession;->close()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 2440
+    .line 2419
     goto :goto_0
 
-    .line 2439
+    .line 2418
     :catchall_0
     move-exception v0
 
-    .line 2441
+    .line 2420
     :goto_0
     :try_start_2
     iget v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
     if-ge p1, v0, :cond_4
 
-    .line 2442
+    .line 2421
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
     sub-int/2addr p1, v2
@@ -3772,7 +3772,7 @@
 
     goto :goto_1
 
-    .line 2443
+    .line 2422
     :cond_4
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
@@ -3784,7 +3784,7 @@
 
     if-lt p1, v0, :cond_5
 
-    .line 2444
+    .line 2423
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -3795,12 +3795,12 @@
 
     iput p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
-    .line 2446
+    .line 2425
     :cond_5
     :goto_1
     if-eqz v1, :cond_8
 
-    .line 2447
+    .line 2426
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     iget v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
@@ -3813,7 +3813,7 @@
 
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2448
+    .line 2427
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
@@ -3847,7 +3847,7 @@
     :goto_2
     iput-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 2449
+    .line 2428
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
@@ -3873,45 +3873,45 @@
     :cond_7
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 2450
+    .line 2429
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoView;->setSession(Lorg/mozilla/geckoview/GeckoSession;)V
 
-    .line 2451
+    .line 2430
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->animateTabSwap()V
 
-    .line 2452
+    .line 2431
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 
-    .line 2453
+    .line 2432
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshAddressDisplay()V
 
-    .line 2454
+    .line 2433
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->updateNewTabVisibility()V
 
-    .line 2455
+    .line 2434
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshNavButtons()V
 
-    .line 2457
+    .line 2436
     :cond_8
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabCounter()V
 
-    .line 2458
+    .line 2437
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->saveTabState()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    .line 2460
+    .line 2439
     goto :goto_3
 
-    .line 2459
+    .line 2438
     :catchall_1
     move-exception p1
 
-    .line 2461
+    .line 2440
     :goto_3
     return-void
 .end method
@@ -3919,7 +3919,7 @@
 .method private closeTabFromSheet(I)V
     .locals 2
 
-    .line 2693
+    .line 2672
     if-ltz p1, :cond_2
 
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
@@ -3932,7 +3932,7 @@
 
     goto :goto_0
 
-    .line 2696
+    .line 2675
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
@@ -3944,26 +3944,26 @@
 
     if-gt v0, v1, :cond_1
 
-    .line 2697
+    .line 2676
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideTabSheet()V
 
-    .line 2698
+    .line 2677
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->resetToFreshTab()V
 
-    .line 2699
+    .line 2678
     return-void
 
-    .line 2701
+    .line 2680
     :cond_1
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->closeTab(I)V
 
-    .line 2702
+    .line 2681
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabSheet()V
 
-    .line 2703
+    .line 2682
     return-void
 
-    .line 2694
+    .line 2673
     :cond_2
     :goto_0
     return-void
@@ -3982,27 +3982,27 @@
         }
     .end annotation
 
-    .line 3118
+    .line 3097
     if-nez p0, :cond_0
 
-    .line 3119
+    .line 3098
     return-void
 
-    .line 3122
+    .line 3101
     :cond_0
     :try_start_0
     invoke-virtual {p0, p1}, Lorg/mozilla/geckoview/GeckoResult;->complete(Ljava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3124
+    .line 3103
     goto :goto_0
 
-    .line 3123
+    .line 3102
     :catchall_0
     move-exception p0
 
-    .line 3125
+    .line 3104
     :goto_0
     return-void
 .end method
@@ -4010,15 +4010,15 @@
 .method private consumePendingUrl()V
     .locals 3
 
-    .line 713
+    .line 692
     sget-object v0, Lcom/termux/app/ux/UxBrowserPage;->sPendingUrl:Ljava/lang/String;
 
-    .line 714
+    .line 693
     const/4 v1, 0x0
 
     sput-object v1, Lcom/termux/app/ux/UxBrowserPage;->sPendingUrl:Ljava/lang/String;
 
-    .line 715
+    .line 694
     if-eqz v0, :cond_2
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -4033,14 +4033,14 @@
 
     goto :goto_1
 
-    .line 719
+    .line 698
     :cond_0
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     if-eqz v1, :cond_1
 
-    .line 720
+    .line 699
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -4049,43 +4049,43 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 721
+    .line 700
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     const/16 v2, 0x8
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 722
+    .line 701
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setAlpha(F)V
 
-    .line 724
+    .line 703
     :cond_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 725
+    .line 704
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v1, v0}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 727
+    .line 706
     goto :goto_0
 
-    .line 726
+    .line 705
     :catchall_0
     move-exception v0
 
-    .line 728
+    .line 707
     :goto_0
     return-void
 
-    .line 716
+    .line 695
     :cond_2
     :goto_1
     return-void
@@ -4094,23 +4094,23 @@
 .method private copyCurrentUrl()V
     .locals 3
 
-    .line 3837
+    .line 3816
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "clipboard"
 
-    .line 3838
+    .line 3817
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/content/ClipboardManager;
 
-    .line 3839
+    .line 3818
     if-eqz v0, :cond_0
 
-    .line 3840
+    .line 3819
     const-string v1, "url"
 
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
@@ -4123,7 +4123,7 @@
 
     invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 3841
+    .line 3820
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u5df2\u590d\u5236\u7f51\u5740"
@@ -4138,15 +4138,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3844
+    .line 3823
     :cond_0
     goto :goto_0
 
-    .line 3843
+    .line 3822
     :catchall_0
     move-exception v0
 
-    .line 3845
+    .line 3824
     :goto_0
     return-void
 .end method
@@ -4154,7 +4154,7 @@
 .method private copyToClipboard(Ljava/lang/String;Ljava/lang/String;)V
     .locals 3
 
-    .line 2301
+    .line 2280
     const/4 v0, 0x0
 
     :try_start_0
@@ -4162,26 +4162,26 @@
 
     const-string v2, "clipboard"
 
-    .line 2302
+    .line 2281
     invoke-virtual {v1, v2}, Lcom/termux/app/ux/UxShellActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Landroid/content/ClipboardManager;
 
-    .line 2303
+    .line 2282
     if-eqz v1, :cond_0
 
     if-eqz p2, :cond_0
 
-    .line 2304
+    .line 2283
     invoke-static {p1, p2}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
 
     move-result-object p2
 
     invoke-virtual {v1, p2}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 2305
+    .line 2284
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4210,15 +4210,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2309
+    .line 2288
     :cond_0
     goto :goto_0
 
-    .line 2307
+    .line 2286
     :catchall_0
     move-exception p1
 
-    .line 2308
+    .line 2287
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string p2, "\u590d\u5236\u5931\u8d25"
@@ -4229,7 +4229,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2310
+    .line 2289
     :goto_0
     return-void
 .end method
@@ -4237,23 +4237,23 @@
 .method private static describeTaskState(Lcom/termux/app/ux/UxDownloader$Task;)Ljava/lang/String;
     .locals 3
 
-    .line 3811
+    .line 3790
     iget v0, p0, Lcom/termux/app/ux/UxDownloader$Task;->state:I
 
     packed-switch v0, :pswitch_data_0
 
-    .line 3821
+    .line 3800
     const-string p0, "\u6392\u961f\u4e2d"
 
     return-object p0
 
-    .line 3817
+    .line 3796
     :pswitch_0
     const-string p0, "\u5df2\u53d6\u6d88"
 
     return-object p0
 
-    .line 3815
+    .line 3794
     :pswitch_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4311,13 +4311,13 @@
 
     return-object p0
 
-    .line 3813
+    .line 3792
     :pswitch_2
     const-string p0, "\u5b8c\u6210"
 
     return-object p0
 
-    .line 3819
+    .line 3798
     :pswitch_3
     invoke-virtual {p0}, Lcom/termux/app/ux/UxDownloader$Task;->percent()I
 
@@ -4373,17 +4373,17 @@
 .method private dismissTabSheetNow()V
     .locals 2
 
-    .line 2569
+    .line 2548
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetShown:Z
 
-    .line 2570
+    .line 2549
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_0
 
-    .line 2571
+    .line 2550
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -4392,7 +4392,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2572
+    .line 2551
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
@@ -4401,14 +4401,14 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2573
+    .line 2552
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    .line 2575
+    .line 2554
     :cond_0
     return-void
 .end method
@@ -4416,12 +4416,12 @@
 .method private downloadCurrentLink()V
     .locals 4
 
-    .line 3794
+    .line 3773
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 3795
+    .line 3774
     const/4 v1, 0x0
 
     if-eqz v0, :cond_1
@@ -4444,13 +4444,13 @@
 
     goto :goto_0
 
-    .line 3799
+    .line 3778
     :cond_0
     invoke-static {v0}, Lcom/termux/app/ux/UxDownloader;->nameFromUrl(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 3800
+    .line 3779
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v3}, Lcom/termux/app/ux/UxShellActivity;->getApplicationContext()Landroid/content/Context;
@@ -4461,7 +4461,7 @@
 
     move-result-object v0
 
-    .line 3801
+    .line 3780
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4484,10 +4484,10 @@
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxBrowserPage;->showNotice(Ljava/lang/String;)V
 
-    .line 3802
+    .line 3781
     return-void
 
-    .line 3796
+    .line 3775
     :cond_1
     :goto_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -4500,14 +4500,14 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3797
+    .line 3776
     return-void
 .end method
 
 .method private downloadImage(Ljava/lang/String;)V
     .locals 3
 
-    .line 2325
+    .line 2304
     const/4 v0, 0x0
 
     if-eqz p1, :cond_1
@@ -4520,7 +4520,7 @@
 
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    .line 2326
+    .line 2305
     invoke-virtual {p1, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v1
@@ -4535,7 +4535,7 @@
 
     goto :goto_1
 
-    .line 2331
+    .line 2310
     :cond_0
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -4544,15 +4544,15 @@
 
     move-result-object v1
 
-    .line 2332
+    .line 2311
     invoke-static {p1}, Lcom/termux/app/ux/UxDownloader;->nameFromUrl(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 2331
+    .line 2310
     invoke-static {v1, p1, v2, v0}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
 
-    .line 2333
+    .line 2312
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u5f00\u59cb\u4e0b\u8f7d\u56fe\u7247"
@@ -4565,14 +4565,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2336
+    .line 2315
     goto :goto_0
 
-    .line 2334
+    .line 2313
     :catchall_0
     move-exception p1
 
-    .line 2335
+    .line 2314
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u4e0b\u8f7d\u56fe\u7247\u5931\u8d25"
@@ -4583,11 +4583,11 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2337
+    .line 2316
     :goto_0
     return-void
 
-    .line 2327
+    .line 2306
     :cond_1
     :goto_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -4600,14 +4600,14 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2328
+    .line 2307
     return-void
 .end method
 
 .method private dp(F)I
     .locals 1
 
-    .line 3883
+    .line 3862
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v0}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -4634,32 +4634,32 @@
 .method public static handlePickerResult(Landroid/content/Context;Landroid/content/Intent;)Z
     .locals 7
 
-    .line 3511
+    .line 3490
     const-class v0, Lcom/termux/app/ux/UxBrowserPage;
 
     monitor-enter v0
 
-    .line 3512
+    .line 3491
     :try_start_0
     sget-object v1, Lcom/termux/app/ux/UxBrowserPage;->sFilePromptResult:Lorg/mozilla/geckoview/GeckoResult;
 
-    .line 3513
+    .line 3492
     sget-object v2, Lcom/termux/app/ux/UxBrowserPage;->sFilePrompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;
 
-    .line 3514
+    .line 3493
     const/4 v3, 0x0
 
     sput-object v3, Lcom/termux/app/ux/UxBrowserPage;->sFilePromptResult:Lorg/mozilla/geckoview/GeckoResult;
 
-    .line 3515
+    .line 3494
     sput-object v3, Lcom/termux/app/ux/UxBrowserPage;->sFilePrompt:Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;
 
-    .line 3516
+    .line 3495
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 3517
+    .line 3496
     const/4 v0, 0x0
 
     if-eqz v1, :cond_a
@@ -4668,7 +4668,7 @@
 
     goto/16 :goto_6
 
-    .line 3521
+    .line 3500
     :cond_0
     const/4 v4, 0x1
 
@@ -4682,7 +4682,7 @@
 
     move-result-object v3
 
-    .line 3522
+    .line 3501
     :goto_0
     if-eqz p1, :cond_9
 
@@ -4690,18 +4690,18 @@
 
     goto/16 :goto_4
 
-    .line 3526
+    .line 3505
     :cond_2
     invoke-virtual {p1}, Landroid/content/Intent;->getClipData()Landroid/content/ClipData;
 
     move-result-object p0
 
-    .line 3527
+    .line 3506
     invoke-virtual {p1}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
     move-result-object p1
 
-    .line 3528
+    .line 3507
     if-eqz p0, :cond_6
 
     invoke-virtual {p0}, Landroid/content/ClipData;->getItemCount()I
@@ -4710,12 +4710,12 @@
 
     if-le v5, v4, :cond_6
 
-    .line 3529
+    .line 3508
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 3530
+    .line 3509
     move v5, v0
 
     :goto_1
@@ -4725,7 +4725,7 @@
 
     if-ge v5, v6, :cond_4
 
-    .line 3531
+    .line 3510
     invoke-virtual {p0, v5}, Landroid/content/ClipData;->getItemAt(I)Landroid/content/ClipData$Item;
 
     move-result-object v6
@@ -4734,19 +4734,19 @@
 
     move-result-object v6
 
-    .line 3532
+    .line 3511
     if-eqz v6, :cond_3
 
-    .line 3533
+    .line 3512
     invoke-virtual {p1, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 3530
+    .line 3509
     :cond_3
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_1
 
-    .line 3536
+    .line 3515
     :cond_4
     invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -4754,7 +4754,7 @@
 
     if-eqz p0, :cond_5
 
-    .line 3537
+    .line 3516
     invoke-virtual {v2}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
 
     move-result-object p0
@@ -4763,7 +4763,7 @@
 
     goto :goto_2
 
-    .line 3539
+    .line 3518
     :cond_5
     new-array p0, v0, [Landroid/net/Uri;
 
@@ -4779,14 +4779,14 @@
 
     invoke-static {v1, p0}, Lcom/termux/app/ux/UxBrowserPage;->completePrompt(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 3541
+    .line 3520
     :goto_2
     goto :goto_3
 
     :cond_6
     if-eqz p1, :cond_7
 
-    .line 3542
+    .line 3521
     invoke-virtual {v2, v3, p1}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->confirm(Landroid/content/Context;Landroid/net/Uri;)Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
 
     move-result-object p0
@@ -4795,7 +4795,7 @@
 
     goto :goto_3
 
-    .line 3543
+    .line 3522
     :cond_7
     if-eqz p0, :cond_8
 
@@ -4805,7 +4805,7 @@
 
     if-ne p1, v4, :cond_8
 
-    .line 3544
+    .line 3523
     invoke-virtual {p0, v0}, Landroid/content/ClipData;->getItemAt(I)Landroid/content/ClipData$Item;
 
     move-result-object p1
@@ -4816,7 +4816,7 @@
 
     if-eqz p1, :cond_8
 
-    .line 3545
+    .line 3524
     invoke-virtual {p0, v0}, Landroid/content/ClipData;->getItemAt(I)Landroid/content/ClipData$Item;
 
     move-result-object p0
@@ -4833,7 +4833,7 @@
 
     goto :goto_3
 
-    .line 3547
+    .line 3526
     :cond_8
     invoke-virtual {v2}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
 
@@ -4841,11 +4841,11 @@
 
     invoke-static {v1, p0}, Lcom/termux/app/ux/UxBrowserPage;->completePrompt(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 3551
+    .line 3530
     :goto_3
     goto :goto_5
 
-    .line 3523
+    .line 3502
     :cond_9
     :goto_4
     invoke-virtual {v2}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
@@ -4856,30 +4856,30 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 3524
+    .line 3503
     return v4
 
-    .line 3549
+    .line 3528
     :catchall_0
     move-exception p0
 
-    .line 3550
+    .line 3529
     invoke-virtual {v2}, Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$FilePrompt;->dismiss()Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;
 
     move-result-object p0
 
     invoke-static {v1, p0}, Lcom/termux/app/ux/UxBrowserPage;->completePrompt(Lorg/mozilla/geckoview/GeckoResult;Lorg/mozilla/geckoview/GeckoSession$PromptDelegate$PromptResponse;)V
 
-    .line 3552
+    .line 3531
     :goto_5
     return v4
 
-    .line 3518
+    .line 3497
     :cond_a
     :goto_6
     return v0
 
-    .line 3516
+    .line 3495
     :catchall_1
     move-exception p0
 
@@ -4894,24 +4894,24 @@
 .method private hideDevTools()V
     .locals 4
 
-    .line 3636
+    .line 3615
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
     if-nez v0, :cond_0
 
-    .line 3637
+    .line 3616
     return-void
 
-    .line 3639
+    .line 3618
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
-    .line 3640
+    .line 3619
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
-    .line 3642
+    .line 3621
     :try_start_0
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -4919,31 +4919,31 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 3643
+    .line 3622
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    .line 3644
+    .line 3623
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    .line 3645
+    .line 3624
     const v2, 0x3f75c28f    # 0.96f
 
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    .line 3646
+    .line 3625
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    .line 3647
+    .line 3626
     const-wide/16 v2, 0x96
 
     invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -4956,54 +4956,54 @@
 
     invoke-direct {v2, v3}, Landroid/view/animation/AccelerateInterpolator;-><init>(F)V
 
-    .line 3648
+    .line 3627
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$67;
+    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$66;
 
-    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$67;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$66;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
 
-    .line 3649
+    .line 3628
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    .line 3659
+    .line 3638
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3667
+    .line 3646
     goto :goto_0
 
-    .line 3660
+    .line 3639
     :catchall_0
     move-exception v1
 
-    .line 3662
+    .line 3641
     :try_start_1
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     if-eqz v1, :cond_1
 
-    .line 3663
+    .line 3642
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 3666
+    .line 3645
     :cond_1
     goto :goto_0
 
-    .line 3665
+    .line 3644
     :catchall_1
     move-exception v0
 
-    .line 3668
+    .line 3647
     :goto_0
     return-void
 .end method
@@ -5011,27 +5011,27 @@
 .method private hideKeyboard()V
     .locals 3
 
-    .line 1828
+    .line 1807
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "input_method"
 
-    .line 1829
+    .line 1808
     invoke-virtual {v0, v1}, Lcom/termux/app/ux/UxShellActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/view/inputmethod/InputMethodManager;
 
-    .line 1830
+    .line 1809
     if-eqz v0, :cond_0
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     if-eqz v1, :cond_0
 
-    .line 1831
+    .line 1810
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     invoke-virtual {v1}, Landroid/widget/EditText;->getWindowToken()Landroid/os/IBinder;
@@ -5044,15 +5044,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1834
+    .line 1813
     :cond_0
     goto :goto_0
 
-    .line 1833
+    .line 1812
     :catchall_0
     move-exception v0
 
-    .line 1835
+    .line 1814
     :goto_0
     return-void
 .end method
@@ -5060,13 +5060,13 @@
 .method private hideNotice()V
     .locals 2
 
-    .line 1819
+    .line 1798
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_0
 
-    .line 1820
+    .line 1799
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     const/16 v1, 0x8
@@ -5075,15 +5075,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1823
+    .line 1802
     :cond_0
     goto :goto_0
 
-    .line 1822
+    .line 1801
     :catchall_0
     move-exception v0
 
-    .line 1824
+    .line 1803
     :goto_0
     return-void
 .end method
@@ -5091,7 +5091,7 @@
 .method private hideTabSheet()V
     .locals 4
 
-    .line 2546
+    .line 2525
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_1
@@ -5102,13 +5102,13 @@
 
     goto :goto_0
 
-    .line 2549
+    .line 2528
     :cond_0
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetShown:Z
 
-    .line 2550
+    .line 2529
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -5117,7 +5117,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2551
+    .line 2530
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
@@ -5126,7 +5126,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2552
+    .line 2531
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -5147,19 +5147,19 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2553
+    .line 2532
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2554
+    .line 2533
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2555
+    .line 2534
     const/high16 v1, 0x41d00000    # 26.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -5172,7 +5172,7 @@
 
     move-result-object v0
 
-    .line 2556
+    .line 2535
     const-wide/16 v1, 0xa0
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -5185,27 +5185,27 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/AccelerateInterpolator;-><init>(F)V
 
-    .line 2557
+    .line 2536
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$46;
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$45;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$46;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$45;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 2558
+    .line 2537
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2564
+    .line 2543
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2565
+    .line 2544
     return-void
 
-    .line 2547
+    .line 2526
     :cond_1
     :goto_0
     return-void
@@ -5214,7 +5214,7 @@
 .method private historyPrefs()Landroid/content/SharedPreferences;
     .locals 3
 
-    .line 2998
+    .line 2977
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "ux_browser_history"
@@ -5231,10 +5231,10 @@
 .method private static hostOf(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    .line 1065
+    .line 1044
     nop
 
-    .line 1066
+    .line 1045
     :try_start_0
     const-string v0, "://"
 
@@ -5242,10 +5242,10 @@
 
     move-result v0
 
-    .line 1067
+    .line 1046
     if-ltz v0, :cond_0
 
-    .line 1068
+    .line 1047
     add-int/lit8 v0, v0, 0x3
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -5254,11 +5254,11 @@
 
     goto :goto_0
 
-    .line 1067
+    .line 1046
     :cond_0
     move-object v0, p0
 
-    .line 1070
+    .line 1049
     :goto_0
     const/16 v1, 0x2f
 
@@ -5266,17 +5266,17 @@
 
     move-result v1
 
-    .line 1071
+    .line 1050
     if-ltz v1, :cond_1
 
-    .line 1072
+    .line 1051
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1074
+    .line 1053
     :cond_1
     const-string v1, "www."
 
@@ -5286,7 +5286,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 1075
+    .line 1054
     const/4 v1, 0x4
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -5295,29 +5295,29 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1077
+    .line 1056
     :cond_2
     return-object v0
 
-    .line 1078
+    .line 1057
     :catchall_0
     move-exception v0
 
-    .line 1079
+    .line 1058
     return-object p0
 .end method
 
 .method private static humanSize(J)Ljava/lang/String;
     .locals 4
 
-    .line 3826
+    .line 3805
     const-wide/16 v0, 0x400
 
     cmp-long v2, p0, v0
 
     if-gez v2, :cond_0
 
-    .line 3827
+    .line 3806
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5338,7 +5338,7 @@
 
     return-object p0
 
-    .line 3829
+    .line 3808
     :cond_0
     const-wide/32 v2, 0x100000
 
@@ -5346,7 +5346,7 @@
 
     if-gez v2, :cond_1
 
-    .line 3830
+    .line 3809
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -5369,7 +5369,7 @@
 
     return-object p0
 
-    .line 3832
+    .line 3811
     :cond_1
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -5399,7 +5399,7 @@
 .method private initGecko(Landroid/content/Context;)V
     .locals 13
 
-    .line 1153
+    .line 1132
     const-string v0, ""
 
     const/4 v1, 0x1
@@ -5411,7 +5411,7 @@
 
     if-nez v2, :cond_0
 
-    .line 1158
+    .line 1137
     invoke-static {}, Lcom/termux/app/ux/UxLocalProxy;->get()Lcom/termux/app/ux/UxLocalProxy;
 
     move-result-object v2
@@ -5426,47 +5426,47 @@
 
     move-result v2
 
-    .line 1165
+    .line 1144
     new-instance v4, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     invoke-direct {v4}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;-><init>()V
 
-    .line 1166
+    .line 1145
     invoke-virtual {v4, v1}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->javaScriptEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1167
+    .line 1146
     invoke-virtual {v4, v3}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->remoteDebuggingEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1168
+    .line 1147
     invoke-virtual {v4, v3}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->loginAutofillEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1169
+    .line 1148
     invoke-virtual {v4, v3}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->creditCardSecurityCodeEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1170
+    .line 1149
     invoke-virtual {v4, v3}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->isolatedProcessEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1171
+    .line 1150
     invoke-virtual {v4, v3}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->appZygoteProcessEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1172
+    .line 1151
     invoke-virtual {v4, v3}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->extensionsProcessEnabled(Z)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1190
+    .line 1169
     const-string v5, "-setPref"
 
     const-string v6, "dom.forms.autocomplete.formautofill=false"
@@ -5487,19 +5487,19 @@
 
     move-result-object v5
 
-    .line 1191
+    .line 1170
     invoke-virtual {v4, v5}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->arguments([Ljava/lang/String;)Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;
 
     move-result-object v4
 
-    .line 1197
+    .line 1176
     invoke-virtual {v4}, Lorg/mozilla/geckoview/GeckoRuntimeSettings$Builder;->build()Lorg/mozilla/geckoview/RuntimeSettings;
 
     move-result-object v4
 
     check-cast v4, Lorg/mozilla/geckoview/GeckoRuntimeSettings;
 
-    .line 1198
+    .line 1177
     iget-object v5, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v5}, Lcom/termux/app/ux/UxShellActivity;->getApplicationContext()Landroid/content/Context;
@@ -5512,18 +5512,18 @@
 
     sput-object v4, Lcom/termux/app/ux/UxBrowserPage;->sRuntime:Lorg/mozilla/geckoview/GeckoRuntime;
 
-    .line 1199
+    .line 1178
     sget-object v4, Lcom/termux/app/ux/UxBrowserPage;->sRuntime:Lorg/mozilla/geckoview/GeckoRuntime;
 
     invoke-static {v4}, Lcom/termux/app/ux/UxWebDebug;->install(Lorg/mozilla/geckoview/GeckoRuntime;)V
 
-    .line 1203
+    .line 1182
     if-eqz v2, :cond_0
 
-    .line 1204
+    .line 1183
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->applyProxyPrefs()V
 
-    .line 1207
+    .line 1186
     :cond_0
     new-instance v2, Lorg/mozilla/geckoview/GeckoSession;
 
@@ -5531,62 +5531,62 @@
 
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 1208
+    .line 1187
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     sget-object v4, Lcom/termux/app/ux/UxBrowserPage;->sRuntime:Lorg/mozilla/geckoview/GeckoRuntime;
 
     invoke-virtual {v2, v4}, Lorg/mozilla/geckoview/GeckoSession;->open(Lorg/mozilla/geckoview/GeckoRuntime;)V
 
-    .line 1209
+    .line 1188
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v2, v1}, Lorg/mozilla/geckoview/GeckoSession;->setActive(Z)V
 
-    .line 1210
+    .line 1189
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 1211
+    .line 1190
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 1212
+    .line 1191
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 1213
+    .line 1192
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1214
+    .line 1193
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     const-string v4, "\u65b0\u6807\u7b7e"
 
     invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1215
+    .line 1194
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1216
+    .line 1195
     iput v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
-    .line 1217
+    .line 1196
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 1218
+    .line 1197
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 1221
+    .line 1200
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->uaPrefs()Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -5599,45 +5599,45 @@
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->desktopUa:Z
 
-    .line 1222
+    .line 1201
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->applyUaMode()V
 
-    .line 1224
+    .line 1203
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 
-    .line 1226
+    .line 1205
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v0, v2}, Lorg/mozilla/geckoview/GeckoView;->setSession(Lorg/mozilla/geckoview/GeckoSession;)V
 
-    .line 1227
+    .line 1206
     iput-boolean v1, p0, Lcom/termux/app/ux/UxBrowserPage;->sessionReady:Z
 
-    .line 1231
+    .line 1210
     invoke-static {}, Lcom/termux/app/ux/UxLocalProxy;->get()Lcom/termux/app/ux/UxLocalProxy;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Lcom/termux/app/ux/UxLocalProxy;->reload(Landroid/content/Context;)V
 
-    .line 1233
+    .line 1212
     iget-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->loadRequested:Z
 
     if-nez p1, :cond_1
 
-    .line 1234
+    .line 1213
     iput-boolean v1, p0, Lcom/termux/app/ux/UxBrowserPage;->loadRequested:Z
 
-    .line 1235
+    .line 1214
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->restoreLastTabs()Z
 
     move-result p1
 
     if-nez p1, :cond_1
 
-    .line 1236
+    .line 1215
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     const-string v0, "https://www.bing.com/"
@@ -5646,17 +5646,17 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1246
+    .line 1225
     :cond_1
     goto :goto_0
 
-    .line 1239
+    .line 1218
     :catchall_0
     move-exception v0
 
     move-object p1, v0
 
-    .line 1241
+    .line 1220
     :try_start_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -5690,10 +5690,10 @@
 
     move-result-object v0
 
-    .line 1242
+    .line 1221
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 1243
+    .line 1222
     const-string v0, "UxBrowser"
 
     const-string v1, "GeckoView init failed"
@@ -5702,14 +5702,14 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 1245
+    .line 1224
     goto :goto_0
 
-    .line 1244
+    .line 1223
     :catchall_1
     move-exception v0
 
-    .line 1247
+    .line 1226
     :goto_0
     return-void
 .end method
@@ -5717,15 +5717,15 @@
 .method private isBookmarked(Ljava/lang/String;)Z
     .locals 6
 
-    .line 3747
+    .line 3726
     const/4 v0, 0x0
 
     if-nez p1, :cond_0
 
-    .line 3748
+    .line 3727
     return v0
 
-    .line 3750
+    .line 3729
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->loadBookmarks()[Ljava/lang/String;
 
@@ -5740,14 +5740,14 @@
 
     aget-object v4, v1, v3
 
-    .line 3751
+    .line 3730
     const/16 v5, 0x9
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->indexOf(I)I
 
     move-result v5
 
-    .line 3752
+    .line 3731
     if-ltz v5, :cond_1
 
     add-int/lit8 v5, v5, 0x1
@@ -5756,7 +5756,7 @@
 
     move-result-object v4
 
-    .line 3753
+    .line 3732
     :cond_1
     invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -5764,18 +5764,18 @@
 
     if-eqz v4, :cond_2
 
-    .line 3754
+    .line 3733
     const/4 p1, 0x1
 
     return p1
 
-    .line 3750
+    .line 3729
     :cond_2
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 3757
+    .line 3736
     :cond_3
     return v0
 .end method
@@ -5783,17 +5783,17 @@
 .method private static isDownloadUrl(Ljava/lang/String;)Z
     .locals 32
 
-    .line 1716
+    .line 1695
     move-object/from16 v0, p0
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_0
 
-    .line 1717
+    .line 1696
     return v1
 
-    .line 1719
+    .line 1698
     :cond_0
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -5801,22 +5801,22 @@
 
     move-result-object v0
 
-    .line 1720
+    .line 1699
     const/16 v2, 0x3f
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->indexOf(I)I
 
     move-result v2
 
-    .line 1721
+    .line 1700
     if-lez v2, :cond_1
 
-    .line 1722
+    .line 1701
     invoke-virtual {v0, v1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1724
+    .line 1703
     :cond_1
     const-string v30, ".txt"
 
@@ -5882,7 +5882,7 @@
 
     move-result-object v2
 
-    .line 1730
+    .line 1709
     move v3, v1
 
     :goto_0
@@ -5892,25 +5892,25 @@
 
     aget-object v4, v2, v3
 
-    .line 1731
+    .line 1710
     invoke-virtual {v0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v4
 
     if-eqz v4, :cond_2
 
-    .line 1732
+    .line 1711
     const/4 v0, 0x1
 
     return v0
 
-    .line 1730
+    .line 1709
     :cond_2
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 1735
+    .line 1714
     :cond_3
     return v1
 .end method
@@ -5918,7 +5918,7 @@
 .method private loadBookmarks()[Ljava/lang/String;
     .locals 4
 
-    .line 3720
+    .line 3699
     const/4 v0, 0x0
 
     :try_start_0
@@ -5934,7 +5934,7 @@
 
     move-result-object v1
 
-    .line 3721
+    .line 3700
     if-eqz v1, :cond_1
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
@@ -5945,7 +5945,7 @@
 
     goto :goto_0
 
-    .line 3724
+    .line 3703
     :cond_0
     const-string v2, "\n"
 
@@ -5955,7 +5955,7 @@
 
     return-object v0
 
-    .line 3722
+    .line 3701
     :cond_1
     :goto_0
     new-array v0, v0, [Ljava/lang/String;
@@ -5964,11 +5964,11 @@
 
     return-object v0
 
-    .line 3725
+    .line 3704
     :catchall_0
     move-exception v1
 
-    .line 3726
+    .line 3705
     new-array v0, v0, [Ljava/lang/String;
 
     return-object v0
@@ -5977,7 +5977,7 @@
 .method private loadHistory()[Ljava/lang/String;
     .locals 7
 
-    .line 3047
+    .line 3026
     const/4 v0, 0x0
 
     :try_start_0
@@ -5993,7 +5993,7 @@
 
     move-result-object v1
 
-    .line 3048
+    .line 3027
     if-eqz v1, :cond_3
 
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -6008,13 +6008,13 @@
 
     goto :goto_1
 
-    .line 3051
+    .line 3030
     :cond_0
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 3052
+    .line 3031
     const-string v3, "\n"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -6030,7 +6030,7 @@
 
     aget-object v5, v1, v4
 
-    .line 3053
+    .line 3032
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
@@ -6041,16 +6041,16 @@
 
     if-nez v6, :cond_1
 
-    .line 3054
+    .line 3033
     invoke-virtual {v2, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 3052
+    .line 3031
     :cond_1
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
-    .line 3057
+    .line 3036
     :cond_2
     new-array v1, v0, [Ljava/lang/String;
 
@@ -6062,7 +6062,7 @@
 
     return-object v1
 
-    .line 3049
+    .line 3028
     :cond_3
     :goto_1
     new-array v0, v0, [Ljava/lang/String;
@@ -6071,11 +6071,11 @@
 
     return-object v0
 
-    .line 3058
+    .line 3037
     :catchall_0
     move-exception v1
 
-    .line 3059
+    .line 3038
     new-array v0, v0, [Ljava/lang/String;
 
     return-object v0
@@ -6084,22 +6084,22 @@
 .method private menuDivider(Landroid/widget/LinearLayout;)V
     .locals 4
 
-    .line 2013
+    .line 1992
     new-instance v0, Landroid/view/View;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2014
+    .line 1993
     sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 2015
+    .line 1994
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 2016
+    .line 1995
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -6116,7 +6116,7 @@
 
     invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2017
+    .line 1996
     const/high16 v2, 0x40a00000    # 5.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -6125,14 +6125,14 @@
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 2018
+    .line 1997
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 2019
+    .line 1998
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -6141,44 +6141,44 @@
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 2020
+    .line 1999
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 2021
+    .line 2000
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2022
+    .line 2001
     return-void
 .end method
 
 .method private menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
     .locals 4
 
-    .line 1987
+    .line 1966
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 1988
+    .line 1967
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1989
+    .line 1968
     const/high16 p3, 0x41600000    # 14.0f
 
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1990
+    .line 1969
     sget p3, Lcom/termux/app/ux/UxTokens;->INK:I
 
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1991
+    .line 1970
     const/high16 p3, 0x41900000    # 18.0f
 
     invoke-direct {p0, p3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -6201,26 +6201,26 @@
 
     invoke-virtual {v0, v1, v3, p3, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1992
+    .line 1971
     const/4 p3, 0x1
 
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 1993
+    .line 1972
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->selectableBg()Landroid/graphics/drawable/Drawable;
 
     move-result-object p3
 
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1994
-    new-instance p3, Lcom/termux/app/ux/UxBrowserPage$35;
+    .line 1973
+    new-instance p3, Lcom/termux/app/ux/UxBrowserPage$34;
 
-    invoke-direct {p3, p0, p2, p4}, Lcom/termux/app/ux/UxBrowserPage$35;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/widget/PopupWindow;Ljava/lang/Runnable;)V
+    invoke-direct {p3, p0, p2, p4}, Lcom/termux/app/ux/UxBrowserPage$34;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/widget/PopupWindow;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2008
+    .line 1987
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p3, -0x1
@@ -6231,38 +6231,38 @@
 
     invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2010
+    .line 1989
     return-void
 .end method
 
 .method private navIcon(Ljava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/ImageView;
     .locals 4
 
-    .line 875
+    .line 854
     new-instance v0, Landroid/widget/ImageView;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 876
+    .line 855
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->resDrawable(Ljava/lang/String;)I
 
     move-result p1
 
-    .line 877
+    .line 856
     if-eqz p1, :cond_0
 
-    .line 878
+    .line 857
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 880
+    .line 859
     :cond_0
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 881
+    .line 860
     const/high16 p1, 0x41400000    # 12.0f
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -6283,56 +6283,56 @@
 
     invoke-virtual {v0, v1, v2, v3, p1}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    .line 882
+    .line 861
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setClickable(Z)V
 
-    .line 883
+    .line 862
     invoke-virtual {v0, p2}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 884
+    .line 863
     invoke-virtual {v0, p3}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 885
+    .line 864
     return-object v0
 .end method
 
 .method private newTab(Ljava/lang/String;)V
     .locals 5
 
-    .line 2371
+    .line 2350
     :try_start_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 2372
+    .line 2351
     new-instance v0, Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-direct {v0}, Lorg/mozilla/geckoview/GeckoSession;-><init>()V
 
-    .line 2373
+    .line 2352
     sget-object v1, Lcom/termux/app/ux/UxBrowserPage;->sRuntime:Lorg/mozilla/geckoview/GeckoRuntime;
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->open(Lorg/mozilla/geckoview/GeckoRuntime;)V
 
-    .line 2374
+    .line 2353
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoSession;->setActive(Z)V
 
-    .line 2375
+    .line 2354
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2376
+    .line 2355
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     const-string v3, "\u65b0\u6807\u7b7e"
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2377
+    .line 2356
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -6352,7 +6352,7 @@
     :try_start_1
     invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2378
+    .line 2357
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->size()I
@@ -6363,10 +6363,10 @@
 
     iput v2, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
-    .line 2379
+    .line 2358
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2380
+    .line 2359
     if-eqz p1, :cond_1
 
     move-object v1, p1
@@ -6379,24 +6379,24 @@
     :goto_1
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 2381
+    .line 2360
     iput-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 2382
+    .line 2361
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 
-    .line 2383
+    .line 2362
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     invoke-virtual {v1, v0}, Lorg/mozilla/geckoview/GeckoView;->setSession(Lorg/mozilla/geckoview/GeckoSession;)V
 
-    .line 2384
+    .line 2363
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->animateTabSwap()V
 
-    .line 2385
+    .line 2364
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshAddressDisplay()V
 
-    .line 2386
+    .line 2365
     if-eqz p1, :cond_2
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -6405,35 +6405,35 @@
 
     if-nez v1, :cond_2
 
-    .line 2387
+    .line 2366
     invoke-virtual {v0, p1}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
 
     goto :goto_2
 
-    .line 2389
+    .line 2368
     :cond_2
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showNewTabPage()V
 
-    .line 2391
+    .line 2370
     :goto_2
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabCounter()V
 
-    .line 2392
+    .line 2371
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshNavButtons()V
 
-    .line 2393
+    .line 2372
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->saveTabState()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 2396
+    .line 2375
     goto :goto_3
 
-    .line 2394
+    .line 2373
     :catchall_0
     move-exception p1
 
-    .line 2395
+    .line 2374
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v0, "\u65b0\u5efa\u6807\u7b7e\u5931\u8d25"
@@ -6446,7 +6446,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2397
+    .line 2376
     :goto_3
     return-void
 .end method
@@ -6454,7 +6454,7 @@
 .method private normalize(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 1699
+    .line 1678
     const-string v0, "http://"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -6471,7 +6471,7 @@
 
     if-nez v1, :cond_3
 
-    .line 1700
+    .line 1679
     const-string v1, "file://"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -6490,7 +6490,7 @@
 
     goto :goto_1
 
-    .line 1703
+    .line 1682
     :cond_0
     const/16 v1, 0x2e
 
@@ -6515,11 +6515,11 @@
     :cond_1
     const/4 v1, 0x0
 
-    .line 1704
+    .line 1683
     :goto_0
     if-eqz v1, :cond_2
 
-    .line 1705
+    .line 1684
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -6538,7 +6538,7 @@
 
     return-object p1
 
-    .line 1708
+    .line 1687
     :cond_2
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -6551,11 +6551,11 @@
 
     return-object p1
 
-    .line 1709
+    .line 1688
     :catchall_0
     move-exception v1
 
-    .line 1710
+    .line 1689
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -6574,7 +6574,7 @@
 
     return-object p1
 
-    .line 1701
+    .line 1680
     :cond_3
     :goto_1
     return-object p1
@@ -6716,7 +6716,7 @@
 .method private openBackgroundTab(Ljava/lang/String;)V
     .locals 5
 
-    .line 2341
+    .line 2320
     if-eqz p1, :cond_1
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -6731,37 +6731,37 @@
 
     goto :goto_1
 
-    .line 2345
+    .line 2324
     :cond_0
     const/4 v0, 0x0
 
     :try_start_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 2346
+    .line 2325
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2347
+    .line 2326
     new-instance v2, Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-direct {v2}, Lorg/mozilla/geckoview/GeckoSession;-><init>()V
 
-    .line 2348
+    .line 2327
     sget-object v3, Lcom/termux/app/ux/UxBrowserPage;->sRuntime:Lorg/mozilla/geckoview/GeckoRuntime;
 
     invoke-virtual {v2, v3}, Lorg/mozilla/geckoview/GeckoSession;->open(Lorg/mozilla/geckoview/GeckoRuntime;)V
 
-    .line 2349
+    .line 2328
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Lorg/mozilla/geckoview/GeckoSession;->setActive(Z)V
 
-    .line 2350
+    .line 2329
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2351
+    .line 2330
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->hostOf(Ljava/lang/String;)Ljava/lang/String;
@@ -6770,30 +6770,30 @@
 
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2352
+    .line 2331
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v3, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2356
+    .line 2335
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2357
+    .line 2336
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 
-    .line 2358
+    .line 2337
     iput-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2359
+    .line 2338
     invoke-virtual {v2, p1}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
 
-    .line 2360
+    .line 2339
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabCounter()V
 
-    .line 2361
+    .line 2340
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->saveTabState()V
 
-    .line 2362
+    .line 2341
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u5df2\u5728\u540e\u53f0\u6253\u5f00\u6807\u7b7e"
@@ -6806,14 +6806,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2365
+    .line 2344
     goto :goto_0
 
-    .line 2363
+    .line 2342
     :catchall_0
     move-exception p1
 
-    .line 2364
+    .line 2343
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u540e\u53f0\u6253\u5f00\u5931\u8d25"
@@ -6824,11 +6824,11 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2366
+    .line 2345
     :goto_0
     return-void
 
-    .line 2342
+    .line 2321
     :cond_1
     :goto_1
     return-void
@@ -6837,7 +6837,7 @@
 .method private openInSystemBrowser(Ljava/lang/String;)V
     .locals 2
 
-    .line 1796
+    .line 1775
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -6849,26 +6849,26 @@
 
     invoke-direct {v0, v1, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 1797
+    .line 1776
     const/high16 p1, 0x10000000
 
     invoke-virtual {v0, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 1798
+    .line 1777
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1, v0}, Lcom/termux/app/ux/UxShellActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1801
+    .line 1780
     goto :goto_0
 
-    .line 1799
+    .line 1778
     :catchall_0
     move-exception p1
 
-    .line 1800
+    .line 1779
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v0, "\u6ca1\u6709\u53ef\u7528\u7684\u7cfb\u7edf\u6d4f\u89c8\u5668"
@@ -6881,7 +6881,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1802
+    .line 1781
     :goto_0
     return-void
 .end method
@@ -6889,22 +6889,22 @@
 .method private panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Runnable;)Landroid/view/View;
     .locals 6
 
-    .line 2951
+    .line 2930
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2952
+    .line 2931
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2953
+    .line 2932
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2954
+    .line 2933
     const/high16 v2, 0x40000000    # 2.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -6927,49 +6927,49 @@
 
     invoke-virtual {v0, v3, v5, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 2955
+    .line 2934
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 2956
+    .line 2935
     invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2957
+    .line 2936
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->selectableBg()Landroid/graphics/drawable/Drawable;
 
     move-result-object v2
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2958
-    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$62;
+    .line 2937
+    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$61;
 
-    invoke-direct {v2, p0, p1, p5}, Lcom/termux/app/ux/UxBrowserPage$62;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;Ljava/lang/Runnable;)V
+    invoke-direct {v2, p0, p1, p5}, Lcom/termux/app/ux/UxBrowserPage$61;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2971
+    .line 2950
     new-instance p1, Landroid/widget/ImageView;
 
     iget-object p5, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p1, p5}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 2972
+    .line 2951
     invoke-direct {p0, p2}, Lcom/termux/app/ux/UxBrowserPage;->resDrawable(Ljava/lang/String;)I
 
     move-result p2
 
-    .line 2973
+    .line 2952
     if-eqz p2, :cond_0
 
-    .line 2974
+    .line 2953
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 2976
+    .line 2955
     :cond_0
     invoke-virtual {p1, p4}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 2977
+    .line 2956
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 p4, 0x41b80000    # 23.0f
@@ -6986,35 +6986,35 @@
 
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2979
+    .line 2958
     new-instance p1, Landroid/widget/TextView;
 
     iget-object p2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p1, p2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2980
+    .line 2959
     invoke-virtual {p1, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2981
+    .line 2960
     const/high16 p2, 0x41300000    # 11.0f
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2982
+    .line 2961
     iget p2, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2983
+    .line 2962
     const/16 p2, 0x11
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2984
+    .line 2963
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 2985
+    .line 2964
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p3, -0x1
@@ -7023,7 +7023,7 @@
 
     invoke-direct {p2, p3, p4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2987
+    .line 2966
     const/high16 p3, 0x40c00000    # 6.0f
 
     invoke-direct {p0, p3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -7032,10 +7032,10 @@
 
     iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 2988
+    .line 2967
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2990
+    .line 2969
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p2, 0x0
@@ -7046,14 +7046,14 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2992
+    .line 2971
     return-object v0
 .end method
 
 .method private panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
     .locals 6
 
-    .line 2946
+    .line 2925
     iget v4, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     move-object v0, p0
@@ -7076,41 +7076,41 @@
 .method private panelRow()Landroid/widget/LinearLayout;
     .locals 2
 
-    .line 2931
+    .line 2910
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2932
+    .line 2911
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2933
+    .line 2912
     const/16 v1, 0x30
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2934
+    .line 2913
     return-object v0
 .end method
 
 .method private pillBg()Landroid/graphics/drawable/GradientDrawable;
     .locals 3
 
-    .line 1885
+    .line 1864
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1886
+    .line 1865
     iget v1, p0, Lcom/termux/app/ux/UxBrowserPage;->pageBg:I
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1887
+    .line 1866
     const/high16 v1, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -7121,7 +7121,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1888
+    .line 1867
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -7132,14 +7132,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1889
+    .line 1868
     return-object v0
 .end method
 
 .method private promptTitle(Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 3129
+    .line 3108
     if-eqz p1, :cond_0
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -7152,14 +7152,14 @@
 
     if-nez v0, :cond_0
 
-    .line 3130
+    .line 3109
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p1
 
     return-object p1
 
-    .line 3132
+    .line 3111
     :cond_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
@@ -7177,7 +7177,7 @@
 
     if-nez p1, :cond_1
 
-    .line 3133
+    .line 3112
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -7186,7 +7186,7 @@
 
     return-object p1
 
-    .line 3135
+    .line 3114
     :cond_1
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
 
@@ -7196,7 +7196,7 @@
 
     move-result-object p1
 
-    .line 3136
+    .line 3115
     if-eqz p1, :cond_2
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -7215,7 +7215,7 @@
 .method private rawUrl()Ljava/lang/String;
     .locals 1
 
-    .line 1740
+    .line 1719
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
     if-nez v0, :cond_0
@@ -7234,7 +7234,7 @@
 .method private recordHistory(Ljava/lang/String;Ljava/lang/String;)V
     .locals 8
 
-    .line 3002
+    .line 2981
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->incognito:Z
 
     if-nez v0, :cond_c
@@ -7255,7 +7255,7 @@
 
     if-nez v0, :cond_c
 
-    .line 3003
+    .line 2982
     const-string v0, "http"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -7266,7 +7266,7 @@
 
     goto/16 :goto_9
 
-    .line 3007
+    .line 2986
     :cond_0
     if-nez p2, :cond_1
 
@@ -7280,13 +7280,13 @@
 
     move-result-object p2
 
-    .line 3008
+    .line 2987
     :goto_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->loadHistory()[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 3010
+    .line 2989
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -7297,7 +7297,7 @@
 
     if-eqz v1, :cond_4
 
-    .line 3011
+    .line 2990
     array-length v1, v0
 
     move v4, v3
@@ -7307,19 +7307,19 @@
 
     aget-object v5, v0, v4
 
-    .line 3012
+    .line 2991
     if-nez v5, :cond_2
 
-    .line 3013
+    .line 2992
     goto :goto_2
 
-    .line 3015
+    .line 2994
     :cond_2
     invoke-virtual {v5, v2}, Ljava/lang/String;->indexOf(I)I
 
     move-result v6
 
-    .line 3016
+    .line 2995
     if-ltz v6, :cond_3
 
     add-int/lit8 v7, v6, 0x1
@@ -7334,7 +7334,7 @@
 
     if-eqz v7, :cond_3
 
-    .line 3017
+    .line 2996
     invoke-virtual {v5, v3, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object p2
@@ -7343,17 +7343,17 @@
 
     move-result-object p2
 
-    .line 3018
+    .line 2997
     goto :goto_3
 
-    .line 3011
+    .line 2990
     :cond_3
     :goto_2
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    .line 3022
+    .line 3001
     :cond_4
     :goto_3
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7387,7 +7387,7 @@
 
     move-result-object p2
 
-    .line 3023
+    .line 3002
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -7398,10 +7398,10 @@
 
     move-result-object v1
 
-    .line 3024
+    .line 3003
     nop
 
-    .line 3025
+    .line 3004
     array-length v4, v0
 
     move v5, v3
@@ -7411,7 +7411,7 @@
 
     aget-object v6, v0, v3
 
-    .line 3026
+    .line 3005
     if-eqz v6, :cond_a
 
     invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -7424,16 +7424,16 @@
 
     if-eqz v7, :cond_6
 
-    .line 3027
+    .line 3006
     goto :goto_6
 
-    .line 3029
+    .line 3008
     :cond_6
     invoke-virtual {v6, v2}, Ljava/lang/String;->indexOf(I)I
 
     move-result v7
 
-    .line 3030
+    .line 3009
     if-ltz v7, :cond_7
 
     add-int/lit8 v7, v7, 0x1
@@ -7447,7 +7447,7 @@
     :cond_7
     move-object v7, v6
 
-    .line 3031
+    .line 3010
     :goto_5
     invoke-virtual {v7, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -7455,19 +7455,19 @@
 
     if-eqz v7, :cond_8
 
-    .line 3032
+    .line 3011
     goto :goto_6
 
-    .line 3034
+    .line 3013
     :cond_8
     const/16 v7, 0xc7
 
     if-lt v5, v7, :cond_9
 
-    .line 3035
+    .line 3014
     goto :goto_7
 
-    .line 3037
+    .line 3016
     :cond_9
     invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7475,17 +7475,17 @@
 
     invoke-virtual {v6, p2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 3038
+    .line 3017
     add-int/lit8 v5, v5, 0x1
 
-    .line 3025
+    .line 3004
     :cond_a
     :goto_6
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_4
 
-    .line 3040
+    .line 3019
     :cond_b
     :goto_7
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->historyPrefs()Landroid/content/SharedPreferences;
@@ -7510,18 +7510,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3042
+    .line 3021
     goto :goto_8
 
-    .line 3041
+    .line 3020
     :catchall_0
     move-exception p1
 
-    .line 3043
+    .line 3022
     :goto_8
     return-void
 
-    .line 3004
+    .line 2983
     :cond_c
     :goto_9
     return-void
@@ -7530,7 +7530,7 @@
 .method private refreshAddressDisplay()V
     .locals 2
 
-    .line 1139
+    .line 1118
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     if-eqz v0, :cond_5
@@ -7545,13 +7545,13 @@
 
     goto :goto_2
 
-    .line 1142
+    .line 1121
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->rawUrl()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1143
+    .line 1122
     if-eqz v0, :cond_4
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -7570,7 +7570,7 @@
 
     goto :goto_1
 
-    .line 1147
+    .line 1126
     :cond_1
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
@@ -7597,17 +7597,17 @@
 
     move-result-object v0
 
-    .line 1148
+    .line 1127
     :cond_3
     :goto_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     invoke-virtual {v1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1149
+    .line 1128
     return-void
 
-    .line 1144
+    .line 1123
     :cond_4
     :goto_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
@@ -7616,10 +7616,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1145
+    .line 1124
     return-void
 
-    .line 1140
+    .line 1119
     :cond_5
     :goto_2
     return-void
@@ -7628,7 +7628,7 @@
 .method private refreshNavButtons()V
     .locals 4
 
-    .line 1648
+    .line 1627
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->back:Landroid/widget/ImageView;
 
@@ -7638,7 +7638,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 1649
+    .line 1628
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->back:Landroid/widget/ImageView;
 
     iget-boolean v3, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoBack:Z
@@ -7655,13 +7655,13 @@
     :goto_0
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setAlpha(F)V
 
-    .line 1651
+    .line 1630
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->forward:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_3
 
-    .line 1652
+    .line 1631
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->forward:Landroid/widget/ImageView;
 
     iget-boolean v3, p0, Lcom/termux/app/ux/UxBrowserPage;->canGoForward:Z
@@ -7678,15 +7678,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1655
+    .line 1634
     :cond_3
     goto :goto_2
 
-    .line 1654
+    .line 1633
     :catchall_0
     move-exception v0
 
-    .line 1656
+    .line 1635
     :goto_2
     return-void
 .end method
@@ -7694,12 +7694,12 @@
 .method private refreshTabCounter()V
     .locals 3
 
-    .line 920
+    .line 899
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     if-eqz v0, :cond_0
 
-    .line 921
+    .line 900
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     const/4 v1, 0x1
@@ -7718,7 +7718,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 923
+    .line 902
     :cond_0
     return-void
 .end method
@@ -7726,30 +7726,30 @@
 .method private refreshTabSheet()V
     .locals 16
 
-    .line 2579
+    .line 2558
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
 
     if-nez v1, :cond_0
 
-    .line 2580
+    .line 2559
     return-void
 
-    .line 2582
+    .line 2561
     :cond_0
     iget-object v1, v0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 2583
+    .line 2562
     iget-object v1, v0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v1
 
-    .line 2584
+    .line 2563
     const/4 v2, 0x0
 
     move v3, v2
@@ -7757,10 +7757,10 @@
     :goto_0
     if-ge v3, v1, :cond_e
 
-    .line 2585
+    .line 2564
     nop
 
-    .line 2586
+    .line 2565
     iget-object v5, v0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->size()I
@@ -7784,7 +7784,7 @@
     :cond_1
     move-object v5, v6
 
-    .line 2587
+    .line 2566
     :goto_1
     iget-object v7, v0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
@@ -7807,7 +7807,7 @@
     :cond_2
     move-object v7, v6
 
-    .line 2588
+    .line 2567
     :goto_2
     if-eqz v7, :cond_3
 
@@ -7821,11 +7821,11 @@
 
     if-eqz v8, :cond_4
 
-    .line 2589
+    .line 2568
     :cond_3
     const-string v7, "\u65b0\u6807\u7b7e"
 
-    .line 2591
+    .line 2570
     :cond_4
     iget v8, v0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
@@ -7840,7 +7840,7 @@
     :cond_5
     move v8, v2
 
-    .line 2593
+    .line 2572
     :goto_3
     new-instance v10, Landroid/widget/LinearLayout;
 
@@ -7848,15 +7848,15 @@
 
     invoke-direct {v10, v11}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2594
+    .line 2573
     invoke-virtual {v10, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2595
+    .line 2574
     const/16 v11, 0x10
 
     invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2596
+    .line 2575
     const/high16 v11, 0x41900000    # 18.0f
 
     invoke-direct {v0, v11}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -7871,27 +7871,27 @@
 
     invoke-virtual {v10, v11, v2, v12, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 2597
+    .line 2576
     invoke-virtual {v10, v9}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 2598
+    .line 2577
     invoke-direct {v0}, Lcom/termux/app/ux/UxBrowserPage;->selectableBg()Landroid/graphics/drawable/Drawable;
 
     move-result-object v11
 
     invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2599
+    .line 2578
     const/high16 v11, 0x41400000    # 12.0f
 
     if-eqz v8, :cond_6
 
-    .line 2601
+    .line 2580
     new-instance v12, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v12}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2602
+    .line 2581
     iget v13, v0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     const v14, 0xffffff
@@ -7904,7 +7904,7 @@
 
     invoke-virtual {v12, v13}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2603
+    .line 2582
     invoke-direct {v0, v11}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v13
@@ -7913,35 +7913,35 @@
 
     invoke-virtual {v12, v13}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2604
+    .line 2583
     invoke-virtual {v10, v12}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2606
+    .line 2585
     :cond_6
-    new-instance v12, Lcom/termux/app/ux/UxBrowserPage$47;
+    new-instance v12, Lcom/termux/app/ux/UxBrowserPage$46;
 
-    invoke-direct {v12, v0, v3}, Lcom/termux/app/ux/UxBrowserPage$47;-><init>(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-direct {v12, v0, v3}, Lcom/termux/app/ux/UxBrowserPage$46;-><init>(Lcom/termux/app/ux/UxBrowserPage;I)V
 
     invoke-virtual {v10, v12}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2613
+    .line 2592
     new-instance v12, Landroid/widget/FrameLayout;
 
     iget-object v13, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v12, v13}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2614
+    .line 2593
     new-instance v13, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v13}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2615
+    .line 2594
     iget v14, v0, Lcom/termux/app/ux/UxBrowserPage;->stroke:I
 
     invoke-virtual {v13, v14}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2616
+    .line 2595
     const/high16 v14, 0x41000000    # 8.0f
 
     invoke-direct {v0, v14}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -7952,17 +7952,17 @@
 
     invoke-virtual {v13, v14}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2617
+    .line 2596
     invoke-virtual {v12, v13}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2619
+    .line 2598
     new-instance v13, Landroid/widget/TextView;
 
     iget-object v14, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v13, v14}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2620
+    .line 2599
     if-eqz v5, :cond_8
 
     const-string v14, "http://"
@@ -7989,7 +7989,7 @@
     :cond_8
     move v14, v2
 
-    .line 2621
+    .line 2600
     :goto_4
     if-nez v5, :cond_9
 
@@ -8003,7 +8003,7 @@
 
     move-result-object v6
 
-    .line 2622
+    .line 2601
     if-eqz v14, :cond_a
 
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
@@ -8012,7 +8012,7 @@
 
     if-nez v15, :cond_a
 
-    .line 2623
+    .line 2602
     invoke-virtual {v6, v2, v9}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v6
@@ -8028,24 +8028,24 @@
     :cond_a
     const-string v6, "\u65b0"
 
-    .line 2622
+    .line 2601
     :goto_6
     invoke-virtual {v13, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2624
+    .line 2603
     invoke-virtual {v13, v11}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2625
+    .line 2604
     const/16 v6, 0x11
 
     invoke-virtual {v13, v6}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2626
+    .line 2605
     iget v11, v0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v13, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2627
+    .line 2606
     const-string v11, "sans-serif-medium"
 
     invoke-static {v11, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -8054,7 +8054,7 @@
 
     invoke-virtual {v13, v15}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 2628
+    .line 2607
     new-instance v15, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v4, -0x1
@@ -8063,53 +8063,53 @@
 
     invoke-virtual {v12, v13, v15}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2631
+    .line 2610
     new-instance v15, Landroid/widget/ImageView;
 
     iget-object v6, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v15, v6}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 2632
+    .line 2611
     sget-object v6, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v15, v6}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 2633
+    .line 2612
     const/high16 v6, 0x40a00000    # 5.0f
 
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v6
 
-    .line 2634
+    .line 2613
     invoke-virtual {v15, v6, v6, v6, v6}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    .line 2635
+    .line 2614
     const/4 v6, 0x4
 
     invoke-virtual {v15, v6}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 2636
+    .line 2615
     new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v6, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v12, v15, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2638
+    .line 2617
     if-eqz v14, :cond_b
 
-    .line 2639
+    .line 2618
     iget-object v6, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    new-instance v14, Lcom/termux/app/ux/UxBrowserPage$48;
+    new-instance v14, Lcom/termux/app/ux/UxBrowserPage$47;
 
-    invoke-direct {v14, v0, v15, v13}, Lcom/termux/app/ux/UxBrowserPage$48;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/widget/ImageView;Landroid/widget/TextView;)V
+    invoke-direct {v14, v0, v15, v13}, Lcom/termux/app/ux/UxBrowserPage$47;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/widget/ImageView;Landroid/widget/TextView;)V
 
     invoke-static {v6, v5, v14}, Lcom/termux/app/ux/UxSiteIcon;->load(Landroid/content/Context;Ljava/lang/String;Lcom/termux/app/ux/UxSiteIcon$Callback;)V
 
-    .line 2650
+    .line 2629
     :cond_b
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -8125,7 +8125,7 @@
 
     invoke-direct {v5, v13, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2651
+    .line 2630
     const/high16 v6, 0x41600000    # 14.0f
 
     invoke-direct {v0, v6}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -8134,33 +8134,33 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 2652
+    .line 2631
     invoke-virtual {v10, v12, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2654
+    .line 2633
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v6, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2655
+    .line 2634
     invoke-virtual {v5, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2656
+    .line 2635
     invoke-virtual {v5, v9}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 2657
+    .line 2636
     sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 2658
+    .line 2637
     const/high16 v6, 0x41700000    # 15.0f
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2659
+    .line 2638
     if-eqz v8, :cond_c
 
     iget v6, v0, Lcom/termux/app/ux/UxBrowserPage;->accent:I
@@ -8173,10 +8173,10 @@
     :goto_7
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2660
+    .line 2639
     if-eqz v8, :cond_d
 
-    .line 2661
+    .line 2640
     invoke-static {v11, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v6
@@ -8186,11 +8186,11 @@
     :cond_d
     sget-object v6, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
-    .line 2660
+    .line 2639
     :goto_8
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 2662
+    .line 2641
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -8201,49 +8201,49 @@
 
     invoke-virtual {v10, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2665
+    .line 2644
     new-instance v5, Landroid/widget/TextView;
 
     iget-object v6, v0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v5, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2666
+    .line 2645
     const-string v6, "\u00d7"
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2667
+    .line 2646
     const/high16 v6, 0x41b00000    # 22.0f
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2668
+    .line 2647
     const/16 v6, 0x11
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2669
+    .line 2648
     iget v6, v0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2670
+    .line 2649
     invoke-virtual {v5, v9}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 2671
+    .line 2650
     const-string v6, "\u5173\u95ed\u6807\u7b7e"
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2672
-    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$49;
+    .line 2651
+    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$48;
 
-    invoke-direct {v6, v0, v3}, Lcom/termux/app/ux/UxBrowserPage$49;-><init>(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-direct {v6, v0, v3}, Lcom/termux/app/ux/UxBrowserPage$48;-><init>(Lcom/termux/app/ux/UxBrowserPage;I)V
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2677
+    .line 2656
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x42300000    # 44.0f
@@ -8262,12 +8262,12 @@
 
     invoke-virtual {v10, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2679
+    .line 2658
     iget-object v5, v0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
 
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 2680
+    .line 2659
     const/high16 v7, 0x42600000    # 56.0f
 
     invoke-direct {v0, v7}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -8276,28 +8276,28 @@
 
     invoke-direct {v6, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2679
+    .line 2658
     invoke-virtual {v5, v10, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2584
+    .line 2563
     add-int/lit8 v3, v3, 0x1
 
     goto/16 :goto_0
 
-    .line 2683
+    .line 2662
     :cond_e
     iget-object v2, v0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
 
     if-eqz v2, :cond_f
 
-    .line 2684
+    .line 2663
     iget-object v2, v0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v2}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v2
 
-    .line 2685
+    .line 2664
     const/high16 v7, 0x42600000    # 56.0f
 
     invoke-direct {v0, v7}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -8326,18 +8326,18 @@
 
     iput v1, v2, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 2686
+    .line 2665
     iget-object v1, v0, Lcom/termux/app/ux/UxBrowserPage;->tabScroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v1, v2}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2688
+    .line 2667
     :cond_f
     iget-object v1, v0, Lcom/termux/app/ux/UxBrowserPage;->tabRows:Landroid/widget/LinearLayout;
 
     invoke-static {v1}, Lcom/termux/app/ux/UxPageAnim;->installClickFeedback(Landroid/view/View;)V
 
-    .line 2689
+    .line 2668
     return-void
 .end method
 
@@ -8366,7 +8366,7 @@
 .method private resDrawable(Ljava/lang/String;)I
     .locals 3
 
-    .line 1862
+    .line 1841
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -8378,12 +8378,12 @@
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 1863
+    .line 1842
     invoke-virtual {v2}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1862
+    .line 1841
     invoke-virtual {v0, p1, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
@@ -8392,11 +8392,11 @@
 
     return p1
 
-    .line 1864
+    .line 1843
     :catchall_0
     move-exception p1
 
-    .line 1865
+    .line 1844
     const/4 p1, 0x0
 
     return p1
@@ -8405,12 +8405,12 @@
 .method private resetToFreshTab()V
     .locals 5
 
-    .line 2707
+    .line 2686
     const-string v0, ""
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 2709
+    .line 2688
     const/4 v1, 0x0
 
     move v2, v1
@@ -8427,7 +8427,7 @@
 
     if-ge v2, v3, :cond_0
 
-    .line 2711
+    .line 2690
     :try_start_1
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
@@ -8441,127 +8441,127 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 2713
+    .line 2692
     goto :goto_1
 
-    .line 2712
+    .line 2691
     :catchall_0
     move-exception v3
 
-    .line 2709
+    .line 2688
     :goto_1
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 2716
+    .line 2695
     :cond_0
     goto :goto_2
 
-    .line 2715
+    .line 2694
     :catchall_1
     move-exception v2
 
-    .line 2717
+    .line 2696
     :goto_2
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 2718
+    .line 2697
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 2719
+    .line 2698
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 2721
+    .line 2700
     :try_start_2
     new-instance v2, Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-direct {v2}, Lorg/mozilla/geckoview/GeckoSession;-><init>()V
 
-    .line 2722
+    .line 2701
     sget-object v3, Lcom/termux/app/ux/UxBrowserPage;->sRuntime:Lorg/mozilla/geckoview/GeckoRuntime;
 
     invoke-virtual {v2, v3}, Lorg/mozilla/geckoview/GeckoSession;->open(Lorg/mozilla/geckoview/GeckoRuntime;)V
 
-    .line 2723
+    .line 2702
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Lorg/mozilla/geckoview/GeckoSession;->setActive(Z)V
 
-    .line 2724
+    .line 2703
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2725
+    .line 2704
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabTitles:Ljava/util/List;
 
     const-string v4, "\u65b0\u6807\u7b7e"
 
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2726
+    .line 2705
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabUrls:Ljava/util/List;
 
     invoke-interface {v3, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2727
+    .line 2706
     iput v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activeTab:I
 
-    .line 2728
+    .line 2707
     iput-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2729
+    .line 2708
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 2730
+    .line 2709
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 2731
+    .line 2710
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bindDelegates()V
 
-    .line 2732
+    .line 2711
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     invoke-virtual {v0, v2}, Lorg/mozilla/geckoview/GeckoView;->setSession(Lorg/mozilla/geckoview/GeckoSession;)V
 
-    .line 2733
+    .line 2712
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->animateTabSwap()V
 
-    .line 2734
+    .line 2713
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->showNewTabPage()V
 
-    .line 2735
+    .line 2714
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshAddressDisplay()V
 
-    .line 2736
+    .line 2715
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->updateNewTabVisibility()V
 
-    .line 2737
+    .line 2716
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshNavButtons()V
 
-    .line 2738
+    .line 2717
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabCounter()V
 
-    .line 2739
+    .line 2718
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->saveTabState()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 2741
+    .line 2720
     goto :goto_3
 
-    .line 2740
+    .line 2719
     :catchall_2
     move-exception v0
 
-    .line 2742
+    .line 2721
     :goto_3
     return-void
 .end method
@@ -8569,7 +8569,7 @@
 .method private resolveTheme()V
     .locals 2
 
-    .line 3852
+    .line 3831
     const-string v0, "uxBg"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->BG:I
@@ -8580,7 +8580,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->pageBg:I
 
-    .line 3853
+    .line 3832
     const-string v0, "uxSurface"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->SURFACE:I
@@ -8591,7 +8591,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->barBg:I
 
-    .line 3854
+    .line 3833
     const-string v0, "uxDivider"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->BORDER:I
@@ -8602,7 +8602,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->stroke:I
 
-    .line 3855
+    .line 3834
     const-string v0, "uxText"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
@@ -8613,7 +8613,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
-    .line 3856
+    .line 3835
     const-string v0, "uxTextSecondary"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->MUTED:I
@@ -8624,7 +8624,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
-    .line 3857
+    .line 3836
     const-string v0, "colorPrimary"
 
     sget v1, Lcom/termux/app/ux/UxTokens;->INK:I
@@ -8635,7 +8635,7 @@
 
     iput v0, p0, Lcom/termux/app/ux/UxBrowserPage;->accent:I
 
-    .line 3858
+    .line 3837
     return-void
 .end method
 
@@ -9200,7 +9200,7 @@
 .method private rippleCircle()Landroid/graphics/drawable/RippleDrawable;
     .locals 4
 
-    .line 1877
+    .line 1856
     iget v0, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     const/16 v1, 0x1a
@@ -9209,22 +9209,22 @@
 
     move-result v0
 
-    .line 1878
+    .line 1857
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1879
+    .line 1858
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 1880
+    .line 1859
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1881
+    .line 1860
     new-instance v2, Landroid/graphics/drawable/RippleDrawable;
 
     invoke-static {v0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -9241,7 +9241,7 @@
 .method private rowLp(I)Landroid/widget/LinearLayout$LayoutParams;
     .locals 3
 
-    .line 2938
+    .line 2917
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -9250,7 +9250,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2940
+    .line 2919
     int-to-float p1, p1
 
     invoke-direct {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -9259,14 +9259,14 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 2941
+    .line 2920
     return-object v0
 .end method
 
 .method private runFind(I)V
     .locals 4
 
-    .line 2180
+    .line 2159
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
 
     if-eqz v0, :cond_3
@@ -9281,7 +9281,7 @@
 
     goto :goto_3
 
-    .line 2183
+    .line 2162
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
@@ -9308,7 +9308,7 @@
 
     move-result-object v0
 
-    .line 2184
+    .line 2163
     :goto_0
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -9318,19 +9318,19 @@
 
     if-eqz v2, :cond_2
 
-    .line 2185
+    .line 2164
     iget p1, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
 
     add-int/2addr p1, v3
 
     iput p1, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
 
-    .line 2186
+    .line 2165
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->findCount:Landroid/widget/TextView;
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2188
+    .line 2167
     :try_start_0
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
@@ -9342,18 +9342,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2190
+    .line 2169
     goto :goto_1
 
-    .line 2189
+    .line 2168
     :catchall_0
     move-exception p1
 
-    .line 2191
+    .line 2170
     :goto_1
     return-void
 
-    .line 2193
+    .line 2172
     :cond_2
     iget v1, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
 
@@ -9361,10 +9361,10 @@
 
     iput v1, p0, Lcom/termux/app/ux/UxBrowserPage;->findSeq:I
 
-    .line 2195
+    .line 2174
     or-int/2addr p1, v3
 
-    .line 2196
+    .line 2175
     :try_start_1
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
@@ -9374,10 +9374,10 @@
 
     invoke-virtual {v2, v3}, Lorg/mozilla/geckoview/SessionFinder;->setDisplayFlags(I)V
 
-    .line 2197
+    .line 2176
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 2198
+    .line 2177
     invoke-virtual {v2}, Lorg/mozilla/geckoview/GeckoSession;->getFinder()Lorg/mozilla/geckoview/SessionFinder;
 
     move-result-object v2
@@ -9386,27 +9386,27 @@
 
     move-result-object p1
 
-    .line 2199
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$42;
+    .line 2178
+    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$41;
 
-    invoke-direct {v0, p0, v1}, Lcom/termux/app/ux/UxBrowserPage$42;-><init>(Lcom/termux/app/ux/UxBrowserPage;I)V
+    invoke-direct {v0, p0, v1}, Lcom/termux/app/ux/UxBrowserPage$41;-><init>(Lcom/termux/app/ux/UxBrowserPage;I)V
 
     invoke-virtual {p1, v0}, Lorg/mozilla/geckoview/GeckoResult;->accept(Lorg/mozilla/geckoview/GeckoResult$Consumer;)Lorg/mozilla/geckoview/GeckoResult;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 2223
+    .line 2202
     goto :goto_2
 
-    .line 2222
+    .line 2201
     :catchall_1
     move-exception p1
 
-    .line 2224
+    .line 2203
     :goto_2
     return-void
 
-    .line 2181
+    .line 2160
     :cond_3
     :goto_3
     return-void
@@ -9415,13 +9415,13 @@
 .method private saveBookmarks([Ljava/lang/String;)V
     .locals 5
 
-    .line 3732
+    .line 3711
     :try_start_0
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 3733
+    .line 3712
     array-length v1, p1
 
     const/4 v2, 0x0
@@ -9431,7 +9431,7 @@
 
     aget-object v3, p1, v2
 
-    .line 3734
+    .line 3713
     if-eqz v3, :cond_1
 
     invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -9444,29 +9444,29 @@
 
     if-nez v4, :cond_1
 
-    .line 3735
+    .line 3714
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v4
 
     if-lez v4, :cond_0
 
-    .line 3736
+    .line 3715
     const/16 v4, 0xa
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 3738
+    .line 3717
     :cond_0
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 3733
+    .line 3712
     :cond_1
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 3741
+    .line 3720
     :cond_2
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->bmPrefs()Landroid/content/SharedPreferences;
 
@@ -9490,14 +9490,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3743
+    .line 3722
     goto :goto_1
 
-    .line 3742
+    .line 3721
     :catchall_0
     move-exception p1
 
-    .line 3744
+    .line 3723
     :goto_1
     return-void
 .end method
@@ -9912,13 +9912,13 @@
 .method private selectableBg()Landroid/graphics/drawable/Drawable;
     .locals 4
 
-    .line 3104
+    .line 3083
     :try_start_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 3105
+    .line 3084
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getTheme()Landroid/content/res/Resources$Theme;
@@ -9939,7 +9939,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 3107
+    .line 3086
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -9962,15 +9962,15 @@
 
     return-object v0
 
-    .line 3110
+    .line 3089
     :cond_0
     goto :goto_0
 
-    .line 3109
+    .line 3088
     :catchall_0
     move-exception v0
 
-    .line 3111
+    .line 3090
     :goto_0
     const/4 v0, 0x0
 
@@ -9980,7 +9980,7 @@
 .method private setBottomBarVisible(Z)V
     .locals 4
 
-    .line 1617
+    .line 1596
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -9994,23 +9994,23 @@
 
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 1618
+    .line 1597
     invoke-virtual {v3}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 1617
+    .line 1596
     invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
-    .line 1619
+    .line 1598
     if-nez v0, :cond_0
 
-    .line 1620
+    .line 1599
     return-void
 
-    .line 1622
+    .line 1601
     :cond_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -10018,13 +10018,13 @@
 
     move-result-object v0
 
-    .line 1623
+    .line 1602
     if-nez v0, :cond_1
 
-    .line 1624
+    .line 1603
     return-void
 
-    .line 1626
+    .line 1605
     :cond_1
     const/4 v1, 0x0
 
@@ -10042,7 +10042,7 @@
     :goto_0
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1627
+    .line 1606
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
@@ -10051,32 +10051,32 @@
 
     if-eqz v3, :cond_4
 
-    .line 1628
+    .line 1607
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
 
     check-cast v3, Landroid/view/ViewGroup;
 
-    .line 1629
+    .line 1608
     invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v0
 
-    .line 1630
+    .line 1609
     if-lez v0, :cond_4
 
-    .line 1631
+    .line 1610
     add-int/lit8 v0, v0, -0x1
 
     invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 1632
+    .line 1611
     if-eqz v0, :cond_4
 
-    .line 1633
+    .line 1612
     if-eqz p1, :cond_3
 
     goto :goto_1
@@ -10089,15 +10089,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1638
+    .line 1617
     :cond_4
     goto :goto_2
 
-    .line 1637
+    .line 1616
     :catchall_0
     move-exception p1
 
-    .line 1639
+    .line 1618
     :goto_2
     return-void
 .end method
@@ -10105,16 +10105,16 @@
 .method private setLoading(Z)V
     .locals 1
 
-    .line 1509
+    .line 1488
     iput-boolean p1, p0, Lcom/termux/app/ux/UxBrowserPage;->pageLoading:Z
 
-    .line 1511
+    .line 1490
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     if-eqz v0, :cond_1
 
-    .line 1512
+    .line 1491
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     if-eqz p1, :cond_0
@@ -10131,34 +10131,34 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1515
+    .line 1494
     :cond_1
     goto :goto_1
 
-    .line 1514
+    .line 1493
     :catchall_0
     move-exception p1
 
-    .line 1516
+    .line 1495
     :goto_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->setReloadIcon()V
 
-    .line 1517
+    .line 1496
     return-void
 .end method
 
 .method private setReloadIcon()V
     .locals 4
 
-    .line 1659
+    .line 1638
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->reload:Landroid/widget/ImageView;
 
     if-nez v0, :cond_0
 
-    .line 1660
+    .line 1639
     return-void
 
-    .line 1663
+    .line 1642
     :cond_0
     :try_start_0
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->pageLoading:Z
@@ -10172,7 +10172,7 @@
     :cond_1
     const-string v0, "ux_ic_refresh"
 
-    .line 1664
+    .line 1643
     :goto_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -10184,25 +10184,25 @@
 
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 1665
+    .line 1644
     invoke-virtual {v3}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 1664
+    .line 1643
     invoke-virtual {v1, v0, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
-    .line 1666
+    .line 1645
     if-eqz v0, :cond_2
 
-    .line 1667
+    .line 1646
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->reload:Landroid/widget/ImageView;
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 1668
+    .line 1647
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->reload:Landroid/widget/ImageView;
 
     iget v1, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
@@ -10211,15 +10211,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1671
+    .line 1650
     :cond_2
     goto :goto_1
 
-    .line 1670
+    .line 1649
     :catchall_0
     move-exception v0
 
-    .line 1672
+    .line 1651
     :goto_1
     return-void
 .end method
@@ -10282,12 +10282,12 @@
 .method private shareCurrentUrl()V
     .locals 6
 
-    .line 3080
+    .line 3059
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 3081
+    .line 3060
     const/4 v1, 0x0
 
     if-eqz v0, :cond_3
@@ -10308,7 +10308,7 @@
 
     goto :goto_3
 
-    .line 3086
+    .line 3065
     :cond_0
     :try_start_0
     new-instance v2, Landroid/content/Intent;
@@ -10317,12 +10317,12 @@
 
     invoke-direct {v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 3087
+    .line 3066
     const-string v3, "text/plain"
 
     invoke-virtual {v2, v3}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 3088
+    .line 3067
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
     if-eqz v3, :cond_2
@@ -10346,13 +10346,13 @@
     :goto_0
     move-object v3, v0
 
-    .line 3089
+    .line 3068
     :goto_1
     const-string v4, "android.intent.extra.SUBJECT"
 
     invoke-virtual {v2, v4, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 3090
+    .line 3069
     const-string v4, "android.intent.extra.TEXT"
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -10379,7 +10379,7 @@
 
     invoke-virtual {v2, v4, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 3091
+    .line 3070
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v3, "\u5206\u4eab\u7f51\u9875"
@@ -10392,14 +10392,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3094
+    .line 3073
     goto :goto_2
 
-    .line 3092
+    .line 3071
     :catchall_0
     move-exception v0
 
-    .line 3093
+    .line 3072
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v2, "\u6ca1\u6709\u53ef\u7528\u7684\u5206\u4eab\u5e94\u7528"
@@ -10410,11 +10410,11 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3095
+    .line 3074
     :goto_2
     return-void
 
-    .line 3082
+    .line 3061
     :cond_3
     :goto_3
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -10427,14 +10427,14 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3083
+    .line 3062
     return-void
 .end method
 
 .method private shareText(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
-    .line 2314
+    .line 2293
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -10442,12 +10442,12 @@
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 2315
+    .line 2294
     const-string v1, "text/plain"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 2316
+    .line 2295
     const-string v1, "android.intent.extra.SUBJECT"
 
     if-nez p2, :cond_0
@@ -10457,12 +10457,12 @@
     :cond_0
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 2317
+    .line 2296
     const-string p2, "android.intent.extra.TEXT"
 
     invoke-virtual {v0, p2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 2318
+    .line 2297
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string p2, "\u5206\u4eab\u94fe\u63a5"
@@ -10475,14 +10475,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2321
+    .line 2300
     goto :goto_0
 
-    .line 2319
+    .line 2298
     :catchall_0
     move-exception p1
 
-    .line 2320
+    .line 2299
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string p2, "\u6ca1\u6709\u53ef\u7528\u7684\u5206\u4eab\u5e94\u7528"
@@ -10495,7 +10495,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 2322
+    .line 2301
     :goto_0
     return-void
 .end method
@@ -10503,31 +10503,31 @@
 .method private showBookmarks()V
     .locals 1
 
-    .line 3788
+    .line 3767
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0, p0}, Lcom/termux/app/ux/UxBrowserPages;->showBookmarks(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;)V
 
-    .line 3789
+    .line 3768
     return-void
 .end method
 
 .method private showBrowserSettings()V
     .locals 1
 
-    .line 3098
+    .line 3077
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0, p0}, Lcom/termux/app/ux/UxBrowserPages;->showSettings(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;)V
 
-    .line 3099
+    .line 3078
     return-void
 .end method
 
 .method private showContextMenu(Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;)V
     .locals 16
 
-    .line 2229
+    .line 2208
     move-object/from16 v4, p1
 
     iget-object v0, v4, Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;->linkUri:Ljava/lang/String;
@@ -10553,7 +10553,7 @@
     :cond_0
     move-object v3, v1
 
-    .line 2230
+    .line 2209
     :goto_0
     iget-object v0, v4, Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;->srcUri:Ljava/lang/String;
 
@@ -10572,7 +10572,7 @@
     :cond_1
     move-object v5, v1
 
-    .line 2231
+    .line 2210
     iget v0, v4, Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;->type:I
 
     const/4 v1, 0x1
@@ -10590,59 +10590,59 @@
     :cond_2
     move v0, v2
 
-    .line 2233
+    .line 2212
     :goto_1
     if-nez v3, :cond_3
 
     if-nez v0, :cond_3
 
-    .line 2234
+    .line 2213
     return-void
 
-    .line 2236
+    .line 2215
     :cond_3
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2237
+    .line 2216
     new-instance v7, Ljava/util/ArrayList;
 
     invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2238
+    .line 2217
     if-eqz v3, :cond_4
 
-    .line 2239
+    .line 2218
     const-string v8, "\u5728\u65b0\u6807\u7b7e\u9875\u6253\u5f00"
 
     invoke-interface {v6, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2240
+    .line 2219
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v8
 
     invoke-interface {v7, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2241
+    .line 2220
     const-string v8, "\u5728\u540e\u53f0\u6807\u7b7e\u9875\u6253\u5f00"
 
     invoke-interface {v6, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2242
+    .line 2221
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
     invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2243
+    .line 2222
     const-string v1, "\u590d\u5236\u94fe\u63a5"
 
     invoke-interface {v6, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2244
+    .line 2223
     const/4 v1, 0x2
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -10651,12 +10651,12 @@
 
     invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2245
+    .line 2224
     const-string v1, "\u5206\u4eab\u94fe\u63a5"
 
     invoke-interface {v6, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2246
+    .line 2225
     const/4 v1, 0x3
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -10665,16 +10665,16 @@
 
     invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2248
+    .line 2227
     :cond_4
     if-eqz v0, :cond_5
 
-    .line 2249
+    .line 2228
     const-string v1, "\u4e0b\u8f7d\u56fe\u7247"
 
     invoke-interface {v6, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2250
+    .line 2229
     const/4 v1, 0x4
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -10683,12 +10683,12 @@
 
     invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2251
+    .line 2230
     const-string v1, "\u590d\u5236\u56fe\u7247\u5730\u5740"
 
     invoke-interface {v6, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2252
+    .line 2231
     const/4 v1, 0x5
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -10697,12 +10697,12 @@
 
     invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2253
+    .line 2232
     const-string v1, "\u5728\u65b0\u6807\u7b7e\u9875\u6253\u5f00\u56fe\u7247"
 
     invoke-interface {v6, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2254
+    .line 2233
     const/4 v1, 0x6
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -10711,7 +10711,7 @@
 
     invoke-interface {v7, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2256
+    .line 2235
     :cond_5
     if-eqz v3, :cond_6
 
@@ -10734,14 +10734,14 @@
     :goto_2
     move-object v9, v0
 
-    .line 2257
+    .line 2236
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v0
 
     new-array v11, v0, [Ljava/lang/String;
 
-    .line 2258
+    .line 2237
     if-eqz v3, :cond_8
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
@@ -10752,10 +10752,10 @@
 
     if-ge v0, v1, :cond_8
 
-    .line 2259
+    .line 2238
     aput-object v3, v11, v2
 
-    .line 2261
+    .line 2240
     :cond_8
     move-object/from16 v1, p0
 
@@ -10771,11 +10771,11 @@
 
     check-cast v10, [Ljava/lang/String;
 
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$43;
+    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$42;
 
     move-object v2, v7
 
-    invoke-direct/range {v0 .. v5}, Lcom/termux/app/ux/UxBrowserPage$43;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/util/List;Ljava/lang/String;Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;Ljava/lang/String;)V
+    invoke-direct/range {v0 .. v5}, Lcom/termux/app/ux/UxBrowserPage$42;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/util/List;Ljava/lang/String;Lorg/mozilla/geckoview/GeckoSession$ContentDelegate$ContextElement;Ljava/lang/String;)V
 
     const/4 v14, 0x0
 
@@ -10787,14 +10787,14 @@
 
     invoke-static/range {v8 .. v15}, Lcom/termux/app/ux/UxDialog;->list(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/termux/app/ux/UxDialog$RowClick;Ljava/lang/String;Ljava/lang/String;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/Dialog;
 
-    .line 2297
+    .line 2276
     return-void
 .end method
 
 .method private showDevTools()V
     .locals 10
 
-    .line 3588
+    .line 3567
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_2
@@ -10805,7 +10805,7 @@
 
     goto/16 :goto_2
 
-    .line 3591
+    .line 3570
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
@@ -10813,53 +10813,53 @@
 
     if-eqz v0, :cond_1
 
-    .line 3594
+    .line 3573
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
-    .line 3595
+    .line 3574
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 3596
+    .line 3575
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 3597
+    .line 3576
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 3598
+    .line 3577
     invoke-virtual {v0, v1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 3599
+    .line 3578
     invoke-virtual {v0, v1}, Landroid/view/View;->setScaleY(F)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3601
+    .line 3580
     goto :goto_0
 
-    .line 3600
+    .line 3579
     :catchall_0
     move-exception v0
 
-    .line 3602
+    .line 3581
     :goto_0
     return-void
 
-    .line 3605
+    .line 3584
     :cond_1
     :try_start_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
-    .line 3606
+    .line 3585
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    new-instance v3, Lcom/termux/app/ux/UxBrowserPage$66;
+    new-instance v3, Lcom/termux/app/ux/UxBrowserPage$65;
 
-    invoke-direct {v3, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$66;-><init>(Lcom/termux/app/ux/UxBrowserPage;Lorg/mozilla/geckoview/GeckoSession;)V
+    invoke-direct {v3, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$65;-><init>(Lcom/termux/app/ux/UxBrowserPage;Lorg/mozilla/geckoview/GeckoSession;)V
 
     iget v4, p0, Lcom/termux/app/ux/UxBrowserPage;->pageBg:I
 
@@ -10877,10 +10877,10 @@
 
     move-result-object v0
 
-    .line 3615
+    .line 3594
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
-    .line 3616
+    .line 3595
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
@@ -10891,40 +10891,40 @@
 
     invoke-virtual {v2, v0, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 3618
+    .line 3597
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setAlpha(F)V
 
-    .line 3619
+    .line 3598
     const v2, 0x3f75c28f    # 0.96f
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setScaleX(F)V
 
-    .line 3620
+    .line 3599
     invoke-virtual {v0, v2}, Landroid/view/View;->setScaleY(F)V
 
-    .line 3621
+    .line 3600
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 3622
+    .line 3601
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 3623
+    .line 3602
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 3624
+    .line 3603
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 3625
+    .line 3604
     const-wide/16 v1, 0xbe
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -10937,29 +10937,29 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 3626
+    .line 3605
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 3627
+    .line 3606
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 3631
+    .line 3610
     goto :goto_1
 
-    .line 3628
+    .line 3607
     :catchall_1
     move-exception v0
 
-    .line 3629
+    .line 3608
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
-    .line 3630
+    .line 3609
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "\u8c03\u8bd5\u7a97\u53e3\u6253\u5f00\u5931\u8d25"
@@ -10972,11 +10972,11 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3632
+    .line 3611
     :goto_1
     return-void
 
-    .line 3589
+    .line 3568
     :cond_2
     :goto_2
     return-void
@@ -10985,37 +10985,37 @@
 .method private showDownloadConfirm(Ljava/lang/String;Ljava/lang/String;)V
     .locals 5
 
-    .line 3558
+    .line 3537
     :try_start_0
     new-instance v0, Lcom/termux/app/ux/UxDialog$Opts;
 
     invoke-direct {v0}, Lcom/termux/app/ux/UxDialog$Opts;-><init>()V
 
-    .line 3559
+    .line 3538
     const-string v1, "\u76f4\u63a5\u4e0b\u8f7d"
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->positive:Ljava/lang/String;
 
-    .line 3560
+    .line 3539
     const-string v1, "\u590d\u5236\u94fe\u63a5"
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->negative:Ljava/lang/String;
 
-    .line 3561
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$64;
+    .line 3540
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$63;
 
-    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$64;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1, p2}, Lcom/termux/app/ux/UxBrowserPage$63;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;Ljava/lang/String;)V
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->onPositive:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 3567
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$65;
+    .line 3546
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$64;
 
-    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxBrowserPage$65;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lcom/termux/app/ux/UxBrowserPage$64;-><init>(Lcom/termux/app/ux/UxBrowserPage;Ljava/lang/String;)V
 
     iput-object v1, v0, Lcom/termux/app/ux/UxDialog$Opts;->onNegative:Landroid/content/DialogInterface$OnClickListener;
 
-    .line 3580
+    .line 3559
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v2, "\u4e0b\u8f7d\u6587\u4ef6"
@@ -11052,14 +11052,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3583
+    .line 3562
     goto :goto_0
 
-    .line 3582
+    .line 3561
     :catchall_0
     move-exception p1
 
-    .line 3584
+    .line 3563
     :goto_0
     return-void
 .end method
@@ -11067,33 +11067,33 @@
 .method private showDownloads()V
     .locals 1
 
-    .line 3806
+    .line 3785
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-static {v0, p0}, Lcom/termux/app/ux/UxBrowserPages;->showDownloads(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;)V
 
-    .line 3807
+    .line 3786
     return-void
 .end method
 
 .method private showHistory()V
     .locals 2
 
-    .line 3064
+    .line 3043
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const/4 v1, 0x1
 
     invoke-static {v0, p0, v1}, Lcom/termux/app/ux/UxBrowserPages;->showBookmarks(Landroid/app/Activity;Lcom/termux/app/ux/UxBrowserPages$Host;I)V
 
-    .line 3065
+    .line 3044
     return-void
 .end method
 
 .method private showMoreMenu(Landroid/view/View;)V
     .locals 9
 
-    .line 1898
+    .line 1877
     :try_start_0
     new-instance v0, Landroid/widget/PopupWindow;
 
@@ -11101,29 +11101,29 @@
 
     invoke-direct {v0, v1}, Landroid/widget/PopupWindow;-><init>(Landroid/content/Context;)V
 
-    .line 1899
+    .line 1878
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1900
+    .line 1879
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1901
+    .line 1880
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1902
+    .line 1881
     sget v4, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1903
+    .line 1882
     const/high16 v4, 0x41600000    # 14.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11134,7 +11134,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1904
+    .line 1883
     const/high16 v4, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11149,10 +11149,10 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1905
+    .line 1884
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1906
+    .line 1885
     const/high16 v3, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11167,7 +11167,7 @@
 
     invoke-virtual {v1, v5, v4, v5, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1908
+    .line 1887
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
 
     move-result-object v3
@@ -11185,28 +11185,37 @@
     :cond_0
     const-string v3, "\u6dfb\u52a0\u4e66\u7b7e"
 
-    .line 1910
+    .line 1889
     :goto_0
     const-string v4, "\u4e3b\u9875"
 
-    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$26;
+    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$25;
 
-    invoke-direct {v6, p0}, Lcom/termux/app/ux/UxBrowserPage$26;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v6, p0}, Lcom/termux/app/ux/UxBrowserPage$25;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-direct {p0, v1, v0, v4, v6}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1917
+    .line 1896
+    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$26;
+
+    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$26;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 1901
+    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->menuDivider(Landroid/widget/LinearLayout;)V
+
+    .line 1902
+    const-string v3, "\u4e66\u7b7e"
+
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$27;
 
     invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$27;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1922
-    invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->menuDivider(Landroid/widget/LinearLayout;)V
-
-    .line 1923
-    const-string v3, "\u4e66\u7b7e"
+    .line 1907
+    const-string v3, "\u4e0b\u8f7d\u7ba1\u7406"
 
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$28;
 
@@ -11214,8 +11223,8 @@
 
     invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1928
-    const-string v3, "\u4e0b\u8f7d\u7ba1\u7406"
+    .line 1912
+    const-string v3, "\u4e0b\u8f7d\u5f53\u524d\u94fe\u63a5"
 
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$29;
 
@@ -11223,19 +11232,10 @@
 
     invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1933
-    const-string v3, "\u4e0b\u8f7d\u5f53\u524d\u94fe\u63a5"
-
-    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$30;
-
-    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$30;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 1938
+    .line 1917
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->menuDivider(Landroid/widget/LinearLayout;)V
 
-    .line 1939
+    .line 1918
     iget-boolean v3, p0, Lcom/termux/app/ux/UxBrowserPage;->desktopUa:Z
 
     if-eqz v3, :cond_1
@@ -11248,14 +11248,23 @@
     const-string v3, "\u5207\u5230\u7535\u8111\u7248"
 
     :goto_1
+    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$30;
+
+    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$30;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    .line 1923
+    const-string v3, "\u7528\u7cfb\u7edf\u6d4f\u89c8\u5668\u6253\u5f00"
+
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$31;
 
     invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$31;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1944
-    const-string v3, "\u7528\u7cfb\u7edf\u6d4f\u89c8\u5668\u6253\u5f00"
+    .line 1928
+    const-string v3, "\u590d\u5236\u5f53\u524d\u7f51\u5740"
 
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$32;
 
@@ -11263,8 +11272,8 @@
 
     invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1949
-    const-string v3, "\u590d\u5236\u5f53\u524d\u7f51\u5740"
+    .line 1933
+    const-string v3, "\u7f51\u9875\u8c03\u8bd5 (F12)"
 
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$33;
 
@@ -11272,47 +11281,38 @@
 
     invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1954
-    const-string v3, "\u7f51\u9875\u8c03\u8bd5 (F12)"
-
-    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$34;
-
-    invoke-direct {v4, p0}, Lcom/termux/app/ux/UxBrowserPage$34;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    invoke-direct {p0, v1, v0, v3, v4}, Lcom/termux/app/ux/UxBrowserPage;->menuRow(Landroid/widget/LinearLayout;Landroid/widget/PopupWindow;Ljava/lang/String;Ljava/lang/Runnable;)V
-
-    .line 1960
+    .line 1939
     const/high16 v3, 0x43460000    # 198.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v3
 
-    .line 1961
+    .line 1940
     invoke-virtual {v0, v1}, Landroid/widget/PopupWindow;->setContentView(Landroid/view/View;)V
 
-    .line 1962
+    .line 1941
     invoke-virtual {v0, v3}, Landroid/widget/PopupWindow;->setWidth(I)V
 
-    .line 1963
+    .line 1942
     const/4 v4, -0x2
 
     invoke-virtual {v0, v4}, Landroid/widget/PopupWindow;->setHeight(I)V
 
-    .line 1964
+    .line 1943
     new-instance v4, Landroid/graphics/drawable/ColorDrawable;
 
     invoke-direct {v4, v5}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v4}, Landroid/widget/PopupWindow;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1965
+    .line 1944
     invoke-virtual {v0, v2}, Landroid/widget/PopupWindow;->setOutsideTouchable(Z)V
 
-    .line 1966
+    .line 1945
     invoke-virtual {v0, v2}, Landroid/widget/PopupWindow;->setFocusable(Z)V
 
-    .line 1967
+    .line 1946
     const/high16 v4, 0x41200000    # 10.0f
 
     invoke-direct {p0, v4}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11323,38 +11323,38 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/PopupWindow;->setElevation(F)V
 
-    .line 1968
+    .line 1947
     invoke-virtual {v0, v5}, Landroid/widget/PopupWindow;->setAnimationStyle(I)V
 
-    .line 1972
+    .line 1951
     const/high16 v4, 0x40000000    # 2.0f
 
     invoke-static {v3, v4}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result v4
 
-    .line 1973
+    .line 1952
     invoke-static {v5, v5}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result v6
 
-    .line 1972
+    .line 1951
     invoke-virtual {v1, v4, v6}, Landroid/widget/LinearLayout;->measure(II)V
 
-    .line 1974
+    .line 1953
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->getMeasuredHeight()I
 
     move-result v1
 
-    .line 1975
+    .line 1954
     const/4 v4, 0x2
 
     new-array v4, v4, [I
 
-    .line 1976
+    .line 1955
     invoke-virtual {p1, v4}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 1977
+    .line 1956
     iget-object v6, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v6}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -11367,7 +11367,7 @@
 
     iget v6, v6, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    .line 1978
+    .line 1957
     const/high16 v7, 0x41400000    # 12.0f
 
     invoke-direct {p0, v7}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11386,7 +11386,7 @@
 
     move-result v3
 
-    .line 1979
+    .line 1958
     const/high16 v6, 0x41000000    # 8.0f
 
     invoke-direct {p0, v6}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11407,7 +11407,7 @@
 
     move-result v1
 
-    .line 1980
+    .line 1959
     invoke-virtual {p1}, Landroid/view/View;->getRootView()Landroid/view/View;
 
     move-result-object p1
@@ -11416,14 +11416,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1982
+    .line 1961
     goto :goto_2
 
-    .line 1981
+    .line 1960
     :catchall_0
     move-exception p1
 
-    .line 1983
+    .line 1962
     :goto_2
     return-void
 .end method
@@ -11431,7 +11431,7 @@
 .method private showMorePanel()V
     .locals 17
 
-    .line 2769
+    .line 2748
     move-object/from16 v1, p0
 
     :try_start_0
@@ -11441,32 +11441,32 @@
 
     invoke-direct {v2, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 2770
+    .line 2749
     const/4 v0, 0x1
 
     invoke-virtual {v2, v0}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 2772
+    .line 2751
     new-instance v7, Landroid/widget/LinearLayout;
 
     iget-object v3, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v7, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2773
+    .line 2752
     invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2774
+    .line 2753
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2775
+    .line 2754
     sget v4, Lcom/termux/app/ux/UxTokens;->SURFACE:I
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2776
+    .line 2755
     const/high16 v4, 0x41a00000    # 20.0f
 
     invoke-direct {v1, v4}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11475,7 +11475,7 @@
 
     int-to-float v4, v4
 
-    .line 2779
+    .line 2758
     const/16 v5, 0x8
 
     new-array v5, v5, [F
@@ -11512,10 +11512,10 @@
 
     invoke-virtual {v3, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
 
-    .line 2780
+    .line 2759
     invoke-virtual {v7, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2781
+    .line 2760
     const/high16 v3, 0x41000000    # 8.0f
 
     invoke-direct {v1, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11540,24 +11540,24 @@
 
     invoke-virtual {v7, v4, v5, v3, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 2783
+    .line 2762
     new-instance v3, Landroid/view/View;
 
     iget-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v4}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2784
+    .line 2763
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2785
+    .line 2764
     sget v5, Lcom/termux/app/ux/UxTokens;->BORDER:I
 
     invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2786
+    .line 2765
     const/high16 v12, 0x40000000    # 2.0f
 
     invoke-direct {v1, v12}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11568,10 +11568,10 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 2787
+    .line 2766
     invoke-virtual {v3, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2788
+    .line 2767
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x42100000    # 36.0f
@@ -11592,21 +11592,36 @@
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2789
+    .line 2768
     iput v0, v4, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 2790
+    .line 2769
     invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2792
+    .line 2771
     invoke-direct {v1}, Lcom/termux/app/ux/UxBrowserPage;->panelRow()Landroid/widget/LinearLayout;
 
     move-result-object v13
 
-    .line 2793
+    .line 2772
     const-string v3, "ux_ic_bm_bookmark"
 
     const-string v4, "\u4e66\u7b7e"
+
+    new-instance v5, Lcom/termux/app/ux/UxBrowserPage$49;
+
+    invoke-direct {v5, v1}, Lcom/termux/app/ux/UxBrowserPage$49;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-direct {v1, v2, v3, v4, v5}, Lcom/termux/app/ux/UxBrowserPage;->panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 2775
+    const-string v3, "ux_ic_bm_history"
+
+    const-string v4, "\u5386\u53f2"
 
     new-instance v5, Lcom/termux/app/ux/UxBrowserPage$50;
 
@@ -11618,10 +11633,10 @@
 
     invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2796
-    const-string v3, "ux_ic_bm_history"
+    .line 2778
+    const-string v3, "ux_ic_bm_download"
 
-    const-string v4, "\u5386\u53f2"
+    const-string v4, "\u4e0b\u8f7d"
 
     new-instance v5, Lcom/termux/app/ux/UxBrowserPage$51;
 
@@ -11633,28 +11648,13 @@
 
     invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2799
-    const-string v3, "ux_ic_bm_download"
-
-    const-string v4, "\u4e0b\u8f7d"
-
-    new-instance v5, Lcom/termux/app/ux/UxBrowserPage$52;
-
-    invoke-direct {v5, v1}, Lcom/termux/app/ux/UxBrowserPage$52;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    invoke-direct {v1, v2, v3, v4, v5}, Lcom/termux/app/ux/UxBrowserPage;->panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
-
-    move-result-object v3
-
-    invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2802
+    .line 2781
     iget-boolean v3, v1, Lcom/termux/app/ux/UxBrowserPage;->incognito:Z
 
-    .line 2803
+    .line 2782
     nop
 
-    .line 2804
+    .line 2783
     if-eqz v3, :cond_0
 
     const-string v4, "ux_ic_bm_incognito"
@@ -11664,7 +11664,7 @@
     :cond_0
     const-string v4, "ux_ic_bm_incognito_off"
 
-    .line 2805
+    .line 2784
     :goto_0
     if-eqz v3, :cond_1
 
@@ -11675,7 +11675,7 @@
     :cond_1
     const-string v5, "\u65e0\u75d5\u00b7\u5173"
 
-    .line 2806
+    .line 2785
     :goto_1
     if-eqz v3, :cond_2
 
@@ -11687,11 +11687,11 @@
     iget v3, v1, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     :goto_2
-    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$53;
+    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$52;
 
-    invoke-direct {v6, v1}, Lcom/termux/app/ux/UxBrowserPage$53;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v6, v1}, Lcom/termux/app/ux/UxBrowserPage$52;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 2803
+    .line 2782
     move-object/from16 v16, v5
 
     move v5, v3
@@ -11706,7 +11706,7 @@
 
     invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2810
+    .line 2789
     const/16 v3, 0xe
 
     invoke-direct {v1, v3}, Lcom/termux/app/ux/UxBrowserPage;->rowLp(I)Landroid/widget/LinearLayout$LayoutParams;
@@ -11715,15 +11715,30 @@
 
     invoke-virtual {v7, v13, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2812
+    .line 2791
     invoke-direct {v1}, Lcom/termux/app/ux/UxBrowserPage;->panelRow()Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 2813
+    .line 2792
     const-string v4, "ux_ic_bm_share"
 
     const-string v5, "\u5206\u4eab"
+
+    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$53;
+
+    invoke-direct {v6, v1}, Lcom/termux/app/ux/UxBrowserPage$53;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-direct {v1, v2, v4, v5, v6}, Lcom/termux/app/ux/UxBrowserPage;->panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 2795
+    const-string v4, "ux_ic_bm_bookmark_add"
+
+    const-string v5, "\u6dfb\u52a0\u4e66\u7b7e"
 
     new-instance v6, Lcom/termux/app/ux/UxBrowserPage$54;
 
@@ -11735,10 +11750,10 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2816
-    const-string v4, "ux_ic_bm_bookmark_add"
+    .line 2798
+    const-string v4, "ux_ic_bm_desktop"
 
-    const-string v5, "\u6dfb\u52a0\u4e66\u7b7e"
+    const-string v5, "\u7535\u8111\u6a21\u5f0f"
 
     new-instance v6, Lcom/termux/app/ux/UxBrowserPage$55;
 
@@ -11750,10 +11765,10 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2819
-    const-string v4, "ux_ic_bm_desktop"
+    .line 2801
+    const-string v4, "ux_ic_bm_settings"
 
-    const-string v5, "\u7535\u8111\u6a21\u5f0f"
+    const-string v5, "\u8bbe\u7f6e"
 
     new-instance v6, Lcom/termux/app/ux/UxBrowserPage$56;
 
@@ -11765,10 +11780,22 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2822
-    const-string v4, "ux_ic_bm_settings"
+    .line 2804
+    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->rowLp(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    const-string v5, "\u8bbe\u7f6e"
+    move-result-object v4
+
+    invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 2807
+    invoke-direct {v1}, Lcom/termux/app/ux/UxBrowserPage;->panelRow()Landroid/widget/LinearLayout;
+
+    move-result-object v3
+
+    .line 2808
+    const-string v4, "ux_ic_bm_debug"
+
+    const-string v5, "\u7f51\u9875\u8c03\u8bd5"
 
     new-instance v6, Lcom/termux/app/ux/UxBrowserPage$57;
 
@@ -11780,22 +11807,10 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2825
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->rowLp(I)Landroid/widget/LinearLayout$LayoutParams;
+    .line 2811
+    const-string v4, "ux_ic_bm_find"
 
-    move-result-object v4
-
-    invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2828
-    invoke-direct {v1}, Lcom/termux/app/ux/UxBrowserPage;->panelRow()Landroid/widget/LinearLayout;
-
-    move-result-object v3
-
-    .line 2829
-    const-string v4, "ux_ic_bm_debug"
-
-    const-string v5, "\u7f51\u9875\u8c03\u8bd5"
+    const-string v5, "\u9875\u5185\u67e5\u627e"
 
     new-instance v6, Lcom/termux/app/ux/UxBrowserPage$58;
 
@@ -11807,22 +11822,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2832
-    const-string v4, "ux_ic_bm_find"
-
-    const-string v5, "\u9875\u5185\u67e5\u627e"
-
-    new-instance v6, Lcom/termux/app/ux/UxBrowserPage$59;
-
-    invoke-direct {v6, v1}, Lcom/termux/app/ux/UxBrowserPage$59;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    invoke-direct {v1, v2, v4, v5, v6}, Lcom/termux/app/ux/UxBrowserPage;->panelItem(Landroid/app/Dialog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2835
+    .line 2814
     move v4, v8
 
     :goto_3
@@ -11830,7 +11830,7 @@
 
     if-ge v4, v9, :cond_3
 
-    .line 2836
+    .line 2815
     new-instance v6, Landroid/view/View;
 
     iget-object v13, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -11843,12 +11843,12 @@
 
     invoke-virtual {v3, v6, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2835
+    .line 2814
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_3
 
-    .line 2838
+    .line 2817
     :cond_3
     invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->rowLp(I)Landroid/widget/LinearLayout$LayoutParams;
 
@@ -11856,22 +11856,22 @@
 
     invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2841
+    .line 2820
     new-instance v3, Landroid/widget/LinearLayout;
 
     iget-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2842
+    .line 2821
     invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2843
+    .line 2822
     const/16 v4, 0x10
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2844
+    .line 2823
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v6, -0x1
@@ -11880,7 +11880,7 @@
 
     invoke-direct {v4, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2846
+    .line 2825
     const/high16 v10, 0x41600000    # 14.0f
 
     invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -11889,51 +11889,51 @@
 
     iput v13, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 2847
+    .line 2826
     invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2849
+    .line 2828
     new-instance v4, Landroid/view/View;
 
     iget-object v13, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v4, v13}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2850
+    .line 2829
     new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v13, v8, v0, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v3, v4, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2852
+    .line 2831
     new-instance v4, Landroid/widget/TextView;
 
     iget-object v13, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v4, v13}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2853
+    .line 2832
     const-string v13, "\u2022"
 
     invoke-virtual {v4, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2854
+    .line 2833
     const/high16 v13, 0x41900000    # 18.0f
 
     invoke-virtual {v4, v13}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2855
+    .line 2834
     iget v13, v1, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v4, v13}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2856
+    .line 2835
     const/16 v13, 0x11
 
     invoke-virtual {v4, v13}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2857
+    .line 2836
     new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v15, 0x41c00000    # 24.0f
@@ -11950,58 +11950,58 @@
 
     invoke-virtual {v3, v4, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2859
+    .line 2838
     new-instance v4, Landroid/view/View;
 
     iget-object v11, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v4, v11}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2860
+    .line 2839
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v11, v8, v0, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v3, v4, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2862
+    .line 2841
     new-instance v3, Landroid/widget/LinearLayout;
 
     iget-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2863
+    .line 2842
     invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 2864
+    .line 2843
     const v4, 0x800015
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2865
+    .line 2844
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v4, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2867
+    .line 2846
     invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2869
+    .line 2848
     new-instance v4, Landroid/view/View;
 
     iget-object v11, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v4, v11}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2870
+    .line 2849
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v11, v8, v0, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v3, v4, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2872
+    .line 2851
     iget-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v11, "ux_ic_power"
@@ -12010,19 +12010,19 @@
 
     move-result-object v4
 
-    .line 2873
+    .line 2852
     const-string v11, "\u5173\u95ed\u6d4f\u89c8\u5668"
 
     invoke-virtual {v4, v11}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2874
-    new-instance v11, Lcom/termux/app/ux/UxBrowserPage$60;
+    .line 2853
+    new-instance v11, Lcom/termux/app/ux/UxBrowserPage$59;
 
-    invoke-direct {v11, v1, v2}, Lcom/termux/app/ux/UxBrowserPage$60;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
+    invoke-direct {v11, v1, v2}, Lcom/termux/app/ux/UxBrowserPage$59;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
 
     invoke-virtual {v4, v11}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2883
+    .line 2862
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v14, 0x42200000    # 40.0f
@@ -12037,42 +12037,42 @@
 
     invoke-direct {v11, v15, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2884
+    .line 2863
     invoke-direct {v1, v12}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v5
 
     iput v5, v11, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 2885
+    .line 2864
     invoke-virtual {v3, v4, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2887
+    .line 2866
     new-instance v4, Landroid/widget/TextView;
 
     iget-object v5, v1, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 2888
+    .line 2867
     const-string v5, "\u25be"
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2889
+    .line 2868
     const/high16 v5, 0x41800000    # 16.0f
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 2890
+    .line 2869
     iget v5, v1, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2891
+    .line 2870
     invoke-virtual {v4, v13}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2892
+    .line 2871
     invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v5
@@ -12085,22 +12085,22 @@
 
     invoke-virtual {v4, v5, v8, v10, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 2893
+    .line 2872
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 2894
+    .line 2873
     const-string v0, "\u6536\u8d77"
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2895
-    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$61;
+    .line 2874
+    new-instance v0, Lcom/termux/app/ux/UxBrowserPage$60;
 
-    invoke-direct {v0, v1, v2}, Lcom/termux/app/ux/UxBrowserPage$61;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
+    invoke-direct {v0, v1, v2}, Lcom/termux/app/ux/UxBrowserPage$60;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/app/Dialog;)V
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2903
+    .line 2882
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v14}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -12111,45 +12111,45 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2905
+    .line 2884
     invoke-virtual {v2, v7}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 2906
+    .line 2885
     invoke-virtual {v2}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 2907
+    .line 2886
     if-eqz v0, :cond_4
 
-    .line 2908
+    .line 2887
     const/16 v3, 0x50
 
     invoke-virtual {v0, v3}, Landroid/view/Window;->setGravity(I)V
 
-    .line 2909
+    .line 2888
     invoke-virtual {v0, v6, v9}, Landroid/view/Window;->setLayout(II)V
 
-    .line 2911
+    .line 2890
     new-instance v3, Landroid/graphics/drawable/ColorDrawable;
 
     invoke-direct {v3, v8}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v3}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2913
+    .line 2892
     :cond_4
     invoke-virtual {v2}, Landroid/app/Dialog;->show()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 2916
+    .line 2895
     const/4 v0, 0x0
 
     :try_start_1
     invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 2917
+    .line 2896
     const/high16 v2, 0x42900000    # 72.0f
 
     invoke-direct {v1, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -12160,24 +12160,24 @@
 
     invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
-    .line 2918
+    .line 2897
     invoke-virtual {v7}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v2
 
-    .line 2919
+    .line 2898
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-virtual {v2, v3}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v2
 
-    .line 2920
+    .line 2899
     invoke-virtual {v2, v0}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2921
+    .line 2900
     const-wide/16 v2, 0xdc
 
     invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -12190,32 +12190,32 @@
 
     invoke-direct {v2, v3}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 2922
+    .line 2901
     invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2923
+    .line 2902
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 2925
+    .line 2904
     goto :goto_4
 
-    .line 2924
+    .line 2903
     :catchall_0
     move-exception v0
 
-    .line 2927
+    .line 2906
     :goto_4
     goto :goto_5
 
-    .line 2926
+    .line 2905
     :catchall_1
     move-exception v0
 
-    .line 2928
+    .line 2907
     :goto_5
     return-void
 .end method
@@ -12223,21 +12223,21 @@
 .method private showNewTabPage()V
     .locals 3
 
-    .line 2746
+    .line 2725
     const-string v0, ""
 
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->lastUrl:Ljava/lang/String;
 
-    .line 2747
+    .line 2726
     iput-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
-    .line 2749
+    .line 2728
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v1, :cond_0
 
-    .line 2750
+    .line 2729
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     const-string v2, "about:blank"
@@ -12246,21 +12246,21 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2753
+    .line 2732
     :cond_0
     goto :goto_0
 
-    .line 2752
+    .line 2731
     :catchall_0
     move-exception v1
 
-    .line 2754
+    .line 2733
     :goto_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     if-eqz v1, :cond_1
 
-    .line 2755
+    .line 2734
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -12269,21 +12269,21 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2756
+    .line 2735
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2757
+    .line 2736
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setAlpha(F)V
 
-    .line 2759
+    .line 2738
     :cond_1
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
@@ -12297,12 +12297,12 @@
 
     if-nez v1, :cond_2
 
-    .line 2760
+    .line 2739
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     invoke-virtual {v1, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2762
+    .line 2741
     :cond_2
     return-void
 .end method
@@ -12310,16 +12310,16 @@
 .method private showNotice(Ljava/lang/String;)V
     .locals 1
 
-    .line 1806
+    .line 1785
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_0
 
-    .line 1807
+    .line 1786
     return-void
 
-    .line 1809
+    .line 1788
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
@@ -12327,12 +12327,12 @@
 
     if-eqz p1, :cond_1
 
-    .line 1810
+    .line 1789
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1812
+    .line 1791
     :cond_1
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
@@ -12342,14 +12342,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1814
+    .line 1793
     goto :goto_0
 
-    .line 1813
+    .line 1792
     :catchall_0
     move-exception p1
 
-    .line 1815
+    .line 1794
     :goto_0
     return-void
 .end method
@@ -12357,37 +12357,37 @@
 .method private showTabSheet()V
     .locals 5
 
-    .line 2523
+    .line 2502
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
 
     if-nez v0, :cond_0
 
-    .line 2524
+    .line 2503
     return-void
 
-    .line 2526
+    .line 2505
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 2527
+    .line 2506
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 2528
+    .line 2507
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->refreshTabSheet()V
 
-    .line 2529
+    .line 2508
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetShown:Z
 
-    .line 2530
+    .line 2509
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    .line 2531
+    .line 2510
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -12396,7 +12396,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2532
+    .line 2511
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
@@ -12405,19 +12405,19 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2533
+    .line 2512
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 2534
+    .line 2513
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 2535
+    .line 2514
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     const/high16 v2, 0x41d00000    # 26.0f
@@ -12430,7 +12430,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
-    .line 2536
+    .line 2515
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabScrim:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -12451,24 +12451,24 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2537
+    .line 2516
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2538
+    .line 2517
     invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2539
+    .line 2518
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2540
+    .line 2519
     const-wide/16 v1, 0xdc
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -12481,22 +12481,22 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 2541
+    .line 2520
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 2542
+    .line 2521
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2543
+    .line 2522
     return-void
 .end method
 
 .method private startFind()V
     .locals 5
 
-    .line 2132
+    .line 2111
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
@@ -12509,28 +12509,28 @@
 
     goto :goto_1
 
-    .line 2136
+    .line 2115
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 2137
+    .line 2116
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
 
-    .line 2138
+    .line 2117
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 2139
+    .line 2118
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 2140
+    .line 2119
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
@@ -12551,23 +12551,23 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2141
+    .line 2120
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
 
-    .line 2142
+    .line 2121
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
-    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$41;
+    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$40;
 
-    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxBrowserPage$41;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v2, p0}, Lcom/termux/app/ux/UxBrowserPage$40;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     const-wide/16 v3, 0x78
 
     invoke-virtual {v0, v2, v3, v4}, Landroid/widget/EditText;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 2154
+    .line 2133
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -12591,7 +12591,7 @@
 
     move-result-object v0
 
-    .line 2155
+    .line 2134
     :goto_0
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -12599,14 +12599,14 @@
 
     if-nez v0, :cond_2
 
-    .line 2156
+    .line 2135
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->runFind(I)V
 
-    .line 2158
+    .line 2137
     :cond_2
     return-void
 
-    .line 2133
+    .line 2112
     :cond_3
     :goto_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -12619,22 +12619,22 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 2134
+    .line 2113
     return-void
 .end method
 
 .method private submitAddress()V
     .locals 2
 
-    .line 1677
+    .line 1656
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     if-nez v0, :cond_0
 
-    .line 1678
+    .line 1657
     return-void
 
-    .line 1680
+    .line 1659
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
@@ -12663,7 +12663,7 @@
 
     move-result-object v0
 
-    .line 1681
+    .line 1660
     :goto_0
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -12671,19 +12671,19 @@
 
     if-eqz v1, :cond_2
 
-    .line 1682
+    .line 1661
     return-void
 
-    .line 1684
+    .line 1663
     :cond_2
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxBrowserPage;->normalize(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1685
+    .line 1664
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 1690
+    .line 1669
     :try_start_0
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
@@ -12691,25 +12691,25 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1692
+    .line 1671
     goto :goto_1
 
-    .line 1691
+    .line 1670
     :catchall_0
     move-exception v1
 
-    .line 1693
+    .line 1672
     :goto_1
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v1, :cond_3
 
-    .line 1694
+    .line 1673
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v1, v0}, Lorg/mozilla/geckoview/GeckoSession;->loadUri(Ljava/lang/String;)V
 
-    .line 1696
+    .line 1675
     :cond_3
     return-void
 .end method
@@ -12717,7 +12717,7 @@
 .method private tabCount()I
     .locals 1
 
-    .line 2027
+    .line 2006
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSessions:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -12744,36 +12744,36 @@
 .method private tabCounter()Landroid/view/View;
     .locals 5
 
-    .line 890
+    .line 869
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 891
+    .line 870
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 892
+    .line 871
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 893
+    .line 872
     const-string v3, "\u6807\u7b7e"
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 894
-    new-instance v3, Lcom/termux/app/ux/UxBrowserPage$16;
+    .line 873
+    new-instance v3, Lcom/termux/app/ux/UxBrowserPage$15;
 
-    invoke-direct {v3, p0}, Lcom/termux/app/ux/UxBrowserPage$16;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v3, p0}, Lcom/termux/app/ux/UxBrowserPage$15;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 904
+    .line 883
     new-instance v3, Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -12782,26 +12782,26 @@
 
     iput-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
-    .line 905
+    .line 884
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     const/high16 v4, 0x41380000    # 11.5f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 906
+    .line 885
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 907
+    .line 886
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     iget v3, p0, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 908
+    .line 887
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     const-string v3, "sans-serif-medium"
@@ -12814,15 +12814,15 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 909
+    .line 888
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 910
+    .line 889
     invoke-virtual {v1, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 911
+    .line 890
     const/high16 v3, 0x40a00000    # 5.0f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -12833,7 +12833,7 @@
 
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 912
+    .line 891
     const v3, 0x3fb33333    # 1.4f
 
     invoke-direct {p0, v3}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -12848,12 +12848,12 @@
 
     invoke-virtual {v1, v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 913
+    .line 892
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 914
+    .line 893
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->tabCount()I
@@ -12870,7 +12870,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 915
+    .line 894
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->tabCounterView:Landroid/widget/TextView;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -12889,14 +12889,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 916
+    .line 895
     return-object v0
 .end method
 
 .method private themeColor(Ljava/lang/String;I)I
     .locals 3
 
-    .line 3862
+    .line 3841
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -12908,29 +12908,29 @@
 
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
-    .line 3863
+    .line 3842
     invoke-virtual {v2}, Lcom/termux/app/ux/UxShellActivity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 3862
+    .line 3841
     invoke-virtual {v0, p1, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 
-    .line 3864
+    .line 3843
     if-nez p1, :cond_0
 
-    .line 3865
+    .line 3844
     return p2
 
-    .line 3867
+    .line 3846
     :cond_0
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 3868
+    .line 3847
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getTheme()Landroid/content/res/Resources$Theme;
@@ -12945,7 +12945,7 @@
 
     if-eqz p1, :cond_2
 
-    .line 3869
+    .line 3848
     iget p1, v0, Landroid/util/TypedValue;->type:I
 
     const/16 v1, 0x1c
@@ -12958,18 +12958,18 @@
 
     if-gt p1, v1, :cond_1
 
-    .line 3871
+    .line 3850
     iget p1, v0, Landroid/util/TypedValue;->data:I
 
     return p1
 
-    .line 3873
+    .line 3852
     :cond_1
     iget p1, v0, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz p1, :cond_2
 
-    .line 3874
+    .line 3853
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {p1}, Lcom/termux/app/ux/UxShellActivity;->getResources()Landroid/content/res/Resources;
@@ -12986,15 +12986,15 @@
 
     return p1
 
-    .line 3878
+    .line 3857
     :cond_2
     goto :goto_0
 
-    .line 3877
+    .line 3856
     :catchall_0
     move-exception p1
 
-    .line 3879
+    .line 3858
     :goto_0
     return p2
 .end method
@@ -13002,12 +13002,12 @@
 .method private toggleBookmark()V
     .locals 8
 
-    .line 3761
+    .line 3740
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->currentUrl()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 3762
+    .line 3741
     const/4 v1, 0x0
 
     if-eqz v0, :cond_7
@@ -13030,18 +13030,18 @@
 
     goto/16 :goto_5
 
-    .line 3766
+    .line 3745
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->loadBookmarks()[Ljava/lang/String;
 
     move-result-object v2
 
-    .line 3767
+    .line 3746
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 3768
+    .line 3747
     array-length v4, v2
 
     move v5, v1
@@ -13051,14 +13051,14 @@
 
     aget-object v6, v2, v5
 
-    .line 3769
+    .line 3748
     const/16 v7, 0x9
 
     invoke-virtual {v6, v7}, Ljava/lang/String;->indexOf(I)I
 
     move-result v7
 
-    .line 3770
+    .line 3749
     if-ltz v7, :cond_1
 
     add-int/lit8 v7, v7, 0x1
@@ -13072,7 +13072,7 @@
     :cond_1
     move-object v7, v6
 
-    .line 3771
+    .line 3750
     :goto_1
     invoke-virtual {v0, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -13080,16 +13080,16 @@
 
     if-nez v7, :cond_2
 
-    .line 3772
+    .line 3751
     invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 3768
+    .line 3747
     :cond_2
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_0
 
-    .line 3775
+    .line 3754
     :cond_3
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
@@ -13099,7 +13099,7 @@
 
     if-ne v4, v2, :cond_6
 
-    .line 3777
+    .line 3756
     iget-object v2, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
     if-eqz v2, :cond_5
@@ -13123,7 +13123,7 @@
     :goto_2
     move-object v2, v0
 
-    .line 3778
+    .line 3757
     :goto_3
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -13149,7 +13149,7 @@
 
     invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 3779
+    .line 3758
     new-array v0, v1, [Ljava/lang/String;
 
     invoke-virtual {v3, v0}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -13160,7 +13160,7 @@
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxBrowserPage;->saveBookmarks([Ljava/lang/String;)V
 
-    .line 3780
+    .line 3759
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v2, "\u5df2\u6dfb\u52a0\u4e66\u7b7e"
@@ -13171,10 +13171,10 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3781
+    .line 3760
     goto :goto_4
 
-    .line 3782
+    .line 3761
     :cond_6
     new-array v0, v1, [Ljava/lang/String;
 
@@ -13186,7 +13186,7 @@
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxBrowserPage;->saveBookmarks([Ljava/lang/String;)V
 
-    .line 3783
+    .line 3762
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v2, "\u5df2\u79fb\u9664\u4e66\u7b7e"
@@ -13197,11 +13197,11 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3785
+    .line 3764
     :goto_4
     return-void
 
-    .line 3763
+    .line 3742
     :cond_7
     :goto_5
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
@@ -13214,21 +13214,21 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3764
+    .line 3743
     return-void
 .end method
 
 .method private toggleIncognito()V
     .locals 3
 
-    .line 3068
+    .line 3047
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->incognito:Z
 
     xor-int/lit8 v0, v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->incognito:Z
 
-    .line 3069
+    .line 3048
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->browserSettings()Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -13247,7 +13247,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 3070
+    .line 3049
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     iget-boolean v1, p0, Lcom/termux/app/ux/UxBrowserPage;->incognito:Z
@@ -13268,24 +13268,24 @@
 
     move-result-object v0
 
-    .line 3071
+    .line 3050
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3072
+    .line 3051
     return-void
 .end method
 
 .method private toggleUa()V
     .locals 3
 
-    .line 3696
+    .line 3675
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->desktopUa:Z
 
     xor-int/lit8 v0, v0, 0x1
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->desktopUa:Z
 
-    .line 3698
+    .line 3677
     :try_start_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->uaPrefs()Landroid/content/SharedPreferences;
 
@@ -13307,39 +13307,39 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 3700
+    .line 3679
     goto :goto_0
 
-    .line 3699
+    .line 3678
     :catchall_0
     move-exception v0
 
-    .line 3701
+    .line 3680
     :goto_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->applyUaMode()V
 
-    .line 3703
+    .line 3682
     :try_start_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v0, :cond_0
 
-    .line 3704
+    .line 3683
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoSession;->reload()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 3707
+    .line 3686
     :cond_0
     goto :goto_1
 
-    .line 3706
+    .line 3685
     :catchall_1
     move-exception v0
 
-    .line 3708
+    .line 3687
     :goto_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -13363,14 +13363,14 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 3709
+    .line 3688
     return-void
 .end method
 
 .method private uaPrefs()Landroid/content/SharedPreferences;
     .locals 3
 
-    .line 3673
+    .line 3652
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     const-string v1, "ux_browser_settings"
@@ -13387,24 +13387,24 @@
 .method private updateNewTabVisibility()V
     .locals 4
 
-    .line 1085
+    .line 1064
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     if-nez v0, :cond_0
 
-    .line 1086
+    .line 1065
     return-void
 
-    .line 1088
+    .line 1067
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
-    .line 1089
+    .line 1068
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->rawUrl()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1090
+    .line 1069
     const/4 v2, 0x0
 
     if-eqz v1, :cond_2
@@ -13434,33 +13434,33 @@
     :goto_0
     const/4 v1, 0x1
 
-    .line 1091
+    .line 1070
     :goto_1
     const/4 v3, 0x0
 
     if-eqz v1, :cond_3
 
-    .line 1092
+    .line 1071
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
     move-result v1
 
     if-eqz v1, :cond_4
 
-    .line 1093
+    .line 1072
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 1094
+    .line 1073
     invoke-virtual {v0, v3}, Landroid/view/View;->setAlpha(F)V
 
-    .line 1095
+    .line 1074
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1096
+    .line 1075
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -13483,17 +13483,17 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 1097
+    .line 1076
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 1098
+    .line 1077
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
     goto :goto_2
 
-    .line 1100
+    .line 1079
     :cond_3
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
@@ -13501,14 +13501,14 @@
 
     if-nez v1, :cond_4
 
-    .line 1101
+    .line 1080
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 1102
+    .line 1081
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
@@ -13529,24 +13529,24 @@
 
     invoke-direct {v2, v3}, Landroid/view/animation/AccelerateInterpolator;-><init>(F)V
 
-    .line 1103
+    .line 1082
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
-    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$19;
+    new-instance v2, Lcom/termux/app/ux/UxBrowserPage$18;
 
-    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$19;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+    invoke-direct {v2, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$18;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
 
-    .line 1104
+    .line 1083
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 1113
+    .line 1092
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 1115
+    .line 1094
     :cond_4
     :goto_2
     return-void
@@ -13555,22 +13555,22 @@
 .method private updateProgress(I)V
     .locals 2
 
-    .line 1521
+    .line 1500
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     if-nez v0, :cond_0
 
-    .line 1522
+    .line 1501
     return-void
 
-    .line 1524
+    .line 1503
     :cond_0
     const/16 v0, 0x64
 
     if-lt p1, v0, :cond_1
 
-    .line 1525
+    .line 1504
     iget-object p1, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     const/16 v0, 0x8
@@ -13579,7 +13579,7 @@
 
     goto :goto_0
 
-    .line 1527
+    .line 1506
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
@@ -13587,22 +13587,22 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 1528
+    .line 1507
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     invoke-virtual {v0, p1}, Landroid/widget/ProgressBar;->setProgress(I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1531
+    .line 1510
     :goto_0
     goto :goto_1
 
-    .line 1530
+    .line 1509
     :catchall_0
     move-exception p1
 
-    .line 1532
+    .line 1511
     :goto_1
     return-void
 .end method
@@ -13610,7 +13610,7 @@
 .method private verifyProxyPrefs()V
     .locals 4
 
-    .line 1487
+    .line 1466
     :try_start_0
     const-string v0, "network.proxy.type"
 
@@ -13624,7 +13624,7 @@
 
     move-result-object v0
 
-    .line 1488
+    .line 1467
     invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object v0
@@ -13633,30 +13633,30 @@
 
     move-result-object v0
 
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$25;
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$24;
 
-    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$25;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v1, p0}, Lcom/termux/app/ux/UxBrowserPage$24;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    .line 1490
+    .line 1469
     invoke-virtual {v0, v1}, Lorg/mozilla/geckoview/GeckoResult;->accept(Lorg/mozilla/geckoview/GeckoResult$Consumer;)Lorg/mozilla/geckoview/GeckoResult;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1505
+    .line 1484
     goto :goto_0
 
-    .line 1503
+    .line 1482
     :catchall_0
     move-exception v0
 
-    .line 1504
+    .line 1483
     const-string v1, "UxProxyPrefs"
 
     const-string v2, "verify failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1506
+    .line 1485
     :goto_0
     return-void
 .end method
@@ -13664,7 +13664,7 @@
 .method private withAlpha(II)I
     .locals 1
 
-    .line 3848
+    .line 3827
     const v0, 0xffffff
 
     and-int/2addr p1, v0
@@ -13683,17 +13683,17 @@
 .method public closePage()V
     .locals 0
 
-    .line 1782
+    .line 1761
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideOverlay()V
 
-    .line 1783
+    .line 1762
     return-void
 .end method
 
 .method public currentTitle()Ljava/lang/String;
     .locals 1
 
-    .line 1772
+    .line 1751
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->currentTitle:Ljava/lang/String;
 
     return-object v0
@@ -13702,12 +13702,12 @@
 .method public currentUrl()Ljava/lang/String;
     .locals 2
 
-    .line 1745
+    .line 1724
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->rawUrl()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1746
+    .line 1725
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -13722,17 +13722,17 @@
 
     if-nez v1, :cond_0
 
-    .line 1747
+    .line 1726
     return-object v0
 
-    .line 1750
+    .line 1729
     :cond_0
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     if-eqz v0, :cond_3
 
-    .line 1751
+    .line 1730
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -13760,7 +13760,7 @@
 
     move-result-object v0
 
-    .line 1752
+    .line 1731
     :goto_0
     const-string v1, "http://"
 
@@ -13780,19 +13780,19 @@
 
     if-eqz v1, :cond_3
 
-    .line 1753
+    .line 1732
     :cond_2
     return-object v0
 
-    .line 1757
+    .line 1736
     :cond_3
     goto :goto_1
 
-    .line 1756
+    .line 1735
     :catchall_0
     move-exception v0
 
-    .line 1758
+    .line 1737
     :goto_1
     const-string v0, "https://www.bing.com/"
 
@@ -13802,7 +13802,7 @@
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
     .locals 0
 
-    .line 1643
+    .line 1622
     const/4 p1, 0x0
 
     return p1
@@ -13811,7 +13811,7 @@
 .method public download(Ljava/lang/String;)V
     .locals 3
 
-    .line 1787
+    .line 1766
     if-eqz p1, :cond_1
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -13822,13 +13822,13 @@
 
     goto :goto_0
 
-    .line 1790
+    .line 1769
     :cond_0
     invoke-static {p1}, Lcom/termux/app/ux/UxDownloader;->nameFromUrl(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1791
+    .line 1770
     iget-object v1, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-virtual {v1}, Lcom/termux/app/ux/UxShellActivity;->getApplicationContext()Landroid/content/Context;
@@ -13839,10 +13839,10 @@
 
     invoke-static {v1, p1, v0, v2}, Lcom/termux/app/ux/UxDownloader;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/termux/app/ux/UxDownloader$Task;
 
-    .line 1792
+    .line 1771
     return-void
 
-    .line 1788
+    .line 1767
     :cond_1
     :goto_0
     return-void
@@ -13851,7 +13851,7 @@
 .method public hideOverlay()V
     .locals 4
 
-    .line 683
+    .line 662
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_2
@@ -13866,7 +13866,7 @@
 
     goto :goto_1
 
-    .line 686
+    .line 665
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
@@ -13876,7 +13876,7 @@
 
     if-lez v0, :cond_1
 
-    .line 687
+    .line 666
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     const/4 v1, 0x0
@@ -13890,7 +13890,7 @@
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
-    .line 688
+    .line 667
     :goto_0
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -13898,24 +13898,24 @@
 
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 689
-    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$10;
+    .line 668
+    new-instance v1, Lcom/termux/app/ux/UxBrowserPage$9;
 
-    invoke-direct {v1, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$10;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
+    invoke-direct {v1, p0, v0}, Lcom/termux/app/ux/UxBrowserPage$9;-><init>(Lcom/termux/app/ux/UxBrowserPage;Landroid/view/View;)V
 
-    .line 698
+    .line 677
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 699
+    .line 678
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 700
+    .line 679
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-direct {p0, v2}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -13928,7 +13928,7 @@
 
     move-result-object v0
 
-    .line 701
+    .line 680
     const-wide/16 v2, 0xaa
 
     invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -13941,26 +13941,26 @@
 
     invoke-direct {v2, v3}, Landroid/view/animation/AccelerateInterpolator;-><init>(F)V
 
-    .line 702
+    .line 681
     invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 703
+    .line 682
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 704
+    .line 683
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 708
+    .line 687
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->consumePendingUrl()V
 
-    .line 709
+    .line 688
     return-void
 
-    .line 684
+    .line 663
     :cond_2
     :goto_1
     return-void
@@ -13969,44 +13969,44 @@
 .method public onBackPressed()Z
     .locals 3
 
-    .line 1584
+    .line 1563
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->tabSheetShown:Z
 
     const/4 v1, 0x1
 
     if-eqz v0, :cond_0
 
-    .line 1585
+    .line 1564
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideTabSheet()V
 
-    .line 1586
+    .line 1565
     return v1
 
-    .line 1589
+    .line 1568
     :cond_0
     iget-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->findBarShown:Z
 
     if-eqz v0, :cond_1
 
-    .line 1590
+    .line 1569
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeFind()V
 
-    .line 1591
+    .line 1570
     return v1
 
-    .line 1594
+    .line 1573
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->devPanel:Landroid/view/View;
 
     if-eqz v0, :cond_2
 
-    .line 1595
+    .line 1574
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 1596
+    .line 1575
     return v1
 
-    .line 1599
+    .line 1578
     :cond_2
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
@@ -14020,13 +14020,13 @@
 
     if-nez v0, :cond_3
 
-    .line 1600
+    .line 1579
     invoke-virtual {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideOverlay()V
 
-    .line 1601
+    .line 1580
     return v1
 
-    .line 1603
+    .line 1582
     :cond_3
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
@@ -14036,15 +14036,15 @@
 
     if-eqz v0, :cond_4
 
-    .line 1604
+    .line 1583
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     invoke-virtual {v0}, Lorg/mozilla/geckoview/GeckoSession;->goBack()V
 
-    .line 1605
+    .line 1584
     return v1
 
-    .line 1607
+    .line 1586
     :cond_4
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
@@ -14052,7 +14052,7 @@
 
     invoke-virtual {v0, v2}, Lcom/termux/app/ux/UxShellActivity;->switchTo(I)V
 
-    .line 1608
+    .line 1587
     return v1
 .end method
 
@@ -14315,129 +14315,44 @@
 
     invoke-virtual {v0, v8, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 434
-    new-instance v8, Landroid/widget/TextView;
-
-    invoke-direct {v8, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    .line 435
-    const-string v14, "\u5173\u95ed"
-
-    invoke-virtual {v8, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 436
-    const/high16 v14, 0x41500000    # 13.0f
-
-    invoke-virtual {v8, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 437
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 438
-    iget v14, v1, Lcom/termux/app/ux/UxBrowserPage;->textMain:I
-
-    invoke-virtual {v8, v14}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 439
-    const-string v14, "sans-serif-medium"
-
-    invoke-static {v14, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v15
-
-    invoke-virtual {v8, v15}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 440
-    const/high16 v15, 0x41200000    # 10.0f
-
-    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
-
-    move-result v10
-
-    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
-
-    move-result v15
-
-    invoke-virtual {v8, v10, v5, v15, v5}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 441
-    invoke-direct {v1}, Lcom/termux/app/ux/UxBrowserPage;->rippleCircle()Landroid/graphics/drawable/RippleDrawable;
-
-    move-result-object v10
-
-    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 442
-    invoke-virtual {v8, v4}, Landroid/widget/TextView;->setClickable(Z)V
-
-    .line 443
-    invoke-virtual {v8, v4}, Landroid/widget/TextView;->setFocusable(Z)V
-
-    .line 444
-    const-string v10, "\u5173\u95ed\u6d4f\u89c8\u5668"
-
-    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    .line 445
-    new-instance v10, Lcom/termux/app/ux/UxBrowserPage$1;
-
-    invoke-direct {v10, v1}, Lcom/termux/app/ux/UxBrowserPage$1;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 450
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
-
-    .line 451
-    const/high16 v15, 0x42200000    # 40.0f
-
-    invoke-direct {v1, v15}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
-
-    move-result v15
-
-    invoke-direct {v10, v11, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 450
-    invoke-virtual {v0, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 452
+    .line 431
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 455
+    .line 434
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     invoke-virtual {v0, v4}, Landroid/widget/EditText;->setSelectAllOnFocus(Z)V
 
-    .line 456
+    .line 435
+    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
+
+    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$1;
+
+    invoke-direct {v4, v1}, Lcom/termux/app/ux/UxBrowserPage$1;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-virtual {v0, v4}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
+
+    .line 450
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$2;
 
     invoke-direct {v4, v1}, Lcom/termux/app/ux/UxBrowserPage$2;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    invoke-virtual {v0, v4}, Landroid/widget/EditText;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
+    invoke-virtual {v0, v4}, Landroid/widget/EditText;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 471
+    .line 475
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
 
     new-instance v4, Lcom/termux/app/ux/UxBrowserPage$3;
 
     invoke-direct {v4, v1}, Lcom/termux/app/ux/UxBrowserPage$3;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
-    invoke-virtual {v0, v4}, Landroid/widget/EditText;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
-
-    .line 496
-    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->address:Landroid/widget/EditText;
-
-    new-instance v4, Lcom/termux/app/ux/UxBrowserPage$4;
-
-    invoke-direct {v4, v1}, Lcom/termux/app/ux/UxBrowserPage$4;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
     invoke-virtual {v0, v4}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
 
-    .line 508
+    .line 487
     new-instance v0, Landroid/widget/ProgressBar;
 
     const/4 v4, 0x0
@@ -14448,39 +14363,48 @@
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
-    .line 509
+    .line 488
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     const/16 v4, 0x64
 
     invoke-virtual {v0, v4}, Landroid/widget/ProgressBar;->setMax(I)V
 
-    .line 510
+    .line 489
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
     const/16 v4, 0x8
 
     invoke-virtual {v0, v4}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 511
+    .line 490
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->progress:Landroid/widget/ProgressBar;
 
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 512
+    .line 491
     invoke-direct {v1, v13}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v13
 
-    invoke-direct {v10, v6, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v14, v6, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 511
-    invoke-virtual {v0, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 490
+    invoke-virtual {v0, v8, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 517
+    .line 496
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->back:Landroid/widget/ImageView;
+
+    new-instance v8, Lcom/termux/app/ux/UxBrowserPage$4;
+
+    invoke-direct {v8, v1}, Lcom/termux/app/ux/UxBrowserPage$4;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+
+    invoke-virtual {v0, v8}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 501
+    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->forward:Landroid/widget/ImageView;
 
     new-instance v8, Lcom/termux/app/ux/UxBrowserPage$5;
 
@@ -14488,8 +14412,8 @@
 
     invoke-virtual {v0, v8}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 522
-    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->forward:Landroid/widget/ImageView;
+    .line 508
+    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->reload:Landroid/widget/ImageView;
 
     new-instance v8, Lcom/termux/app/ux/UxBrowserPage$6;
 
@@ -14497,8 +14421,8 @@
 
     invoke-virtual {v0, v8}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 529
-    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->reload:Landroid/widget/ImageView;
+    .line 520
+    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->more:Landroid/widget/ImageView;
 
     new-instance v8, Lcom/termux/app/ux/UxBrowserPage$7;
 
@@ -14506,33 +14430,24 @@
 
     invoke-virtual {v0, v8}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 541
-    iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->more:Landroid/widget/ImageView;
-
-    new-instance v8, Lcom/termux/app/ux/UxBrowserPage$8;
-
-    invoke-direct {v8, v1}, Lcom/termux/app/ux/UxBrowserPage$8;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
-
-    invoke-virtual {v0, v8}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 548
+    .line 527
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
-    .line 549
+    .line 528
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 550
+    .line 529
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 551
+    .line 530
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     const/high16 v7, 0x41400000    # 12.0f
@@ -14541,108 +14456,108 @@
 
     move-result v8
 
-    const/high16 v10, 0x41000000    # 8.0f
+    const/high16 v13, 0x41000000    # 8.0f
 
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
+    invoke-direct {v1, v13}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
-    move-result v13
+    move-result v14
 
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
+    invoke-direct {v1, v13}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v15
 
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
+    invoke-direct {v1, v13}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
-    move-result v9
+    move-result v10
 
-    invoke-virtual {v0, v8, v13, v15, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v0, v8, v14, v15, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 552
+    .line 531
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 553
+    .line 532
     const/high16 v8, 0x1f000000
 
     invoke-virtual {v0, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 554
+    .line 533
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 555
+    .line 534
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 557
+    .line 536
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
-    .line 558
+    .line 537
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 559
+    .line 538
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
     iget v8, v1, Lcom/termux/app/ux/UxBrowserPage;->textDim:I
 
     invoke-virtual {v0, v8}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 560
+    .line 539
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
     const-string v8, "\u6b64\u7ad9\u663e\u793a\u4e0d\u5168\uff0c\u5efa\u8bae\u7528\u7cfb\u7edf\u6d4f\u89c8\u5668\u6253\u5f00"
 
     invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 561
+    .line 540
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeText:Landroid/widget/TextView;
 
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v9, v5, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v10, v5, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 564
+    .line 543
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 565
+    .line 544
     const-string v8, "\u7528\u6d4f\u89c8\u5668\u6253\u5f00"
 
     invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 566
+    .line 545
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 567
-    invoke-static {v14, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    .line 546
+    const-string v8, "sans-serif-medium"
+
+    invoke-static {v8, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v8
 
     invoke-virtual {v0, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 568
+    .line 547
     invoke-virtual {v0, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 569
-    const/16 v8, 0x11
+    .line 548
+    invoke-virtual {v0, v9}, Landroid/widget/TextView;->setGravity(I)V
 
-    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 570
+    .line 549
     invoke-direct {v1, v7}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v8
@@ -14651,7 +14566,7 @@
 
     invoke-direct {v1, v9}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
-    move-result v13
+    move-result v10
 
     invoke-direct {v1, v7}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
@@ -14661,19 +14576,19 @@
 
     move-result v9
 
-    invoke-virtual {v0, v8, v13, v7, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v0, v8, v10, v7, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 571
+    .line 550
     new-instance v7, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v7}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 572
+    .line 551
     iget v8, v1, Lcom/termux/app/ux/UxBrowserPage;->accent:I
 
     invoke-virtual {v7, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 573
+    .line 552
     const/high16 v8, 0x41600000    # 14.0f
 
     invoke-direct {v1, v8}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
@@ -14684,73 +14599,73 @@
 
     invoke-virtual {v7, v8}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 574
+    .line 553
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 575
+    .line 554
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v7, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 577
-    invoke-direct {v1, v10}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
+    .line 556
+    invoke-direct {v1, v13}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v8
 
     iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 578
+    .line 557
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v8, v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 579
-    new-instance v7, Lcom/termux/app/ux/UxBrowserPage$9;
+    .line 558
+    new-instance v7, Lcom/termux/app/ux/UxBrowserPage$8;
 
-    invoke-direct {v7, v1}, Lcom/termux/app/ux/UxBrowserPage$9;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
+    invoke-direct {v7, v1}, Lcom/termux/app/ux/UxBrowserPage$8;-><init>(Lcom/termux/app/ux/UxBrowserPage;)V
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 584
+    .line 563
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->noticeBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 587
+    .line 566
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 588
+    .line 567
     iget v7, v1, Lcom/termux/app/ux/UxBrowserPage;->stroke:I
 
     invoke-virtual {v0, v7}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 589
+    .line 568
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 590
+    .line 569
     invoke-direct {v1, v12}, Lcom/termux/app/ux/UxBrowserPage;->dp(F)I
 
     move-result v9
 
     invoke-direct {v8, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 589
+    .line 568
     invoke-virtual {v7, v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 592
+    .line 571
     new-instance v0, Landroid/widget/FrameLayout;
 
     invoke-direct {v0, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->contentWrap:Landroid/widget/FrameLayout;
 
-    .line 593
+    .line 572
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->contentWrap:Landroid/widget/FrameLayout;
@@ -14761,14 +14676,14 @@
 
     invoke-virtual {v0, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 596
+    .line 575
     new-instance v0, Lorg/mozilla/geckoview/GeckoView;
 
     invoke-direct {v0, v2}, Lorg/mozilla/geckoview/GeckoView;-><init>(Landroid/content/Context;)V
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
-    .line 597
+    .line 576
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
     new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
@@ -14777,7 +14692,7 @@
 
     invoke-virtual {v0, v7}, Lorg/mozilla/geckoview/GeckoView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 604
+    .line 583
     :try_start_0
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
@@ -14785,14 +14700,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 606
+    .line 585
     goto :goto_0
 
-    .line 605
+    .line 584
     :catchall_0
     move-exception v0
 
-    .line 607
+    .line 586
     :goto_0
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->contentWrap:Landroid/widget/FrameLayout;
 
@@ -14800,7 +14715,7 @@
 
     invoke-virtual {v0, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 609
+    .line 588
     :try_start_1
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->geckoView:Lorg/mozilla/geckoview/GeckoView;
 
@@ -14810,68 +14725,68 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 611
+    .line 590
     goto :goto_1
 
-    .line 610
+    .line 589
     :catchall_1
     move-exception v0
 
-    .line 613
+    .line 592
     :goto_1
     invoke-direct/range {p0 .. p1}, Lcom/termux/app/ux/UxBrowserPage;->initGecko(Landroid/content/Context;)V
 
-    .line 617
+    .line 596
     invoke-direct/range {p0 .. p1}, Lcom/termux/app/ux/UxBrowserPage;->buildNewTabPage(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v0
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
-    .line 618
+    .line 597
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v0, v6, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    .line 620
+    .line 599
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->contentWrap:Landroid/widget/FrameLayout;
 
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->newTabView:Landroid/view/View;
 
     invoke-virtual {v7, v8, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 623
+    .line 602
     invoke-direct/range {p0 .. p1}, Lcom/termux/app/ux/UxBrowserPage;->buildFindBar(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
-    .line 624
+    .line 603
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v0, v6, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    .line 626
+    .line 605
     const/16 v7, 0x30
 
     iput v7, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 627
+    .line 606
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->contentWrap:Landroid/widget/FrameLayout;
 
     iget-object v8, v1, Lcom/termux/app/ux/UxBrowserPage;->findBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v7, v8, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 631
+    .line 610
     invoke-direct/range {p0 .. p1}, Lcom/termux/app/ux/UxBrowserPage;->buildTabSheet(Landroid/content/Context;)Landroid/widget/FrameLayout;
 
     move-result-object v0
 
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
 
-    .line 632
+    .line 611
     iget-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->contentWrap:Landroid/widget/FrameLayout;
 
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->tabSheetHost:Landroid/widget/FrameLayout;
@@ -14882,15 +14797,15 @@
 
     invoke-virtual {v0, v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 635
+    .line 614
     invoke-direct/range {p0 .. p1}, Lcom/termux/app/ux/UxBrowserPage;->buildBottomBar(Landroid/content/Context;)V
 
-    .line 637
+    .line 616
     new-instance v0, Landroid/widget/FrameLayout;
 
     invoke-direct {v0, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 638
+    .line 617
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->rootLayout:Landroid/widget/LinearLayout;
 
     new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
@@ -14899,26 +14814,26 @@
 
     invoke-virtual {v0, v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 643
+    .line 622
     new-instance v7, Landroid/widget/FrameLayout;
 
     invoke-direct {v7, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
-    .line 644
+    .line 623
     iget-object v7, v1, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v7, v4}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    .line 645
+    .line 624
     iget-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     iget v7, v1, Lcom/termux/app/ux/UxBrowserPage;->pageBg:I
 
     invoke-virtual {v4, v7}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 646
+    .line 625
     iget-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
@@ -14927,19 +14842,19 @@
 
     invoke-virtual {v0, v4, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 651
+    .line 630
     new-instance v4, Landroid/widget/FrameLayout;
 
     invoke-direct {v4, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v4, v1, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
-    .line 652
+    .line 631
     iget-object v2, v1, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v2, v5}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
 
-    .line 653
+    .line 632
     iget-object v2, v1, Lcom/termux/app/ux/UxBrowserPage;->floatHost:Landroid/widget/FrameLayout;
 
     new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
@@ -14948,16 +14863,16 @@
 
     invoke-virtual {v0, v2, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 656
+    .line 635
     iput-object v0, v1, Lcom/termux/app/ux/UxBrowserPage;->root:Landroid/view/View;
 
-    .line 657
+    .line 636
     if-eqz v3, :cond_0
 
-    .line 658
+    .line 637
     invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 660
+    .line 639
     :cond_0
     return-void
 .end method
@@ -14965,30 +14880,30 @@
 .method public onHide()V
     .locals 2
 
-    .line 1568
+    .line 1547
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideDevTools()V
 
-    .line 1569
+    .line 1548
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->dismissTabSheetNow()V
 
-    .line 1570
+    .line 1549
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->closeFind()V
 
-    .line 1571
+    .line 1550
     const/4 v0, 0x1
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxBrowserPage;->setBottomBarVisible(Z)V
 
-    .line 1572
+    .line 1551
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->hideKeyboard()V
 
-    .line 1574
+    .line 1553
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v0, :cond_0
 
-    .line 1575
+    .line 1554
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     const/4 v1, 0x0
@@ -14997,15 +14912,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1578
+    .line 1557
     :cond_0
     goto :goto_0
 
-    .line 1577
+    .line 1556
     :catchall_0
     move-exception v0
 
-    .line 1579
+    .line 1558
     :goto_0
     return-void
 .end method
@@ -15013,25 +14928,25 @@
 .method public onShow()V
     .locals 3
 
-    .line 1536
+    .line 1515
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->resolveTheme()V
 
-    .line 1537
+    .line 1516
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_0
 
-    .line 1539
+    .line 1518
     iput-boolean v1, p0, Lcom/termux/app/ux/UxBrowserPage;->loadRequested:Z
 
-    .line 1540
+    .line 1519
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->activity:Lcom/termux/app/ux/UxShellActivity;
 
     invoke-direct {p0, v0}, Lcom/termux/app/ux/UxBrowserPage;->initGecko(Landroid/content/Context;)V
 
-    .line 1542
+    .line 1521
     :cond_0
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->browserSettings()Landroid/content/SharedPreferences;
 
@@ -15045,16 +14960,16 @@
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->incognito:Z
 
-    .line 1543
+    .line 1522
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->setReloadIcon()V
 
-    .line 1545
+    .line 1524
     :try_start_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v0, :cond_1
 
-    .line 1546
+    .line 1525
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     const/4 v2, 0x1
@@ -15063,24 +14978,24 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1549
+    .line 1528
     :cond_1
     goto :goto_0
 
-    .line 1548
+    .line 1527
     :catchall_0
     move-exception v0
 
-    .line 1550
+    .line 1529
     :goto_0
     sget-boolean v0, Lcom/termux/app/ux/UxBrowserPage;->sPendingUaReload:Z
 
     if-eqz v0, :cond_2
 
-    .line 1551
+    .line 1530
     sput-boolean v1, Lcom/termux/app/ux/UxBrowserPage;->sPendingUaReload:Z
 
-    .line 1552
+    .line 1531
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->uaPrefs()Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -15093,15 +15008,15 @@
 
     iput-boolean v0, p0, Lcom/termux/app/ux/UxBrowserPage;->desktopUa:Z
 
-    .line 1553
+    .line 1532
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->applyUaMode()V
 
-    .line 1554
+    .line 1533
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
     if-eqz v0, :cond_2
 
-    .line 1556
+    .line 1535
     :try_start_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->session:Lorg/mozilla/geckoview/GeckoSession;
 
@@ -15109,29 +15024,29 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 1558
+    .line 1537
     goto :goto_1
 
-    .line 1557
+    .line 1536
     :catchall_1
     move-exception v0
 
-    .line 1562
+    .line 1541
     :cond_2
     :goto_1
     invoke-direct {p0}, Lcom/termux/app/ux/UxBrowserPage;->consumePendingUrl()V
 
-    .line 1563
+    .line 1542
     invoke-direct {p0, v1}, Lcom/termux/app/ux/UxBrowserPage;->setBottomBarVisible(Z)V
 
-    .line 1564
+    .line 1543
     return-void
 .end method
 
 .method public openUrl(Ljava/lang/String;)V
     .locals 1
 
-    .line 1765
+    .line 1744
     if-eqz p1, :cond_0
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -15140,10 +15055,10 @@
 
     if-nez v0, :cond_0
 
-    .line 1766
+    .line 1745
     invoke-static {p1}, Lcom/termux/app/ux/UxBrowserPage;->requestOpenUrl(Ljava/lang/String;)V
 
-    .line 1768
+    .line 1747
     :cond_0
     return-void
 .end method
@@ -15151,7 +15066,7 @@
 .method public showOverlay(Landroid/view/View;)V
     .locals 4
 
-    .line 664
+    .line 643
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_2
@@ -15160,7 +15075,7 @@
 
     goto :goto_1
 
-    .line 667
+    .line 646
     :cond_0
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
@@ -15170,14 +15085,14 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 668
+    .line 647
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->getChildCount()I
 
     move-result v0
 
-    .line 669
+    .line 648
     const/4 v1, 0x0
 
     move v2, v1
@@ -15185,7 +15100,7 @@
     :goto_0
     if-ge v2, v0, :cond_1
 
-    .line 670
+    .line 649
     iget-object v3, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v3, v2}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
@@ -15198,18 +15113,18 @@
 
     invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 669
+    .line 648
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 672
+    .line 651
     :cond_1
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->removeAllViews()V
 
-    .line 673
+    .line 652
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
@@ -15220,25 +15135,25 @@
 
     invoke-virtual {v0, p1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 675
+    .line 654
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
 
-    .line 676
+    .line 655
     iget-object v0, p0, Lcom/termux/app/ux/UxBrowserPage;->overlayHost:Landroid/widget/FrameLayout;
 
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setAlpha(F)V
 
-    .line 678
+    .line 657
     invoke-static {p1}, Lcom/termux/app/ux/UxPageAnim;->animateIn(Landroid/view/View;)V
 
-    .line 679
+    .line 658
     return-void
 
-    .line 665
+    .line 644
     :cond_2
     :goto_1
     return-void
@@ -15247,9 +15162,9 @@
 .method public showPage(Landroid/view/View;)V
     .locals 0
 
-    .line 1777
+    .line 1756
     invoke-virtual {p0, p1}, Lcom/termux/app/ux/UxBrowserPage;->showOverlay(Landroid/view/View;)V
 
-    .line 1778
+    .line 1757
     return-void
 .end method
